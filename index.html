@@ -1555,6 +1555,76 @@ ol.steps-pass{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
 .revrefs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .revref{display:grid;grid-template-columns:minmax(0,1.3fr) 110px minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;font-size:.88rem}
 .revref b{color:var(--heading)}
+/* ---------- 2026.11.23 : historique, SharePoint, pièces à fournir, zones UE ---------- */
+:root{--zue:var(--m-for);--zue-soft:var(--m-for-soft)}
+.hist-more{margin-top:6px;font-size:.84rem}
+.sp-list{display:grid;gap:0;padding-top:4px}
+.sp-row{display:grid;grid-template-columns:minmax(180px,240px) 1fr auto;gap:8px 16px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.sp-row:first-child{border-top:0}
+.sp-l b{display:block;color:var(--heading);font-size:.92rem}
+.sp-l small{color:var(--muted);font-size:.78rem}
+.sp-in{display:grid;gap:4px;min-width:0}
+.sp-in input{width:100%}
+.sp-st{font-size:.8rem;line-height:1.35}
+.sp-st .okt,.sp-st .badt,.hint .okt,.hint .badt{display:inline-flex;gap:5px;align-items:flex-start}
+.sp-st svg,.hint .okt svg{width:14px;height:14px;flex:none;margin-top:1px}
+.sp-a{padding-top:2px}
+.sp-steps{margin:0 0 12px;padding-left:20px;display:grid;gap:4px;font-size:.88rem}
+.sp-loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp-loc > span{flex:1 1 260px}
+.sp-bar{position:sticky;bottom:0;display:flex;gap:14px;align-items:center;justify-content:flex-end;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.sp-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sp-strip a.chip{text-decoration:none}
+.sp-open svg{width:14px;height:14px}
+.pjf-gauge{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.pjf-bar{flex:1 1 220px;max-width:420px;height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.pjf-bar i{display:block;height:100%;background:var(--ok);border-radius:inherit}
+.pjf-list{display:grid;gap:12px}
+.pjf-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pjf-card header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.pjf-card header > .lnk{font-weight:700;color:var(--heading);text-align:left}
+.pjf-dir{font-size:.8rem}
+.pjf-n{margin-left:auto}
+.pjf-card ul,.pjf-in ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pjf-r{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.pjf-r:first-child{border-top:0}
+.pjf-l{min-width:0}
+.pjf-l b{display:block;font-weight:600;font-size:.9rem}
+.pjf-l small{color:var(--muted);font-size:.78rem}
+.pjf-l small a{color:inherit}
+.pjf-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pjf-s{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.pjf-s svg{width:13px;height:13px}
+.pjf-s.ok{background:var(--ok-soft);color:var(--ok)}
+.pjf-s.miss{background:var(--warn-soft);color:var(--warn)}
+.pjf-s.na{background:var(--sunk);color:var(--muted)}
+.is-na .pjf-l b{color:var(--muted);text-decoration:line-through}
+.pjf-up{cursor:pointer}
+.pjf-up.busy{opacity:.7;pointer-events:none}
+.pjf-in{background:var(--warn-soft);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.pjf-in > b{font-size:.86rem;color:var(--warn)}
+.pjf-in .pjf-r{border-top-color:rgba(0,0,0,.08)}
+@media (max-width:640px){.sp-row{grid-template-columns:1fr}.pjf-r{grid-template-columns:24px 1fr}.pjf-a{grid-column:2;justify-content:flex-start}.pjf-n{margin-left:0}}
+/* Carte des flux : zones */
+.zcards{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.zcard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--zc);border-radius:14px;padding:10px 16px;cursor:pointer;font:inherit;color:inherit;flex:1 1 200px}
+.zcard .zn{font:700 1.5rem/1 var(--f-display,inherit);color:var(--zc)}
+.zcard b{display:block;color:var(--heading);font-size:.9rem}
+.zcard small{color:var(--muted);font-size:.78rem}
+.zcard.on{box-shadow:0 0 0 2px var(--zc) inset}
+.zcard.z-ue{--zc:var(--zue)} .zcard.z-hors{--zc:var(--crit)} .zcard.z-nc{--zc:var(--warn)}
+.flux .zband rect{stroke-width:1.2;stroke-dasharray:0}
+.flux .zband.z-ue rect{fill:var(--zue-soft);stroke:var(--zue);opacity:.55}
+.flux .zband.z-hors rect{fill:var(--crit-soft);stroke:var(--crit);opacity:.55}
+.flux .zband.z-nc rect{fill:var(--warn-soft);stroke:var(--warn);opacity:.5;stroke-dasharray:6 4}
+.flux .zband .zt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.flux .zband .zs{font-size:11px;fill:var(--muted)}
+.flux .zband.z-ue .zt{fill:var(--zue)} .flux .zband.z-hors .zt{fill:var(--crit)} .flux .zband.z-nc .zt{fill:var(--warn)}
+.flux g.fn.st.z-ue rect,.flux g.fn.pays.z-ue rect{fill:var(--surface);stroke:var(--zue)}
+.flux g.fn.ext.z-ue rect{fill:var(--surface);stroke:var(--zue);stroke-dasharray:3 2}
+.flux g.fn.z-nc rect{fill:var(--surface);stroke:var(--warn)}
+.flux g.fn.ext.z-hors rect{fill:var(--crit-soft);stroke:var(--crit)}
+
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .fluxbar select{width:auto}
@@ -2746,32 +2816,37 @@ window.__EGIDE_LOCAL__ = true;
   const fmap = () => store[FMAP] || (store[FMAP] = {});
   const fmapSet = (id, n) => { const m = fmap(); if (n) m[id] = n; else delete m[id]; persist(FMAP); };
   const LEGACY = /^(a[0-9a-z]{8,})__(.+)$/;
-  async function dirHas(n){ try { await L.dir.getFileHandle(n); return true; } catch (e) { return false; } }
-  async function dirFree(name){
+  async function subDir(sub, create){ let d = L.dir; for (const seg of String(sub || "").split("/").map(s => s.trim()).filter(Boolean)) d = await d.getDirectoryHandle(safe(seg), {create}); return d; }
+  const splitP = p => { const i = p.lastIndexOf("/"); return i < 0 ? ["", p] : [p.slice(0, i), p.slice(i + 1)]; };
+  async function dirHas(d, n){ try { await d.getFileHandle(n); return true; } catch (e) { return false; } }
+  async function dirFree(d, name){
     const base = safe(name); const i = base.lastIndexOf("."); const stem = i > 0 ? base.slice(0, i) : base, ext = i > 0 ? base.slice(i) : "";
-    let n = base, k = 2; while (await dirHas(n)) n = `${stem} (${k++})${ext}`; return n;
+    let n = base, k = 2; while (await dirHas(d, n)) n = `${stem} (${k++})${ext}`; return n;
   }
-  async function dirWrite(id, name, blob){ if (!L.dir) return; try { const n = await dirFree(name); const fh = await L.dir.getFileHandle(n, {create:true}); const w = await fh.createWritable(); await w.write(blob); await w.close(); fmapSet(id, n); } catch (e) {} }
-  async function dirFind(id){
+  /* Les pièces sont rangées dans le sous-dossier de leur fonctionnalité (dossiers SharePoint définis dans Égide) */
+  async function dirWrite(id, name, blob, sub){ if (!L.dir) return false; try { const d = await subDir(sub, true); const n = await dirFree(d, name); const fh = await d.getFileHandle(n, {create:true}); const w = await fh.createWritable(); await w.write(blob); await w.close(); fmapSet(id, (sub ? sub.split("/").map(s => safe(s.trim())).filter(Boolean).join("/") + "/" : "") + n); return true; } catch (e) { return false; } }
+  async function dirLoc(id){
     if (!L.dir) return null;
-    const n = fmap()[id]; if (n){ try { return await L.dir.getFileHandle(n); } catch (e) {} }
-    try { for await (const [nm, h] of L.dir.entries()) { if (h.kind === "file" && nm.startsWith(id + "__")) return h; } } catch (e) {}
+    const p = fmap()[id]; if (p){ try { const [s, n] = splitP(p); const d = await subDir(s, false); return {d, h:await d.getFileHandle(n), sub:s}; } catch (e) {} }
+    try { for await (const [nm, h] of L.dir.entries()) { if (h.kind === "file" && nm.startsWith(id + "__")) return {d:L.dir, h, sub:""}; } } catch (e) {}
     return null;
   }
+  async function dirFind(id){ const r = await dirLoc(id); return r ? r.h : null; }
   /* Anciens fichiers « identifiant__nom » : renommés avec leur nom d'origine */
   async function dirTidy(){
     if (!L.dir) return 0; let n = 0; const old = [];
     try { for await (const [nm, h] of L.dir.entries()) { const m = h.kind === "file" && nm.match(LEGACY); if (m) old.push([m[1], m[2], h]); } } catch (e) { return 0; }
     for (const [id, orig, h] of old){
-      try { const f = await h.getFile(); const nn = await dirFree(orig); const fh = await L.dir.getFileHandle(nn, {create:true}); const w = await fh.createWritable(); await w.write(f); await w.close(); await L.dir.removeEntry(h.name); fmapSet(id, nn); n++; } catch (e) {}
+      try { const f = await h.getFile(); const nn = await dirFree(L.dir, orig); const fh = await L.dir.getFileHandle(nn, {create:true}); const w = await fh.createWritable(); await w.write(f); await w.close(); await L.dir.removeEntry(h.name); fmapSet(id, nn); n++; } catch (e) {}
     }
     return n;
   }
   const names = {};
+  const subOf = p => { try { return L.subOf ? L.subOf(p) || "" : ""; } catch (e) { return ""; } };
   const assets = {
-    upload: async (blob, o = {}) => { const id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); const b = new Blob([blob], {type:o.type || blob.type}); await aPut(id, b); names[id] = o.name; await dirWrite(id, o.name, b); return {id, url:URL.createObjectURL(b), sizeBytes:b.size, contentType:b.type}; },
+    upload: async (blob, o = {}) => { const id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); const b = new Blob([blob], {type:o.type || blob.type}); await aPut(id, b); names[id] = o.name; await dirWrite(id, o.name, b, o.sub || ""); return {id, url:URL.createObjectURL(b), sizeBytes:b.size, contentType:b.type}; },
     list: async () => ({assets:[], usage:null}),
-    delete: async id => { await aDel(id); const h = await dirFind(id); if (h) { try { await L.dir.removeEntry(h.name); } catch (e) {} } if (fmap()[id]) fmapSet(id, null); return {deleted:true}; }
+    delete: async id => { await aDel(id); const r = await dirLoc(id); if (r) { try { await r.d.removeEntry(r.h.name); } catch (e) {} } if (fmap()[id]) fmapSet(id, null); return {deleted:true}; }
   };
   L.getAsset = async id => { let b = await aGet(id); if (!b) { const h = await dirFind(id); if (h) { b = await h.getFile(); try { await aPut(id, b); } catch (e) {} } } return b || null; };
   L.pickDir = async () => {
@@ -2781,8 +2856,21 @@ window.__EGIDE_LOCAL__ = true;
     L.dir = h; L.dirName = h.name; L.dirNeedsPerm = false; await kv("h", "readwrite", s => s.put(h, "dir"));
     await dirTidy();
     let n = 0; const pieces = Object.entries(store).filter(([p]) => p.startsWith("pieces/"));
-    for (const [, p] of pieces) { if (!p.asset || await dirFind(p.asset)) continue; const b = await aGet(p.asset); if (b) { await dirWrite(p.asset, p.nom, b); n++; } }
+    for (const [, p] of pieces) { if (!p.asset || await dirFind(p.asset)) continue; const b = await aGet(p.asset); if (b) { await dirWrite(p.asset, p.nom, b, subOf(p)); n++; } }
     changed(); return n;
+  };
+  /* Range les pièces déjà enregistrées dans le dossier SharePoint de leur fonctionnalité */
+  L.relocate = async () => {
+    if (!L.dir) return 0; let n = 0;
+    const want = s => String(s || "").split("/").map(x => safe(x.trim())).filter(Boolean).join("/");
+    for (const [, p] of Object.entries(store).filter(([k]) => k.startsWith("pieces/"))) {
+      if (!p.asset) continue; const target = want(subOf(p));
+      const r = await dirLoc(p.asset);
+      if (r && r.sub === target) continue;
+      let blob = r ? await r.h.getFile().catch(() => null) : null; if (!blob) blob = await aGet(p.asset); if (!blob) continue;
+      if (await dirWrite(p.asset, p.nom, blob, target)) { if (r) { try { await r.d.removeEntry(r.h.name); } catch (e) {} } n++; }
+    }
+    if (n) changed(); return n;
   };
   (async () => { try { const h = await kv("h", "readonly", s => s.get("dir")); if (!h) return; L.dirName = h.name; const p = await h.queryPermission({mode:"readwrite"}); if (p === "granted"){ L.dir = h; ready.then(() => setTimeout(() => { if (!locked) dirTidy().catch(() => {}); }, 2000)); } else L.dirNeedsPerm = true; } catch (e) {} })();
 
@@ -2961,7 +3049,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.11.17-b";
+const EGIDE_VERSION = "2026.11.23-a";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -4604,10 +4692,11 @@ function renderNav(){
     + b("revue",null,`Revue annuelle${revActive()?`<span class="cnt" title="Campagne en cours"><i style="background:var(--ok)"></i></span>`:""}`,"cal","#1F8A52")
     + `<div class="grp">Preuves et sensibilisation</div>`
     + b("pieces",null,`Pièces justificatives${S.piecesLoaded&&S.pieces.size?`<span class="cnt">${S.pieces.size}</span>`:""}`,"clip","#4A6B8A")
+    + b("pjfournir",null,`Pièces à fournir${(n=>n?`<span class="cnt"><i style="background:var(--warn)"></i>${n}</span>`:"")(pjfMissing())}`,"up","#4A6B8A")
     + b("docs",null,"Modèles de documents","report","#4A6B8A")
     + b("mod","formations",MODS.formations.label,MODS.formations.icon,MODS.formations.navc)
     + b("jeu",null,"Académie RGPD","game","#D08A1E")
-    + `<div class="grp">Administration</div>` + (LOCAL ? b("copilot",null,"Copilot","spark","#2B5BB8") : "") + b("rapport",null,"Rapport annuel","report","#003865") + b("org",null,"Organisation","org","#4A6B8A") + b("backup",null,"Sauvegarde","save","#4A6B8A") + profilBox();
+    + `<div class="grp">Administration</div>` + (LOCAL ? b("copilot",null,"Copilot","spark","#2B5BB8") : "") + b("rapport",null,"Rapport annuel","report","#003865") + b("org",null,"Organisation","org","#4A6B8A") + b("backup",null,"Sauvegarde","save","#4A6B8A") + b("sharepoint",null,"Dossiers SharePoint","save","#4A6B8A") + profilBox();
   $("#org-name-rail").textContent = (S.org.raisonSociale ? "RGPD · "+S.org.raisonSociale : "Conformité RGPD") + (LOCAL?" · édition locale":"");
 }
 function render(){
@@ -4622,6 +4711,8 @@ function render(){
   else if (S.view==="news") html = vNews();
   else if (S.view==="jeu") html = vGame();
   else if (S.view==="pieces") html = vPieces();
+  else if (S.view==="pjfournir") html = vPjFournir();
+  else if (S.view==="sharepoint") html = vSharePoint();
   else if (S.view==="rapport") html = vRapport();
   else if (S.view==="copilot") html = vCopilot();
   else if (S.view==="finaliser") html = vFin();
@@ -6462,7 +6553,7 @@ function vPieces(){
 /* --- Envoi --- */
 function pjB64(buf){ const u=new Uint8Array(buf); let s=""; for (let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); }
 const PJ_ERR = {too_large:"fichier trop volumineux", unsupported_type:"format non accepté", quota_or_state:"espace de stockage plein", rate_limited:"trop d'envois rapprochés, réessayez dans un instant", not_granted:"envoi non autorisé dans cette vue", capability_disabled:"envoi indisponible dans cette vue", store_unavailable:"service momentanément indisponible", upstream_auth:"session expirée, rechargez la page"};
-async function pjUpload(files, mod, rid, cat){
+async function pjUpload(files, mod, rid, cat, desc){
   if (!pjCanUp() || !files.length || S.pjBusy) return;
   const key = mod+"/"+rid; const ok=[]; const bad=[];
   for (const f of files){ const e=pjExt(f.name); const T=PJ_TYPES[e];
@@ -6478,9 +6569,9 @@ async function pjUpload(files, mod, rid, cat){
       let blob, type;
       if (T.wrap && !LOCAL){ const b64 = pjB64(await f.arrayBuffer()); blob = new Blob([JSON.stringify({egidePiece:1, nom:f.name, mime:T.m, b64})], {type:"application/json"}); type="application/json"; }
       else { blob = f; type = T.m; }
-      const r = await S.assets.upload(blob, LOCAL ? {type, name:f.name} : {type});
+      const r = await S.assets.upload(blob, LOCAL ? {type, name:f.name, sub:spSub(spKeyOf(mod))} : {type});
       const id = S.db.collection("pieces").doc().id;
-      const doc = {nom:f.name, ext:e, mime:T.m, taille:f.size, asset:r.id, wrapped:!!T.wrap && !LOCAL, mod:mod||"", recId:rid||"", categorie:cat||PJ_DEFAULT[mod||""]||"autre", description:"", ajoutePar:S.uid||null, ajouteLe:new Date().toISOString()};
+      const doc = {nom:f.name, ext:e, mime:T.m, taille:f.size, asset:r.id, wrapped:!!T.wrap && !LOCAL, mod:mod||"", recId:rid||"", categorie:cat||PJ_DEFAULT[mod||""]||"autre", description:desc||"", ajoutePar:S.uid||null, ajouteLe:new Date().toISOString()};
       await S.db.collection("pieces").doc(id).set(doc);
       S.pieces.set(id, {...doc, _id:id}); done++;
       const rec = mod && MODS[mod] ? S.data[mod].get(rid) : null;
@@ -7101,7 +7192,7 @@ async function arGenerate(Y, auto){
   const r = arBuild(Y);
   const doc = {annee:Y, periode:arPeriod(Y), genereLe:new Date().toISOString(), score:r.k.score, auto:!!auto,
     kpis:{trt:r.k.trt, compl:r.k.compl, st:r.k.st, dem:r.k.dem, vio:r.k.vio, vioNotif:r.k.vioNotif, aipd:r.k.aipd, purges:r.k.purges.length, forPart:r.k.forPart, forSess:r.k.forSess, actDone:r.k.actDone, crit:r.k.crit}, asset:""};
-  try{ if (S.assets){ const up = await S.assets.upload(new Blob([r.body],{type:"text/plain"}), LOCAL?{type:"text/plain",name:`rapport-annuel-${Y}.html`}:{type:"text/plain"}); doc.asset = up.id; } }catch(e){}
+  try{ if (S.assets){ const up = await S.assets.upload(new Blob([r.body],{type:"text/plain"}), LOCAL?{type:"text/plain",name:`rapport-annuel-${Y}.html`,sub:spSub("rapport")}:{type:"text/plain"}); doc.asset = up.id; } }catch(e){}
   try{ await S.db.collection("rapports").doc(String(Y)).set(doc); S.rapports.set(String(Y), doc); return true; }catch(e){ return false; }
 }
 async function arAutoCheck(){
@@ -9404,7 +9495,7 @@ function navLabel(e){
     if (e.view==="detail"){ const t = S.data[e.mod]?.get(e.selId); return t ? `${t.ref?t.ref+" · ":""}${titleOf(e.mod,t)||M.single}` : M.long; }
     return M.long; }
   const b = document.querySelector(`#nav [data-view="${e.view}"]`); if (b){ const c = b.cloneNode(true); c.querySelectorAll(".cnt,.ic").forEach(x=>x.remove()); const l = c.textContent.trim(); if (l) return l; }
-  return {dashboard:"Accueil", alertes:"Points à traiter", search:"Recherche", org:"Organisation", backup:"Sauvegarde", rapport:"Rapport", copilot:"Copilot", lettre:"Article de la semaine", agenda:"Calendrier Outlook", majimp:"Réponse de vérification", corbeille:"Corbeille", referentiel:"Référentiel des durées"}[e.view] || "page précédente";
+  return {dashboard:"Accueil", alertes:"Points à traiter", search:"Recherche", org:"Organisation", backup:"Sauvegarde", rapport:"Rapport", copilot:"Copilot", lettre:"Article de la semaine", agenda:"Calendrier Outlook", majimp:"Réponse de vérification", corbeille:"Corbeille", referentiel:"Référentiel des durées", pjfournir:"Pièces à fournir", sharepoint:"Dossiers SharePoint"}[e.view] || "page précédente";
 }
 function backBar(){
   const e = S.navHist[S.navHist.length-1]; if (!e) return "";
@@ -11699,6 +11790,320 @@ rfSyncLegacy();
 @media (max-width:600px){.rf-dl{grid-template-columns:1fr}}
 `; document.head.appendChild(st); })();
 
+/* ================= Version 2026.11.23 : historique court, dossiers SharePoint, pièces à fournir, flux UE / hors UE ================= */
+
+/* ---------- 1. Historique : les trois dernières modifications ---------- */
+historyBlock = function(t){
+  const h = [...arr(t.history)].reverse(); const all = S.histAll===t._id; const shown = all ? h : h.slice(0,3);
+  const li = x => `<li><span><b>${esc(x.action)}</b> · ${fmtDT(x.at)} · <span data-uid="${esc(x.by||"")}">${x.by?"…":"Exemple fourni"}</span></span></li>`;
+  return `<div class="sect"><h3>Historique</h3>${h.length?`<ul class="timeline">${shown.map(li).join("")}</ul>${h.length>3?`<button class="lnk hist-more" data-action="hist-all" data-id="${esc(t._id)}">${all?"Afficher seulement les 3 dernières":`Voir tout l'historique (${h.length})`}</button>`:""}`:`<p class="muted">Aucun historique.</p>`}</div>`;
+};
+
+/* ---------- 2. Dossiers SharePoint par fonctionnalité ---------- */
+const SP_FEATS = [
+  ["traitements","Registre des traitements","01 - Registre des traitements"],
+  ["aipd","Analyses d'impact (AIPD)","02 - AIPD"],
+  ["soustraitants","Sous-traitants","03 - Sous-traitants"],
+  ["conservation","Durées de conservation","04 - Conservation"],
+  ["projets","Projets","05 - Projets"],
+  ["demandes","Demandes d'exercice des droits","06 - Demandes de droits"],
+  ["violations","Violations de données","07 - Violations"],
+  ["actions","Plan d'actions","08 - Plan d'actions"],
+  ["formations","Formation et sensibilisation","09 - Formation"],
+  ["general","Documents généraux (politiques, chartes…)","10 - Documents generaux"],
+  ["rapport","Rapports annuels","11 - Rapports annuels"],
+  ["sauvegardes","Sauvegardes et fichier de données","12 - Sauvegardes"]
+];
+const spCfg = () => S.spDraft || S.org.sp || {base:"", f:{}};
+function spParse(u){
+  const s = String(u||"").trim(); if (!s) return null;
+  try{
+    const x = new URL(s); if (x.protocol!=="https:") return {bad:"Le lien doit commencer par https://"};
+    const host = x.hostname.toLowerCase();
+    if (/^\/:[a-z]:\/s\//i.test(x.pathname)) return {host, share:true};
+    let p = x.searchParams.get("id") || x.searchParams.get("RootFolder") || decodeURIComponent(x.pathname);
+    p = p.replace(/^\/:[a-z]:\/r\//i, "/").replace(/\/Forms\/[^/]+\.aspx$/i, "").replace(/\/[^/]+\.aspx$/i, "").replace(/\/+$/,"");
+    return {host, path:p};
+  }catch{ return {bad:"Ce texte n'est pas un lien valide."}; }
+}
+const spLow = p => norm(p).replace(/\s+/g," ");
+/* Vérifie qu'un lien est bien dans le SharePoint Égide et donne le sous-dossier correspondant */
+function spCheck(url, cfg){
+  cfg = cfg || spCfg(); const u = String(url||"").trim(); if (!u) return {state:"empty"};
+  const b = spParse(cfg.base), f = spParse(u);
+  if (!b || b.bad || b.share) return {state:"nobase"};
+  if (f.bad) return {state:"bad", msg:f.bad};
+  if (f.share) return {state:"share"};
+  if (f.host!==b.host) return {state:"out"};
+  const bp = spLow(b.path), fp = spLow(f.path);
+  if (fp!==bp && !fp.startsWith(bp+"/")) return {state:"out"};
+  return {state:"ok", rel:f.path.slice(b.path.length).replace(/^\/+/,"")};
+}
+function spBaseCheck(u){ const b = spParse(u); if (!b) return {state:"empty"}; if (b.bad) return {state:"bad", msg:b.bad}; if (b.share) return {state:"share"}; if (!/sharepoint\.com$/i.test(b.host)) return {state:"nosp"}; if (!/\/sites\/|\/teams\//i.test(b.path)) return {state:"nosite"}; return {state:"ok"}; }
+const spUrl = k => { const c = S.org.sp; const u = c?.f?.[k]; return u && spCheck(u, c).state==="ok" ? u : ""; };
+const spSub = k => { const c = S.org.sp; const u = c?.f?.[k]; if (!u) return ""; const r = spCheck(u, c); return r.state==="ok" ? r.rel : ""; };
+const spKeyOf = mod => mod && MODS[mod] ? mod : "general";
+const spLink = (k, small) => { const u = spUrl(k); return u ? `<a class="btn sm ghost sp-open" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Ouvrir le dossier SharePoint de cette fonctionnalité">${I.up}${small?"SharePoint":"Dossier SharePoint"}</a>` : ""; };
+if (LS) LS.subOf = p => spSub(spKeyOf(p.mod));
+const SP_MSG = {
+  ok:r=>`<span class="okt">${I.check}Dans le SharePoint Égide${r.rel?` · dossier « ${esc(r.rel)} »`:" (racine)"}</span>`,
+  empty:()=>`<span class="muted">Non défini : les fichiers vont à la racine.</span>`,
+  nobase:()=>`<span class="badt">Indiquez d'abord le lien du SharePoint Égide.</span>`,
+  out:()=>`<span class="badt">Ce dossier n'est pas dans le SharePoint Égide.</span>`,
+  share:()=>`<span class="badt">Lien de partage : copiez plutôt l'adresse affichée dans la barre du navigateur quand le dossier est ouvert.</span>`,
+  bad:r=>`<span class="badt">${esc(r.msg)}</span>`
+};
+const SP_BMSG = {ok:()=>`<span class="okt">${I.check}Site SharePoint reconnu</span>`, empty:()=>`<span class="muted">Exemple : https://altametris.sharepoint.com/sites/Egide/Documents partages</span>`, nosp:()=>`<span class="badt">Ce lien n'est pas une adresse SharePoint (…sharepoint.com).</span>`, nosite:()=>`<span class="badt">Le lien doit pointer vers un site (/sites/… ou /teams/…).</span>`, share:SP_MSG.share, bad:SP_MSG.bad};
+function spCount(k){ return k==="general" ? [...S.pieces.values()].filter(p=>!p.mod).length : k==="rapport" || k==="sauvegardes" ? 0 : [...S.pieces.values()].filter(p=>p.mod===k).length; }
+function vSharePoint(){
+  const c = S.spDraft || (S.spDraft = {base:S.org.sp?.base||"", f:{...(S.org.sp?.f||{})}});
+  const bs = spBaseCheck(c.base);
+  const rows = SP_FEATS.map(([k,l,def])=>{ const r = spCheck(c.f[k], c); const n = spCount(k);
+    return `<div class="sp-row"><div class="sp-l"><b>${esc(l)}</b><small>${n?`${n} pièce${n>1?"s":""}`:k==="sauvegardes"?"Fichier de données et sauvegardes":k==="rapport"?"Rapports générés":"Aucune pièce"}</small></div>
+      <div class="sp-in"><input type="text" inputmode="url" spellcheck="false" data-sp="${k}" value="${esc(c.f[k]||"")}" placeholder="${esc(bs.state==="ok"?c.base.replace(/\/+$/,"")+"/"+def:"Lien du dossier SharePoint")}" aria-label="Dossier SharePoint : ${esc(l)}" ${W()?"":"disabled"}><span class="sp-st" id="sps-${k}">${SP_MSG[r.state](r)}</span></div>
+      <div class="sp-a">${r.state==="ok"?`<a class="btn sm ghost" href="${esc(c.f[k])}" target="_blank" rel="noopener noreferrer">Ouvrir</a>`:""}</div></div>`; }).join("");
+  const bad = SP_FEATS.filter(([k])=>!["ok","empty"].includes(spCheck(c.f[k], c).state)).length;
+  const dirty = JSON.stringify({base:c.base||"", f:Object.fromEntries(Object.entries(c.f).filter(([,v])=>v))}) !== JSON.stringify({base:S.org.sp?.base||"", f:Object.fromEntries(Object.entries(S.org.sp?.f||{}).filter(([,v])=>v))});
+  const locBox = LOCAL && LS ? `<section class="panel"><div class="panel-h"><h2>Dossier synchronisé sur ce poste</h2></div><div class="panel-b">
+      <p style="margin-top:0">Égide range lui-même chaque fichier dans le bon sous-dossier quand le dossier SharePoint Égide est synchronisé sur votre poste.</p>
+      <ol class="sp-steps"><li>Dans SharePoint, ouvrez la bibliothèque Égide puis cliquez sur <b>Synchroniser</b> (ou « Ajouter un raccourci à Mon OneDrive »).</li><li>Ci-dessous, choisissez le dossier synchronisé qui correspond au lien du SharePoint Égide (par exemple « ALTAMETRIS - Egide - Documents »).</li><li>Égide crée les sous-dossiers manquants et y dépose les pièces. OneDrive les envoie dans SharePoint.</li></ol>
+      <div class="sp-loc"><span>${LS.dirName?`Dossier choisi : <b>${esc(LS.dirName)}</b>${LS.dirNeedsPerm?` <span class="pill t-warn">autorisation à renouveler</span>`:""}`:`<span class="muted">Aucun dossier choisi : les pièces restent dans ce navigateur.</span>`}</span>
+        <button class="btn sm" data-action="pj-dir">${LS.dirName?"Changer ou réautoriser":"Choisir le dossier synchronisé"}</button>
+        ${LS.dirName && !LS.dirNeedsPerm && S.org.sp?.base ? `<button class="btn sm" data-action="sp-tidy" ${S.spBusy?"disabled":""}>${S.spBusy?'<span class="spin"></span>Rangement…':"Ranger les pièces existantes"}</button>` : ""}</div>
+    </div></section>` : `<div class="notice">${I.info}<div>Dans la version en ligne, les pièces restent stockées dans Égide : les liens ci-dessous servent à ouvrir le bon dossier SharePoint et sont rappelés dans chaque fiche et dans « Pièces à fournir ». Dans l'édition locale, Égide dépose directement les fichiers dans ces dossiers via la synchronisation OneDrive.</div></div>`;
+  return `${roBanner()}
+  <div class="head"><div class="phead"><span class="pico" style="--c:#4A6B8A">${I.save}</span><div><h1>Dossiers SharePoint</h1><p class="psub">Un dossier par fonctionnalité, toujours dans le SharePoint Égide</p></div></div></div>
+  <section class="panel"><div class="panel-h"><h2>SharePoint Égide</h2></div><div class="panel-b">
+    <div class="f full"><label for="sp-base">Lien de la bibliothèque SharePoint Égide</label><input type="text" inputmode="url" spellcheck="false" id="sp-base" data-sp="base" value="${esc(c.base||"")}" placeholder="https://altametris.sharepoint.com/sites/Egide/Documents partages" ${W()?"":"disabled"}><span class="hint" id="sps-base">${SP_BMSG[bs.state](bs)}</span></div>
+    <p class="muted" style="font-size:.85rem;margin:8px 0 0">Ouvrez la bibliothèque dans votre navigateur et copiez l'adresse de la barre d'adresse. Tous les dossiers ci-dessous doivent se trouver à l'intérieur.</p>
+  </div></section>
+  <section class="panel"><div class="panel-h"><h2>Dossier de chaque fonctionnalité</h2>${bs.state==="ok"&&W()?`<button class="btn sm" data-action="sp-suggest">Proposer une arborescence</button>`:""}</div><div class="panel-b sp-list">${rows}</div></section>
+  ${locBox}
+  <div class="sp-bar">${bad?`<span class="badt">${bad} lien${bad>1?"s":""} à corriger avant d'enregistrer</span>`:dirty?`<span class="muted">Modifications non enregistrées</span>`:`<span class="muted">${S.org.sp?.base?"Enregistré":""}</span>`}<button class="btn primary" data-action="sp-save" ${W()&&dirty&&!bad&&bs.state!=="bad"?"":"disabled"}>${I.check}Enregistrer</button></div>`;
+}
+document.addEventListener("input", e => {
+  const el = e.target; if (el.dataset?.sp==null || !S.spDraft) return;
+  const k = el.dataset.sp; if (k==="base") S.spDraft.base = el.value.trim(); else S.spDraft.f[k] = el.value.trim();
+  const st = $("#sps-"+k);
+  if (k==="base"){ const b = spBaseCheck(S.spDraft.base); if (st) st.innerHTML = SP_BMSG[b.state](b); SP_FEATS.forEach(([f])=>{ const x=$("#sps-"+f); if (x){ const r=spCheck(S.spDraft.f[f], S.spDraft); x.innerHTML = SP_MSG[r.state](r); } }); }
+  else if (st){ const r = spCheck(S.spDraft.f[k], S.spDraft); st.innerHTML = SP_MSG[r.state](r); }
+  clearTimeout(S.spT); S.spT = setTimeout(()=>{ if (S.view!=="sharepoint") return; const a=document.activeElement, id=a?.dataset?.sp, pos=a?.selectionStart; render(); if (id){ const n=document.querySelector(`[data-sp="${id}"]`); if (n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch{} } } }, 700);
+});
+
+/* ---------- 3. Pièces à fournir ---------- */
+PJ_CATS.transfert = "Garanties de transfert hors UE (CCT, DPF…)";
+PJ_CATS.balance = "Analyse de mise en balance (intérêt légitime)";
+const pjHas = (mod, id, cats, word) => !!id && piecesOf(mod, id).some(p=>cats.includes(p.categorie) && (!word || norm2([p.nom,p.description].join(" ")).includes(word)));
+function stOfName(nom){ const k = norm2(nom); if (!k) return null; return items("soustraitants").find(s=>norm2(s.nom)===k) || items("soustraitants").find(s=>{ const n=norm2(s.nom); return n.length>3 && (k.startsWith(n+" ")||n.startsWith(k+" ")); }) || null; }
+/* Pièces attendues pour une fiche de traitement */
+function pjReqs(t){
+  const R = []; const id = t._id;
+  const bases = [...new Set([...arr(t.finalitesL).map(r=>r.b), t.baseLegale].filter(Boolean))];
+  if (t.role!=="soustraitant") R.push({k:"information", l:"Mention d'information", cat:"information", mod:"traitements", rid:id, ok:pjHas("traitements",id,["information"])});
+  if (bases.includes("consentement") || /consentement/i.test(t.baseLegale||"")) R.push({k:"consentement", l:"Preuve ou modèle de recueil du consentement", cat:"consentement", mod:"traitements", rid:id, ok:pjHas("traitements",id,["consentement"])});
+  if (bases.includes("interet_legitime") || /int[ée]r[êe]t l[ée]gitime/i.test(t.baseLegale||"")) R.push({k:"balance", l:"Analyse de mise en balance (intérêt légitime)", cat:"balance", mod:"traitements", rid:id, ok:pjHas("traitements",id,["balance","rapport"])});
+  const rows = arr(t.stL).filter(r=>r.nom?.trim()); const names = rows.length ? rows.map(r=>r.nom.trim()) : splitNames(t.sousTraitants);
+  [...new Set(names)].forEach(nom=>{ const s = stOfName(nom); const w = norm2(nom);
+    const ok = (s && pjHas("soustraitants", s._id, ["contrat","dpa"])) || pjHas("traitements", id, ["contrat","dpa"], w);
+    R.push({k:"st:"+w, l:`Contrat de sous-traitance (art. 28) : ${nom}`, cat:"dpa", mod:s?"soustraitants":"traitements", rid:s?s._id:id, desc:s?"":nom, ok}); });
+  const hors = rows.filter(r=>r.heb==="hors_ue");
+  if (t.transfertHorsUE || hors.length){ const ss = hors.map(r=>stOfName(r.nom)).filter(Boolean);
+    R.push({k:"transfert", l:"Garanties du transfert hors UE (clauses types, DPF…)", cat:"transfert", mod:"traitements", rid:id, ok:pjHas("traitements",id,["transfert"]) || ss.some(s=>pjHas("soustraitants",s._id,["transfert"]))}); }
+  if (["requise","realisee"].includes(t.aipd)){ const a = linkedTo("aipd", id)[0];
+    R.push({k:"aipd", l:"Rapport d'analyse d'impact (AIPD)", cat:"rapport", mod:a?"aipd":"traitements", rid:a?a._id:id, ok:pjHas("traitements",id,["rapport"]) || (!!a && piecesOf("aipd",a._id).length>0)}); }
+  const na = arr(t.pjSansObjet); R.forEach(r=>{ r.na = na.includes(r.k) && !r.ok; });
+  return R;
+}
+/* Pièces attendues dans les autres fonctionnalités */
+function pjReqsOther(){
+  const out = [];
+  items("soustraitants").filter(s=>s.statut!=="termine" && s.contrat==="signe").forEach(s=>{ const r={k:"contrat", l:"Contrat signé ou clauses RGPD", cat:"contrat", mod:"soustraitants", rid:s._id, ok:pjHas("soustraitants",s._id,["contrat","dpa"])}; r.na = arr(s.pjSansObjet).includes("contrat") && !r.ok; out.push({mod:"soustraitants", t:s, reqs:[r]}); });
+  items("violations").filter(v=>v.notifCnil==="faite").forEach(v=>{ const r={k:"notification", l:"Notification à la CNIL et accusé de réception", cat:"notification", mod:"violations", rid:v._id, ok:pjHas("violations",v._id,["notification"])}; r.na = arr(v.pjSansObjet).includes("notification") && !r.ok; out.push({mod:"violations", t:v, reqs:[r]}); });
+  items("formations").filter(f=>f.statut==="realisee").forEach(f=>{ const r={k:"formation", l:"Feuille d'émargement ou attestations", cat:"formation", mod:"formations", rid:f._id, ok:pjHas("formations",f._id,["formation"])}; r.na = arr(f.pjSansObjet).includes("formation") && !r.ok; out.push({mod:"formations", t:f, reqs:[r]}); });
+  items("conservation").filter(c=>c.statut==="realisee").forEach(c=>{ const r={k:"suppression", l:"Preuve de suppression ou d'archivage", cat:"suppression", mod:"conservation", rid:c._id, ok:pjHas("conservation",c._id,["suppression"])}; r.na = arr(c.pjSansObjet).includes("suppression") && !r.ok; out.push({mod:"conservation", t:c, reqs:[r]}); });
+  return out;
+}
+const pjfTrts = () => items("traitements").filter(t=>t.statut!=="archive").map(t=>({mod:"traitements", t, reqs:pjReqs(t)})).filter(x=>x.reqs.length);
+const pjfMissing = () => (S.loaded.traitements && S.piecesLoaded) ? [...pjfTrts(), ...pjReqsOther()].reduce((n,x)=>n+x.reqs.filter(r=>!r.ok&&!r.na).length, 0) : 0;
+function pjfImport(r, label){
+  if (!pjCanUp()) return "";
+  const busy = S.pjBusy && S.pjBusy.key===r.mod+"/"+r.rid;
+  return `<label class="btn sm primary pjf-up ${busy?"busy":""}">${busy?'<span class="spin"></span>':I.up}${label||"Importer"}<input type="file" multiple accept="${PJ_ACCEPT}" data-pjin data-mod="${r.mod}" data-rid="${esc(r.rid)}" data-cat="${r.cat}" data-desc="${esc(r.desc||"")}" hidden ${busy?"disabled":""}></label>`;
+}
+function pjfReqLine(x, r){
+  const st = r.ok ? `<span class="pjf-s ok">${I.check}</span>` : r.na ? `<span class="pjf-s na">—</span>` : `<span class="pjf-s miss">${I.alert}</span>`;
+  const sp = spUrl(spKeyOf(r.mod));
+  const got = r.ok ? (piecesOf(r.mod, r.rid).filter(p=>p.categorie===r.cat || (r.cat==="dpa"&&p.categorie==="contrat") || (r.cat==="contrat"&&p.categorie==="dpa"))[0]) : null;
+  return `<li class="pjf-r ${r.ok?"is-ok":r.na?"is-na":"is-miss"}">${st}<span class="pjf-l"><b>${esc(r.l)}</b>${r.ok?`<small>${got?`<button class="lnk" data-action="pj-open" data-id="${esc(got._id)}">${esc(got.nom)}</button>`:"Fournie"}</small>`:r.na?`<small>Marquée sans objet</small>`:`<small>À déposer dans ${r.mod!==x.mod?`la fiche ${esc(MODS[r.mod].single)} liée · `:""}${sp?`<a href="${esc(sp)}" target="_blank" rel="noopener noreferrer">le dossier SharePoint « ${esc(SP_FEATS.find(f=>f[0]===spKeyOf(r.mod))[1])} »</a>`:`le dossier « ${esc(SP_FEATS.find(f=>f[0]===spKeyOf(r.mod))[1])} »`}</small>`}</span>
+    <span class="pjf-a">${!r.ok && !r.na ? pjfImport(r) : ""}${!r.ok && W() ? `<button class="btn sm ghost" data-action="pjf-na" data-mod="${x.mod}" data-id="${esc(x.t._id)}" data-k="${esc(r.k)}">${r.na?"Rétablir":"Sans objet"}</button>` : ""}</span></li>`;
+}
+function vPjFournir(){
+  const F = S.pjf || (S.pjf = {dir:"", q:"", show:"miss", scope:"traitements"});
+  const groups = F.scope==="traitements" ? pjfTrts() : pjReqsOther();
+  const q = norm(F.q||"");
+  const all = [...pjfTrts(), ...pjReqsOther()];
+  const tot = all.reduce((n,x)=>n+x.reqs.filter(r=>!r.na).length,0), ok = all.reduce((n,x)=>n+x.reqs.filter(r=>r.ok).length,0);
+  const miss = tot-ok; const pct = tot ? Math.round(100*ok/tot) : 100;
+  const vis = groups.filter(x=>(!F.dir || x.mod!=="traitements" || dirLabel(x.t)===F.dir) && (!q || norm([x.t.ref, titleOf(x.mod,x.t), x.t.service, ...x.reqs.map(r=>r.l)].join(" ")).includes(q)))
+    .map(x=>({...x, show:x.reqs.filter(r=>F.show==="all" || (F.show==="miss" ? !r.ok && !r.na : r.ok))})).filter(x=>x.show.length)
+    .sort((a,b)=>b.show.filter(r=>!r.ok&&!r.na).length-a.show.filter(r=>!r.ok&&!r.na).length || String(a.t.ref||"").localeCompare(String(b.t.ref||""),"fr",{numeric:true}));
+  const nT = pjfTrts().filter(x=>x.reqs.some(r=>!r.ok&&!r.na)).length, nO = pjReqsOther().filter(x=>x.reqs.some(r=>!r.ok&&!r.na)).length;
+  const card = x => { const m = x.show.filter(r=>!r.ok&&!r.na).length; const sp = spLink(spKeyOf(x.mod), true);
+    return `<article class="pjf-card"><header><button class="lnk" data-action="open" data-mod="${x.mod}" data-id="${esc(x.t._id)}"><span class="mono">${esc(x.t.ref||"")}</span> ${esc(titleOf(x.mod,x.t)||"Sans titre")}</button>${x.mod==="traitements"&&x.t.service?`<span class="muted pjf-dir">${esc(dirLabel(x.t)||x.t.service)}</span>`:""}<span class="pjf-n">${m?`<span class="pill t-warn">${m} à fournir</span>`:`<span class="pill t-ok">Complet</span>`}</span>${sp}</header><ul>${x.show.map(r=>pjfReqLine(x,r)).join("")}</ul></article>`; };
+  return `${roBanner()}
+  <div class="head"><div class="phead"><span class="pico" style="--c:#4A6B8A">${I.up}</span><div><h1>Pièces à fournir</h1><p class="psub">${miss?`${miss} pièce${miss>1?"s":""} manquante${miss>1?"s":""} · ${nT} traitement${nT>1?"s":""} à compléter`:"Toutes les pièces attendues sont fournies"}</p></div></div>
+    <div class="actions"><button class="btn" data-action="nav" data-view="sharepoint">${I.save}Dossiers SharePoint</button><button class="btn" data-action="nav" data-view="pieces">${I.clip}Toutes les pièces</button></div></div>
+  <div class="pjf-gauge"><div class="pjf-bar"><i style="width:${pct}%"></i></div><span><b>${pct} %</b> des pièces attendues sont fournies (${ok} sur ${tot})</span></div>
+  <div class="notice">${I.info}<div>Égide déduit les pièces attendues du contenu des fiches : mention d'information, preuve du consentement, mise en balance de l'intérêt légitime, contrat de chaque sous-traitant, garanties des transferts hors UE et rapport d'AIPD. Le bouton « Importer » range la pièce dans la bonne fiche, avec la bonne nature${LOCAL&&LS?.dirName?", et la dépose dans le dossier SharePoint de la fonctionnalité":""}. « Sans objet » retire une pièce qui ne s'applique pas.</div></div>
+  <div class="fbar">
+    <div class="search big">${I.search}<input type="search" id="pjf-q" placeholder="Rechercher un traitement, une pièce…" value="${esc(F.q)}" aria-label="Rechercher" autocomplete="off"></div>
+    <div class="frow">
+      <button class="fchip" data-action="pjf-scope" data-v="traitements" aria-pressed="${F.scope==="traitements"}">Traitements <span class="n">${nT}</span></button>
+      <button class="fchip" data-action="pjf-scope" data-v="autres" aria-pressed="${F.scope==="autres"}">Autres fonctionnalités <span class="n">${nO}</span></button>
+      <span class="fsep" aria-hidden="true"></span>
+      <button class="fchip" data-action="pjf-show" data-v="miss" aria-pressed="${F.show==="miss"}">À fournir</button>
+      <button class="fchip" data-action="pjf-show" data-v="ok" aria-pressed="${F.show==="ok"}">Fournies</button>
+      <button class="fchip" data-action="pjf-show" data-v="all" aria-pressed="${F.show==="all"}">Tout</button>
+      ${F.scope==="traitements"?`<select id="pjf-dir" aria-label="Filtrer par direction" class="pjcatsel"><option value="">Toutes les directions</option>${orgDirections().map(d=>`<option ${F.dir===d?"selected":""}>${esc(d)}</option>`).join("")}</select>`:""}
+    </div>
+  </div>
+  ${vis.length?`<div class="pjf-list">${vis.map(card).join("")}</div>`:`<div class="empty"><span class="big">${I.check}</span><p>${F.show==="miss"?"Aucune pièce manquante pour cette sélection.":"Rien à afficher pour cette sélection."}</p></div>`}`;
+}
+
+/* Fiche : rappel des pièces attendues et lien SharePoint dans le bloc « Pièces justificatives » */
+const _sp23Pj = pjBlock;
+pjBlock = function(mod, t){
+  let h = _sp23Pj(mod, t);
+  const sp = spLink(spKeyOf(mod));
+  if (sp) h = h.replace(/(<div class="panel-h"><h2>[\s\S]*?<\/h2>)/, `$1<div class="actions">${sp}</div>`);
+  if (mod==="traitements" && S.piecesLoaded){ const R = pjReqs(t).filter(r=>!r.ok && !r.na);
+    if (R.length) h = h.replace(`<div class="panel-b">`, `<div class="panel-b"><div class="pjf-in"><b>${R.length} pièce${R.length>1?"s":""} attendue${R.length>1?"s":""} pour cette fiche</b><ul>${R.map(r=>pjfReqLine({mod:"traitements", t}, r)).join("")}</ul></div>`); }
+  return h;
+};
+/* Page « Pièces justificatives » : accès aux dossiers SharePoint et aux pièces à fournir */
+const _sp23Pieces = vPieces;
+vPieces = function(){
+  const h = _sp23Pieces(); const n = pjfMissing(); const set = SP_FEATS.filter(([k])=>spUrl(k));
+  const box = `<div class="sp-strip">${n?`<button class="btn sm" data-action="nav" data-view="pjfournir">${I.up}Pièces à fournir <span class="pill t-warn">${n}</span></button>`:""}<button class="btn sm ghost" data-action="nav" data-view="sharepoint">${I.save}Dossiers SharePoint${set.length?` (${set.length})`:" : à définir"}</button>${set.slice(0,6).map(([k,l])=>`<a class="chip" href="${esc(spUrl(k))}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join("")}</div>`;
+  const i = h.indexOf(`<div class="notice">`); return i<0 ? h : h.slice(0,i) + box + h.slice(i);
+};
+/* Registre : bouton « Pièces à fournir » dans l'en-tête */
+const _sp23List = vTrtList;
+vTrtList = function(){
+  const h = _sp23List(); const n = pjReqs ? pjfTrts().filter(x=>x.reqs.some(r=>!r.ok&&!r.na)).length : 0;
+  const j = h.indexOf(`data-action="mj-imp"`); if (j<0) return h; const i = h.lastIndexOf("<button", j);
+  return h.slice(0,i) + `<button class="btn" data-action="nav" data-view="pjfournir" title="Traitements pour lesquels des fichiers sont à importer">${I.clip}Pièces à fournir${n?` <span class="pill t-warn">${n}</span>`:""}</button>` + h.slice(i);
+};
+
+/* ---------- 4. Carte des flux : Union européenne / hors Union européenne ---------- */
+const EEE = ["allemagne","autriche","belgique","bulgarie","chypre","croatie","danemark","espagne","estonie","finlande","france","grece","hongrie","irlande","italie","lettonie","lituanie","luxembourg","malte","pays bas","pologne","portugal","roumanie","slovaquie","slovenie","suede","tchequie","republique tcheque","islande","liechtenstein","norvege","union europeenne","ue","eee","europe","paris","lyon","marseille","lille","roubaix","gravelines","strasbourg","dublin","amsterdam","francfort","frankfurt","berlin","madrid","milan","bruxelles","luxembourg","varsovie","stockholm","vienne","west europe","north europe","france central","france south","europe de l ouest","europe du nord"];
+const HORS = ["etats unis","usa","us","united states","royaume uni","uk","angleterre","londres","london","suisse","canada","inde","chine","japon","singapour","israel","australie","bresil","maroc","tunisie","algerie","senegal","coree","hong kong","philippines","madagascar","maurice","ukraine","turquie","russie","mexique","afrique du sud","emirats","dubai","virginie","californie","oregon","texas"];
+function geoZone(txt){ const s = " "+norm2(txt)+" "; if (!s.trim()) return ""; if (HORS.some(w=>s.includes(" "+w+" "))) return "hors"; if (EEE.some(w=>s.includes(" "+w+" "))) return "ue"; return ""; }
+const hebZone = h => h==="france"||h==="ue" ? "ue" : h==="hors_ue" ? "hors" : "";
+vFlux = function(){
+  const F = S.fluxf || (S.fluxf = {dir:"", ext:true, zone:""}); if (F.zone==null) F.zone="";
+  const trtAll = items("traitements").filter(t=>t.statut!=="archive" && (!F.dir || dirLabel(t)===F.dir));
+  /* Destinataires de chaque traitement, classés par zone */
+  const nodes = new Map(); const L = [];
+  const addNode = (k, o) => { const n = nodes.get(k); if (!n){ nodes.set(k, {k, ...o, pays:new Set(o.pays?[o.pays]:[]), trts:new Set()}); return nodes.get(k); } if (o.zone==="hors" || (o.zone==="ue" && n.zone==="nc")) n.zone = o.zone; if (o.pays) n.pays.add(o.pays); return n; };
+  const stMod = items("soustraitants").filter(s=>s.statut!=="termine");
+  trtAll.forEach(t=>{
+    const rows = arr(t.stL).filter(r=>r.nom?.trim());
+    const linked = stMod.filter(s=>arr(s.traitementIds).includes(t._id));
+    linked.forEach(s=>{ const row = rows.find(r=>r.stId===s._id || norm2(r.nom)===norm2(s.nom));
+      const z = s.horsUE || row?.heb==="hors_ue" ? "hors" : hebZone(row?.heb) || geoZone(s.pays) || geoZone(row?.lieu) || "nc";
+      const pays = (z==="hors" ? (s.pays||row?.lieu) : (row?.lieu||s.pays)) || (row?.heb==="france"?"France":z==="hors"?"Pays à préciser":"");
+      const n = addNode("st:"+s._id, {l:s.nom||s.ref, kind:"st", id:s._id, zone:z, pays:pays?.trim()}); n.trts.add(t._id); L.push(["t:"+t._id, n.k, z==="hors"?"hors":""]); });
+    rows.filter(r=>!linked.some(s=>r.stId===s._id || norm2(r.nom)===norm2(s.nom))).forEach(r=>{ const z = hebZone(r.heb) || geoZone(r.lieu) || "nc";
+      const n = addNode("sr:"+norm2(r.nom), {l:r.nom.trim(), kind:"st", zone:z, pays:(r.lieu||(r.heb==="france"?"France":z==="hors"?"Pays à préciser":"")).trim()}); n.trts.add(t._id); L.push(["t:"+t._id, n.k, z==="hors"?"hors":""]); });
+    if (F.ext){ const dx = arr(t.dexL).filter(r=>r.nom?.trim()).map(r=>r.nom.trim()); const names = dx.length ? dx : String(t.destinatairesExternes||"").split(/[,;\n]/).map(x=>x.trim().replace(/\.$/,"")).filter(x=>x && x.length<60);
+      names.forEach(x=>{ const l = x[0].toUpperCase()+x.slice(1); const z = geoZone(x) || "ue"; const n = addNode("ex:"+norm2(l), {l, kind:"ext", zone:z}); n.trts.add(t._id); L.push(["t:"+t._id, n.k, z==="hors"?"hors":""]); }); }
+    if (t.transfertHorsUE){ const ps = String(t.transfertPays||"").split(/[,;\/]| et /).map(x=>x.trim()).filter(Boolean); (ps.length?ps:["Pays à préciser"]).forEach(p=>L.push(["t:"+t._id, "p:hors:"+p, "hors", true])); }
+  });
+  /* Les destinataires externes peu cités sont regroupés pour garder une carte lisible */
+  const exts = [...nodes.values()].filter(n=>n.kind==="ext").sort((a,b)=>b.trts.size-a.trts.size); exts.slice(14).forEach(n=>nodes.delete(n.k));
+  let rn = [...nodes.values()]; if (F.zone) rn = rn.filter(n=>n.zone===F.zone);
+  const ZONES = [["ue","Union européenne (EEE)","Données traitées ou hébergées en France ou dans l'Espace économique européen"],["hors","Hors Union européenne","Transferts soumis aux articles 44 à 49 du RGPD"],["nc","Localisation à préciser","Hébergement non renseigné dans les fiches"]].filter(z=>!F.zone || z[0]===F.zone);
+  const payz = {}; ZONES.forEach(([z])=>payz[z]=new Set());
+  rn.forEach(n=>n.pays.forEach(p=>{ if (p && payz[n.zone]) payz[n.zone].add(p); }));
+  L.filter(l=>l[3]).forEach(l=>{ if (payz.hors) payz.hors.add(l[1].slice(7)); });
+  const keepT = new Set(L.filter(l=>nodes.has(l[1]) && rn.includes(nodes.get(l[1])) || (l[3] && payz.hors)).map(l=>l[0].slice(2)));
+  const trt = F.zone ? trtAll.filter(t=>keepT.has(t._id)) : trtAll;
+  const dirs = [...new Set(trt.map(t=>dirLabel(t)||"Non renseignée"))];
+  /* Mise en page : colonnes à gauche, bandes par zone à droite */
+  const RH = 30, colX = [20, 300, 640, 900], W2 = 1080, TOP = 40, BH = 34, GAP = 14;
+  const pos = {}; let y = TOP; const bands = [];
+  ZONES.forEach(([z,l,s])=>{ const ns = rn.filter(n=>n.zone===z).sort((a,b)=>(a.kind===b.kind?0:a.kind==="st"?-1:1) || a.l.localeCompare(b.l,"fr")); const ps = [...payz[z]].sort((a,b)=>a.localeCompare(b,"fr"));
+    if (!ns.length && !ps.length && z==="nc") return;
+    const rows = Math.max(ns.length, ps.length, 1); const y0 = y; const inner = y0 + BH;
+    ns.forEach((n,i)=>pos[n.k]=[colX[2], inner + RH*(i+0.5) + (rows-ns.length)*RH/2]);
+    ps.forEach((p,i)=>pos[`p:${z}:${p}`]=[colX[3], inner + RH*(i+0.5) + (rows-ps.length)*RH/2]);
+    y = inner + rows*RH + 10; bands.push({z, l, s, y0, h:y-y0, n:ns.length, p:ps.length}); y += GAP; });
+  const H = Math.max(y, TOP + Math.max(dirs.length, trt.length, 1)*RH) + 10;
+  const ypos = (n, i) => TOP + (H-TOP-10)/n*(i+0.5);
+  dirs.forEach((d,i)=>pos["d:"+d]=[colX[0], ypos(dirs.length,i)]);
+  trt.forEach((t,i)=>pos["t:"+t._id]=[colX[1], ypos(trt.length,i)]);
+  const links = [];
+  trt.forEach(t=>links.push(["d:"+(dirLabel(t)||"Non renseignée"), "t:"+t._id, ""]));
+  L.forEach(([a,b,c,direct])=>{ if (direct){ links.push([a, "p:hors:"+b.slice(7), c]); return; } links.push([a,b,c]); });
+  rn.forEach(n=>n.pays.forEach(p=>{ if (p) links.push([n.k, `p:${n.zone}:${p}`, n.zone==="hors"?"hors":""]); }));
+  const seen = new Set(); const uniq = links.filter(l=>{ const k=l[0]+"|"+l[1]; if (seen.has(k)) return false; seen.add(k); return pos[l[0]] && pos[l[1]]; });
+  const wid = {"d":200, "t":230, "st":200, "sr":200, "ex":200, "p":160};
+  const nodeW = k => wid[k.split(":")[0]];
+  const path = ([a,b,c]) => { const [x1,y1]=pos[a], [x2,y2]=pos[b]; const sx = x1+nodeW(a), mx=(sx+x2)/2; return `<path class="fl ${c}" data-a="${esc(a)}" data-b="${esc(b)}" d="M${sx},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`; };
+  const node = (k, label, cls, extra="") => { const [x,yy]=pos[k]; const w=nodeW(k); const lab = label.length>(w/7.2)?label.slice(0,Math.floor(w/7.2)-1)+"…":label; return `<g class="fn ${cls}" data-n="${esc(k)}" ${extra} transform="translate(${x},${yy-11})"><rect width="${w}" height="22" rx="11"/><text x="12" y="15">${esc(lab)}</text><title>${esc(label)}</title></g>`; };
+  const svg = `<svg class="flux" viewBox="0 0 ${W2} ${H}" role="img" aria-label="Carte des flux de données, Union européenne et hors Union européenne">
+    ${bands.map(b=>`<g class="zband z-${b.z}"><rect x="${colX[2]-16}" y="${b.y0}" width="${W2-colX[2]+8}" height="${b.h}" rx="14"/><text class="zt" x="${colX[2]-2}" y="${b.y0+21}">${esc(b.l)}</text><text class="zs" x="${W2-18}" y="${b.y0+21}" text-anchor="end">${b.n} destinataire${b.n>1?"s":""}${b.z!=="nc"?` · ${b.p} lieu${b.p>1?"x":""}`:""}</text></g>`).join("")}
+    <g class="fhdr"><text x="${colX[0]}" y="18">Directions</text><text x="${colX[1]}" y="18">Traitements</text><text x="${colX[2]}" y="18">Sous-traitants et destinataires</text><text x="${colX[3]}" y="18">Pays ou lieu</text></g>
+    <g>${uniq.map(path).join("")}</g>
+    ${dirs.map(d=>node("d:"+d, d, "dir")).join("")}
+    ${trt.map(t=>node("t:"+t._id, t.nom||t.ref, `trt ${arr(t.sensibles).length?"sens":""} ${t.statut==="brouillon"?"draft":""}`, `data-action="open" data-mod="traitements" data-id="${esc(t._id)}"`)).join("")}
+    ${rn.filter(n=>pos[n.k]).map(n=>node(n.k, n.l, `${n.kind==="st"?"st":"ext"} z-${n.zone} ${n.zone==="hors"?"hors":""}`, n.id?`data-action="open" data-mod="soustraitants" data-id="${esc(n.id)}"`:"")).join("")}
+    ${Object.entries(payz).flatMap(([z,ps])=>[...ps].map(p=>node(`p:${z}:${p}`, p, `pays z-${z}`))).join("")}
+  </svg>`;
+  /* Synthèse */
+  const all = [...nodes.values()]; const cnt = z => all.filter(n=>n.zone===z).length;
+  const horsT = trtAll.filter(t=>t.transfertHorsUE || arr(t.stL).some(r=>r.heb==="hors_ue") || stMod.some(s=>s.horsUE && arr(s.traitementIds).includes(t._id)));
+  const sansG = trtAll.filter(t=>arr(t.stL).some(r=>r.nom && r.heb==="hors_ue" && (!r.gar || r.gar==="verif")) || (t.transfertHorsUE && !String(t.transfertGaranties||"").trim()));
+  const zb = (z, l, n, s) => `<button class="zcard z-${z} ${F.zone===z?"on":""}" data-action="flux-zone" data-z="${z}" aria-pressed="${F.zone===z}"><span class="zn">${n}</span><span><b>${l}</b><small>${s}</small></span></button>`;
+  return `${roBanner()}
+  <div class="head"><div class="phead"><span class="pico" style="--c:#2E7DB8">${I.flow}</span><div><h1>Carte des flux de données</h1><p class="psub">Qui traite quoi, et où vont les données : Union européenne ou hors Union européenne</p></div></div></div>
+  <div class="zcards">${zb("ue","Union européenne (EEE)",cnt("ue"),"sous-traitants et destinataires")}${zb("hors","Hors Union européenne",cnt("hors"),`${horsT.length} traitement${horsT.length>1?"s":""} concerné${horsT.length>1?"s":""}`)}${cnt("nc")?zb("nc","Localisation à préciser",cnt("nc"),"hébergement non renseigné"):""}</div>
+  ${sansG.length?`<div class="notice warn">${I.alert}<div><b>${sansG.length} traitement${sansG.length>1?"s":""} avec un transfert hors UE sans garantie documentée</b> : ${sansG.slice(0,6).map(t=>`<button class="lnk" data-action="open" data-mod="traitements" data-id="${esc(t._id)}">${esc(t.ref||"")} ${esc(t.nom||"")}</button>`).join(", ")}${sansG.length>6?"…":""}. Indiquez la garantie (décision d'adéquation, Data Privacy Framework, clauses contractuelles types…) dans la fiche.</div></div>`:""}
+  <div class="fluxbar"><select id="flux-dir" aria-label="Filtrer par direction"><option value="">Toutes les directions</option>${orgDirections().map(d=>`<option ${F.dir===d?"selected":""}>${esc(d)}</option>`).join("")}</select>
+    <select id="flux-zone" aria-label="Filtrer par zone"><option value="">UE et hors UE</option><option value="ue" ${F.zone==="ue"?"selected":""}>Union européenne seulement</option><option value="hors" ${F.zone==="hors"?"selected":""}>Hors Union européenne seulement</option><option value="nc" ${F.zone==="nc"?"selected":""}>Localisation à préciser</option></select>
+    <label class="switch"><input type="checkbox" id="flux-ext" ${F.ext?"checked":""}>Destinataires externes</label>
+    <div class="legend"><span style="--lc:var(--primary)">Traitement</span><span style="--lc:var(--plum)">Données sensibles</span><span style="--lc:var(--zue)">Union européenne</span><span style="--lc:var(--crit)">Hors UE</span><span style="--lc:var(--warn)">À préciser</span></div></div>
+  <div class="fluxwrap">${trt.length?svg:`<p class="muted" style="padding:20px">Aucun traitement à afficher.</p>`}</div>
+  <p class="muted nnote">La zone est lue dans les fiches : rubrique « Hébergement des données » de chaque sous-traitant, lieu précis, module Sous-traitants et case « Transfert hors UE ». Les destinataires externes sont placés dans l'Union européenne sauf si leur nom indique un pays tiers. Survolez un élément pour mettre ses liens en évidence ; cliquez sur un traitement ou un sous-traitant pour ouvrir sa fiche.</p>`;
+};
+document.addEventListener("change", e => { const el = e.target;
+  if (el.id==="flux-zone"){ S.fluxf={...S.fluxf, zone:el.value}; render(); }
+  else if (el.id==="pjf-dir"){ S.pjf={...S.pjf, dir:el.value}; render(); }
+});
+document.addEventListener("input", e => { const el = e.target; if (el.id!=="pjf-q") return; S.pjf={...S.pjf, q:el.value}; clearTimeout(S.pjfT); S.pjfT=setTimeout(()=>{ const pos=el.selectionStart; render(); const n=$("#pjf-q"); if (n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch{} } }, 250); });
+
+/* ---------- Actions ---------- */
+const sp23Actions = {
+  "hist-all"(el){ S.histAll = S.histAll===el.dataset.id ? null : el.dataset.id; render(); },
+  "flux-zone"(el){ const z = el.dataset.z; S.fluxf = {...(S.fluxf||{dir:"",ext:true}), zone:S.fluxf?.zone===z?"":z}; render(); },
+  "pjf-scope"(el){ S.pjf = {...S.pjf, scope:el.dataset.v}; render(); },
+  "pjf-show"(el){ S.pjf = {...S.pjf, show:el.dataset.v}; render(); },
+  async "pjf-na"(el){ if (!W()) return; const m = el.dataset.mod, id = el.dataset.id, k = el.dataset.k; const t = S.data[m]?.get(id); if (!t) return;
+    const cur = arr(t.pjSansObjet); const on = !cur.includes(k);
+    const lab = (m==="traitements" ? pjReqs(t) : pjReqsOther().filter(x=>x.t._id===id).flatMap(x=>x.reqs)).find(r=>r.k===k)?.l || "pièce";
+    try{ await persist(m, id, {...t, pjSansObjet: on ? [...cur, k] : cur.filter(x=>x!==k)}, on ? `Pièce sans objet : ${lab}` : `Pièce de nouveau attendue : ${lab}`); toast(on ? "Pièce marquée sans objet" : "Pièce de nouveau attendue"); }catch(e){ writeError(e); }
+    render(); },
+  "sp-suggest"(){ const c = S.spDraft; if (!c || spBaseCheck(c.base).state!=="ok") return; const b = c.base.replace(/\/+$/,""); SP_FEATS.forEach(([k,,d])=>{ if (!c.f[k]) c.f[k] = b+"/"+d; }); toast("Arborescence proposée : vérifiez puis enregistrez"); render(); },
+  async "sp-save"(){ const c = S.spDraft; if (!c || !W()) return;
+    if (SP_FEATS.some(([k])=>!["ok","empty"].includes(spCheck(c.f[k], c).state))){ toast("Certains liens ne sont pas dans le SharePoint Égide."); return; }
+    const sp = {base:(c.base||"").trim(), f:Object.fromEntries(Object.entries(c.f).filter(([,v])=>v && v.trim()).map(([k,v])=>[k,v.trim()]))};
+    try{ const doc = {...S.org, sp, majLe:new Date().toISOString()}; await S.db.doc("config/org").set(doc); S.org = doc; S.spDraft = null; toast("Dossiers SharePoint enregistrés"); }catch(e){ writeError(e); }
+    render(); },
+  async "sp-tidy"(){ if (!LS?.relocate) return; S.spBusy = true; render(); let n = 0; try{ n = await LS.relocate(); }catch{} S.spBusy = false; toast(n ? `${n} pièce${n>1?"s":""} rangée${n>1?"s":""} dans les dossiers SharePoint` : "Les pièces sont déjà rangées"); render(); }
+};
+SR_PAGES.push(["pjfournir",null,"Pièces à fournir","up","pieces a fournir manquantes importer fichiers preuves contrat mention information traitements"], ["sharepoint",null,"Dossiers SharePoint","save","sharepoint dossiers stockage fichiers onedrive synchronisation lien"]);
+
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
 const clean = t => { const {_id, ...rest} = t; return {id:_id, ...rest}; };
@@ -12431,6 +12836,7 @@ window.addEventListener?.("resize", ()=>{ if (ARV.open) arFit(); });
 ["dragenter","dragover"].forEach(t=>document.addEventListener(t, e=>{ const z=e.target.closest?.("[data-pjdrop]"); if (!z || !e.dataTransfer?.types?.includes("Files")) return; e.preventDefault(); e.dataTransfer.dropEffect="copy"; z.classList.add("over"); }));
 document.addEventListener("dragleave", e=>{ const z=e.target.closest?.("[data-pjdrop]"); if (z && !z.contains(e.relatedTarget)) z.classList.remove("over"); });
 document.addEventListener("drop", e=>{ const z=e.target.closest?.("[data-pjdrop]"); if (!z) { if (e.dataTransfer?.types?.includes("Files")) e.preventDefault(); return; } e.preventDefault(); z.classList.remove("over"); pjUpload([...(e.dataTransfer.files||[])], z.dataset.mod||"", z.dataset.rid||""); });
+Object.assign(actions, sp23Actions);
 Object.assign(actions, trainActions, trnActions, newsActions, arActions, numActions, recoActions, trt3Actions, trt7Actions, trt8Actions, ltActions, prjActions, agActions, mjActions, srActions, lrActions, trActions, rfActions);
 document.addEventListener("keydown", e => { if (LOCAL && !TRAIN && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="s"){ e.preventDefault(); actions["save-now"](); return; } });
 document.addEventListener("keydown", e => {
@@ -12491,7 +12897,7 @@ document.addEventListener("change", e => {
   if (el.id==="sec-auto" && LS){ LS.setLockMinutes(el.value); toast(Number(el.value)?"Verrouillage automatique réglé":"Verrouillage automatique désactivé"); return; }
   if (el.dataset.orglogo!=null){ const f=el.files?.[0]; el.value=""; orgLogo(f); return; }
   if (el.dataset.org && S.orgDraft && el.tagName==="SELECT"){ S.orgDraft[el.dataset.org]=el.value; S.orgDirty=true; orgLive(); return; }
-  if (el.dataset.pjin!=null){ const fs=[...(el.files||[])]; el.value=""; pjUpload(fs, el.dataset.mod||"", el.dataset.rid||""); return; }
+  if (el.dataset.pjin!=null){ const fs=[...(el.files||[])]; el.value=""; pjUpload(fs, el.dataset.mod||"", el.dataset.rid||"", el.dataset.cat||"", el.dataset.desc||""); return; }
   if (el.id==="doc-sel"){ S.docv={...S.docv, id:el.value}; render(); return; }
   if (el.id==="flux-dir"){ S.fluxf={...S.fluxf, dir:el.value}; render(); return; }
   if (el.id==="flux-ext"){ S.fluxf={...S.fluxf, ext:el.checked}; render(); return; }
