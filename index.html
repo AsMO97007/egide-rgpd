@@ -1624,6 +1624,19 @@ ol.steps-pass{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
 .flux g.fn.ext.z-ue rect{fill:var(--surface);stroke:var(--zue);stroke-dasharray:3 2}
 .flux g.fn.z-nc rect{fill:var(--surface);stroke:var(--warn)}
 .flux g.fn.ext.z-hors rect{fill:var(--crit-soft);stroke:var(--crit)}
+/* ---------- 2026.12.02 : import en mise à jour ---------- */
+.imp-mode{display:grid;gap:8px;margin:4px 0 6px}
+.imp-radio{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--surface)}
+.imp-radio.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+.imp-radio input{margin-top:3px}
+.imp-radio b{display:block;font-size:.9rem;color:var(--heading)}
+.imp-radio small{color:var(--muted);font-size:.8rem}
+.imp-upd{background:var(--primary-soft);border-radius:12px;padding:10px 14px;margin:10px 0}
+.imp-upd p{margin:0 0 6px}
+.imp-upd summary{cursor:pointer;font-weight:600;font-size:.88rem}
+.imp-upd ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;max-height:360px;overflow:auto}
+.imp-upd li b{display:block;font-size:.88rem}
+.imp-upd li span{font-size:.8rem;color:var(--muted)}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3049,7 +3062,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.11.23-a";
+const EGIDE_VERSION = "2026.12.02-a";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -12103,6 +12116,140 @@ const sp23Actions = {
   async "sp-tidy"(){ if (!LS?.relocate) return; S.spBusy = true; render(); let n = 0; try{ n = await LS.relocate(); }catch{} S.spBusy = false; toast(n ? `${n} pièce${n>1?"s":""} rangée${n>1?"s":""} dans les dossiers SharePoint` : "Les pièces sont déjà rangées"); render(); }
 };
 SR_PAGES.push(["pjfournir",null,"Pièces à fournir","up","pieces a fournir manquantes importer fichiers preuves contrat mention information traitements"], ["sharepoint",null,"Dossiers SharePoint","save","sharepoint dossiers stockage fichiers onedrive synchronisation lien"]);
+
+/* ================= Version 2026.12.02 : import en mise à jour et colonnes détaillées ================= */
+
+/* ---------- Colonnes détaillées : une ligne par élément, valeurs séparées par « | » ---------- */
+const IMP_ROWS = {
+  finalitesL:{l:"Finalités détaillées (finalité | base légale | justification)", syn:["finalites detaillees","finalites et bases legales","finalites et bases legales detaillees"]},
+  stL:{l:"Sous-traitants détaillés (prestataire | prestation | hébergement | lieu | contrat signé | garantie)", syn:["sous traitants detailles"]},
+  dexL:{l:"Destinataires externes détaillés (destinataire | type | cadre | précision)", syn:["destinataires externes detailles"]},
+  consL:{l:"Durées détaillées (données ou phase | base active | archivage intermédiaire | ensuite)", syn:["durees detaillees","durees de conservation detaillees"]}
+};
+Object.entries(IMP_ROWS).forEach(([k,o])=>TRT_FIELDS.push({k, l:o.l, t:"rows", syn:o.syn}));
+const optPick = (list, s) => { const n = norm2(s); if (!n) return ""; for (const [k,l] of list) if (norm2(k)===n || norm2(l)===n) return k; for (const [k,l] of list){ const a=norm2(l); if (a && (a.startsWith(n) || n.startsWith(a) || (n.length>3 && a.includes(n)))) return k; } return ""; };
+const HEB_SYN = s => { const n = norm2(s); if (!n) return ""; if (/hors/.test(n)) return "hors_ue"; if (/^france|^fr$/.test(n)) return "france"; if (/^ue$|union|europe|eee/.test(n)) return "ue"; if (/verif|inconnu|preciser|sais pas/.test(n)) return "inconnu"; return optPick(HEB_OPTS, s); };
+const CTR_SYN = s => { const n = norm2(s); if (!n) return ""; if (/^oui|signe/.test(n)) return "oui"; if (/cours/.test(n)) return "en_cours"; if (/^non/.test(n)) return "non"; if (/sais|inconnu|verif/.test(n)) return "inconnu"; return ""; };
+const GAR_SYN = s => { const n = norm2(s); if (!n) return ""; if (/adequation/.test(n)) return "adequation"; if (/dpf|privacy framework/.test(n)) return "dpf"; if (/cct|clauses|scc/.test(n)) return "cct"; if (/bcr|regles d entreprise/.test(n)) return "bcr"; if (/derog|49/.test(n)) return "derog"; if (/verif/.test(n)) return "verif"; return ""; };
+const FIN_SYN = s => { const n = norm2(s); if (!n) return ""; if (/anonym/.test(n)) return "anon"; if (/suppr|destru|effac/.test(n)) return "suppr"; if (/dossier/.test(n)) return "dossier"; if (/archives? defin/.test(n)) return "archives"; if (/restit/.test(n)) return "restit"; return "autre"; };
+function rowsParse(k, raw){
+  const lines = String(raw??"").split(/\r?\n/).map(s=>s.replace(/^\s*[-•*]\s*/,"").trim()).filter(Boolean);
+  const cells = l => l.split("|").map(x=>x.trim());
+  if (k==="finalitesL") return lines.map(l=>{ const [f="",b="",...j]=cells(l); return {f, b:matchBase(b)||"", j:j.join(" | ")}; }).filter(r=>r.f);
+  if (k==="stL") return lines.map(l=>{ const [nom="",role="",heb="",lieu="",contrat="",gar=""]=cells(l); return {nom, role, heb:HEB_SYN(heb), lieu, contrat:CTR_SYN(contrat), gar:GAR_SYN(gar)}; }).filter(r=>r.nom);
+  if (k==="dexL") return lines.map(l=>{ const [nom="",type="",cadre="",...prec]=cells(l); return {nom, type:optPick(DEX_TYPES,type), cadre:optPick(DEX_CADRES,cadre), prec:prec.join(" | ")}; }).filter(r=>r.nom);
+  if (k==="consL") return lines.map(l=>{ const [objet="",active="",archive="",fin="",...p]=cells(l); const fk = FIN_SYN(fin); return {objet, active, archive, fin:fk, finP:fk==="autre"?[fin,...p].join(" | "):p.join(" | ")}; }).filter(r=>r.active||r.archive);
+  return [];
+}
+const IMP_CLEAR = /^\[\s*vider\s*\]$/i;
+const _c24 = convVal;
+convVal = function(f, raw){
+  if (IMP_CLEAR.test(String(raw??"").trim())) return undefined;
+  if (f.t==="rows"){ const r = rowsParse(f.k, raw); return r.length ? r : undefined; }
+  return _c24(f, raw);
+};
+/* Recalcule les champs dérivés des lignes détaillées */
+function impSync(d, keys){
+  const keep = {}; ["transfertHorsUE","transfertPays","transfertGaranties"].forEach(k=>{ if (keys.has(k)) keep[k] = d[k]; });
+  if (keys.has("finalitesL") && arr(d.finalitesL).length) finSync(d);
+  ["stL","dexL","consL"].forEach(k=>{ if (keys.has(k) && Array.isArray(d[k])){ d[k] = d[k].filter(r=>Object.values(r).some(v=>String(v||"").trim())); RL[k].sync(d); if (!d[k].length) delete d[k]; } });
+  Object.assign(d, keep);
+  if (d.transfertPays && !d.transfertHorsUE && keys.has("transfertPays") && !keys.has("transfertHorsUE")) d.transfertHorsUE = true;
+}
+const _br24 = buildRecord;
+buildRecord = function(mod, row, map, fields){
+  const d = _br24(mod, row, map, fields); if (!d) return d;
+  if (mod==="traitements") impSync(d, new Set(Object.values(map).filter(Boolean)));
+  return d;
+};
+/* Champs présents dans le fichier pour une ligne : seuls ceux-ci modifient une fiche existante */
+function buildPatch(mod, row, map, fields){
+  const p = {}; const keys = new Set();
+  Object.entries(map).forEach(([ci,k])=>{
+    if (!k || k==="ref") return; const f = fields.find(x=>x.k===k); if (!f) return; const raw = row[ci]; const s = String(raw??"").trim();
+    if (!s) return;
+    if (IMP_CLEAR.test(s)){ p[k] = f.t==="checks"||f.t==="rows" ? [] : f.t==="bool" ? false : ""; if (f.other) p[f.other] = ""; keys.add(k); return; }
+    if (f.t==="checks"){ const got=[], other=[]; splitList(raw).forEach(x=>{ const it = f.items ? matchItem(f.items,x) : null; if (it){ if (!got.includes(it)) got.push(it); } else other.push(x); });
+      if (f.other){ p[k]=got; p[f.other]=other.join(", "); } else p[k]=[...got, ...other]; keys.add(k); return; }
+    const v = convVal(f, raw); if (v===undefined || (Array.isArray(v) && !v.length)) return; p[k] = v; keys.add(k);
+  });
+  return {p, keys};
+}
+const IMP_LAB = {personnesAutres:"Personnes concernées", donneesAutres:"Catégories de données", securiteAutres:"Mesures de sécurité", basesLegales:"Base légale", conservationFin:"Durée de conservation"};
+const impSame = (a,b) => { const n = v => v==null||v===""||(Array.isArray(v)&&!v.length) ? "" : Array.isArray(v) ? JSON.stringify(v.map(x=>typeof x==="object"?Object.fromEntries(Object.entries(x).filter(([k,y])=>k!=="jo"&&String(y??"").trim()).sort()):x)) : typeof v==="boolean" ? (v?"1":"") : String(v).trim(); return n(a)===n(b); };
+function impFind(mod, rec, byRef, byName){ const r = rec.ref && byRef.get(norm2(rec.ref)); if (r) return r; return byName.get(norm2(titleOf(mod,rec))) || null; }
+const _is24 = impState;
+impState = function(){
+  const st = _is24(); const I2 = S.imp; const mode = I2.dupMode || "update"; const fields = st.fields;
+  const all = items(I2.mod); const byRef = new Map(all.filter(t=>t.ref).map(t=>[norm2(t.ref),t])); const byName = new Map(all.map(t=>[norm2(titleOf(I2.mod,t)),t]));
+  const ready = [], upd = [], same = [], dups = [];
+  (I2.data||[]).forEach(row=>{
+    const rec = buildRecord(I2.mod, row, I2.map, fields); if (!rec || !filled(rec[st.reqK])) return;
+    const t = impFind(I2.mod, rec, byRef, byName);
+    if (!t){ ready.push(rec); return; }
+    dups.push(rec);
+    if (mode==="dup"){ ready.push(rec); return; }
+    if (mode!=="update") return;
+    const {p, keys} = buildPatch(I2.mod, row, I2.map, fields);
+    if (Array.isArray(p.stL)){ const old = new Map(arr(t.stL).map(r=>[norm2(r.nom), r])); p.stL = p.stL.map(r=>{ const o = old.get(norm2(r.nom)); return o?.stId ? {...r, stId:o.stId} : r; }); }
+    const merged = {...t, ...p}; if (I2.mod==="traitements") impSync(merged, keys);
+    const ks = new Set([...Object.keys(p), "finalites","baseLegale","baseLegaleDetail","sousTraitants","destinatairesExternes","conservation","conservationArchivage","transfertHorsUE","transfertPays","transfertGaranties"]);
+    const ch = [...ks].filter(k=>k in merged && !impSame(t[k], merged[k]));
+    const DER = {finalitesL:["finalites","baseLegale","baseLegaleDetail","basesLegales"], stL:["sousTraitants","transfertHorsUE","transfertPays","transfertGaranties"], dexL:["destinatairesExternes"], consL:["conservation","conservationArchivage","conservationFin"]};
+    const NICE = {finalitesL:"Finalités et bases légales", stL:"Sous-traitants", dexL:"Destinataires externes", consL:"Durées de conservation"};
+    const hide = new Set(Object.entries(DER).filter(([k])=>ch.includes(k)).flatMap(([k,v])=>v.filter(x=>!(x in p) || k!=="stL")));
+    const labs = [...new Set(ch.filter(k=>!hide.has(k)).map(k=>NICE[k] || fields.find(f=>f.k===k)?.l?.replace(/ \(.*$/,"") || IMP_LAB[k]).filter(Boolean))];
+    (ch.length ? upd : same).push({id:t._id, t, merged, labs, keys});
+  });
+  return {...st, ready, upd, same, dups, mode};
+};
+const _vi24 = vImport;
+vImport = function(){
+  let h = _vi24(); const I2 = S.imp; if (!I2?.data) return h;
+  const st = impState();
+  const sel = st.dups.length ? `<div class="f imp-mode"><span class="lbl">${st.dups.length} fiche${st.dups.length>1?"s":""} du fichier existe${st.dups.length>1?"nt":""} déjà dans Égide (même référence ou même nom)</span>
+    ${[["update","Mettre à jour les fiches existantes","Seuls les champs remplis dans le fichier sont modifiés. L'historique, les pièces et les liens sont conservés."],["skip","Ignorer ces lignes","Les fiches existantes ne sont pas touchées."],["dup","Créer de nouvelles fiches en double","Déconseillé : la nouvelle fiche repart sans historique, pièces ni liens."]].map(([v,l,s])=>`<label class="imp-radio ${st.mode===v?"on":""}"><input type="radio" name="imp-mode" data-impm="${v}" ${st.mode===v?"checked":""}><span><b>${l}</b><small>${s}</small></span></label>`).join("")}</div>` : "";
+  h = h.replace(/<label class="switch"><input type="checkbox" data-imp="skipDup"[^>]*>[^<]*<\/label>/, sel);
+  if (st.mode==="update" && (st.upd.length || st.same.length)){
+    const list = st.upd.map(x=>`<li><b><span class="mono">${esc(x.t.ref||"")}</span> ${esc(titleOf(I2.mod,x.t))}</b><span>${x.labs.length} champ${x.labs.length>1?"s":""} modifié${x.labs.length>1?"s":""} : ${esc(x.labs.join(", "))}</span></li>`).join("");
+    const box = `<div class="imp-upd"><p><b>${st.upd.length}</b> fiche${st.upd.length>1?"s":""} ser${st.upd.length>1?"ont":"a"} mise${st.upd.length>1?"s":""} à jour${st.same.length?` · ${st.same.length} déjà identique${st.same.length>1?"s":""}`:""}. Les cellules vides ne changent rien ; écrivez [vider] pour effacer un champ.</p>${st.upd.length?`<details ${st.upd.length<=8?"open":""}><summary>Voir le détail des modifications</summary><ul>${list}</ul></details>`:""}</div>`;
+    let i = h.indexOf(`<label class="switch"><input type="checkbox" data-imp="asDraft"`); if (i<0){ const j = h.indexOf(`<div class="iopts">`); i = j<0 ? -1 : h.indexOf("</div>", j); }
+    if (i>=0) h = h.slice(0,i) + box + h.slice(i);
+  }
+  const n = st.ready.length, u = st.mode==="update" ? st.upd.length : 0;
+  const lab = I2.running ? `Import en cours… <span id="imp-prog">0</span>/${n+u}` : n && u ? `Importer ${n} nouvelle${n>1?"s":""} fiche${n>1?"s":""} et en mettre à jour ${u}` : u ? `Mettre à jour ${u} fiche${u>1?"s":""}` : `Importer ${n} fiche${n>1?"s":""}`;
+  h = h.replace(/<button class="btn mod" data-action="run-import"[^>]*>[\s\S]*?<\/button>/, `<button class="btn mod" data-action="run-import" ${(!n&&!u)||!st.reqMapped||I2.running||!W()?"disabled":""}>${I.up}${lab}</button>`);
+  h = h.replace(/<p><b>\d+<\/b> fiches? prêtes? à importer/, `<p><b>${n}</b> nouvelle${n>1?"s":""} fiche${n>1?"s":""} à créer`);
+  return h;
+};
+document.addEventListener("change", e => { const el = e.target; if (el.dataset?.impm && S.imp){ S.imp.dupMode = el.dataset.impm; S.imp.skipDup = el.dataset.impm==="skip"; render(); } });
+const _ri24 = runImport;
+runImport = async function(){
+  const I2 = S.imp; if (!I2 || I2.running || !W()) return; const st = impState(); const ups = st.mode==="update" ? st.upd : [];
+  if (!st.ready.length && !ups.length) return;
+  I2.running = true; render(); let n = 0, u = 0; const prog = () => { const el = $("#imp-prog"); if (el) el.textContent = n+u; };
+  try{
+    for (const x of ups){
+      const d = x.merged;
+      if (I2.mod==="traitements" && x.keys.has("stL") && arr(d.stL).length){ try{ await stSyncFromTrt(x.id, d); }catch{} }
+      await persist(I2.mod, x.id, d, `Mise à jour par import Excel (${I2.fileName}) : ${x.labs.join(", ")}`);
+      u++; prog();
+    }
+    const refs = new Set(items(I2.mod).map(t=>t.ref));
+    for (const r of st.ready){
+      const id = S.db.collection(I2.mod).doc().id;
+      if (!r.ref || refs.has(r.ref) || /^\d{1,4}$/.test(String(r.ref).trim())) r.ref = nextRef(I2.mod);
+      refs.add(r.ref);
+      if (I2.mod==="traitements" && I2.asDraft) r.statut = "brouillon";
+      if (I2.mod==="traitements" && arr(r.stL).length){ try{ await stSyncFromTrt(id, r); }catch{} }
+      await persist(I2.mod, id, r, "Import Excel ("+I2.fileName+")");
+      n++; prog();
+    }
+    toast([n?`${n} fiche${n>1?"s":""} créée${n>1?"s":""}`:"", u?`${u} fiche${u>1?"s":""} mise${u>1?"s":""} à jour`:""].filter(Boolean).join(" · "));
+    S.filters = {q:"",statut:"",service:"",base:"",alerts:false}; S.imp = null; S.view = "list";
+  }catch(e){ writeError(e); toast(`Import interrompu après ${n+u} fiche(s).`); I2.running = false; }
+  render();
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
