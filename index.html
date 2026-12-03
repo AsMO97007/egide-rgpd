@@ -1770,6 +1770,55 @@ pre.tpl{white-space:pre-wrap;font:inherit;font-size:.86rem;background:var(--surf
 .dd-g{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important;width:100%;justify-items:stretch}
 .dd-c{justify-self:stretch;width:auto}
 .dd-more{width:100%}
+/* 2026.12.03-b */
+.dd-b{animation:none!important}
+.ddu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px;align-items:start}
+.ddu{border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,background .15s,box-shadow .15s;min-width:0}
+.ddu.on{border-color:color-mix(in srgb,var(--primary) 55%,var(--line));background:var(--primary-soft)}
+.ddu.open{grid-column:1/-1;background:var(--surface);box-shadow:var(--shadow)}
+.ddu-h{display:flex;align-items:flex-start;gap:6px}
+.ddu-cb{flex:1;min-width:0;display:flex!important;gap:10px;align-items:flex-start;padding:10px 4px 10px 12px;cursor:pointer;text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
+.ddu-cb input{margin-top:3px;flex:none}
+.ddu-cb b{display:block;color:var(--heading);font-size:.9rem;font-weight:600}
+.ddu-cb small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.35}
+.ddu-cb .ddu-sel{color:var(--heading)}
+.ddu-t{flex:none;display:flex;align-items:center;gap:6px;border:0;background:none;padding:10px 12px 10px 4px;cursor:pointer;color:var(--muted);border-radius:0 12px 0 0}
+.ddu-t:hover{color:var(--primary)}
+.chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+[aria-expanded="true"] > .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.ddu .dd-b{padding:0 12px 12px;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.ddu .dd-l{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));max-height:none}
+.dd-com{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:9px;padding:8px 10px;font-size:.84rem}
+.dd-h{justify-content:space-between;align-items:center!important}
+.as-dr{width:min(560px,100vw)}
+.as-dr .sug-h small{display:block;font-size:.8rem;margin-top:2px}
+.as-dr .as-row{font-size:.88rem}
+textarea.tpl{width:100%;box-sizing:border-box;font:inherit;font-size:.86rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:0 0 8px;resize:vertical;color:var(--ink)}
+.linkline .lk-tog{display:inline-flex;gap:8px;align-items:center}
+.pj-sum{display:inline-flex;gap:6px;margin-left:10px;flex-wrap:wrap}
+.pjpanel .panel-h{flex-wrap:wrap;gap:8px}
+.pj-tog{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+.pjpanel .panel-h .actions{order:3}
+.pj-closed > .panel-b{display:none}
+.pj-closed .panel-h .actions{display:none}
+.nxt-t.ok{background:var(--ok-soft);color:var(--ok)}
+.fix-dr .sug-b{display:grid;gap:10px;align-content:start}
+.fix-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.fix-c.off{opacity:.6}
+.fix-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer;text-transform:none;letter-spacing:0}
+.fix-l input{margin-top:4px}
+.fix-l b{display:block;color:var(--heading);font-size:.9rem}.fix-l small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.fix-l > span:nth-child(2){flex:1}
+.fix-n{flex:none;font-weight:700;font-size:.8rem;background:var(--primary-soft);color:var(--heading);border-radius:99px;padding:2px 9px}
+.fix-d{margin:6px 0 0 26px}.fix-d summary{cursor:pointer;font-size:.82rem;color:var(--primary)}.fix-d .chips{margin-top:6px}
+.fix-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.fix-btn .sug-n{margin-left:4px}
+#dd-panel{width:100%;align-self:stretch;box-sizing:border-box}
+#dd-panel .ddu-g{display:grid!important;width:100%;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))!important;justify-items:stretch;align-items:start}
+#dd-panel .ddu{width:auto;justify-self:stretch}
+#dd-panel .ddu.open{grid-column:1/-1}
+.pj-closed{padding-bottom:0}.pj-closed > .panel-h{border-bottom:0}
+.as-dr .sug-b > .btn,.as-dr .sug-b > button{justify-self:start;width:auto}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3195,7 +3244,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.03-a";
+const EGIDE_VERSION = "2026.12.03-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -5185,7 +5234,7 @@ function matches(mod,t){
 function renderRows(){
   const el = $("#rows"); if (!el) return;
   if (!S.loaded[S.mod] && S.dbOk!==false){ el.innerHTML = `<div class="skel"></div><div class="skel" style="width:70%"></div>`; return; }
-  const rows = items(S.mod).filter(t=>matches(S.mod,t));
+  const rows = items(S.mod).filter(t=>matches(S.mod,t)); if (S.mod==="traitements") rows.sort((a,b)=>String(a.nom||"").localeCompare(String(b.nom||""),"fr",{sensitivity:"base",numeric:true}));
   const M = MODS[S.mod];
   const rc = $("#rcount"); if (rc) rc.textContent = `${rows.length} résultat${rows.length>1?"s":""} sur ${S.data[S.mod].size}`;
   if (!rows.length){ el.innerHTML = `<div class="empty"><span class="big">${I[M.icon]}</span><p style="max-width:52ch">${S.data[S.mod].size?"Aucun élément ne correspond à ces filtres.":emptyText(S.mod)}</p>${!S.data[S.mod].size&&W()?`<button class="btn mod" data-action="new" data-mod="${S.mod}">${I.plus}${M.newL}</button>`:""}</div>`; return; }
@@ -12491,15 +12540,18 @@ buildRecord = function(mod, row, map, fields){ const d = _br25(mod, row, map, fi
 
 function ddPanel(d){
   const det = d.donneesDetail || {}; const on = arr(d.donnees);
-  const cats = [...DONNEES.filter(c=>on.includes(c)), ...DONNEES.filter(c=>!on.includes(c))];
-  const one = c => { const sel = arr(det[c]); const list = [...new Set([...(DD[c]||[]), ...sel])]; const open = S.ddOpen===c;
-    return `<details class="dd-c ${on.includes(c)?"on":""}" data-ddc="${esc(c)}" ${open?"open":""}><summary><span class="dd-n">${esc(c.replace(/ \(.*\)$/,""))}</span>${sel.length?`<span class="dd-k">${sel.length} sur ${list.length}</span>`:on.includes(c)?`<span class="dd-k warn">À préciser</span>`:""}</summary>
-      <div class="dd-b"><div class="dd-l">${list.map(x=>`<label><input type="checkbox" data-dd="${esc(c)}" value="${esc(x)}" ${sel.includes(x)?"checked":""}>${esc(x)}</label>`).join("")}</div>
-      <div class="dd-add"><input type="text" placeholder="Autre donnée…" aria-label="Autre donnée : ${esc(c)}" data-ddo="${esc(c)}"><button type="button" class="btn sm" data-action="dd-add" data-c="${esc(c)}">Ajouter</button></div></div></details>`; };
-  const nOn = on.length, nDet = Object.values(det).reduce((n,v)=>n+arr(v).length,0);
-  return `<div class="dd" id="dd-panel"><div class="dd-h"><b>Préciser les données</b><span class="muted">${nDet?`${nDet} donnée${nDet>1?"s":""} précisée${nDet>1?"s":""}`:"Ouvrez une catégorie pour choisir les données concernées"}${nOn?` · ${nOn} catégorie${nOn>1?"s":""} cochée${nOn>1?"s":""}`:""}</span></div>
-    <div class="dd-g">${cats.filter(c=>on.includes(c)).map(one).join("")}</div>
-    <details class="dd-more" ${S.ddMore?"open":""}><summary>Autres catégories (${cats.filter(c=>!on.includes(c)).length})</summary><div class="dd-g">${cats.filter(c=>!on.includes(c)).map(one).join("")}</div></details>
+  const one = c => { const sel = arr(det[c]); const list = [...new Set([...(DD[c]||[]), ...sel])]; const isOn = on.includes(c); const o = S.ddOpen===c;
+    const desc = sel.length ? `<small class="ddu-sel">${esc(sel.join(", "))}</small>` : (typeof DONNEES_DESC!=="undefined" && DONNEES_DESC[c] ? `<small class="cdesc">${esc(DONNEES_DESC[c])}</small>` : "");
+    const com = typeof ddCommon==="function" ? ddCommon(c, d).filter(x=>!sel.includes(x)) : [];
+    return `<div class="ddu ${isOn?"on":""} ${o?"open":""}" data-ddc="${esc(c)}">
+      <div class="ddu-h"><label class="ddu-cb"><input type="checkbox" data-arr="donnees" value="${esc(c)}" ${isOn?"checked":""}><span><b>${esc(c)}</b>${desc}</span></label>
+      <button type="button" class="ddu-t" data-action="dd-tog" data-c="${esc(c)}" aria-expanded="${o}" title="Choisir les données de cette catégorie">${sel.length?`<span class="dd-k">${sel.length}/${list.length}</span>`:isOn?`<span class="dd-k warn">À préciser</span>`:""}<span class="chev" aria-hidden="true"></span></button></div>
+      ${o?`<div class="dd-b">${com.length?`<div class="dd-com"><span>Données courantes pour ce traitement : ${esc(com.join(", "))}</span><button type="button" class="btn sm" data-action="dd-common" data-c="${esc(c)}">Les cocher</button></div>`:""}<div class="dd-l">${list.map(x=>`<label><input type="checkbox" data-dd="${esc(c)}" value="${esc(x)}" ${sel.includes(x)?"checked":""}>${esc(x)}</label>`).join("")}</div>
+      <div class="dd-add"><input type="text" placeholder="Autre donnée…" aria-label="Autre donnée : ${esc(c)}" data-ddo="${esc(c)}"><button type="button" class="btn sm" data-action="dd-add" data-c="${esc(c)}">Ajouter</button></div></div>`:""}</div>`; };
+  const todo = on.filter(c=>!arr(det[c]).length && typeof ddCommon==="function" && ddCommon(c, d).length);
+  const nDet = Object.values(det).reduce((n,v)=>n+arr(v).length,0);
+  return `<div class="dd" id="dd-panel"><div class="dd-h"><span class="muted">${on.length} catégorie${on.length>1?"s":""} cochée${on.length>1?"s":""}${nDet?` · ${nDet} donnée${nDet>1?"s":""} précisée${nDet>1?"s":""}`:""} · dépliez une catégorie pour choisir ses données</span>${todo.length?`<button type="button" class="btn sm primary" data-action="dd-auto">Préciser automatiquement (${todo.length})</button>`:""}</div>
+    <div class="ddu-g">${DONNEES.map(one).join("")}</div>
     <span class="hint">Choisir une donnée coche sa catégorie. Décocher une catégorie retire ses données, avec la possibilité d'annuler.</span></div>`;
 }
 const ddRedraw = () => { const el = $("#dd-panel"); if (el && S.draft) el.outerHTML = ddPanel(S.draft); };
@@ -12513,6 +12565,7 @@ document.addEventListener("change", e => {
     S.ddOpen = c; S.dirty = true; ddRedraw(); const nh=$("#nir-hint"); if (nh) nh.outerHTML = nirHint(d); refreshEdit(); return;
   }
   if (el.dataset?.arr==="donnees" && d){
+    if (el.checked) S.ddOpen = el.value; else if (S.ddOpen===el.value) S.ddOpen = null;
     setTimeout(()=>{ const c = el.value; if (!el.checked && arr(d.donneesDetail?.[c]).length){ const keep = d.donneesDetail[c]; const det = {...d.donneesDetail}; delete det[c]; d.donneesDetail = det; ddRedraw();
         toastUndo(`Données de « ${c.replace(/ \(.*\)$/,"")} » retirées`, async()=>{ if (!S.draft) return; S.draft.donneesDetail = {...(S.draft.donneesDetail||{}), [c]:keep}; S.draft.donnees = [...new Set([...arr(S.draft.donnees), c])]; S.dirty = true; }); }
       else ddRedraw();
@@ -12520,7 +12573,6 @@ document.addEventListener("change", e => {
   }
   if (el.name==="support" && d){ setTimeout(()=>{ const w=$("#w-support"); if (w) w.outerHTML = supportBlock(d); }, 0); }
 });
-document.addEventListener("toggle", e => { const el = e.target; if (el.classList?.contains("dd-c")){ if (el.open) S.ddOpen = el.dataset.ddc; else if (S.ddOpen===el.dataset.ddc) S.ddOpen = null; } if (el.classList?.contains("dd-more")) S.ddMore = el.open; }, true);
 document.addEventListener("keydown", e => { const el = e.target; if (e.key==="Enter" && el.dataset?.ddo){ e.preventDefault(); actions["dd-add"]({dataset:{c:el.dataset.ddo}}); } });
 function ddDetailHtml(t){
   const det = Object.entries(t.donneesDetail||{}).filter(([,v])=>arr(v).length);
@@ -12534,7 +12586,7 @@ vTrtEdit = function(){
   let h = _vte25(); const d = S.draft;
   h = h.replace(`<div class="f"><label for="e-service-sel">`, supportBlock(d) + `<div class="f"><label for="e-service-sel">`);
   const k = h.indexOf(`<span class="lbl">Catégories de données</span>`);
-  if (k>=0){ const end = h.indexOf(`</div></div>`, k); if (end>0) h = h.slice(0, end+12) + nirHint(d) + `<div class="f full">${ddPanel(d)}</div>` + h.slice(end+12); }
+  if (k>=0){ const st = h.indexOf(`<div class="checks`, k); const end = st>=0 ? h.indexOf(`</div>`, st) : -1; if (end>0) h = h.slice(0, st) + ddPanel(d) + nirHint(d) + h.slice(end+6); }
   h = h.replace(/(<input type="date" id="e-derniereRevue"[^>]*>)/, `$1<span class="hint">${revBadge(d.revueAuto)} Mise à jour automatiquement à chaque enregistrement de la fiche. Vous pouvez la changer.</span>`);
   h = h.replace(`<span class="hint">Une revue annuelle est recommandée.</span>`, `<span class="hint">${revBadge(d.prochaineAuto,"next")} Dernière revue + ${revueMonths(d)} mois${revueMonths(d)===6?" (données sensibles ou AIPD)":""}. Modifiable.</span>`);
   return h;
@@ -12953,10 +13005,14 @@ vTrtDetail = function(){
 const _vd25 = vDetail;
 vDetail = function(){
   let h = _vd25(); const t = S.data[S.mod]?.get(S.selId); if (!t) return h;
-  const panel = S.mod==="soustraitants" ? stPanel(t) : (typeof modAssist==="function" ? modAssist(S.mod, t) : "");
-  if (!panel) return h;
-  const a = h.indexOf(`<header class="dhero">`); const b = a>=0 ? h.indexOf(`</header>`, a) : -1;
-  return b>=0 ? h.slice(0, b+9) + panel + h.slice(b+9) : h + panel;
+  if (S.mod==="soustraitants"){ const panel = stPanel(t); const a = h.indexOf(`<header class="dhero">`); const b = a>=0 ? h.indexOf(`</header>`, a) : -1; return b>=0 ? h.slice(0, b+9) + panel + h.slice(b+9) : h + panel; }
+  const A = typeof modAssist==="function" ? modAssist(S.mod, t) : null; if (!A) return h;
+  const open = S.asOpen===t._id;
+  const ic = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z" fill="currentColor" fill-opacity=".28"/></svg>`;
+  const btn = `<button class="btn sug-btn ${A.n?"has":""}" data-action="as-open" aria-expanded="${open}">${ic}${esc(A.btn||A.title)}${A.n?`<span class="sug-n">${A.n}</span>`:""}</button>`;
+  h = h.replace(`<button class="btn" data-action="pdf-fiche">`, btn + `<button class="btn" data-action="pdf-fiche">`);
+  if (open) h += asDrawer(A);
+  return h;
 };
 
 const lot2Actions = {
@@ -12985,8 +13041,8 @@ const lot2Actions = {
 /* ---------- Durées proposées selon les données cochées ---------- */
 const DUR_SUG = [
   {k:"cand", t:t=>arr(t.personnes).includes("Candidats"), objet:"Candidatures non retenues", active:"Jusqu'à la clôture du recrutement", archive:"2 ans après le dernier contact (recommandation CNIL)", src:"CNIL, référentiel recrutement"},
-  {k:"bull", t:t=>/paie|salaire|r[ée]mun[ée]ration/i.test(t.nom||"") || arr(t.donneesDetail?.["Informations économiques et financières"]).includes("Salaire de base"), objet:"Doubles des bulletins de paie", active:"Durée du contrat de travail", archive:"5 ans (art. L3243-4 C. trav.)", src:"Code du travail"},
-  {k:"paie", t:t=>/paie/i.test(t.nom||""), objet:"Éléments de calcul de la paie et déclarations sociales", active:"Jusqu'à l'émission du bulletin", archive:"6 ans (art. L243-16 CSS, L102 B LPF)", src:"Code de la sécurité sociale"},
+  {k:"bull", t:t=>/\bpaie\b|salaire|r[ée]mun[ée]ration/i.test(t.nom||"") || arr(t.donneesDetail?.["Informations économiques et financières"]).includes("Salaire de base"), objet:"Doubles des bulletins de paie", active:"Durée du contrat de travail", archive:"5 ans (art. L3243-4 C. trav.)", src:"Code du travail"},
+  {k:"paie", t:t=>/\bpaie\b/i.test(t.nom||""), objet:"Éléments de calcul de la paie et déclarations sociales", active:"Jusqu'à l'émission du bulletin", archive:"6 ans (art. L243-16 CSS, L102 B LPF)", src:"Code de la sécurité sociale"},
   {k:"dos", t:t=>arr(t.personnes).includes("Salariés") && arr(t.donnees).includes("Vie professionnelle (CV, formation, carrière…)"), objet:"Dossier du salarié", active:"Durée de la relation de travail", archive:"5 ans après le départ (prescription civile)", src:"Code civil, art. 2224"},
   {k:"tps", t:t=>arr(t.donnees).includes("Temps de travail, congés et absences"), objet:"Décomptes du temps de travail", active:"Jusqu'à l'émission du bulletin", archive:"1 an ; 3 ans pour les forfaits jours (art. D3171-16 C. trav.)", src:"Code du travail"},
   {k:"titre", t:t=>arr(t.donnees).includes("Pièces d'identité et titres de séjour") && arr(t.personnes).includes("Salariés"), objet:"Copie du titre de séjour", active:"Durée du contrat de travail", archive:"5 ans après le départ", src:"Art. L5221-8 C. trav."},
@@ -13022,12 +13078,13 @@ function aipdAssist(t){
     let cells = ""; for (let g=4; g>=1; g--) for (let v=1; v<=4; v++){ const s = g+v; cells += `<span class="mx-c l${s>=7?4:s>=6?3:s>=5?2:1}">${esc((pts[g+","+v]||[]).join(" "))}</span>`; }
     return Object.keys(pts).length ? `<div class="mx"><span class="mx-y">Gravité</span><div class="mx-g">${cells}</div><span class="mx-x">Vraisemblance</span></div><p class="muted" style="font-size:.8rem;margin:6px 0 0">A, M, D : accès illégitime, modification, disparition avant mesures ; A′, M′, D′ : après mesures.</p>` : `<p class="muted" style="font-size:.85rem;margin:0">La matrice apparaît dès que la gravité et la vraisemblance des risques sont évaluées.</p>`; };
   const sug = ["r1","r2","r3"].map(r=>{ const have = norm(t[r+"_mesures"]||""); const L = RISK_MES[r].filter(m=>!have.includes(norm(m).slice(0,18))); return L.length ? `<div class="ra"><b>${RISK_L[r]}</b><div class="chips">${L.map(m=>W()?`<button type="button" class="chip add" data-action="aipd-mes" data-r="${r}" data-m="${esc(m)}">+ ${esc(m)}</button>`:`<span class="chip">${esc(m)}</span>`).join("")}</div></div>` : ""; }).join("");
-  return `<div class="assist"><section class="dcard sx-b"><header class="dcard-h"><div><h2>Assistance</h2><span class="muted" style="font-size:.8rem">${T.length?`À partir de ${T.length} fiche${T.length>1?"s":""} liée${T.length>1?"s":""}`:"Reliez la fiche de traitement concernée pour préremplir l'analyse"}</span></div></header><div class="dcard-b">
+  const nSug = ["r1","r2","r3"].reduce((n,r)=>{ const have = norm(t[r+"_mesures"]||""); return n + RISK_MES[r].filter(m=>!have.includes(norm(m).slice(0,18))).length; }, 0);
+  const n = (T.length && empty.length ? 1 : 0) + (missCrit.length ? 1 : 0) + (nSug ? 1 : 0);
+  return {title:"Assistance", n, sub:T.length?`À partir de ${T.length} fiche${T.length>1?"s":""} liée${T.length>1?"s":""}`:"Reliez la fiche de traitement concernée pour préremplir l'analyse", body:`
     ${T.length && empty.length && W() ? `<div class="as-row"><span>${empty.length} rubrique${empty.length>1?"s":""} de description vide${empty.length>1?"s":""} : contexte, données, cycle de vie, supports.</span><button type="button" class="btn sm primary" data-action="aipd-fill">Préremplir depuis la fiche</button></div>` : ""}
     ${C.length ? `<div class="as-row"><span><b>${C.length} critère${C.length>1?"s":""} du CEPD relevé${C.length>1?"s":""} dans la fiche</b> : ${C.map(c=>`${esc(c[0].replace(/ \(.*\)$/,""))} <small class="muted">(${esc(c[1])})</small>`).join(" · ")}</span>${missCrit.length && W() ? `<button type="button" class="btn sm" data-action="aipd-crit">Cocher ${missCrit.length} critère${missCrit.length>1?"s":""}</button>` : ""}</div>` : ""}
-    ${sug ? `<div class="as-sub">Mesures suggérées par risque</div>${sug}` : ""}
-    <div class="as-sub">Matrice des risques</div>${mat()}
-  </div></section></div>`;
+    ${sug ? `<div class="as-sub">Mesures suggérées par risque</div>${sug}${W()&&nSug>1?`<button type="button" class="btn sm" data-action="aipd-mes-all">Ajouter les ${nSug} mesures suggérées</button>`:""}` : ""}
+    <div class="as-sub">Matrice des risques</div>${mat()}`};
 }
 function aipdFill(t){
   const T = arr(t.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean); const d = structuredClone(t);
@@ -13053,23 +13110,22 @@ function ddrAssist(t){
   const P = /candidat/.test(q) ? ["Candidats"] : /client|prospect/.test(q) ? ["Clients","Prospects"] : /salari|employ|collabor|ancien/.test(q) ? ["Salariés"] : [];
   const sugT = P.length ? items("traitements").filter(x=>x.statut!=="archive" && arr(x.personnes).some(p=>P.includes(p)) && !arr(t.traitementIds).includes(x._id)) : [];
   const tpl = DDR_TPL[t.type];
-  if (!sugT.length && !tpl) return "";
-  return `<div class="assist"><section class="dcard sx-c"><header class="dcard-h"><div><h2>Assistance</h2></div></header><div class="dcard-b">
+  if (!sugT.length && !tpl) return null;
+  return {title:"Assistance", n:(sugT.length?1:0), sub:"Traitements concernés et modèle de réponse", body:`
     ${sugT.length ? `<div class="as-row"><span><b>${sugT.length} traitement${sugT.length>1?"s":""} probablement concerné${sugT.length>1?"s":""}</b> : ${sugT.slice(0,6).map(x=>esc(x.ref||x.nom)).join(", ")}${sugT.length>6?"…":""}</span>${W()?`<button type="button" class="btn sm" data-action="ddr-link">Rattacher</button>`:""}</div>` : ""}
-    ${tpl ? `<div class="as-sub">Modèle de réponse</div><pre class="tpl" id="ddr-tpl">${esc(tpl)}</pre><button type="button" class="btn sm" data-action="tpl-copy" data-src="ddr-tpl">Copier le modèle</button>` : ""}
-  </div></section></div>`;
+    ${tpl ? `<div class="as-sub">Modèle de réponse · modifiable avant copie</div><textarea class="tpl" id="ddr-tpl" rows="12">${esc(ddrFill(tpl, t))}</textarea><button type="button" class="btn sm" data-action="tpl-copy" data-src="ddr-tpl">Copier le modèle</button>` : ""}`};
 }
 
 /* ---------- Violations ---------- */
 function vioAssist(t){
-  if (!(t.risque==="eleve" || ["a_faire","faite"].includes(t.infoPersonnes))) return "";
+  if (!(t.risque==="eleve" || ["a_faire","faite"].includes(t.infoPersonnes))) return null;
   const pers = `Objet : information sur un incident concernant vos données\n\nMadame, Monsieur,\n\nLe ${t.dateDecouverte?fmtD(String(t.dateDecouverte).slice(0,10)):"[DATE]"}, nous avons constaté un incident : ${t.description||"[DESCRIPTION SIMPLE]"}. Les données concernées sont : ${t.categoriesDonnees||"[DONNÉES]"}.\n\nConséquences possibles : ${t.consequences||"[À PRÉCISER]"}. Nous avons pris les mesures suivantes : ${t.mesures||"[MESURES]"}. Nous vous recommandons de [CONSEILS PRATIQUES].\n\nPour toute question : ${[S.org.dpoNom,S.org.dpoEmail].filter(Boolean).join(", ")||"[DPO]"}.\n\n[SIGNATURE]`;
-  return `<div class="assist"><section class="dcard sx-c"><header class="dcard-h"><div><h2>Message aux personnes concernées</h2><span class="muted" style="font-size:.8rem">Article 34 : en termes clairs et simples</span></div></header><div class="dcard-b"><pre class="tpl" id="vio-pers">${esc(pers)}</pre><button type="button" class="btn sm" data-action="tpl-copy" data-src="vio-pers">Copier</button></div></section></div>`;
+  return {title:"Message aux personnes concernées", btn:"Message aux personnes", n:t.infoPersonnes==="a_faire"?1:0, sub:"Article 34 : en termes clairs et simples. Modifiable avant copie.", body:`<textarea class="tpl" id="vio-pers" rows="18">${esc(pers)}</textarea><button type="button" class="btn sm" data-action="tpl-copy" data-src="vio-pers">Copier</button>`};
 }
 function consAssist(t){
   const L = [];
   if (t.statut==="realisee" && !piecesOf("conservation", t._id).some(p=>["suppression","rapport"].includes(p.categorie))) L.push(`<div class="as-row"><span><b>Preuve de suppression manquante.</b> Déposez une capture, un rapport de purge ou un procès-verbal de destruction.</span><a class="btn sm" href="#pieces">Déposer la preuve</a></div>`);
-  return L.length ? `<div class="assist"><section class="dcard sx-e"><header class="dcard-h"><div><h2>Assistance</h2></div></header><div class="dcard-b">${L.join("")}</div></section></div>` : "";
+  return L.length ? {title:"Assistance", n:L.length, sub:"", body:L.join("")} : null;
 }
 function purgesPanel(){
   const L = items("conservation").filter(c=>c.echeance && c.statut!=="realisee" && c.statut!=="suspendue").map(c=>({c, n:Math.round((new Date(c.echeance+"T12:00:00")-Date.now())/864e5)})).filter(x=>x.n<=60).sort((a,b)=>a.n-b.n).slice(0,6);
@@ -13079,7 +13135,9 @@ function purgesPanel(){
 }
 const _vl25 = vList;
 vList = function(){ let h = _vl25(); if (S.mod==="conservation"){ const p = purgesPanel(); const i = h.indexOf(`<div class="panel"><div class="list-h`); if (p && i>=0) h = h.slice(0,i) + p + h.slice(i); } return h; };
-function modAssist(mod, t){ return mod==="aipd" ? aipdAssist(t) : mod==="demandes" ? ddrAssist(t) : mod==="violations" ? vioAssist(t) : mod==="conservation" ? consAssist(t) : ""; }
+function modAssist(mod, t){ return mod==="aipd" ? aipdAssist(t) : mod==="demandes" ? ddrAssist(t) : mod==="violations" ? vioAssist(t) : mod==="conservation" ? consAssist(t) : null; }
+function ddrFill(tpl, t){ const dt = t.dateReception ? fmtD(String(t.dateReception).slice(0,10)) : null; let x = tpl; if (dt) x = x.replace("[DATE]", dt); x = x.replace("[SIGNATURE]", [S.org.dpoNom, S.org.dpoNom?"Délégué à la protection des données":"", S.org.raisonSociale].filter(Boolean).join("\n") || "[SIGNATURE]"); return x; }
+function asDrawer(a){ return `<aside class="sug as-dr" id="sug" role="dialog" aria-label="${esc(a.title)}"><div class="sug-h"><div><h2>${esc(a.title)}</h2>${a.sub?`<small class="muted">${esc(a.sub)}</small>`:""}</div><button type="button" class="sug-x" data-action="as-close" aria-label="Fermer le panneau">${I.close}</button></div><div class="sug-b">${a.body}</div></aside>`; }
 
 /* ---------- Accueil : vos 5 prochaines actions ---------- */
 function nextActions(){
@@ -13105,19 +13163,19 @@ function nextBlock(){
   return `<section class="nxt"><div class="sec-t"><h2>Vos 5 prochaines actions</h2><span class="muted" style="font-size:.85rem">Classées par urgence</span></div><ol class="nxt-l">${A.map((a,i)=>`<li><span class="nxt-n">${i+1}</span><span class="nxt-t ${a.tone}">${esc(a.tag)}</span><span class="nxt-x"><b>${esc(a.t)}</b><small>${esc(a.sub)}</small></span><button type="button" class="btn sm" data-action="nxt-go" data-a="${esc(a.act)}">${esc(a.cta)}</button></li>`).join("")}</ol></section>`;
 }
 const _vdb25 = vDashboard;
-vDashboard = function(){ const h = _vdb25(); const i = h.indexOf(`</section>`); return i<0 ? h : h.slice(0, i+10) + nextBlock() + h.slice(i+10); };
+vDashboard = function(){ const h = _vdb25(); const a = h.indexOf(`<section class="cscore`); const i = h.indexOf(`</section>`, Math.max(a,0)); return i<0 ? h : h.slice(0, i+10) + nextBlock() + h.slice(i+10); };
 
 /* ---------- Ergonomie : rendu, raccourcis ---------- */
 const _rn25 = render;
 render = function(){ const v0 = S._lastView; _rn25(); try{ spHeadBtn(); shRender(); }catch(e){}
-  const key = S.view+"|"+S.mod+"|"+(S.selId||""); if (key!==v0){ const m = $("#main"); if (m){ m.classList.remove("fx-in"); void m.offsetWidth; m.classList.add("fx-in"); } } S._lastView = key; };
+  const key = S.view+"|"+S.mod+"|"+(S.selId||""); if (key!==v0){ const m = $("#main"); if (m){ m.classList.remove("fx-in"); void m.offsetWidth; m.classList.add("fx-in"); clearTimeout(S._fxT); S._fxT = setTimeout(()=>m.classList.remove("fx-in"), 420); } } S._lastView = key; };
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const tg = e.target; if (tg.closest?.("input,textarea,select,[contenteditable]")) return;
   if (document.querySelector("#pjv:not([hidden]), .modal:not([hidden])")) return;
   if (e.key==="/"){ const s = document.querySelector("#main .search input, #gq"); if (s){ e.preventDefault(); s.focus(); } }
   else if ((e.key==="n"||e.key==="N") && S.view==="list" && W() && actions.new){ e.preventDefault(); actions.new({dataset:{mod:S.mod}}); }
   else if ((e.key==="e"||e.key==="E") && S.view==="detail" && W()){ e.preventDefault(); actions.edit(); }
-  else if (e.key==="Escape" && S.sugOpen){ S.sugOpen = null; render(); }
+  else if (e.key==="Escape" && (S.sugOpen || S.asOpen || S.fixOpen)){ S.sugOpen = null; S.asOpen = null; S.fixOpen = false; render(); }
 });
 
 const lot3Actions = {
@@ -13128,11 +13186,16 @@ const lot3Actions = {
   async "aipd-fill"(){ const t = S.data.aipd.get(S.selId); if (!t) return; const snap = structuredClone(t); try{ await persist("aipd", t._id, aipdFill(t), "Description préremplie depuis la fiche"); toastUndo("Analyse préremplie : relisez-la", ()=>restoreDocs("aipd",[snap])); }catch(e){ writeError(e); } render(); },
   async "aipd-crit"(){ const t = S.data.aipd.get(S.selId); if (!t) return; const T = arr(t.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean); const C = [...new Set(T.flatMap(cepd).map(c=>c[0]))];
     try{ await persist("aipd", t._id, {...t, criteres:[...new Set([...arr(t.criteres), ...C])]}, "Critères repris de la fiche"); }catch(e){ writeError(e); } render(); },
+  async "aipd-mes-all"(){ const t = S.data.aipd.get(S.selId); if (!t) return; const snap = structuredClone(t); const d = {...t}; let n = 0;
+    ["r1","r2","r3"].forEach(r=>{ const have = norm(d[r+"_mesures"]||""); const L = RISK_MES[r].filter(m=>!have.includes(norm(m).slice(0,18))); n += L.length; if (L.length) d[r+"_mesures"] = [String(d[r+"_mesures"]||"").trim(), ...L].filter(Boolean).join("\n"); });
+    try{ await persist("aipd", t._id, d, `${n} mesures ajoutées`); toastUndo(`${n} mesures ajoutées`, ()=>restoreDocs("aipd",[snap])); }catch(e){ writeError(e); } render(); },
+  "as-open"(){ S.asOpen = S.asOpen===S.selId ? null : S.selId; render(); setTimeout(()=>$("#sug .sug-x")?.focus(), 30); },
+  "as-close"(){ S.asOpen = null; render(); },
   async "aipd-mes"(el){ const t = S.data.aipd.get(S.selId); if (!t) return; const k = el.dataset.r+"_mesures"; try{ await persist("aipd", t._id, {...t, [k]:[String(t[k]||"").trim(), el.dataset.m].filter(Boolean).join("\n")}, "Mesure ajoutée : "+el.dataset.m); }catch(e){ writeError(e); } render(); },
   async "ddr-link"(){ const t = S.data.demandes.get(S.selId); if (!t) return; const q = norm(t.qualite||"")+" "+norm(t.objet||""); const P = /candidat/.test(q) ? ["Candidats"] : /client|prospect/.test(q) ? ["Clients","Prospects"] : ["Salariés"];
     const ids = items("traitements").filter(x=>x.statut!=="archive" && arr(x.personnes).some(p=>P.includes(p))).map(x=>x._id);
     try{ await persist("demandes", t._id, {...t, traitementIds:[...new Set([...arr(t.traitementIds), ...ids])]}, "Traitements concernés rattachés"); }catch(e){ writeError(e); } render(); },
-  async "tpl-copy"(el){ const s = document.getElementById(el.dataset.src)?.textContent||""; try{ await navigator.clipboard.writeText(s); toast("Texte copié"); }catch{ toast("Copie impossible : sélectionnez le texte à la main."); } },
+  async "tpl-copy"(el){ const e2 = document.getElementById(el.dataset.src); const s = e2 ? (e2.value ?? e2.textContent) : ""; try{ await navigator.clipboard.writeText(s); toast("Texte copié"); }catch{ toast("Copie impossible : sélectionnez le texte à la main."); } },
   "nxt-go"(el){ const [k, a, b] = el.dataset.a.split("|");
     if (k==="open") return actions.open({dataset:{mod:a, id:b}});
     if (k==="list") return actions.list ? actions.list({dataset:{mod:a}}) : go("list", a);
@@ -13141,7 +13204,7 @@ const lot3Actions = {
 
 /* ---------- Branchement des actions (appelé après la création de « actions ») ---------- */
 function ext25Wire(){
-  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions);
+  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions);
   const _open = actions.open;
   actions.open = function(el){
     if (S.selMode && S.view==="list" && el.dataset.mod==="traitements" && S.mod==="traitements"){ const id = el.dataset.id; S.sel = S.sel || new Set(); S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); render(); return; }
@@ -13149,6 +13212,174 @@ function ext25Wire(){
   };
   SR_PAGES.push(["mention",null,"Mentions d'information","doc","mention information notice salaries candidats politique de confidentialite article 13 14"]);
 }
+
+/* ================= Version 2026.12.03-b : affichage allégé et automatisations ================= */
+
+/* ---------- Données courantes par catégorie, selon les personnes concernées ---------- */
+function ddCtx(t){ const P = arr(t.personnes); const n = norm([t.nom, t.finalites, ...finL(t).map(r=>r.f)].join(" "));
+  return {sal:P.some(p=>/salari|stagiaire|intérim|interim|dirigeant/i.test(p)), cand:P.includes("Candidats"), cli:P.some(p=>/client|prospect|fournisseur|partenaire|visiteur|usager/i.test(p)), paie:/\bpaie\b|remunerat|salaire|bulletin/.test(n), veh:/vehicul|flotte|parc auto/.test(n)}; }
+function ddCommon(c, t){
+  const x = ddCtx(t||{});
+  switch (c){
+    case "État civil, identité, identifiants": return ["Nom","Prénom","Civilité", ...(x.sal?["Matricule"]:[]), ...(x.paie?["Date de naissance"]:[])];
+    case "Coordonnées": return x.cand ? ["E-mail personnel","Téléphone mobile personnel","Adresse postale personnelle"] : x.sal ? ["E-mail professionnel","Téléphone mobile professionnel", ...(x.paie?["Adresse postale personnelle"]:[])] : ["E-mail professionnel","Téléphone fixe","Adresse postale professionnelle"];
+    case "Vie personnelle (habitudes, situation familiale…)": return ["Situation familiale"];
+    case "Vie professionnelle (CV, formation, carrière…)": return x.cand ? ["CV","Diplômes","Expérience professionnelle","Compétences"] : x.sal ? ["Poste occupé","Service ou direction","Date d'entrée","Type de contrat","Manager"] : ["Poste occupé"];
+    case "Informations économiques et financières": return x.paie ? ["Salaire de base","Primes et variables","Avantages en nature","Taux de prélèvement à la source"] : x.cand ? ["Prétentions salariales"] : x.cli ? ["Données de facturation"] : x.sal ? ["Notes de frais"] : [];
+    case "Données de connexion (adresse IP, logs…)": return ["Adresse IP","Journaux de connexion","Horodatage des connexions"];
+    case "Données de localisation": return x.veh ? ["Géolocalisation du véhicule"] : ["Lieu de mission"];
+    case "Images, photos, vidéos, voix": return ["Photo"];
+    case "Numéro de sécurité sociale (NIR)": return ["NIR"];
+    case "Pièces d'identité et titres de séjour": return x.sal ? ["Copie de carte d'identité","Titre de séjour","Autorisation de travail"] : ["Copie de carte d'identité"];
+    case "Coordonnées bancaires et moyens de paiement": return x.cli ? ["IBAN","BIC","Mandat de prélèvement"] : ["IBAN","BIC"];
+    case "Évaluations, tests et appréciations": return x.cand ? ["Notes d'entretien de recrutement","Résultats de tests"] : ["Entretien annuel","Objectifs","Appréciations du manager"];
+    case "Temps de travail, congés et absences": return ["Horaires","Congés payés","Absences","Nature de l'absence (sans motif médical)"];
+    case "Contenus des communications": return ["E-mails"];
+    case "Commandes, contrats et transactions": return ["Devis","Commandes","Contrats","Factures"];
+    case "Navigation internet et traceurs": return ["Cookies","Pages consultées","Mesure d'audience"];
+    case "Accès aux locaux": return ["Numéro de badge","Heures d'entrée et de sortie"];
+    case "Véhicule et permis de conduire": return ["Immatriculation","Numéro de permis"];
+    case "Matériel et usage des outils numériques": return ["Ordinateur attribué","Téléphone attribué","Comptes et licences"];
+    case "Proches et ayants droit": return ["Personne à prévenir"];
+    case "Opinions et avis exprimés": return ["Réponses aux enquêtes"];
+    default: return [];
+  }
+}
+/* Catégories cochées sans données précisées */
+const ddTodo = t => arr(t.donnees).filter(c=>!arr(t.donneesDetail?.[c]).length && ddCommon(c, t).length);
+function ddFillAll(d){ const det = {...(d.donneesDetail||{})}; ddTodo(d).forEach(c=>{ det[c] = ddCommon(c, d); }); d.donneesDetail = det; return d; }
+
+/* ---------- Mesures de sécurité recommandées ---------- */
+function secReco(t){
+  const D = arr(t.donnees), R = new Set();
+  const sens = arr(t.sensibles).length || ["Numéro de sécurité sociale (NIR)","Coordonnées bancaires et moyens de paiement","Infractions et condamnations","Pièces d'identité et titres de séjour"].some(c=>D.includes(c));
+  if (t.support!=="papier"){ ["Contrôle d'accès des utilisateurs","Politique de mots de passe / MFA","Gestion des habilitations (moindre privilège)","Sauvegardes régulières"].forEach(m=>R.add(m)); }
+  if (sens){ ["Chiffrement des données","Traçabilité des accès (journalisation)","Revue périodique des habilitations"].forEach(m=>R.add(m)); }
+  if (arr(t.stL).length || String(t.sousTraitants||"").trim()) R.add("Clauses contractuelles avec les sous-traitants");
+  if (["papier","mixte"].includes(t.support)) R.add("Destruction sécurisée des documents papier");
+  return [...R].filter(m=>SECURITE.includes(m) && !arr(t.securite).includes(m));
+}
+
+/* ---------- Suggestions supplémentaires sur la fiche ---------- */
+const _sl26 = sugList;
+sugList = function(t){
+  const L = _sl26(t); const ign = arr(t.sugIgnore); const add = (k, sev, title, text, cta, act) => { if (!ign.includes(k)) L.push({k, sev, title, text, cta, act}); };
+  const dd = ddTodo(t); if (dd.length) add("dd","info",`${dd.length} catégorie${dd.length>1?"s":""} de données à préciser`,`Égide peut cocher les données courantes pour ce traitement : ${dd.slice(0,3).map(c=>c.replace(/ \(.*\)$/,"")).join(", ")}${dd.length>3?"…":""}. Vous pourrez ajuster ensuite.`,"Préciser automatiquement","dd");
+  const sec = secReco(t); if (sec.length) add("sec","info",`${sec.length} mesure${sec.length>1?"s":""} de sécurité recommandée${sec.length>1?"s":""}`,sec.join(" · "),"Ajouter les mesures","sec");
+  const dur = typeof durSug==="function" ? durSug(t) : []; if (dur.length) add("durp","info",`${dur.length} durée${dur.length>1?"s":""} de conservation proposée${dur.length>1?"s":""}`,dur.map(s=>`${s.objet} : ${s.active}`).join(" · "),"Ajouter les durées","durp");
+  return L;
+};
+function durApply(d){ const L = durSug(d); if (!L.length) return d; const base = arr(d.consL).length ? d.consL : (d.conservation ? [{objet:"", active:d.conservation, archive:d.conservationArchivage||"", fin:"suppr", finP:""}] : []);
+  d.consL = [...base, ...L.map(s=>({objet:s.objet, active:s.active, archive:s.archive==="Aucun"?"":s.archive, fin:"suppr", finP:""}))]; RL.consL.sync(d); return d; }
+const _sa26 = sugApply;
+sugApply = async function(t, act){
+  if (act==="dd"){ return persist("traitements", t._id, ddFillAll(structuredClone(t)), "Données précisées automatiquement"); }
+  if (act==="sec"){ const d = structuredClone(t); d.securite = [...arr(d.securite), ...secReco(t)]; return persist("traitements", t._id, d, "Mesures de sécurité ajoutées"); }
+  if (act==="durp"){ return persist("traitements", t._id, durApply(structuredClone(t)), "Durées de conservation ajoutées"); }
+  return _sa26(t, act);
+};
+
+/* ---------- Corrections automatiques sur tout le registre ---------- */
+const FIX = [
+  {k:"dd", l:"Préciser les données des catégories cochées", h:"Coche les données courantes (nom, prénom, e-mail…) selon les personnes concernées.", m:"traitements", ok:t=>ddTodo(t).length>0, ap:d=>ddFillAll(d)},
+  {k:"sec", l:"Ajouter les mesures de sécurité recommandées", h:"Selon le support, les données sensibles et les sous-traitants de chaque fiche.", m:"traitements", ok:t=>secReco(t).length>0, ap:d=>{ d.securite = [...arr(d.securite), ...secReco(d)]; return d; }},
+  {k:"durp", l:"Ajouter les durées de conservation du référentiel", h:"Candidatures, paie, badges, journaux, factures… avec leur source légale.", m:"traitements", ok:t=>durSug(t).length>0, ap:d=>durApply(d)},
+  {k:"trhue", l:"Déclarer les transferts hors UE", h:"Un sous-traitant de la fiche est hébergé hors de l'Union européenne.", m:"traitements", ok:t=>arr(t.stL).some(r=>r.heb==="hors_ue") && !t.transfertHorsUE, ap:d=>{ d.transfertHorsUE = true; return d; }},
+  {k:"aipd", l:"Marquer « AIPD requise »", h:"Au moins deux critères du CEPD sont remplis.", m:"traitements", ok:t=>cepd(t).length>=2 && !["requise","realisee"].includes(t.aipd), ap:d=>{ d.aipd = "requise"; return d; }},
+  {k:"nir", l:"Préciser l'usage du numéro de sécurité sociale", h:"Ajoute la référence au décret-cadre dans la justification.", m:"traitements", ok:t=>arr(t.donnees).includes("Numéro de sécurité sociale (NIR)") && !/nir|s[ée]curit[ée] sociale|d[ée]cret/i.test([t.baseLegaleDetail, t.notes, ...finL(t).map(r=>r.j)].join(" ")), ap:d=>{ d.baseLegaleDetail = [String(d.baseLegaleDetail||"").trim(), "Numéro de sécurité sociale : utilisé uniquement pour les finalités autorisées par le décret n° 2019-341 du 19 avril 2019 (paie, déclarations sociales, protection sociale)."].filter(Boolean).join("\n"); return d; }},
+  {k:"stcat", l:"Ajouter les liens du catalogue aux sous-traitants connus", h:"Accord de traitement (DPA) et liste des sous-traitants ultérieurs, en liens vérifiés.", m:"soustraitants", ok:s=>stCatMissing(s).length>0}
+];
+function stCatMissing(s){ const c = typeof stCat==="function" ? stCat(s.nom) : null; if (!c || s.statut==="termine") return []; const have = new Set(piecesOf("soustraitants", s._id).filter(p=>p.lien).map(p=>p.lien)); return c.docs.filter(d=>!have.has(d[1])); }
+function fixScan(){
+  return FIX.map(f=>{ const L = items(f.m).filter(t=>t.statut!=="archive" && !t.exemple && !arr(t.sugIgnore).includes(f.k) && f.ok(t)); return {...f, L}; }).filter(f=>f.L.length && (f.k!=="stcat" || pjCanUp()));
+}
+const fixCount = () => (S.loaded?.traitements && W()) ? fixScan().reduce((n,f)=>n+f.L.length,0) : 0;
+function fixDrawer(){
+  const F = fixScan(); const off = S.fixOff || (S.fixOff = new Set()); const n = F.filter(f=>!off.has(f.k)).reduce((n,f)=>n+f.L.length,0);
+  return `<aside class="sug as-dr fix-dr" id="sug" role="dialog" aria-label="Corrections automatiques"><div class="sug-h"><div><h2>Corrections automatiques</h2><small class="muted">Choisissez ce qu'Égide applique pour vous. Tout reste modifiable et annulable.</small></div><button type="button" class="sug-x" data-action="fix-close" aria-label="Fermer le panneau">${I.close}</button></div>
+    <div class="sug-b">${F.length ? F.map(f=>`<div class="fix-c ${off.has(f.k)?"off":""}"><label class="fix-l"><input type="checkbox" data-fixk="${f.k}" ${off.has(f.k)?"":"checked"}><span><b>${esc(f.l)}</b><small>${esc(f.h)}</small></span><span class="fix-n">${f.L.length}</span></label>
+      <details class="fix-d"><summary>Voir les ${f.L.length} fiche${f.L.length>1?"s":""}</summary><div class="chips">${f.L.map(t=>`<button class="chip ${f.m==="traitements"?"m-trt":""}" data-action="fix-goto" data-mod="${f.m}" data-id="${esc(t._id)}">${esc(t.ref||"")} ${esc(titleOf(f.m,t)||"")}</button>`).join("")}</div></details></div>`).join("")
+      : `<p class="muted" style="text-align:center;padding:20px 0">Rien à corriger automatiquement : bravo.</p>`}</div>
+    ${F.length?`<div class="fix-f"><button type="button" class="btn primary" data-action="fix-run" ${n?"":"disabled"}>${I.check}Appliquer ${n} correction${n>1?"s":""}</button></div>`:""}</aside>`;
+}
+async function fixRun(){
+  const F = fixScan().filter(f=>!S.fixOff?.has(f.k)); if (!F.length) return;
+  const snaps = new Map(), newPj = []; let n = 0;
+  S.fixBusy = true; toast("Corrections en cours…");
+  try{
+    for (const f of F){
+      if (f.k==="stcat"){
+        for (const s of f.L){ for (const [l,u,cat] of stCatMissing(s)){ const id = S.db.collection("pieces").doc().id; const doc = {nom:l, lien:u, ext:"lien", mime:"text/uri-list", taille:0, asset:"", mod:"soustraitants", recId:s._id, categorie:cat||"autre", description:"Catalogue Égide", ajoutePar:S.uid||null, ajouteLe:new Date().toISOString()};
+          await S.db.collection("pieces").doc(id).set(doc); S.pieces.set(id, {...doc, _id:id}); newPj.push(id); n++; } }
+        continue;
+      }
+      for (const t0 of f.L){ const t = S.data.traitements.get(t0._id); if (!t) continue; if (!snaps.has(t._id)) snaps.set(t._id, structuredClone(t));
+        await _p25("traitements", t._id, f.ap(structuredClone(t)), `Correction automatique : ${f.l}`); n++; }
+    }
+  }catch(e){ writeError(e); }
+  S.fixBusy = false; S.fixOpen = false;
+  const snapL = [...snaps.values()];
+  toastUndo(`${n} correction${n>1?"s":""} appliquée${n>1?"s":""}`, async()=>{ await restoreDocs("traitements", snapL); for (const id of newPj){ try{ await S.db.collection("pieces").doc(id).delete(); }catch{} S.pieces.delete(id); } });
+  render();
+}
+document.addEventListener("change", e => { const k = e.target.dataset?.fixk; if (!k) return; const off = S.fixOff || (S.fixOff = new Set()); e.target.checked ? off.delete(k) : off.add(k); render(); });
+
+/* Accueil : la correction automatique en tête des prochaines actions */
+const _na26 = nextActions;
+nextActions = function(){ const A = _na26(); const n = fixCount(); if (n) A.unshift({s:9999, tone:"ok", tag:"1 clic", t:`Appliquer ${n} correction${n>1?"s":""} automatique${n>1?"s":""}`, sub:"Données, mesures de sécurité, durées, transferts, liens des sous-traitants… à relire ensuite", cta:"Voir et appliquer", act:"fix|"}); return A.slice(0,5); };
+
+/* ---------- Fiche de traitement : éléments liés repliés ---------- */
+const _vtd26 = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vtd26(); const t = S.data.traitements.get(S.selId); if (!t) return h;
+  const a = h.indexOf(`<div class="linkline">`); if (a>=0){ const b = h.indexOf(`</div>`, a) + 6; const seg = h.slice(a, b);
+    const n = (seg.match(/<button class="chip /g)||[]).length; const aipd = (seg.match(/<button class="lnk" data-action="aipd-from-trt">[\s\S]*?<\/button>/)||[""])[0];
+    const open = S.linksOpen===t._id;
+    const tog = n ? `<button type="button" class="btn sm ghost lk-tog" data-action="links-tog" aria-expanded="${open}">${open?"Masquer":"Voir"} les éléments liés <span class="pill t-neutral">${n}</span><span class="chev" aria-hidden="true"></span></button>` : `<span class="muted">Aucun élément lié</span>`;
+    h = h.slice(0, a) + (open ? seg.replace(`<span class="muted">Éléments liés :</span>`, tog) : `<div class="linkline">${tog}${aipd}</div>`) + h.slice(b); }
+  return h;
+};
+
+/* ---------- Pièces justificatives repliées, avec le décompte ---------- */
+const _pjb26 = pjBlock;
+pjBlock = function(mod, t){
+  let h = _pjb26(mod, t);
+  const list = piecesOf(mod, t._id); const miss = mod==="traitements" && S.piecesLoaded ? pjReqs(t).filter(r=>!r.ok && !r.na).length : 0;
+  const key = mod+"|"+t._id; const open = S.pjOpen===key || !!(S.linkForm && S.linkForm.rid===t._id);
+  const sum = `<span class="pj-sum">${list.length?`<span class="pill t-ok">${list.length} déposée${list.length>1?"s":""}</span>`:""}${miss?`<span class="pill t-warn">${miss} à fournir</span>`:""}${!list.length&&!miss?`<span class="pill t-neutral">Aucune</span>`:""}</span><button type="button" class="btn sm ghost pj-tog" data-action="pj-tog" data-k="${esc(key)}" aria-expanded="${open}">${open?"Masquer":"Afficher"}<span class="chev" aria-hidden="true"></span></button>`;
+  h = h.replace(/(<div class="panel-h"><h2>[\s\S]*?<\/h2>)/, `$1${sum}`);
+  if (!open) h = h.replace(`class="panel pjpanel`, `class="panel pjpanel pj-closed`);
+  return h;
+};
+document.addEventListener("click", e => { const a = e.target.closest?.('a[href="#pieces"]'); if (a && S.selId){ S.pjOpen = S.mod+"|"+S.selId; render(); setTimeout(()=>$("#pieces")?.scrollIntoView({behavior:"smooth", block:"start"}), 30); } }, true);
+const _pju26 = pjUpload;
+pjUpload = async function(files, mod, rid){ if (mod && rid) S.pjOpen = mod+"|"+rid; return _pju26.apply(this, arguments); };
+
+/* ---------- Registre : bouton des corrections automatiques ---------- */
+const _vtl26 = vTrtList;
+vTrtList = function(){ let h = _vtl26(); const n = fixCount();
+  if (n) h = h.replace(`<div class="actions">`, `<div class="actions"><button class="btn fix-btn" data-action="fix-open">${I.check}Corrections auto <span class="sug-n">${n}</span></button>`);
+  return h; };
+
+/* ---------- Panneau des corrections au-dessus de toute vue ---------- */
+const _rn26 = render;
+render = function(){ _rn26(); const old = document.getElementById("fix-host"); if (old) old.remove();
+  if (S.fixOpen && W()){ const host = document.createElement("div"); host.id = "fix-host"; host.innerHTML = fixDrawer(); document.body.appendChild(host); } };
+
+const lot26Actions = {
+  "dd-tog"(el){ const c = el.dataset.c; S.ddOpen = S.ddOpen===c ? null : c; ddRedraw(); },
+  "dd-common"(el){ const d = S.draft; if (!d) return; const c = el.dataset.c; d.donneesDetail = {...(d.donneesDetail||{}), [c]:[...new Set([...arr(d.donneesDetail?.[c]), ...ddCommon(c, d)])]}; if (!arr(d.donnees).includes(c)) d.donnees = [...arr(d.donnees), c]; S.dirty = true; ddRedraw(); refreshEdit(); },
+  "dd-auto"(){ const d = S.draft; if (!d) return; const prev = structuredClone(d.donneesDetail||{}); const n = ddTodo(d).length; ddFillAll(d); S.dirty = true; ddRedraw(); refreshEdit();
+    toastUndo(`${n} catégorie${n>1?"s":""} précisée${n>1?"s":""} : vérifiez les données cochées`, async()=>{ if (S.draft) { S.draft.donneesDetail = prev; S.dirty = true; } }); },
+  "links-tog"(){ S.linksOpen = S.linksOpen===S.selId ? null : S.selId; render(); },
+  "pj-tog"(el){ S.pjOpen = S.pjOpen===el.dataset.k ? null : el.dataset.k; render(); },
+  "fix-open"(){ S.fixOpen = true; render(); setTimeout(()=>$("#fix-host .sug-x")?.focus(), 30); },
+  "fix-close"(){ S.fixOpen = false; render(); },
+  "fix-run"(){ if (!S.fixBusy) return fixRun(); },
+  "fix-goto"(el){ S.fixOpen = false; actions.open({dataset:{mod:el.dataset.mod, id:el.dataset.id}}); }
+};
+const _nxg26 = lot3Actions["nxt-go"];
+lot3Actions["nxt-go"] = function(el){ if (el.dataset.a.startsWith("fix|")) return lot26Actions["fix-open"](); return _nxg26(el); };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
