@@ -3244,7 +3244,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.04-b";
+const EGIDE_VERSION = "2026.12.04-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -4837,8 +4837,13 @@ const S = {
   filters:{q:"", statut:"", service:"", base:"", alerts:false}
 };
 const allLoaded = () => MOD_KEYS.every(k=>S.loaded[k]);
-const ALPHA = (a,b) => String(a??"").trim().localeCompare(String(b??"").trim(),"fr",{sensitivity:"base",numeric:true});
-const items = mod => [...S.data[mod].values()].sort((a,b)=>ALPHA(MODS[mod]?.title?.(a)||a.nom||a.titre||"", MODS[mod]?.title?.(b)||b.nom||b.titre||"") || ALPHA(a.ref,b.ref));
+const COLL = new Intl.Collator("fr",{sensitivity:"base",numeric:true});
+const ALPHA = (a,b) => COLL.compare(String(a??"").trim(), String(b??"").trim());
+/* Listes triées mises en cache : recalculées seulement quand les données changent */
+const MAPV = new WeakMap(); const mapVer = m => { if (!m) return 0; if (!MAPV.has(m)){ MAPV.set(m, 1); const s = m.set, d = m.delete, c = m.clear; m.set = function(k,v){ MAPV.set(m, MAPV.get(m)+1); return s.call(this,k,v); }; m.delete = function(k){ MAPV.set(m, MAPV.get(m)+1); return d.call(this,k); }; m.clear = function(){ MAPV.set(m, MAPV.get(m)+1); return c.call(this); }; } return MAPV.get(m); };
+const ITC = new Map();
+const items = mod => { const m = S.data[mod]; const v = mapVer(m); const c = ITC.get(mod); if (c && c.m===m && c.v===v) return c.a.slice();
+  const a = [...m.values()].map(t=>({t, k:String(MODS[mod]?.title?.(t)||t.nom||t.titre||"")})).sort((x,y)=>ALPHA(x.k,y.k) || ALPHA(x.t.ref,y.t.ref)).map(x=>x.t); ITC.set(mod, {m, v, a}); return a.slice(); };
 const titleOf = (mod,t) => (MODS[mod].title(t)||"Sans titre");
 const isLive = (mod,t) => !MODS[mod].closed.includes(t.statut);
 const exTag = t => t.exemple ? ' <span class="tag ex">Exemple</span>' : "";
@@ -5235,7 +5240,7 @@ function matches(mod,t){
 function renderRows(){
   const el = $("#rows"); if (!el) return;
   if (!S.loaded[S.mod] && S.dbOk!==false){ el.innerHTML = `<div class="skel"></div><div class="skel" style="width:70%"></div>`; return; }
-  const rows = items(S.mod).filter(t=>matches(S.mod,t)); if (S.mod==="traitements") rows.sort((a,b)=>String(a.nom||"").localeCompare(String(b.nom||""),"fr",{sensitivity:"base",numeric:true}));
+  const rows = items(S.mod).filter(t=>matches(S.mod,t)); if (S.mod==="traitements") rows.sort((a,b)=>ALPHA(a.nom,b.nom));
   const M = MODS[S.mod];
   const rc = $("#rcount"); if (rc) rc.textContent = `${rows.length} résultat${rows.length>1?"s":""} sur ${S.data[S.mod].size}`;
   if (!rows.length){ el.innerHTML = `<div class="empty"><span class="big">${I[M.icon]}</span><p style="max-width:52ch">${S.data[S.mod].size?"Aucun élément ne correspond à ces filtres.":emptyText(S.mod)}</p>${!S.data[S.mod].size&&W()?`<button class="btn mod" data-action="new" data-mod="${S.mod}">${I.plus}${M.newL}</button>`:""}</div>`; return; }
@@ -6680,7 +6685,7 @@ const PJ_TYPES = {
 const PJ_ACCEPT = Object.keys(PJ_TYPES).map(e=>"."+e).join(",");
 const pjExt = n => (String(n||"").toLowerCase().match(/\.([a-z0-9]+)$/)||[])[1]||"";
 const pjSize = b => b<1024 ? b+" o" : b<1048576 ? Math.round(b/1024)+" Ko" : (b/1048576).toFixed(b<10485760?1:0).replace(".",",")+" Mo";
-const pjItems = () => [...S.pieces.values()].sort((a,b)=>ALPHA(a.nom,b.nom) || String(b.ajouteLe||"").localeCompare(String(a.ajouteLe||"")));
+let PJC = null; const pjItems = () => { const m = S.pieces; const v = mapVer(m); if (PJC && PJC.m===m && PJC.v===v) return PJC.a.slice(); const a = [...m.values()].sort((x,y)=>ALPHA(x.nom,y.nom) || String(y.ajouteLe||"").localeCompare(String(x.ajouteLe||""))); PJC = {m, v, a}; return a.slice(); };
 const piecesOf = (mod,id) => pjItems().filter(p=>(p.mod===mod && p.recId===id) || (Array.isArray(p.liens) && p.liens.some(l=>l.mod===mod && l.id===id)));
 const pjCanUp = () => !!S.assets && W();
 const pjBadge = p => { const t=PJ_TYPES[p.ext]||{k:(p.ext||"?").toUpperCase().slice(0,4), c:"#7A736C"}; return `<span class="pjb" style="--pc:${t.c}"><i></i>${esc(t.k)}</span>`; };
@@ -13503,6 +13508,14 @@ impState = function(){
   const merged = st.ready.filter(r=>skip.has(norm2(r.nom)) && !R.find(x=>norm2(x.nom)===norm2(r.nom))?.suppr);
   return {...st, ready:st.ready.filter(r=>!skip.has(norm2(r.nom))), upd:[...st.upd, ...merged.map(r=>({id:null, t:r, merged:r, labs:["Fusion des doublons"], keys:new Set()}))]};
 };
+
+/* ---------- Recherche plus rapide : index des fiches et scores mémorisés ---------- */
+const SRDOC = new WeakMap();
+const _srDoc27 = srDoc;
+srDoc = function(m, t){ const v = mapVer(S.data.traitements); const c = SRDOC.get(t); if (c && c.m===m && c.v===v) return c.doc; const doc = _srDoc27(m, t); SRDOC.set(t, {m, v, doc}); return doc; };
+const SRW = new WeakMap();
+const _srWord27 = srWord;
+srWord = function(q, fld){ const key = q + ((!SR_LOOSE || SR_LOOSE.has(q)) ? "|1" : "|0"); let c = SRW.get(fld); if (!c){ c = new Map(); SRW.set(fld, c); } if (c.has(key)) return c.get(key); const r = _srWord27(q, fld); c.set(key, r); return r; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
