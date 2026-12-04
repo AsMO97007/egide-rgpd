@@ -1641,8 +1641,6 @@ ol.steps-pass{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
 @keyframes egIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes egPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes egSlide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
-#main.fx-in > *{animation:egIn .22s ease-out both}
-#main.fx-in > *:nth-child(2){animation-delay:.03s}#main.fx-in > *:nth-child(3){animation-delay:.06s}#main.fx-in > *:nth-child(4){animation-delay:.09s}
 @media (prefers-reduced-motion:reduce){#main.fx-in > *,.sug,#sh-offer,#toast-u,.sp-pop,.lkf{animation:none!important;transition:none!important}}
 .rv-b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:99px;background:var(--primary-soft);color:var(--heading);font-size:.72rem;font-weight:700;vertical-align:1px}
 .rv-b.man{background:var(--sunk);color:var(--ink)}
@@ -3244,7 +3242,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.04-c";
+const EGIDE_VERSION = "2026.12.04-d";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -13174,7 +13172,7 @@ vDashboard = function(){ const h = _vdb25(); const a = h.indexOf(`<section class
 /* ---------- Ergonomie : rendu, raccourcis ---------- */
 const _rn25 = render;
 render = function(){ const v0 = S._lastView; _rn25(); try{ spHeadBtn(); shRender(); }catch(e){}
-  const key = S.view+"|"+S.mod+"|"+(S.selId||""); if (key!==v0){ const m = $("#main"); if (m){ m.classList.remove("fx-in"); void m.offsetWidth; m.classList.add("fx-in"); clearTimeout(S._fxT); S._fxT = setTimeout(()=>m.classList.remove("fx-in"), 420); } } S._lastView = key; };
+  const key = S.view+"|"+S.mod+"|"+(S.selId||""); /* l'entrée de page est assurée par l'animation .view de l'application : pas de seconde animation */ S._lastView = key; };
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const tg = e.target; if (tg.closest?.("input,textarea,select,[contenteditable]")) return;
   if (document.querySelector("#pjv:not([hidden]), .modal:not([hidden])")) return;
