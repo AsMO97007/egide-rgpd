@@ -3244,7 +3244,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.03-b";
+const EGIDE_VERSION = "2026.12.04-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -4837,7 +4837,8 @@ const S = {
   filters:{q:"", statut:"", service:"", base:"", alerts:false}
 };
 const allLoaded = () => MOD_KEYS.every(k=>S.loaded[k]);
-const items = mod => [...S.data[mod].values()].sort((a,b)=>String(a.ref||a.nom||"").localeCompare(String(b.ref||b.nom||""),"fr",{numeric:true}));
+const ALPHA = (a,b) => String(a??"").trim().localeCompare(String(b??"").trim(),"fr",{sensitivity:"base",numeric:true});
+const items = mod => [...S.data[mod].values()].sort((a,b)=>ALPHA(MODS[mod]?.title?.(a)||a.nom||a.titre||"", MODS[mod]?.title?.(b)||b.nom||b.titre||"") || ALPHA(a.ref,b.ref));
 const titleOf = (mod,t) => (MODS[mod].title(t)||"Sans titre");
 const isLive = (mod,t) => !MODS[mod].closed.includes(t.statut);
 const exTag = t => t.exemple ? ' <span class="tag ex">Exemple</span>' : "";
@@ -6679,7 +6680,7 @@ const PJ_TYPES = {
 const PJ_ACCEPT = Object.keys(PJ_TYPES).map(e=>"."+e).join(",");
 const pjExt = n => (String(n||"").toLowerCase().match(/\.([a-z0-9]+)$/)||[])[1]||"";
 const pjSize = b => b<1024 ? b+" o" : b<1048576 ? Math.round(b/1024)+" Ko" : (b/1048576).toFixed(b<10485760?1:0).replace(".",",")+" Mo";
-const pjItems = () => [...S.pieces.values()].sort((a,b)=>String(b.ajouteLe||"").localeCompare(String(a.ajouteLe||"")));
+const pjItems = () => [...S.pieces.values()].sort((a,b)=>ALPHA(a.nom,b.nom) || String(b.ajouteLe||"").localeCompare(String(a.ajouteLe||"")));
 const piecesOf = (mod,id) => pjItems().filter(p=>(p.mod===mod && p.recId===id) || (Array.isArray(p.liens) && p.liens.some(l=>l.mod===mod && l.id===id)));
 const pjCanUp = () => !!S.assets && W();
 const pjBadge = p => { const t=PJ_TYPES[p.ext]||{k:(p.ext||"?").toUpperCase().slice(0,4), c:"#7A736C"}; return `<span class="pjb" style="--pc:${t.c}"><i></i>${esc(t.k)}</span>`; };
@@ -10190,7 +10191,7 @@ MODS.projets.extra = t => {
 function prjRegBlock(t){
   const trts = prjTrts(t), w = W(), cur = t.rattach || "";
   const opt = (a, v, ic, l, s) => `<button class="prj-rg-o ${cur===v?"on":""}" data-action="${a}" ${w?"":"disabled"} aria-pressed="${cur===v}"><span class="prj-rg-i">${ic}</span><span><b>${esc(l)}</b><small>${esc(s)}</small></span></button>`;
-  const picker = S.prjPick===t._id ? (()=>{ const L = items("traitements").filter(x=>x.statut!=="archive" && !arr(t.traitementIds).includes(x._id)).sort((a,b)=>String(a.ref).localeCompare(String(b.ref)));
+  const picker = S.prjPick===t._id ? (()=>{ const L = items("traitements").filter(x=>x.statut!=="archive" && !arr(t.traitementIds).includes(x._id));
     return `<div class="prj-pick"><input type="search" id="prj-pick-q" placeholder="Rechercher un traitement (nom, référence, direction)…" aria-label="Rechercher un traitement">
       <div class="prj-pick-l" id="prj-pick-l">${L.length?L.map(x=>`<label data-h="${esc(norm([x.ref,x.nom,dirLabel(x)].join(" ")))}"><input type="checkbox" value="${esc(x._id)}"><span><b>${esc(x.ref)} · ${esc(x.nom||"")}</b><small>${esc([dirLabel(x), optL(STATUTS,x.statut)].filter(Boolean).join(" · "))}</small></span></label>`).join(""):`<p class="muted">Aucun autre traitement dans le registre.</p>`}</div>
       <div class="actions"><button class="btn primary sm" data-action="prj-pick-ok">${I.check}Rattacher la sélection</button><button class="btn ghost sm" data-action="prj-pick-x">Annuler</button></div></div>`; })() : "";
@@ -12141,7 +12142,7 @@ function vPjFournir(){
   const miss = tot-ok; const pct = tot ? Math.round(100*ok/tot) : 100;
   const vis = groups.filter(x=>(!F.dir || x.mod!=="traitements" || dirLabel(x.t)===F.dir) && (!q || norm([x.t.ref, titleOf(x.mod,x.t), x.t.service, ...x.reqs.map(r=>r.l)].join(" ")).includes(q)))
     .map(x=>({...x, show:x.reqs.filter(r=>F.show==="all" || (F.show==="miss" ? !r.ok && !r.na : r.ok))})).filter(x=>x.show.length)
-    .sort((a,b)=>b.show.filter(r=>!r.ok&&!r.na).length-a.show.filter(r=>!r.ok&&!r.na).length || String(a.t.ref||"").localeCompare(String(b.t.ref||""),"fr",{numeric:true}));
+    .sort((a,b)=>ALPHA(titleOf(a.mod,a.t),titleOf(b.mod,b.t)) || ALPHA(a.t.ref,b.t.ref));
   const nT = pjfTrts().filter(x=>x.reqs.some(r=>!r.ok&&!r.na)).length, nO = pjReqsOther().filter(x=>x.reqs.some(r=>!r.ok&&!r.na)).length;
   const card = x => { const m = x.show.filter(r=>!r.ok&&!r.na).length; const sp = spLink(spKeyOf(x.mod), true);
     return `<article class="pjf-card"><header><button class="lnk" data-action="open" data-mod="${x.mod}" data-id="${esc(x.t._id)}"><span class="mono">${esc(x.t.ref||"")}</span> ${esc(titleOf(x.mod,x.t)||"Sans titre")}</button>${x.mod==="traitements"&&x.t.service?`<span class="muted pjf-dir">${esc(dirLabel(x.t)||x.t.service)}</span>`:""}<span class="pjf-n">${m?`<span class="pill t-warn">${m} à fournir</span>`:`<span class="pill t-ok">Complet</span>`}</span>${sp}</header><ul>${x.show.map(r=>pjfReqLine(x,r)).join("")}</ul></article>`; };
@@ -12827,7 +12828,7 @@ const MEN_TITLE = {fiche:"Information sur le traitement de vos données", salari
 function menFiches(m){
   if (m.scope==="fiche"){ const t = S.data.traitements.get(m.id); return t ? [t] : []; }
   const P = MEN_PERS[m.scope]||[];
-  return items("traitements").filter(t=>t.statut!=="archive" && arr(t.personnes).some(p=>P.includes(p))).sort((a,b)=>String(a.ref||"").localeCompare(String(b.ref||""),"fr",{numeric:true}));
+  return items("traitements").filter(t=>t.statut!=="archive" && arr(t.personnes).some(p=>P.includes(p)));
 }
 const BASE_TXT = {contrat:"nécessaire à l'exécution du contrat ou des mesures préalables", obligation_legale:"obligation légale", interet_legitime:"intérêt légitime d'ALTAMETRIS", consentement:"votre consentement, que vous pouvez retirer à tout moment", mission_publique:"mission d'intérêt public", interets_vitaux:"sauvegarde des intérêts vitaux"};
 function menBuild(m){
@@ -12962,7 +12963,7 @@ function sugList(t){
   if (VAGUE.test(String(cons||"").trim())) add("dur","warn","Durée de conservation à préciser","Une durée « nécessaire » ou vide ne suffit pas. Le référentiel des durées propose des valeurs pour cette fiche.","Choisir une durée","edit:s-cons");
   if (S.piecesLoaded && pjReqs(t).some(r=>r.k==="information" && !r.ok && !r.na)) add("men","info","Mention d'information manquante","Égide peut la rédiger à partir de la fiche.","Rédiger la mention","men");
   if (["papier","mixte"].includes(t.support) && PAPER_MES.some(m=>!String(t.securiteAutres||"").includes(m))) add("pap","info","Support papier","Des mesures de sécurité adaptées aux documents papier ne sont pas encore indiquées.","Ajouter les mesures","pap");
-  const C = cepd(t); if (C.length>=2 && !["requise","realisee"].includes(t.aipd)) add("aipd","warn",`${C.length} critères du CEPD remplis`,`${C.map(c=>c[0].replace(/ \(.*\)$/,"")).join(", ")} : une analyse d'impact est conseillée.`,"Marquer « AIPD requise »","aipd");
+  const C = cepd(t); if (aipdConseillee(t) && !["requise","realisee","non_requise"].includes(t.aipd)) add("aipd","warn",`${C.length} critères du CEPD remplis`,`${C.map(c=>c[0].replace(/ \(.*\)$/,"")).join(", ")} : une analyse d'impact est conseillée.`,"Marquer « AIPD requise »","aipd");
   if (t.prochaineRevue && t.prochaineRevue < today()) add("rev","warn","Revue dépassée",`Prévue le ${fmtD(t.prochaineRevue)}. Relisez la fiche puis marquez-la comme revue.`,"Marquer comme revue","rev");
   const n0 = norm2(t.nom); const twin = n0.length>6 && items("traitements").find(x=>x._id!==t._id && x.statut!=="archive" && (norm2(x.nom)===n0 || (norm2(x.nom).length>8 && (norm2(x.nom).includes(n0)||n0.includes(norm2(x.nom))))));
   if (twin) add("dup:"+twin._id,"info","Doublon possible",`« ${twin.ref||""} ${twin.nom} » a un nom très proche. Fusionnez ou archivez l'une des deux.`,"Ouvrir l'autre fiche","open:"+twin._id);
@@ -13283,9 +13284,7 @@ sugApply = async function(t, act){
 const FIX = [
   {k:"dd", l:"Préciser les données des catégories cochées", h:"Coche les données courantes (nom, prénom, e-mail…) selon les personnes concernées.", m:"traitements", ok:t=>ddTodo(t).length>0, ap:d=>ddFillAll(d)},
   {k:"sec", l:"Ajouter les mesures de sécurité recommandées", h:"Selon le support, les données sensibles et les sous-traitants de chaque fiche.", m:"traitements", ok:t=>secReco(t).length>0, ap:d=>{ d.securite = [...arr(d.securite), ...secReco(d)]; return d; }},
-  {k:"durp", l:"Ajouter les durées de conservation du référentiel", h:"Candidatures, paie, badges, journaux, factures… avec leur source légale.", m:"traitements", ok:t=>durSug(t).length>0, ap:d=>durApply(d)},
   {k:"trhue", l:"Déclarer les transferts hors UE", h:"Un sous-traitant de la fiche est hébergé hors de l'Union européenne.", m:"traitements", ok:t=>arr(t.stL).some(r=>r.heb==="hors_ue") && !t.transfertHorsUE, ap:d=>{ d.transfertHorsUE = true; return d; }},
-  {k:"aipd", l:"Marquer « AIPD requise »", h:"Au moins deux critères du CEPD sont remplis.", m:"traitements", ok:t=>cepd(t).length>=2 && !["requise","realisee"].includes(t.aipd), ap:d=>{ d.aipd = "requise"; return d; }},
   {k:"nir", l:"Préciser l'usage du numéro de sécurité sociale", h:"Ajoute la référence au décret-cadre dans la justification.", m:"traitements", ok:t=>arr(t.donnees).includes("Numéro de sécurité sociale (NIR)") && !/nir|s[ée]curit[ée] sociale|d[ée]cret/i.test([t.baseLegaleDetail, t.notes, ...finL(t).map(r=>r.j)].join(" ")), ap:d=>{ d.baseLegaleDetail = [String(d.baseLegaleDetail||"").trim(), "Numéro de sécurité sociale : utilisé uniquement pour les finalités autorisées par le décret n° 2019-341 du 19 avril 2019 (paie, déclarations sociales, protection sociale)."].filter(Boolean).join("\n"); return d; }},
   {k:"stcat", l:"Ajouter les liens du catalogue aux sous-traitants connus", h:"Accord de traitement (DPA) et liste des sous-traitants ultérieurs, en liens vérifiés.", m:"soustraitants", ok:s=>stCatMissing(s).length>0}
 ];
@@ -13326,7 +13325,7 @@ document.addEventListener("change", e => { const k = e.target.dataset?.fixk; if 
 
 /* Accueil : la correction automatique en tête des prochaines actions */
 const _na26 = nextActions;
-nextActions = function(){ const A = _na26(); const n = fixCount(); if (n) A.unshift({s:9999, tone:"ok", tag:"1 clic", t:`Appliquer ${n} correction${n>1?"s":""} automatique${n>1?"s":""}`, sub:"Données, mesures de sécurité, durées, transferts, liens des sous-traitants… à relire ensuite", cta:"Voir et appliquer", act:"fix|"}); return A.slice(0,5); };
+nextActions = function(){ const A = _na26(); const n = fixCount(); if (n) A.unshift({s:9999, tone:"ok", tag:"1 clic", t:`Appliquer ${n} correction${n>1?"s":""} automatique${n>1?"s":""}`, sub:"Données, mesures de sécurité, transferts, liens des sous-traitants… à relire ensuite", cta:"Voir et appliquer", act:"fix|"}); return A.slice(0,5); };
 
 /* ---------- Fiche de traitement : éléments liés repliés ---------- */
 const _vtd26 = vTrtDetail;
@@ -13380,6 +13379,130 @@ const lot26Actions = {
 };
 const _nxg26 = lot3Actions["nxt-go"];
 lot3Actions["nxt-go"] = function(el){ if (el.dataset.a.startsWith("fix|")) return lot26Actions["fix-open"](); return _nxg26(el); };
+
+/* ================= Version 2026.12.04-a : règles AIPD et durées resserrées, import des sous-traitants ================= */
+
+/* ---------- AIPD : conseillée seulement si un critère fort s'ajoute ----------
+   La CNIL dispense d'AIPD la gestion courante (paie, RH, formation, CSE, clients, fournisseurs, comptabilité,
+   contrôle d'accès simple). Le lien de subordination et les données sensibles de la gestion RH ne suffisent pas :
+   il faut au moins un critère fort (évaluation, décision automatisée, surveillance, technologie innovante, croisement). */
+const CEPD_FORT = /^(Évaluation|Décision|Surveillance|Usage innovant|Croisement)/;
+const AIPD_DISPENSE = /\bpaie\b|remuneration|conges|absences|temps de travail|formation|dossier (professionnel|du salarie|salarie)|registre unique|mutuelle|complementaire sante|prevoyance|titres?.restaurant|epargne|comite social|\bcse\b|elections|comptab|fournisseur|clients?|facturation|controle d.acces|annuaire|newsletter|demandes d.exercice|violations/;
+function aipdConseillee(t){
+  const C = cepd(t); const fort = C.filter(c=>CEPD_FORT.test(c[0]));
+  if (!fort.length || C.length < 2) return false;
+  const nom = norm(t.nom||"");
+  if (AIPD_DISPENSE.test(nom) && !fort.some(c=>/^(Évaluation|Décision|Usage innovant)/.test(c[0]))) return false;
+  return true;
+}
+
+/* ---------- Durées proposées : seulement pour le traitement qui produit ces données ---------- */
+(function(){
+  const N = t => norm(t.nom||"");
+  const R = {
+    cand: t => /recrut|candidat/.test(N(t)),
+    bull: t => /\bpaie\b|remuneration|salaire/.test(N(t)),
+    paie: t => /\bpaie\b/.test(N(t)),
+    dos:  t => /dossier|registre unique|administration du personnel/.test(N(t)),
+    tps:  t => /temps de travail|conges|absences|planning/.test(N(t)),
+    titre:t => /accueil|embauche|dossier|registre unique/.test(N(t)),
+    badge:t => /badge|controle d.acces|acces aux locaux/.test(N(t)),
+    logs: t => /journal|connexion|habilitation|comptes utilisateurs|securite/.test(N(t)),
+    video:t => /video/.test(N(t)),
+    geo:  t => /geoloc|vehicul|flotte/.test(N(t)),
+    prosp:t => /prospect|demarchage|commercial/.test(N(t)),
+    fact: t => /factur|comptab|fournisseur|clients/.test(N(t)),
+    cook: t => /site|internet|web|cookie/.test(N(t)) && !/filtrage/.test(N(t))
+  };
+  DUR_SUG.forEach(s=>{ const f = s.t, g = R[s.k]; if (g) s.t = t => g(t) && f(t); });
+})();
+
+/* ---------- Import des sous-traitants : fusion des doublons, liens des contrats, suppression ---------- */
+const ST_IMP_X = [
+  {k:"_alias", l:"Fusionner avec (anciens noms)", t:"textarea", syn:["fusionner avec","fusion","anciens noms","alias"]},
+  {k:"_docs", l:"Documents contractuels (libellé | lien | catégorie)", t:"textarea", syn:["documents contractuels","contrats et documents","liens des contrats"]},
+  {k:"_suppr", l:"Supprimer la fiche", t:"bool", syn:["supprimer","supprimer la fiche"]}
+];
+const _imf27 = importFields;
+importFields = function(mod){ const F = _imf27(mod); return mod==="soustraitants" ? [...F, ...ST_IMP_X] : F; };
+const stripX = d => { if (d) ["_alias","_docs","_suppr"].forEach(k=>delete d[k]); return d; };
+const _br27 = buildRecord;
+buildRecord = function(mod, row, map, fields){ const d = _br27(mod, row, map, fields); return mod==="soustraitants" ? stripX(d) : d; };
+const _bp27 = buildPatch;
+buildPatch = function(mod, row, map, fields){ const r = _bp27(mod, row, map, fields); if (mod==="soustraitants"){ stripX(r.p); ["_alias","_docs","_suppr"].forEach(k=>r.keys.delete(k)); } return r; };
+const PJ_CATK = c => { if (PJ_CATS[c]) return c; const n = norm(c||""); return /dpa|traitement des donnees|sous.traitance|art.?28|clauses/.test(n) ? "dpa" : /contrat|conditions|cgv|cgu/.test(n) ? "contrat" : /securit|certif|iso/.test(n) ? "certification" : /confidential|politique|information/.test(n) ? "information" : "autre"; };
+function stImpRows(I2){
+  const col = k => Object.entries(I2.map).find(([,v])=>v===k)?.[0];
+  const cN = col("nom"), cA = col("_alias"), cD = col("_docs"), cS = col("_suppr");
+  return (I2.data||[]).map(row=>({row, nom:String(row[cN]??"").trim(), alias:cA!=null?splitList(row[cA]):[], docs:cD!=null?String(row[cD]??"").split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[1] && /^https?:\/\//i.test(p[1])):[], suppr:cS!=null && convVal({t:"bool"}, row[cS])===true})).filter(x=>x.nom);
+}
+async function stMergeInto(nom, alias){
+  const keys = new Set([nom, ...alias].map(norm2));
+  const recs = items("soustraitants").filter(s=>keys.has(norm2(s.nom)));
+  if (recs.length < 1) return 0;
+  const target = recs.find(s=>norm2(s.nom)===norm2(nom)) || recs[0]; const others = recs.filter(s=>s!==target);
+  const d = {...target, nom}; const ids = new Set(arr(d.traitementIds));
+  for (const o of others){
+    arr(o.traitementIds).forEach(x=>ids.add(x));
+    ["prestation","contact","contactEmail","pays","garanties","certifications","dateContrat","echeance","dernierAudit"].forEach(k=>{ if (!String(d[k]||"").trim() && String(o[k]||"").trim()) d[k] = o[k]; });
+    if (o.horsUE) d.horsUE = true;
+    if (o.contrat==="signe" || (!d.contrat && o.contrat)) d.contrat = o.contrat==="signe" ? "signe" : (d.contrat || o.contrat);
+    if (String(o.notes||"").trim() && !String(d.notes||"").includes(o.notes)) d.notes = [d.notes, o.notes].filter(Boolean).join("\n");
+  }
+  d.traitementIds = [...ids];
+  if (others.length || target.nom!==nom) await _p25("soustraitants", target._id, d, others.length ? `Fusion avec ${others.map(o=>o.nom).join(", ")}` : `Renommé en ${nom}`);
+  for (const o of others){
+    for (const p of [...S.pieces.values()].filter(p=>p.mod==="soustraitants" && p.recId===o._id)){ const {_id, ...body} = p; body.recId = target._id; await S.db.collection("pieces").doc(_id).set(body); S.pieces.set(_id, {...body, _id}); }
+    for (const t of items("traitements").filter(t=>arr(t.stL).some(r=>r.stId===o._id))){ const u = structuredClone(t); u.stL = u.stL.map(r=>r.stId===o._id ? {...r, stId:target._id, nom} : r); RL.stL.sync(u); await _p25("traitements", t._id, u, `Sous-traitant fusionné : ${o.nom} → ${nom}`); }
+    await deleteMany([["soustraitants", o._id]]);
+  }
+  return others.length;
+}
+async function stAddDocs(st, docs){
+  const have = new Set(piecesOf("soustraitants", st._id).map(p=>p.lien).filter(Boolean)); let n = 0;
+  for (const [l, u, c] of docs){ if (have.has(u)) continue; const id = S.db.collection("pieces").doc().id;
+    const doc = {nom:l||u, lien:u, ext:"lien", mime:"text/uri-list", taille:0, asset:"", mod:"soustraitants", recId:st._id, categorie:PJ_CATK(c), description:"Import Excel", ajoutePar:S.uid||null, ajouteLe:new Date().toISOString()};
+    await S.db.collection("pieces").doc(id).set(doc); S.pieces.set(id, {...doc, _id:id}); have.add(u); n++; }
+  return n;
+}
+const _ri27 = runImport;
+runImport = async function(){
+  const I2 = S.imp; if (!I2 || I2.mod!=="soustraitants" || I2.running || !W()) return _ri27.apply(this, arguments);
+  const R = stImpRows(I2); let fus = 0, del = 0, docs = 0;
+  try{
+    for (const x of R.filter(x=>x.suppr)){ const s = items("soustraitants").find(s=>norm2(s.nom)===norm2(x.nom)); if (!s) continue;
+      for (const t of items("traitements").filter(t=>arr(t.stL).some(r=>r.stId===s._id || norm2(r.nom)===norm2(s.nom)))){ const u = structuredClone(t); u.stL = u.stL.filter(r=>!(r.stId===s._id || norm2(r.nom)===norm2(s.nom))); RL.stL.sync(u); await _p25("traitements", t._id, u, `Sous-traitant retiré : ${s.nom}`); }
+      await deleteMany([["soustraitants", s._id]]); del++; }
+    for (const x of R.filter(x=>!x.suppr)) fus += await stMergeInto(x.nom, x.alias);
+  }catch(e){ writeError(e); return; }
+  const supp = new Set(R.filter(x=>x.suppr).map(x=>x.row));
+  I2.data = (I2.data||[]).filter(r=>!supp.has(r));
+  S._stNoSynth = true; try{ await _ri27.apply(this, arguments); } finally { S._stNoSynth = false; }
+  try{ for (const x of R.filter(x=>!x.suppr && x.docs.length)){ const s = items("soustraitants").find(s=>norm2(s.nom)===norm2(x.nom)); if (s) docs += await stAddDocs(s, x.docs); } }catch(e){ writeError(e); }
+  if (fus || del || docs) toast([fus?`${fus} doublon${fus>1?"s":""} fusionné${fus>1?"s":""}`:"", del?`${del} fiche${del>1?"s":""} supprimée${del>1?"s":""} (corbeille)`:"", docs?`${docs} document${docs>1?"s":""} contractuel${docs>1?"s":""} rattaché${docs>1?"s":""}`:""].filter(Boolean).join(" · "));
+  render();
+};
+/* Aperçu : annoncer fusions, suppressions et documents avant de lancer */
+const _vi27 = vImport;
+vImport = function(){
+  let h = _vi27(); const I2 = S.imp; if (!I2?.data || I2.mod!=="soustraitants") return h;
+  const R = stImpRows(I2); const all = items("soustraitants");
+  const fus = R.filter(x=>!x.suppr).flatMap(x=>x.alias.filter(a=>all.some(s=>norm2(s.nom)===norm2(a)) && norm2(a)!==norm2(x.nom)).map(a=>`${a} → ${x.nom}`));
+  const del = R.filter(x=>x.suppr && all.some(s=>norm2(s.nom)===norm2(x.nom))).map(x=>x.nom);
+  const nd = R.reduce((n,x)=>n+x.docs.length,0);
+  if (!fus.length && !del.length && !nd) return h;
+  const box = `<div class="imp-upd st-imp"><p><b>Avant la mise à jour</b></p><ul>${fus.length?`<li><b>${fus.length} fiche${fus.length>1?"s":""} en double fusionnée${fus.length>1?"s":""}</b><span>${esc(fus.join(" · "))}. Les traitements liés et les pièces sont repris ; l'ancienne fiche va à la corbeille.</span></li>`:""}${del.length?`<li><b>${del.length} fiche${del.length>1?"s":""} supprimée${del.length>1?"s":""}</b><span>${esc(del.join(" · "))}. Retirées des traitements, récupérables dans la corbeille.</span></li>`:""}${nd?`<li><b>${nd} lien${nd>1?"s":""} vers des documents contractuels</b><span>Ajoutés dans les pièces justificatives de chaque sous-traitant (DPA, conditions, sous-traitants ultérieurs).</span></li>`:""}</ul></div>`;
+  const i = h.indexOf(`<div class="imp-upd">`); return i>=0 ? h.slice(0,i) + box + h.slice(i) : h.replace(`<div class="iopts">`, box + `<div class="iopts">`);
+};
+/* Aperçu juste : les lignes à supprimer ou à fusionner ne sont pas de nouvelles fiches */
+const _is27 = impState;
+impState = function(){
+  const st = _is27(); const I2 = S.imp; if (!I2 || I2.mod!=="soustraitants" || !I2.data || S._stNoSynth) return st;
+  const R = stImpRows(I2); const all = items("soustraitants");
+  const skip = new Set(R.filter(x=>x.suppr || x.alias.some(a=>all.some(s=>norm2(s.nom)===norm2(a)))).map(x=>norm2(x.nom)));
+  const merged = st.ready.filter(r=>skip.has(norm2(r.nom)) && !R.find(x=>norm2(x.nom)===norm2(r.nom))?.suppr);
+  return {...st, ready:st.ready.filter(r=>!skip.has(norm2(r.nom))), upd:[...st.upd, ...merged.map(r=>({id:null, t:r, merged:r, labs:["Fusion des doublons"], keys:new Set()}))]};
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
