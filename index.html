@@ -1817,6 +1817,119 @@ textarea.tpl{width:100%;box-sizing:border-box;font:inherit;font-size:.86rem;line
 #dd-panel .ddu.open{grid-column:1/-1}
 .pj-closed{padding-bottom:0}.pj-closed > .panel-h{border-bottom:0}
 .as-dr .sug-b > .btn,.as-dr .sug-b > button{justify-self:start;width:auto}
+/* 2026.12.09-a */
+/* Pourquoi cette question ? */
+.why{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--primary);font:700 .7rem var(--f-body);cursor:pointer;vertical-align:1px}
+.why:hover,.why:focus-visible{background:var(--primary);color:#fff;border-color:var(--primary)}
+.why-t{display:block;margin:-2px 0 6px;padding:8px 11px;border-radius:9px;background:var(--primary-soft);color:var(--heading);font-size:.83rem;line-height:1.45}
+.dup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--heading);font-size:.84rem}
+.dup svg{width:16px;height:16px;color:var(--warn)}
+.chips.drt .chip{background:var(--primary-soft);color:var(--heading)}
+/* Mode guidé */
+.wiz{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+.wz-steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:16px}
+.wz-steps button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;color:var(--muted);font:600 .9rem var(--f-body);cursor:pointer;text-align:left}
+.wz-steps button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-2);font-size:.8rem;flex:none}
+.wz-steps .on button{background:var(--primary-soft);color:var(--heading)}.wz-steps .on span{background:var(--primary);border-color:var(--primary);color:#fff}
+.wz-steps .done span{background:var(--ok);border-color:var(--ok);color:#fff}
+.wz-card .panel-h{flex-direction:column;align-items:flex-start;gap:2px}
+.wz-nav{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.wz-rec .kv dd .pill{margin-left:6px}
+@media (max-width:760px){.wiz{grid-template-columns:minmax(0,1fr)}.wz-steps{position:static;grid-auto-flow:column;overflow-x:auto}.wz-steps button{white-space:nowrap}}
+/* Carte des liens */
+.relmap{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:22px 26px;padding:10px 4px;margin:6px 0 14px}
+.rel-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rel-l line{stroke:var(--line-2);stroke-width:.35;stroke-dasharray:1.2 1.2;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.rel-c{position:relative;z-index:1;align-self:center;justify-self:center;display:grid;gap:2px;text-align:center;padding:14px 18px;border-radius:16px;background:var(--heading);color:#fff;box-shadow:0 10px 30px rgba(0,56,101,.25);min-width:180px;max-width:260px}
+.rel-c small{opacity:.7;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.rel-c b{font-size:1.05rem}.rel-c span{font-size:.85rem;opacity:.9}
+.rel-g{position:relative;z-index:1;display:grid;gap:4px;align-content:start;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c,var(--primary));box-shadow:var(--shadow);min-width:0;animation:relIn .35s ease-out both}
+.rel-g:nth-child(3){animation-delay:.04s}.rel-g:nth-child(4){animation-delay:.08s}.rel-g:nth-child(5){animation-delay:.12s}.rel-g:nth-child(6){animation-delay:.16s}
+@keyframes relIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.rel-h{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.rel-h b{color:var(--heading);margin-left:4px}
+.rel-i{border:0;background:none;padding:2px 0;text-align:left;color:var(--heading);font:500 .84rem var(--f-body);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rel-i:hover{color:var(--primary);text-decoration:underline}
+.relmap.empty{display:block}
+@media (max-width:700px){.relmap{grid-template-columns:minmax(0,1fr)}.relmap>*{grid-area:auto!important}.rel-l{display:none}.rel-c{justify-self:stretch;max-width:none;order:-1}}
+/* Rapport : réglage du ton */
+.arton{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:14px}
+.arton>div:first-child{display:grid}.arton .muted{font-size:.82rem}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:7px 13px;font-size:.86rem;color:var(--muted)}
+.seg input:checked+span{background:var(--primary);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--primary);outline-offset:-2px}
+/* Synthèse direction */
+.dirp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dirp section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.dirp h2{font-size:1rem;margin:0 0 10px}
+.dir-top{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.dir-score{display:grid;place-items:center;width:118px;height:118px;border-radius:50%;border:9px solid var(--sc);text-align:center;align-content:center}
+.dir-score b{font-size:2rem;line-height:1;color:var(--heading)}.dir-score small{color:var(--muted)}.dir-score span{font-size:.68rem;color:var(--muted);max-width:80px;line-height:1.2}
+.dir-v b{display:block;color:var(--heading);margin-bottom:4px}.dir-v p{margin:0;line-height:1.5}
+.dir-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dir-k div{display:grid;padding:8px 12px;border-radius:10px;background:var(--surface-2);min-width:120px}.dir-k b{font-size:1.3rem;color:var(--heading)}.dir-k span{font-size:.76rem;color:var(--muted)}
+.dm{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 38px;gap:10px;align-items:center;padding:4px 0;font-size:.88rem}
+.dm-b{height:9px;border-radius:9px;background:var(--surface-2);overflow:hidden}.dm-b i{display:block;height:100%;border-radius:9px}
+.dir-r ol,.dir-d ol{margin:0;padding-left:20px;display:grid;gap:8px}.dir-r li span{display:block;color:var(--muted);font-size:.84rem}
+.dir-t{grid-column:1/-1}.dir-t ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.9rem}
+@media (max-width:820px){.dirp{grid-template-columns:minmax(0,1fr)}.dir-top{grid-template-columns:minmax(0,1fr)}.dir-score{justify-self:center}}
+@media print{#nav,.topbar,.head .actions,.savebtn,#toast,#toast-u,.sug,#fix-host{display:none!important}body{background:#fff}.dirp section,.panel,.dcard{box-shadow:none!important;break-inside:avoid}main,#main{margin:0!important;padding:0!important;max-width:none!important}}
+/* Compact */
+.dense .panel-b,.dense .dcard-b{padding:10px 14px}.dense .row-i,.dense .list .row{padding-top:6px;padding-bottom:6px}.dense .f{gap:3px}.dense .form-grid{gap:10px 14px}.dense .head{margin-bottom:12px}.dense h1{font-size:1.5rem}
+/* Films */
+.sfilm .film{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#0b1d33;box-shadow:0 18px 50px rgba(0,30,60,.35);max-width:960px;margin:6px auto 0}
+.fstage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.fscene{position:absolute;inset:0;background:var(--bg);animation:fsIn .7s ease-out both}
+.fscene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.14),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.25),transparent 60%);pointer-events:none}
+@keyframes fsIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.fyear{position:absolute;right:4%;top:6%;font-weight:800;font-size:clamp(1.6rem,6vw,4.2rem);line-height:1;color:rgba(255,255,255,.92);text-shadow:0 4px 24px rgba(0,0,0,.35);letter-spacing:-.02em;z-index:2}
+.flabel{position:absolute;left:4%;top:7%;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:700 clamp(.7rem,1.6vw,.95rem) var(--f-body);backdrop-filter:blur(3px);z-index:2}
+.fo{position:absolute;transform-origin:center;z-index:1}
+.fe{line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));font-size:calc(var(--s,4) * clamp(.42rem,1.35vw,.95rem))}
+.fo.paper{padding:8px 14px;border-radius:6px;background:#fdf8ee;color:#2b2f36;font:700 clamp(.72rem,1.8vw,1.05rem) Georgia,serif;box-shadow:0 8px 22px rgba(0,0,0,.3);transform:rotate(-2deg);max-width:60%}
+.fo.stamp{padding:6px 14px;border:3px solid #fff;border-radius:8px;color:#fff;font:900 clamp(.9rem,2.6vw,1.7rem) var(--f-body);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);background:rgba(200,36,61,.55)}
+.fa-pop{animation:faPop .6s cubic-bezier(.3,1.6,.5,1) var(--d) both}
+.fa-zoom{animation:faZoom .8s ease-out var(--d) both}
+.fa-l{animation:faL .7s ease-out var(--d) both}.fa-r{animation:faR .7s ease-out var(--d) both}
+.fa-fall{animation:faFall .8s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+.fa-float{animation:faPop .6s ease-out var(--d) both,faFloat 3s ease-in-out calc(var(--d) + .6s) infinite}
+.fa-pulse{animation:faPop .6s ease-out var(--d) both,faPulse 1.6s ease-in-out calc(var(--d) + .6s) infinite}
+.fa-spin{animation:faPop .6s ease-out var(--d) both,faSpin 6s linear calc(var(--d) + .6s) infinite}
+.fa-shake{animation:faPop .5s ease-out var(--d) both,faShake .5s ease-in-out calc(var(--d) + .6s) 3}
+@keyframes faPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes faZoom{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+@keyframes faL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes faR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes faFall{from{opacity:0;transform:translateY(-80px)}to{opacity:1;transform:none}}
+@keyframes faFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes faPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes faSpin{to{transform:rotate(360deg)}}
+@keyframes faShake{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-4deg)}75%{transform:translateX(6px) rotate(4deg)}}
+.fstage.paused .fo,.fstage.paused .fscene{animation-play-state:paused}
+.fsub{position:absolute;left:5%;right:5%;bottom:58px;padding:9px 14px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font:500 clamp(.8rem,1.7vw,1.02rem)/1.45 var(--f-body);text-align:center;z-index:3}
+.fsub.in{animation:subIn .4s ease-out both}@keyframes subIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fctl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:4}
+.film .fbtn{appearance:none;box-shadow:none;margin:0;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font:700 .82rem var(--f-body);cursor:pointer}
+.fbtn:hover,.fbtn:focus-visible{background:rgba(255,255,255,.3)}.fbtn.on{background:#fff;color:#003865}
+.flmbar{flex:1;display:flex;gap:3px;min-width:60px;align-items:center}.film .flmseg{appearance:none;display:block;height:6px;min-height:0;min-width:0;margin:0;border:0;padding:0;border-radius:4px;background:rgba(255,255,255,.25);box-shadow:none;cursor:pointer;overflow:hidden}.film .flmseg:hover{background:rgba(255,255,255,.4)}.flmseg i{display:block;height:100%;width:0;background:#fff}
+.ftime{color:#fff;font:600 .78rem var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fhint{text-align:center;color:var(--muted);font-size:.8em;margin-top:8px}
+@media (max-width:600px){.fsub{bottom:50px;font-size:.78rem}.ftime{display:none}}
+/* Vrai ou faux */
+.svf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:10px}
+.vfc{position:relative;min-height:150px;border:0;padding:0;background:none;perspective:900px;cursor:pointer;text-align:left;font:inherit}
+.vf-f,.vf-b{position:absolute;inset:0;display:grid;align-content:center;gap:8px;padding:16px 18px;border-radius:16px;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,.9,.3,1)}
+.vf-f{background:var(--surface);border:1.5px solid var(--line-2);box-shadow:var(--shadow)}.vf-f b{font-size:1.02em;color:var(--heading);line-height:1.35}.vf-f small{color:var(--primary);font-weight:700}
+.vf-b{transform:rotateY(180deg);color:#fff}.vf-b.ok{background:linear-gradient(135deg,#1F8A52,#15693d)}.vf-b.no{background:linear-gradient(135deg,#C8243D,#8f1528)}
+.vf-b em{font-style:normal;font-weight:800;font-size:1.3em}.vf-b span{font-size:.9em;line-height:1.45}
+.vfc.open .vf-f{transform:rotateY(-180deg)}.vfc.open .vf-b{transform:rotateY(0)}
+@media (prefers-reduced-motion:reduce){.vf-f,.vf-b{transition:none}.fo,.fscene,.rel-g{animation:none!important}}
+/* Dates */
+.slide.sera{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.slide.sera .era-y{font-weight:800;font-size:clamp(3.5rem,12vw,8rem);line-height:1;color:var(--ec);letter-spacing:-.04em;text-shadow:0 12px 40px color-mix(in srgb,var(--ec) 35%,transparent)}
+.era-e{font-size:2.6em;display:block;margin-bottom:6px}
+.era-so{padding:10px 14px;border-left:4px solid var(--ec);background:color-mix(in srgb,var(--ec) 10%,transparent);border-radius:0 10px 10px 0}
+@media (max-width:700px){.slide.sera{grid-template-columns:minmax(0,1fr);gap:8px}}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3242,7 +3355,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.04-d";
+const EGIDE_VERSION = "2026.12.09-a";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -4909,6 +5022,8 @@ function render(){
   else if (S.view==="news") html = vNews();
   else if (S.view==="jeu") html = vGame();
   else if (S.view==="pieces") html = vPieces();
+  else if (S.view==="wiz") html = vWiz();
+  else if (S.view==="direction") html = vDirection();
   else if (S.view==="pjfournir") html = vPjFournir();
   else if (S.view==="sharepoint") html = vSharePoint();
   else if (S.view==="mention") html = vMention();
@@ -6891,7 +7006,7 @@ async function pjDownload(id){
 }
 
 /* ================= Rapport annuel ================= */
-const AR_CSS = `.ar .dponote{margin:6px 0 12px;padding:9px 13px;border-left:3px solid #0088CE;background:#F2F8FC;border-radius:0 10px 10px 0;font-size:9.5pt;line-height:1.5;color:#1d2b38;white-space:pre-wrap}.ar .dponote:empty{display:none}.ar .dponote::before{content:"Commentaire du DPO";display:block;font-weight:700;font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:#0088CE;margin-bottom:2px}.ar .dponote.big::before{content:"Annexe · commentaires du DPO";font-size:9pt}.ar .dponote.big{font-size:10.5pt;min-height:0}.ar .dpoann:has(.dponote:empty){display:none}.ar.editing .dpoann{display:block!important}.ar.editing [data-ed]{outline:1.5px dashed rgba(0,136,206,.55);outline-offset:3px;border-radius:4px;cursor:text}.ar.editing [data-ed]:hover{outline-color:#0088CE;background:rgba(0,136,206,.05)}.ar.editing [data-ed]:focus{outline:2px solid #0088CE;background:rgba(0,136,206,.04)}.ar.editing .dponote:empty{display:block;min-height:1.3em}.ar.editing .dponote:empty::after{content:"Ajouter un commentaire du DPO pour cette partie…";color:#8796A5;font-style:italic}.ar.editing .dponote.big:empty::after{content:"Page libre : ajoutez ici un texte d'annexe (contexte, faits marquants, remerciements…). Elle n'apparaît que si elle est remplie."}.ar.editing .cover [data-ed]{outline-color:rgba(255,255,255,.6)}
+const AR_CSS = `.ar .verdict{margin:8px 0 14px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,#3b0a1b,#7a1430);color:#fff}.ar .verdict b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin-bottom:4px}.ar .verdict p{margin:0;font-size:13.5px;line-height:1.55}.ar .verdict.mini{background:linear-gradient(135deg,#2a0f22,#800064)}.ar table.mat td,.ar table.risk td,.ar table.dec td{vertical-align:top;font-size:11.5px}.ar .lvl{color:var(--lc);letter-spacing:2px;font-size:13px}.ar ul.fail{margin:4px 0 12px;padding-left:18px}.ar ul.fail li{margin:3px 0;font-size:12.5px}.ar ul.fail li::marker{color:#C8243D}.ar .trends{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ar .trend{border:1px solid #E1E6EC;border-left:4px solid #0088CE;border-radius:8px;padding:8px 10px;break-inside:avoid}.ar .trend.crit{border-left-color:#C8243D}.ar .trend.warn{border-left-color:#E0A23B}.ar .trend.ok{border-left-color:#1F8A52}.ar .tr-h b{display:block;font-size:12px;color:#003865;line-height:1.3}.ar .tr-h small{color:#6B7785;font-size:10px}.ar .tr-tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#800064;margin-bottom:2px}.ar .trend p{margin:4px 0;font-size:11px;line-height:1.45}.ar .tr-a .pill{margin-right:4px}.ar .tr-src{display:block;font-size:9px;color:#6B7785;word-break:break-all}.ar td.sig{white-space:nowrap;color:#6B7785}.ar .dponote{margin:6px 0 12px;padding:9px 13px;border-left:3px solid #0088CE;background:#F2F8FC;border-radius:0 10px 10px 0;font-size:9.5pt;line-height:1.5;color:#1d2b38;white-space:pre-wrap}.ar .dponote:empty{display:none}.ar .dponote::before{content:"Commentaire du DPO";display:block;font-weight:700;font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:#0088CE;margin-bottom:2px}.ar .dponote.big::before{content:"Annexe · commentaires du DPO";font-size:9pt}.ar .dponote.big{font-size:10.5pt;min-height:0}.ar .dpoann:has(.dponote:empty){display:none}.ar.editing .dpoann{display:block!important}.ar.editing [data-ed]{outline:1.5px dashed rgba(0,136,206,.55);outline-offset:3px;border-radius:4px;cursor:text}.ar.editing [data-ed]:hover{outline-color:#0088CE;background:rgba(0,136,206,.05)}.ar.editing [data-ed]:focus{outline:2px solid #0088CE;background:rgba(0,136,206,.04)}.ar.editing .dponote:empty{display:block;min-height:1.3em}.ar.editing .dponote:empty::after{content:"Ajouter un commentaire du DPO pour cette partie…";color:#8796A5;font-style:italic}.ar.editing .dponote.big:empty::after{content:"Page libre : ajoutez ici un texte d'annexe (contexte, faits marquants, remerciements…). Elle n'apparaît que si elle est remplie."}.ar.editing .cover [data-ed]{outline-color:rgba(255,255,255,.6)}
 
 .ar{--blue:#0088CE;--navy:#003865;--plum:#800064;--mauve:#BA6AA7;--sky:#97C7EC;--ink:#3C3732;--muted:#6F6862;--line:#E3E5E8;--soft:#F4F7FA;--ok:#1F8A52;--okS:#E1F3E9;--warn:#B86A06;--warnS:#FCEFD9;--crit:#C8243D;--critS:#FBE4E8;
   font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -9694,7 +9809,7 @@ function navLabel(e){
     if (e.view==="detail"){ const t = S.data[e.mod]?.get(e.selId); return t ? `${t.ref?t.ref+" · ":""}${titleOf(e.mod,t)||M.single}` : M.long; }
     return M.long; }
   const b = document.querySelector(`#nav [data-view="${e.view}"]`); if (b){ const c = b.cloneNode(true); c.querySelectorAll(".cnt,.ic").forEach(x=>x.remove()); const l = c.textContent.trim(); if (l) return l; }
-  return {dashboard:"Accueil", alertes:"Points à traiter", search:"Recherche", org:"Organisation", backup:"Sauvegarde", rapport:"Rapport", copilot:"Copilot", lettre:"Article de la semaine", agenda:"Calendrier Outlook", majimp:"Réponse de vérification", corbeille:"Corbeille", referentiel:"Référentiel des durées", pjfournir:"Pièces à fournir", sharepoint:"Dossiers SharePoint", mention:"Mentions d'information"}[e.view] || "page précédente";
+  return {dashboard:"Accueil", alertes:"Points à traiter", search:"Recherche", org:"Organisation", backup:"Sauvegarde", rapport:"Rapport", copilot:"Copilot", lettre:"Article de la semaine", agenda:"Calendrier Outlook", majimp:"Réponse de vérification", corbeille:"Corbeille", referentiel:"Référentiel des durées", pjfournir:"Pièces à fournir", sharepoint:"Dossiers SharePoint", mention:"Mentions d'information", wiz:"Mode guidé", direction:"Synthèse pour la direction"}[e.view] || "page précédente";
 }
 function backBar(){
   const e = S.navHist[S.navHist.length-1]; if (!e) return "";
@@ -13208,7 +13323,7 @@ const lot3Actions = {
 
 /* ---------- Branchement des actions (appelé après la création de « actions ») ---------- */
 function ext25Wire(){
-  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions);
+  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions, lot28aActions, lot28bActions, filmActions);
   const _open = actions.open;
   actions.open = function(el){
     if (S.selMode && S.view==="list" && el.dataset.mod==="traitements" && S.mod==="traitements"){ const id = el.dataset.id; S.sel = S.sel || new Set(); S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); render(); return; }
@@ -13433,7 +13548,7 @@ const _br27 = buildRecord;
 buildRecord = function(mod, row, map, fields){ const d = _br27(mod, row, map, fields); return mod==="soustraitants" ? stripX(d) : d; };
 const _bp27 = buildPatch;
 buildPatch = function(mod, row, map, fields){ const r = _bp27(mod, row, map, fields); if (mod==="soustraitants"){ stripX(r.p); ["_alias","_docs","_suppr"].forEach(k=>r.keys.delete(k)); } return r; };
-const PJ_CATK = c => { if (PJ_CATS[c]) return c; const n = norm(c||""); return /dpa|traitement des donnees|sous.traitance|art.?28|clauses/.test(n) ? "dpa" : /contrat|conditions|cgv|cgu/.test(n) ? "contrat" : /securit|certif|iso/.test(n) ? "certification" : /confidential|politique|information/.test(n) ? "information" : "autre"; };
+const PJ_CATK = c => { if (PJ_CATS[c]) return c; const n = norm(c||""); return /dpa|traitement des donnees|sous.traitance|art.?28|clauses/.test(n) ? "dpa" : /contrat|conditions|cgv|cgu/.test(n) ? "contrat" : /securit|certif|iso/.test(n) ? "rapport" : /confidential|politique|information/.test(n) ? "information" : "autre"; };
 function stImpRows(I2){
   const col = k => Object.entries(I2.map).find(([,v])=>v===k)?.[0];
   const cN = col("nom"), cA = col("_alias"), cD = col("_docs"), cS = col("_suppr");
@@ -13514,6 +13629,924 @@ srDoc = function(m, t){ const v = mapVer(S.data.traitements); const c = SRDOC.ge
 const SRW = new WeakMap();
 const _srWord27 = srWord;
 srWord = function(q, fld){ const key = q + ((!SR_LOOSE || SR_LOOSE.has(q)) ? "|1" : "|0"); let c = SRW.get(fld); if (!c){ c = new Map(); SRW.set(fld, c); } if (c.has(key)) return c.get(key); const r = _srWord27(q, fld); c.set(key, r); return r; };
+
+/* ================= Version 2026.12.09-a : modules interconnectés et formulaires complets ================= */
+
+/* ---------- Correspondances ---------- */
+const CTR_FROM_MOD = v => ({signe:"oui", en_cours:"en_cours", absent:"non"})[v] || "";
+const stRowKey = r => norm2(r?.nom||"");
+const stOf = r => (r?.stId && S.data.soustraitants.get(r.stId)) || (r?.nom ? stFind(r.nom) : null);
+
+/* ---------- Base légale proposée d'après la finalité ---------- */
+function baseGuess(f){
+  const n = norm(f||"");
+  if (!n) return "";
+  if (/consentement|newsletter|lettre d.information|cookie|temoignage|droit a l.image|photo.*(site|reseaux)|enquete facultative/.test(n)) return "consentement";
+  if (/\bpaie\b|declaration|dsn|urssaf|registre unique|medecine|sante au travail|accident du travail|fiscal|comptab|facturation|titre de sejour|autorisation de travail|election|\bcse\b|egalite|index|duerp|obligation|archivage legal|lanceur|alerte professionnelle|signalement/.test(n)) return "obligation_legale";
+  if (/contrat|commande|client|prestation|livraison|abonnement|fournisseur|carriere|remuneration|formation|mutuelle|prevoyance|titres? restaurant|note de frais|frais|deplacement|voyage|vehicule/.test(n)) return "contrat";
+  if (/prospect|marketing|securite|journal|statisti|amelior|fraude|video|badge|annuaire|intranet|support|assistance|ia\b|intelligence artificielle|copilot|surveill|filtrage|sauvegarde|inventaire|recrutement|candidat/.test(n)) return "interet_legitime";
+  return "";
+}
+
+/* ---------- 1. Traitements ↔ sous-traitants, dans les deux sens ---------- */
+let LINK_LOCK = false;
+async function trtStSync(id, before, d){
+  const rows = arr(d.stL).filter(r=>String(r.nom||"").trim()); let ch = false;
+  const prevRows = new Map(arr(before?.stL).map(r=>[stRowKey(r), r]));
+  for (const r of rows){
+    let st = stOf(r);
+    if (!st){
+      const sid = S.db.collection("soustraitants").doc().id;
+      const doc = {nom:r.nom.trim(), prestation:r.role||"", pays:hebToPays(r), horsUE:r.heb==="hors_ue", contrat:ctrToModule(r.contrat), statut:"actif", traitementIds:[id], ref:nextRef("soustraitants"), dateCreation:new Date().toISOString(), source:`Créé depuis la fiche ${d.ref||""}`.trim()};
+      await _p25("soustraitants", sid, doc, `Créé depuis la fiche ${d.ref||d.nom||""}`); r.stId = sid; ch = true; continue;
+    }
+    if (r.stId !== st._id){ r.stId = st._id; ch = true; }
+    const u = {...st}; let su = false;
+    if (!arr(u.traitementIds).includes(id)){ u.traitementIds = [...arr(u.traitementIds), id]; su = true; }
+    const old = prevRows.get(stRowKey(r));
+    const ctrChanged = !old || old.contrat !== r.contrat;
+    if (ctrChanged && ctrToModule(r.contrat) && ctrToModule(r.contrat)!==u.contrat){ u.contrat = ctrToModule(r.contrat); su = true; }
+    else if (CTR_FROM_MOD(u.contrat) && r.contrat !== CTR_FROM_MOD(u.contrat)){ r.contrat = CTR_FROM_MOD(u.contrat); ch = true; }
+    if (!u.prestation?.trim() && r.role){ u.prestation = r.role; su = true; }
+    if (!u.pays?.trim() && hebToPays(r)){ u.pays = hebToPays(r); su = true; }
+    if (r.heb==="hors_ue" && !u.horsUE){ u.horsUE = true; su = true; }
+    if (su) await _p25("soustraitants", st._id, u, `Lien mis à jour depuis la fiche ${d.ref||d.nom||""}`);
+  }
+  const keep = new Set(rows.map(r=>r.stId).filter(Boolean));
+  for (const s of items("soustraitants").filter(s=>arr(s.traitementIds).includes(id) && !keep.has(s._id))){
+    await _p25("soustraitants", s._id, {...s, traitementIds:arr(s.traitementIds).filter(x=>x!==id)}, `Retiré de la fiche ${d.ref||d.nom||""}`);
+  }
+  return ch;
+}
+async function stTrtSync(id, before, s){
+  const now = new Set(arr(s.traitementIds)), was = new Set(arr(before?.traitementIds));
+  const k = norm2(s.nom), kOld = norm2(before?.nom||"");
+  for (const t of items("traitements")){
+    const rows = arr(t.stL); const i = rows.findIndex(r=>r.stId===id || (k && stRowKey(r)===k) || (kOld && stRowKey(r)===kOld));
+    let L = rows.map(r=>({...r})); let ch = false;
+    if (now.has(t._id)){
+      if (i<0){ L.push({...RL.stL.empty, nom:s.nom, role:s.prestation||"", heb:s.horsUE?"hors_ue":/france/i.test(s.pays||"")?"france":s.pays?"ue":"", lieu:s.pays||"", contrat:CTR_FROM_MOD(s.contrat), gar:"", stId:id}); ch = true; }
+      else {
+        const r = L[i];
+        if (r.stId!==id){ r.stId = id; ch = true; }
+        if (s.nom && r.nom!==s.nom){ r.nom = s.nom; ch = true; }
+        if (CTR_FROM_MOD(s.contrat) && r.contrat!==CTR_FROM_MOD(s.contrat)){ r.contrat = CTR_FROM_MOD(s.contrat); ch = true; }
+        if (s.horsUE && r.heb!=="hors_ue"){ r.heb = "hors_ue"; ch = true; }
+      }
+    } else if (was.has(t._id) && i>=0){ L.splice(i,1); ch = true; }
+    if (ch){ const u = {...t, stL:L}; RL.stL.sync(u); if (u.stL.some(r=>r.heb==="hors_ue")) u.transfertHorsUE = true; await _p25("traitements", t._id, u, `Sous-traitant ${s.nom} : ${now.has(t._id)?"informations mises à jour":"retiré"}`); }
+  }
+}
+
+/* ---------- 2. AIPD ↔ traitement ---------- */
+const TRT_KEYS_AIPD = ["finalitesL","finalites","personnes","donnees","sensibles","stL","transfertHorsUE","decisionAuto","dexL","outils","volume"];
+async function aipdSync(id, before, a){
+  if (a.statut==="validee"){
+    for (const tid of arr(a.traitementIds)){ const t = S.data.traitements.get(tid); if (t && t.aipd!=="realisee") await _p25("traitements", tid, {...t, aipd:"realisee"}, `AIPD ${a.ref||""} validée`); }
+  }
+}
+async function trtAipdWatch(id, before, d){
+  if (!before) return;
+  const changed = TRT_KEYS_AIPD.filter(k=>JSON.stringify(before[k]??null)!==JSON.stringify(d[k]??null));
+  if (!changed.length) return;
+  for (const a of linkedTo("aipd", id).filter(a=>a.statut==="validee" && !a.aRevoir)){
+    await _p25("aipd", a._id, {...a, aRevoir:{date:today(), fiche:d.ref||d.nom||"", champs:changed}}, `À revoir : la fiche ${d.ref||""} a changé`);
+  }
+}
+const _aipdAl28 = MODS.aipd.alerts;
+MODS.aipd.alerts = t => [...(_aipdAl28 ? _aipdAl28(t) : []), ...(t.aRevoir ? [{sev:"warn", t:"Analyse à revoir", s:`La fiche ${t.aRevoir.fiche} a changé le ${fmtD(t.aRevoir.date)} (${t.aRevoir.champs.length} rubrique${t.aRevoir.champs.length>1?"s":""}) depuis la validation.`}] : [])];
+
+/* ---------- 3. Le crochet sur l'enregistrement ---------- */
+const _p28 = persist;
+persist = async function(mod, id, data, action){
+  const before = S.data[mod]?.get(id); const prev = before ? structuredClone(before) : null;
+  const r = await _p28.apply(this, arguments);
+  if (LINK_LOCK) return r;
+  LINK_LOCK = true;
+  try{
+    if (mod==="traitements"){
+      const d = S.data.traitements.get(id) || data;
+      const stChanged = !prev || JSON.stringify(prev.stL||[])!==JSON.stringify(d.stL||[]);
+      if (stChanged || items("soustraitants").some(s=>arr(s.traitementIds).includes(id) && !arr(d.stL).some(x=>x.stId===s._id))){
+        const u = structuredClone(d); if (await trtStSync(id, prev, u)){ RL.stL.sync(u); await _p25("traitements", id, u, "Liens sous-traitants mis à jour"); }
+      }
+      await trtAipdWatch(id, prev, d);
+    }
+    if (mod==="soustraitants"){ const s = S.data.soustraitants.get(id) || data; const keys = ["traitementIds","contrat","nom","horsUE","pays"]; if (!prev || keys.some(k=>JSON.stringify(prev[k]??null)!==JSON.stringify(s[k]??null))) await stTrtSync(id, prev, s); }
+    if (mod==="aipd"){ const a = S.data.aipd.get(id) || data; if (a.statut==="validee" && a.aRevoir && prev?.statut==="validee" && action && !/à revoir/i.test(action)){ /* revalidée par l'utilisateur */ await _p25("aipd", id, {...a, aRevoir:null}, "Revue de l'analyse confirmée"); } await aipdSync(id, prev, S.data.aipd.get(id)||a); }
+  }catch(e){ console.warn("liens", e); }
+  finally{ LINK_LOCK = false; }
+  return r;
+};
+
+/* ---------- 4. Traitements : alertes croisées ---------- */
+const _trtAl28 = MODS.traitements.alerts;
+MODS.traitements.alerts = t => {
+  const A = _trtAl28 ? _trtAl28(t) : [];
+  const ended = arr(t.stL).map(stOf).filter(s=>s && s.statut==="termine");
+  if (ended.length) A.push({sev:"warn", t:"Prestataire terminé encore utilisé", s:`${ended.map(s=>s.nom).join(", ")} : relation terminée dans le module Sous-traitants. Retirez-le de la fiche ou réactivez-le.`});
+  const ar = linkedTo("aipd", t._id).filter(a=>a.aRevoir); if (ar.length) A.push({sev:"warn", t:"AIPD à revoir", s:`La fiche a changé depuis la validation de ${ar.map(a=>a.ref).join(", ")}.`});
+  const men = menStale(t); if (men) A.push({sev:"info", t:"Mention d'information à mettre à jour", s:`La fiche a été modifiée après la mention « ${men.nom} » du ${fmtD(String(men.ajouteLe||"").slice(0,10))}.`});
+  return A;
+};
+const ilJ = t => finL(t).filter(x=>x.b==="interet_legitime" && String(x.j||"").trim()).map(x=>x.j.trim());
+const ilOk = t => !!(String(t.ilBalance||"").trim() || (String(t.ilInteret||"").trim() || ilJ(t).length) && arr(t.securite).length>=5);
+function menStale(t){
+  const P = piecesOf("traitements", t._id).filter(p=>p.categorie==="information" && p.ajouteLe);
+  if (!P.length) return null;
+  const last = P.sort((a,b)=>String(b.ajouteLe).localeCompare(String(a.ajouteLe)))[0];
+  const h = arr(t.history).filter(x=>x.at && x.at > last.ajouteLe && !/revue|lien|sous-traitant|correction automatique|aipd/i.test(x.action||x.a||""));
+  return h.length ? last : null;
+}
+
+/* ---------- 5. Contrôle de cohérence entre modules ---------- */
+const _coh28 = coherence;
+coherence = function(){
+  const R = _coh28(); const T = liveTrt();
+  const add = (sev, titre, desc, list) => { if (list.length) R.push({sev, titre, desc, list}); };
+  const it = t => ({mod:"traitements", id:t._id, l:`${t.ref} · ${t.nom}`});
+  add("crit","Prestataire hors UE sur une fiche « sans transfert »", "Un sous-traitant de la fiche est hébergé ou accède aux données hors de l'Union européenne : déclarez le transfert et ses garanties.", T.filter(t=>!t.transfertHorsUE && arr(t.stL).some(r=>r.heb==="hors_ue" || stOf(r)?.horsUE)).map(it));
+  add("warn","Prestataire terminé encore utilisé", "La relation est terminée dans le module Sous-traitants mais la fiche le cite encore.", T.filter(t=>arr(t.stL).some(r=>stOf(r)?.statut==="termine")).map(it));
+  add("warn","Sous-traitants sans traitement", "Ces prestataires ne sont rattachés à aucune fiche : rattachez-les ou passez la relation en « Terminé ».", items("soustraitants").filter(s=>s.statut!=="termine" && !arr(s.traitementIds).length).map(s=>({mod:"soustraitants", id:s._id, l:`${s.ref||""} · ${s.nom}`})));
+  add("warn","AIPD à revoir", "La fiche du traitement a changé depuis la validation de l'analyse.", items("aipd").filter(a=>a.aRevoir).map(a=>({mod:"aipd", id:a._id, l:`${a.ref||""} · ${a.titre||""}`})));
+  add("warn","AIPD validée mais fiche non à jour", "L'analyse est validée : la fiche doit indiquer « AIPD réalisée ».", T.filter(t=>t.aipd!=="realisee" && linkedTo("aipd",t._id).some(a=>a.statut==="validee")).map(it));
+  add("info","Intérêt légitime sans mise en balance", "Décrivez pourquoi le traitement ne porte pas une atteinte excessive aux droits des personnes (rubrique « Collecte, accès et droits »).", T.filter(t=>basesOf(t).includes("interet_legitime") && !ilOk(t)).map(it));
+  add("warn","Consentement sans modalités de recueil", "Indiquez comment le consentement est recueilli, prouvé et retiré.", T.filter(t=>basesOf(t).includes("consentement") && !String(t.consentModalites||"").trim()).map(it));
+  add("warn","Décision automatisée non décrite", "Précisez la logique, l'intervention humaine et le recours offert (art. 22).", T.filter(t=>t.decisionAuto && !String(t.decisionDetail||"").trim()).map(it));
+  add("warn","Projets en service avec une fiche en brouillon", "Le projet est en production : validez la fiche du registre.", items("projets").filter(p=>["production","service"].includes(p.statut) && prjTrts(p).some(t=>t.statut==="brouillon")).map(p=>({mod:"projets", id:p._id, l:`${p.ref||""} · ${p.nom}`})));
+  add("info","Durées sans échéance de suppression", "La fiche fixe une durée mais aucune suppression n'est programmée dans le module Conservation.", T.filter(t=>t.statut==="actif" && (arr(t.consL).length || t.conservation) && !linkedTo("conservation", t._id).length).map(it));
+  add("info","Mentions d'information à mettre à jour", "La fiche a changé après l'enregistrement de sa mention d'information.", T.filter(t=>menStale(t)).map(it));
+  add("info","Violations causées par un prestataire sans contrat signé", "Le prestataire à l'origine de l'incident n'a pas de clauses article 28 signées.", items("violations").filter(v=>arr(v.stNoms).some(n=>{ const s = stFind(n); return s && s.contrat!=="signe"; })).map(v=>({mod:"violations", id:v._id, l:`${v.ref||""} · ${v.titre||""}`})));
+  const ord = {crit:0, warn:1, info:2}; return R.sort((a,b)=>ord[a.sev]-ord[b.sev]);
+};
+
+/* ---------- 6. Conservation : programmer toutes les suppressions ---------- */
+async function consGenAll(){
+  if (!W()) return 0; const L = consMissing().filter(t=>t.statut==="actif" && (arr(t.consL).length || t.conservation)); let n = 0;
+  for (const t of L){ const id = S.db.collection("conservation").doc().id; const d = consDraftFrom(t); d.ref = nextRef("conservation"); d.statut = "planifiee"; d.dateCreation = new Date().toISOString(); d.lienMod = "traitements"; d.lienId = t._id; await persist("conservation", id, d, `Programmée depuis la fiche ${t.ref}`); n++; }
+  return n;
+}
+FIX.push({k:"cons", l:"Programmer les suppressions manquantes", h:"Une échéance de suppression par traitement actif qui fixe une durée, avec rappel 30 jours avant.", m:"traitements", ok:t=>t.statut==="actif" && (arr(t.consL).length || !!t.conservation) && !linkedTo("conservation", t._id).length, ap:d=>d, run:"cons"});
+const _fixRun28 = fixRun;
+fixRun = async function(){
+  const want = fixScan().some(f=>f.k==="cons" && !S.fixOff?.has("cons"));
+  if (want){ (S.fixOff || (S.fixOff = new Set())).add("cons"); }
+  await _fixRun28();
+  if (want){ S.fixOff.delete("cons"); const n = await consGenAll(); if (n) toast(`${n} échéance${n>1?"s":""} de suppression programmée${n>1?"s":""}`); render(); }
+};
+
+/* ---------- 7. Violations : prestataire impliqué, données reprises des fiches ---------- */
+(function(){
+  const sec = MODS.violations.sections; const s0 = sec.find(s=>s.fields.some(f=>f.k==="traitementIds"));
+  if (s0){ const i = s0.fields.findIndex(f=>f.k==="traitementIds");
+    s0.fields.splice(i+1, 0, {k:"stNoms", l:"Prestataire(s) impliqué(s)", t:"checks", full:true, hint:"Si l'incident vient d'un sous-traitant ou le concerne.", get items(){ return items("soustraitants").filter(s=>s.statut!=="termine").map(s=>s.nom); }}); }
+})();
+function vioFromTrt(v){
+  const T = arr(v.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean);
+  const pers = [...new Set(T.flatMap(t=>[...arr(t.personnes), t.personnesAutres].filter(Boolean)))];
+  const don = [...new Set(T.flatMap(t=>[...arr(t.donnees), ...arr(t.sensibles).map(x=>x+" (donnée sensible)")]))];
+  const st = [...new Set(T.flatMap(t=>arr(t.stL).map(r=>r.nom).filter(Boolean)))];
+  return {T, pers, don, st};
+}
+
+/* ---------- 8. Projets : la section « Données du projet » et la fiche complète ---------- */
+MODS.projets.opts.volume = {"":{l:"Choisir…"}, ...Object.fromEntries(Q_VOLS.map(([k,l])=>[k,{l}]))};
+MODS.projets.opts.collecte = {directe:{l:"Auprès des personnes"}, indirecte:{l:"Auprès d'un tiers"}, mixte:{l:"Les deux"}};
+(function(){
+  const S2 = MODS.projets.sections; const i = S2.findIndex(s=>s.id==="liens");
+  S2.splice(i, 0, {id:"pdon", t:"Données du projet", sub:"Ce qui alimentera la fiche du registre", done:d=>!!(String(d.pFinalites||"").trim() && arr(d.pPersonnes).length && arr(d.pDonnees).length), showIf:d=>d.donneesPerso!=="non",
+    intro:"Ces informations remplissent directement la fiche de traitement : finalités, personnes, données, prestataires et durée.", fields:[
+    {k:"pFinalites", l:"À quoi serviront les données ?", t:"textarea", full:true, ph:"Une finalité par ligne. Ex. :\nOrganiser le covoiturage entre salariés\nCalculer les économies de CO2 réalisées"},
+    {k:"pPersonnes", l:"Personnes concernées", t:"checks", full:true, items:PERSONNES},
+    {k:"pVolume", l:"Nombre de personnes concernées", t:"select", o:"volume"},
+    {k:"pCollecte", l:"Les données sont collectées", t:"radio", o:"collecte"},
+    {k:"pDonnees", l:"Catégories de données", t:"checks", full:true, items:DONNEES},
+    {k:"pSensibles", l:"Données sensibles", t:"checks", full:true, items:SENSIBLES, showIf:d=>d.q_sensibles==="oui"},
+    {k:"pSource", l:"D'où viennent les données ?", t:"text", ph:"Ex. : saisies par le salarié dans l'application"},
+    {k:"pOutils", l:"Outils et logiciels utilisés", t:"text", ph:"Ex. : application Karos, Microsoft Teams"},
+    {k:"pPrestataires", l:"Prestataires qui auront accès aux données", t:"textarea", full:true, ph:"Un par ligne : nom | prestation | hébergement\nEx. : Karos | application de covoiturage | France"},
+    {k:"pAcces", l:"Qui, dans l'entreprise, aura accès aux données ?", t:"text", ph:"Ex. : RH, référent mobilité"},
+    {k:"pDuree", l:"Combien de temps garder les données ?", t:"text", ph:"Ex. : durée du contrat de travail, puis suppression"}
+  ]});
+})();
+const HEB_GUESS = s => { const n = norm(s||""); return /hors|etats.unis|usa|\bus\b|inde|chine|royaume|uk\b|suisse/.test(n) ? "hors_ue" : /france/.test(n) ? "france" : /europe|\bue\b|irlande|allemagne|pays.bas|belgique/.test(n) ? "ue" : n ? "inconnu" : ""; };
+function prjRowsPrest(t){ return String(t.pPrestataires||"").split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[0]).map(([nom, role="", heb=""])=>({...RL.stL.empty, nom, role, heb:HEB_GUESS(heb), lieu:heb})); }
+function prjFill(t, d){
+  const fins = String(t.pFinalites||"").split(/\n+/).map(x=>x.replace(/^\s*[-•*]\s*/,"").trim()).filter(Boolean);
+  if (fins.length && !finL(d).some(x=>x.f.trim())){ d.finalitesL = fins.map(f=>({f, b:baseGuess(f), j:""})); finSync(d); }
+  if (arr(t.pPersonnes).length && !arr(d.personnes).length) d.personnes = [...t.pPersonnes];
+  if (arr(t.pDonnees).length && !arr(d.donnees).length) d.donnees = [...t.pDonnees];
+  if (arr(t.pSensibles).length && !arr(d.sensibles).length) d.sensibles = [...t.pSensibles];
+  if (t.pVolume && !d.volume) d.volume = t.pVolume;
+  if (t.pCollecte && !d.collecte) d.collecte = t.pCollecte;
+  if (t.pSource && !d.source) d.source = t.pSource;
+  if (t.pOutils && !d.outils) d.outils = t.pOutils;
+  if (t.pAcces && !d.destinatairesInternes) d.destinatairesInternes = t.pAcces;
+  const rows = prjRowsPrest(t); if (prjIA(t) && t.fournisseur && !rows.some(r=>norm2(r.nom)===norm2(t.fournisseur))) rows.push({...RL.stL.empty, nom:t.fournisseur, role:"Outil d'intelligence artificielle", heb:HEB_GUESS(t.hebergement), lieu:t.hebergement||""});
+  const have = new Set(arr(d.stL).map(stRowKey)); const add = rows.filter(r=>!have.has(stRowKey(r))); if (add.length){ d.stL = [...arr(d.stL).filter(r=>String(r.nom||"").trim()), ...add]; RL.stL.sync(d); }
+  if (t.pDuree && !arr(d.consL).length && !d.conservation){ d.consL = [{...RL.consL.empty, objet:"Données du traitement", active:t.pDuree}]; RL.consL.sync(d); }
+  if (t.q_horsUE==="oui" || arr(d.stL).some(r=>r.heb==="hors_ue")) d.transfertHorsUE = true;
+  if (t.q_decision==="oui") d.decisionAuto = true;
+  if (!d.aipd || d.aipd==="non_requise"){ if (prjCrit(t).length>=2) d.aipd = "requise"; }
+  if (!d.support) d.support = "informatique";
+  return d;
+}
+const _pdt28 = prjDraftTrt;
+prjDraftTrt = function(t){ const d = _pdt28(t); prjFill(t, d); d.statut = "brouillon"; return d; };
+function prjGap(p, t){
+  const d = prjFill(p, structuredClone(t)); const L = [];
+  const lab = {finalitesL:"finalités", personnes:"personnes concernées", donnees:"catégories de données", sensibles:"données sensibles", volume:"volume", collecte:"mode de collecte", source:"source", outils:"outils", destinatairesInternes:"accès internes", stL:"prestataires", consL:"durée de conservation", transfertHorsUE:"transfert hors UE", decisionAuto:"décision automatisée", aipd:"AIPD requise"};
+  Object.keys(lab).forEach(k=>{ if (JSON.stringify(d[k]??null)!==JSON.stringify(t[k]??null)) L.push(lab[k]); });
+  return {d, L};
+}
+
+/* ---------- 9. Traitements : nouveaux champs ---------- */
+const COLLECTE = {directe:"Directement auprès des personnes (art. 13)", indirecte:"Auprès d'un tiers (art. 14)", mixte:"Les deux"};
+const VOL_L = Object.fromEntries(Q_VOLS);
+function droitsOf(t){
+  const B = basesOf(t); const D = ["Accès (art. 15)","Rectification (art. 16)","Limitation (art. 18)"];
+  if (!B.includes("obligation_legale") || B.length>1) D.push("Effacement (art. 17)");
+  if (B.some(b=>["interet_legitime","mission_publique"].includes(b))) D.push("Opposition (art. 21)");
+  if (B.some(b=>["consentement","contrat"].includes(b))) D.push("Portabilité (art. 20)");
+  if (B.includes("consentement")) D.push("Retrait du consentement (art. 7.3)");
+  if (t.decisionAuto) D.push("Intervention humaine et contestation (art. 22)");
+  D.push("Réclamation auprès de la CNIL");
+  return D;
+}
+function trt28Block(d){
+  const B = basesOf(d); const v = k => esc(d[k]||"");
+  const ta = (k, l, h, ph, show=true) => `<div class="f full" data-w28="${k}" ${show?"":"hidden"}><label for="e-${k}">${l}</label><textarea id="e-${k}" data-field="${k}" placeholder="${esc(ph||"")}">${v(k)}</textarea>${h?`<span class="hint">${h}</span>`:""}</div>`;
+  return `<section class="panel fs fs2 sx-d" id="s-col">
+    <header class="fs-h"><span class="fs-ic" aria-hidden="true">${I.user}</span><div class="fs-tt"><span class="fs-step">Collecte, accès et droits</span><h2>Collecte, accès et droits</h2><p>Comment les données arrivent, combien de personnes sont concernées, qui y accède et quels droits s'appliquent.</p></div></header>
+    <div class="fs-b form-grid">
+      <div class="f"><label for="e-volume">Nombre de personnes concernées</label><select id="e-volume" data-field="volume"><option value="">Choisir…</option>${Q_VOLS.filter(x=>x[0]!=="inconnu").map(([k,l])=>`<option value="${k}" ${d.volume===k?"selected":""}>${l}</option>`).join("")}<option value="inconnu" ${d.volume==="inconnu"?"selected":""}>Je ne sais pas</option></select><span class="hint">Utile pour l'AIPD et pour évaluer une violation.</span></div>
+      <div class="f"><label for="e-collecte">Les données sont collectées</label><select id="e-collecte" data-field="collecte"><option value="">Choisir…</option>${Object.entries(COLLECTE).map(([k,l])=>`<option value="${k}" ${d.collecte===k?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="f"><label for="e-dateMeo">Mis en œuvre depuis</label><input type="date" id="e-dateMeo" data-field="dateMeo" value="${v("dateMeo")}"></div>
+      <div class="f full"><label for="e-obligatoire">Caractère obligatoire des réponses</label><input type="text" id="e-obligatoire" data-field="obligatoire" value="${v("obligatoire")}" placeholder="Ex. : obligatoire pour établir la paie ; sans ces données, le salaire ne peut être versé"><span class="hint">À indiquer dans la mention d'information (art. 13.2.e).</span></div>
+      <div class="f full"><label for="e-outils">Outils et logiciels utilisés</label><input type="text" id="e-outils" data-field="outils" value="${v("outils")}" placeholder="Ex. : Nibelis, Excel, SharePoint"><span class="hint">Séparés par des virgules. Les prestataires se déclarent plus bas, dans Sous-traitants.</span></div>
+      <div class="f full"><label for="e-acces">Profils qui ont accès aux données</label><textarea id="e-acces" data-field="acces" placeholder="Ex. : 3 gestionnaires paie (accès complet) ; managers (lecture de leur équipe)">${v("acces")}</textarea><span class="hint">Qui voit quoi, et combien de personnes : c'est la base du contrôle des habilitations.</span></div>
+      ${ta("consentModalites","Consentement : recueil, preuve et retrait","Comment l'accord est donné, comment vous le prouvez, comment la personne le retire aussi simplement.","Ex. : case à cocher non pré-cochée ; horodatage conservé ; lien de désinscription dans chaque e-mail", B.includes("consentement"))}
+      ${ta("ilInteret","Intérêt légitime : l'intérêt poursuivi",ilJ(d).length?`Déjà indiqué dans les finalités : « ${esc(ilJ(d)[0].slice(0,140))} ». Complétez si besoin.`:"À citer dans la mention d'information (art. 13.1.d).","Ex. : sécuriser le système d'information de l'entreprise", B.includes("interet_legitime"))}
+      ${ta("ilBalance","Intérêt légitime : la mise en balance","Pourquoi le traitement ne porte pas une atteinte excessive aux droits des personnes : attentes raisonnables, garanties, possibilité de s'opposer.","Ex. : données limitées aux journaux techniques, conservées 6 mois, accès réservé à 2 administrateurs, salariés informés par la charte", B.includes("interet_legitime"))}
+      ${ta("decisionDetail","Décision automatisée : logique et intervention humaine","Ce que fait l'outil, qui vérifie le résultat, comment la personne conteste.","Ex. : l'outil classe les candidatures ; un recruteur relit toutes les candidatures écartées", !!d.decisionAuto)}
+      ${ta("accordConjoint","Accord de responsabilité conjointe (art. 26)","Qui fait quoi entre les responsables, et où trouver l'accord.","Ex. : accord du 12/03/2026 avec la société X ; X répond aux demandes de droits", d.role==="conjoint")}
+      <div class="f full"><span class="lbl">Droits applicables</span><div class="chips drt" id="w28-droits">${droitsOf(d).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><span class="hint">Déduits des bases légales et de la décision automatisée. Ils alimentent la mention d'information.</span></div>
+    </div></section>`;
+}
+TRT_SECTIONS.splice(TRT_SECTIONS.findIndex(s=>s.id==="s-dest"), 0, {id:"s-col", t:"Collecte, accès et droits", f:[]});
+TRT_META["s-col"] = {ic:"user", cls:"sx-d", intro:"Comment les données arrivent, qui y accède et quels droits s'appliquent."};
+const _secDone28 = trtSectionDone;
+function trt28Refresh(){ const d = S.draft; if (!d || S.view!=="edit" || S.mod!=="traitements") return; const B = basesOf(d);
+  const show = {consentModalites:B.includes("consentement"), ilInteret:B.includes("interet_legitime"), ilBalance:B.includes("interet_legitime"), decisionDetail:!!d.decisionAuto, accordConjoint:d.role==="conjoint"};
+  Object.entries(show).forEach(([k,v])=>{ const w = document.querySelector(`[data-w28="${k}"]`); if (w) w.hidden = !v; });
+  const dr = $("#w28-droits"); if (dr) dr.innerHTML = droitsOf(d).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  trtDupHint();
+}
+["input","change"].forEach(ev=>document.addEventListener(ev, ()=>setTimeout(trt28Refresh, 0)));
+
+/* Aide « Pourquoi cette question ? » */
+const WHY = {
+  nom:"Le nom doit dire à quoi sert le traitement, pas l'outil utilisé : « Gestion de la paie » plutôt que « Nibelis ».",
+  pilote:"La personne qui met le traitement en œuvre au quotidien : c'est elle qui répondra aux questions du DPO et de la CNIL.",
+  role:"Responsable : vous décidez du pourquoi et du comment. Sous-traitant : vous agissez pour un client. Conjoint : vous décidez à plusieurs.",
+  volume:"Le nombre de personnes pèse dans le besoin d'AIPD (traitement « à grande échelle ») et dans la gravité d'une violation.",
+  collecte:"En collecte directe, l'information se donne au moment de la collecte (art. 13) ; auprès d'un tiers, dans le mois qui suit (art. 14).",
+  obligatoire:"La mention d'information doit dire si fournir les données est obligatoire et ce qui se passe si la personne refuse.",
+  outils:"Recenser les outils permet de savoir où chercher les données lors d'une demande d'accès ou d'une suppression.",
+  acces:"La CNIL sanctionne régulièrement des accès trop larges : limiter qui voit quoi est une mesure de sécurité essentielle.",
+  ilInteret:"Sans intérêt clairement décrit, l'intérêt légitime ne tient pas en cas de contrôle ; il doit aussi figurer dans la mention d'information.",
+  ilBalance:"La mise en balance montre que vous avez pesé l'intérêt de l'entreprise face aux droits des personnes : c'est une exigence de l'article 6.1.f.",
+  consentModalites:"Un consentement doit être libre, éclairé, prouvé et aussi facile à retirer qu'à donner.",
+  decisionDetail:"L'article 22 encadre les décisions prises par une machine : la personne doit pouvoir obtenir une intervention humaine.",
+  source:"Si les données viennent d'un tiers, la personne doit être informée de leur origine.",
+  sensiblesJustif:"Les données sensibles sont interdites par principe : sans exception de l'article 9.2, le traitement est illicite.",
+  prochaineRevue:"Une revue annuelle de chaque fiche est recommandée ; plus fréquente pour les traitements sensibles."
+};
+function whyBtn(k){ return `<button type="button" class="why" data-action="why" data-k="${k}" aria-label="Pourquoi cette question ?" title="Pourquoi cette question ?">?</button>`; }
+const _vte28 = vTrtEdit;
+vTrtEdit = function(){
+  let h = _vte28(); const d = S.draft; if (!d) return h;
+  const i = h.indexOf(`id="s-dest"`); if (i>=0){ const j = h.lastIndexOf("<section", i); h = h.slice(0,j) + trt28Block(d) + h.slice(j); }
+  h = h.replace(/<label for="e-([a-zA-Z]+)">([^<]+)(<span class="req">\*<\/span>)?<\/label>/g, (m, k, l, r) => WHY[k] ? `<label for="e-${k}">${l}${r||""}${whyBtn(k)}</label><span class="why-t" id="why-${k}" hidden>${esc(WHY[k])}</span>` : m);
+  h = h.replace(`<input type="text" id="e-nom" data-field="nom"`, `<span id="dup-hint"></span><input type="text" id="e-nom" data-field="nom"`);
+  return h;
+};
+function trtDupHint(){
+  const d = S.draft, el = $("#dup-hint"); if (!el || !d) return; const n = String(d.nom||"").trim();
+  if (n.length < 5){ el.innerHTML = ""; return; }
+  const nn = norm2(n); const sim = liveTrt().filter(t=>{ const tn = norm2(t.nom); return t._id!==d._id && (tn===nn || jacc(t.nom, n)>=0.5 || (nn.length>=8 && (tn.includes(nn) || nn.includes(tn)))); }).slice(0,3);
+  el.innerHTML = sim.length ? `<span class="dup">${I.alert}Fiche${sim.length>1?"s":""} au nom proche : ${sim.map(t=>`<button type="button" class="lnk" data-action="open" data-mod="traitements" data-id="${esc(t._id)}">${esc(t.ref)} ${esc(t.nom)}</button>`).join(", ")}</span>` : "";
+}
+
+/* Contrôle avant de passer une fiche en « Actif » */
+const _sd28 = saveDraft;
+saveDraft = async function(){
+  const d = S.draft;
+  if (d && S.mod==="traitements" && d.statut==="actif"){
+    const was = d._id ? S.data.traitements.get(d._id)?.statut : null;
+    if (was!=="actif"){
+      const miss = TRT_CHECKS.filter(c=>!c[2](d)).map(c=>c[1]);
+      if (arr(d.sensibles).length && !String(d.sensiblesJustif||"").trim()) miss.push("Exception de l'article 9.2");
+      if (basesOf(d).includes("interet_legitime") && !String(d.ilInteret||"").trim() && !ilJ(d).length) miss.push("Intérêt poursuivi");
+      if (miss.length && !confirmTwice("actif-chk", `Avant de valider la fiche, il manque : ${miss.slice(0,5).join(", ")}${miss.length>5?"…":""}. Cliquez de nouveau sur Enregistrer pour valider quand même, ou repassez-la en Brouillon.`)) return;
+    }
+  }
+  return _sd28.apply(this, arguments);
+};
+
+/* Détail du traitement : les nouvelles rubriques */
+const _vtd28 = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vtd28(); const t = S.data.traitements.get(S.selId); if (!t) return h;
+  const B = basesOf(t);
+  const fin = [B.includes("interet_legitime")&&(t.ilInteret||t.ilBalance) ? `<dt>Intérêt légitime</dt><dd>${t.ilInteret?`<b>Intérêt poursuivi :</b> ${esc(t.ilInteret)}`:""}${t.ilBalance?`<br><b>Mise en balance :</b> ${esc(t.ilBalance)}`:""}</dd>`:"",
+    B.includes("consentement")&&t.consentModalites ? `<dt>Consentement</dt><dd>${esc(t.consentModalites)}</dd>`:"",
+    `<dt>Droits applicables</dt><dd><div class="chips drt">${droitsOf(t).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></dd>`].join("");
+  const a = h.indexOf(`<dt>Finalités et bases légales</dt>`); if (a>=0){ const b = h.indexOf(`</dd>`, a); if (b>0) h = h.slice(0,b+5) + fin + h.slice(b+5); }
+  const col = [t.volume?`<dt>Nombre de personnes</dt><dd>${esc(VOL_L[t.volume]||t.volume)}</dd>`:"", t.collecte?`<dt>Collecte</dt><dd>${esc(COLLECTE[t.collecte]||t.collecte)}</dd>`:"", t.obligatoire?`<dt>Caractère obligatoire</dt><dd>${esc(t.obligatoire)}</dd>`:""].join("");
+  h = h.replace(`<dt>Personnes concernées</dt>`, col + `<dt>Personnes concernées</dt>`);
+  const acc = [t.acces?`<dt>Profils d'accès</dt><dd>${esc(t.acces)}</dd>`:"", t.outils?`<dt>Outils et logiciels</dt><dd><div class="chips">${String(t.outils).split(/[,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></dd>`:""].join("");
+  h = h.replace(`<dt>Destinataires internes</dt>`, acc + `<dt>Destinataires internes</dt>`);
+  const dec = [t.decisionAuto && t.decisionDetail ? `<dt>Logique de la décision</dt><dd>${esc(t.decisionDetail)}</dd>`:"", t.role==="conjoint" && t.accordConjoint ? `<dt>Accord art. 26</dt><dd>${esc(t.accordConjoint)}</dd>`:"", t.dateMeo?`<dt>Mis en œuvre depuis</dt><dd>${fmtD(t.dateMeo)}</dd>`:""].join("");
+  const s = h.indexOf(`<dt>Analyse d'impact</dt>`); if (s>=0) h = h.slice(0,s) + dec + h.slice(s);
+  return h;
+};
+
+/* Import et export Excel des nouveaux champs */
+(function(){
+  const add = [
+    {k:"volume", l:"Nombre de personnes concernées", t:"select", o:Object.fromEntries(Q_VOLS.map(([k,l])=>[k,l])), syn:["volume","nombre de personnes"]},
+    {k:"collecte", l:"Mode de collecte", t:"select", o:COLLECTE, syn:["collecte"]},
+    {k:"obligatoire", l:"Caractère obligatoire des réponses", t:"text"},
+    {k:"outils", l:"Outils et logiciels", t:"text", syn:["outils","logiciels","applications"]},
+    {k:"acces", l:"Profils d'accès", t:"textarea", syn:["acces","habilitations","profils"]},
+    {k:"consentModalites", l:"Consentement : recueil, preuve et retrait", t:"textarea"},
+    {k:"ilInteret", l:"Intérêt légitime : intérêt poursuivi", t:"textarea"},
+    {k:"ilBalance", l:"Intérêt légitime : mise en balance", t:"textarea"},
+    {k:"decisionDetail", l:"Décision automatisée : logique et intervention humaine", t:"textarea"},
+    {k:"accordConjoint", l:"Accord de responsabilité conjointe", t:"textarea"},
+    {k:"dateMeo", l:"Mis en œuvre depuis", t:"date"}
+  ];
+  const i = TRT_FIELDS.findIndex(f=>f.k==="personnes"); TRT_FIELDS.splice(i<0?TRT_FIELDS.length:i, 0, ...add.filter(a=>!TRT_FIELDS.some(f=>f.k===a.k)));
+})();
+const _q2d28 = qToDraft;
+qToDraft = function(R, proj){ const d = _q2d28(R, proj); if (R["q.volume"]) d.volume = R["q.volume"]; d.finalitesL = finL(d).map(x=>({...x, b:x.b||baseGuess(x.f)})); finSync(d); return d; };
+
+/* ---------- 10. Mode guidé ---------- */
+const WIZ = [
+  {t:"Le traitement", s:"Donnez-lui un nom qui dit à quoi il sert."},
+  {t:"Les personnes", s:"De qui parle-t-on, et combien sont-elles ?"},
+  {t:"Les données", s:"Quelles informations utilisez-vous ?"},
+  {t:"L'origine", s:"D'où viennent ces informations ?"},
+  {t:"Qui y accède", s:"Dans l'entreprise et chez les prestataires."},
+  {t:"La durée", s:"Combien de temps les garder ?"},
+  {t:"La sécurité", s:"Comment sont-elles protégées ?"},
+  {t:"Vérification", s:"Relisez avant de créer la fiche."}
+];
+function wizBlank(){ return {nom:"", service:"", pilote:"", fins:"", personnes:[], volume:"", donnees:[], sensibles:[], collecte:"", source:"", internes:"", outils:"", prest:"", duree:"", securite:[]}; }
+function wizToDraft(w){
+  const d = blankOf("traitements");
+  Object.assign(d, {nom:w.nom, service:w.service, pilote:w.pilote, personnes:w.personnes, volume:w.volume, donnees:w.donnees, sensibles:w.sensibles, collecte:w.collecte, source:w.source, destinatairesInternes:w.internes, outils:w.outils, securite:w.securite, statut:"brouillon", support:"informatique"});
+  const fins = String(w.fins||"").split(/\n+/).map(x=>x.trim()).filter(Boolean); if (fins.length){ d.finalitesL = fins.map(f=>({f, b:baseGuess(f), j:""})); finSync(d); }
+  const st = prjRowsPrest({pPrestataires:w.prest}); if (st.length){ d.stL = st; RL.stL.sync(d); }
+  if (w.duree){ d.consL = [{...RL.consL.empty, objet:"Données du traitement", active:w.duree}]; RL.consL.sync(d); }
+  if (st.some(r=>r.heb==="hors_ue")) d.transfertHorsUE = true;
+  d.notes = `Fiche créée avec le mode guidé le ${fmtD(today())}. Bases légales proposées automatiquement : à vérifier.`;
+  return d;
+}
+function vWiz(){
+  const w = S.wiz || (S.wiz = {i:0, d:wizBlank()}); const d = w.d; const i = w.i;
+  const chk = (k, list, desc) => `<div class="checks ${desc?"checks-desc":""}">${list.map(o=>`<label><input type="checkbox" data-wizarr="${k}" value="${esc(o)}" ${arr(d[k]).includes(o)?"checked":""}><span>${esc(o)}${desc&&DONNEES_DESC[o]?`<small class="cdesc">${esc(DONNEES_DESC[o])}</small>`:""}</span></label>`).join("")}</div>`;
+  const inp = (k, l, ph, h) => `<div class="f full"><label for="wz-${k}">${l}</label><input type="text" id="wz-${k}" data-wiz="${k}" value="${esc(d[k])}" placeholder="${esc(ph||"")}">${h?`<span class="hint">${h}</span>`:""}</div>`;
+  const txa = (k, l, ph, h) => `<div class="f full"><label for="wz-${k}">${l}</label><textarea id="wz-${k}" data-wiz="${k}" rows="4" placeholder="${esc(ph||"")}">${esc(d[k])}</textarea>${h?`<span class="hint">${h}</span>`:""}</div>`;
+  const svc = orgDirections ? orgDirections().map(x=>x.nom||x).filter(Boolean) : [];
+  const body = [
+    ()=>`${inp("nom","Comment appelez-vous ce traitement ?","Ex. : Gestion des notes de frais","Un nom qui dit à quoi il sert, pas le nom du logiciel.")}
+      <div class="f"><label for="wz-service">Quelle direction en répond ?</label><select id="wz-service" data-wiz="service"><option value="">Choisir…</option>${svc.map(s=>`<option ${d.service===s?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+      ${inp("pilote","Qui le pilote au quotidien ?","Nom et fonction")}
+      ${txa("fins","À quoi servent les données ?","Une utilisation par ligne. Ex. :\nRembourser les frais engagés par les salariés\nContrôler le respect de la politique voyage","Égide propose une base légale pour chaque ligne, à vérifier ensuite.")}`,
+    ()=>`<div class="f full"><span class="lbl">De qui s'agit-il ?</span>${chk("personnes", PERSONNES)}</div><div class="f"><label for="wz-volume">Combien de personnes environ ?</label><select id="wz-volume" data-wiz="volume"><option value="">Choisir…</option>${Q_VOLS.map(([k,l])=>`<option value="${k}" ${d.volume===k?"selected":""}>${l}</option>`).join("")}</select></div>`,
+    ()=>`<div class="f full"><span class="lbl">Quelles informations utilisez-vous ?</span>${chk("donnees", DONNEES, true)}</div><div class="f full"><span class="lbl">Certaines sont-elles sensibles ?</span><span class="hint">Santé, opinions, religion, appartenance syndicale, biométrie… Laissez vide si aucune.</span>${chk("sensibles", SENSIBLES)}</div>`,
+    ()=>`<div class="f full"><span class="lbl">Les informations sont collectées</span><div class="seg">${Object.entries(COLLECTE).map(([k,l])=>`<label><input type="radio" name="wz-col" data-wiz="collecte" value="${k}" ${d.collecte===k?"checked":""}><span>${esc(l)}</span></label>`).join("")}</div></div>${inp("source","Précisez la source","Ex. : formulaire rempli par le salarié ; fichier transmis par l'agence d'intérim")}`,
+    ()=>`${inp("internes","Quels services y ont accès ?","Ex. : comptabilité, managers pour validation")}${inp("outils","Avec quels outils ?","Ex. : Nibelis, Excel, SharePoint")}${txa("prest","Des prestataires y accèdent-ils ?","Un par ligne : nom | ce qu'il fait | où sont les données\nEx. : Supertripper | réservation des voyages | France","Égide créera ou reliera leur fiche dans le module Sous-traitants.")}`,
+    ()=>`${inp("duree","Combien de temps gardez-vous les données ?","Ex. : 3 ans, puis archivage 10 ans pour les pièces comptables","Si vous ne savez pas, indiquez-le : le DPO proposera une durée de référence.")}`,
+    ()=>`<div class="f full"><span class="lbl">Quelles protections sont en place ?</span>${chk("securite", Q_SEC)}</div>`,
+    ()=>{ const x = wizToDraft(d); return `<div class="wz-rec"><dl class="kv">
+      <dt>Nom</dt><dd>${esc(x.nom||"—")}</dd><dt>Direction</dt><dd>${esc(x.service||"—")}</dd>
+      <dt>Finalités et bases proposées</dt><dd>${finL(x).filter(f=>f.f).map(f=>`${esc(f.f)} <span class="pill t-info">${esc(BASES.find(b=>b.k===f.b)?.l||"Base à préciser")}</span>`).join("<br>")||"—"}</dd>
+      <dt>Personnes</dt><dd>${esc(arr(x.personnes).join(", ")||"—")}${x.volume?` · ${esc(VOL_L[x.volume]||"")}`:""}</dd>
+      <dt>Données</dt><dd>${esc(arr(x.donnees).join(", ")||"—")}${arr(x.sensibles).length?` · <b>sensibles :</b> ${esc(x.sensibles.join(", "))}`:""}</dd>
+      <dt>Prestataires</dt><dd>${esc(arr(x.stL).map(r=>r.nom).join(", ")||"Aucun")}</dd><dt>Durée</dt><dd>${esc(x.conservation||"À définir")}</dd></dl>
+      <p class="hint">La fiche sera créée en brouillon. Le DPO complète ensuite l'information des personnes, les exceptions et la sécurité.</p></div>`; }
+  ][i]();
+  return `<div class="head"><div><h1>Décrire un traitement, pas à pas</h1><p class="muted">Huit questions simples, sans jargon. Idéal pour un opérationnel : le DPO complète ensuite.</p></div><div class="actions"><button class="btn" data-action="wiz-quit">Quitter</button></div></div>
+  <div class="wiz"><ol class="wz-steps">${WIZ.map((s,k)=>`<li class="${k===i?"on":k<i?"done":""}"><button type="button" data-action="wiz-go" data-i="${k}"><span>${k<i?"✓":k+1}</span>${esc(s.t)}</button></li>`).join("")}</ol>
+  <section class="panel wz-card"><div class="panel-h"><h2>${esc(WIZ[i].t)}</h2><span class="muted">${esc(WIZ[i].s)}</span></div><div class="panel-b form-grid">${body}</div>
+  <div class="wz-nav"><button class="btn" data-action="wiz-prev" ${i===0?"disabled":""}>${I.back}Précédent</button>${i<WIZ.length-1?`<button class="btn primary" data-action="wiz-next">Suivant${I.next}</button>`:`<button class="btn primary" data-action="wiz-done">${I.check}Créer la fiche en brouillon</button>`}</div></section></div>`;
+}
+document.addEventListener("input", e => { const el = e.target; if (!S.wiz || !el.dataset) return; if (el.dataset.wiz) S.wiz.d[el.dataset.wiz] = el.value; });
+document.addEventListener("change", e => { const el = e.target; if (!S.wiz || !el.dataset) return; if (el.dataset.wiz) S.wiz.d[el.dataset.wiz] = el.value; if (el.dataset.wizarr){ const k = el.dataset.wizarr; const s = new Set(arr(S.wiz.d[k])); el.checked ? s.add(el.value) : s.delete(el.value); S.wiz.d[k] = [...s]; } });
+
+/* ---------- 11. Actions ---------- */
+const lot28aActions = {
+  why(el){ const t = document.getElementById("why-"+el.dataset.k); if (t) t.hidden = !t.hidden; },
+  "wiz-open"(){ if (!W()) return; S.wiz = {i:0, d:wizBlank()}; go("wiz"); },
+  "wiz-quit"(){ S.wiz = null; go("list","traitements"); },
+  "wiz-go"(el){ if (S.wiz){ S.wiz.i = +el.dataset.i; render(); } },
+  "wiz-prev"(){ if (S.wiz && S.wiz.i>0){ S.wiz.i--; render(); } },
+  "wiz-next"(){ if (!S.wiz) return; if (S.wiz.i===0 && !String(S.wiz.d.nom||"").trim()){ toast("Donnez un nom au traitement."); $("#wz-nom")?.focus(); return; } S.wiz.i++; render(); window.scrollTo(0,0); },
+  async "wiz-done"(){ if (!S.wiz || !W()) return; const d = wizToDraft(S.wiz.d); S.wiz = null; S.mod = "traitements"; startEdit("traitements", d); toast("Fiche préparée : vérifiez-la puis enregistrez."); },
+  async "prj-fill"(){ const p = S.data.projets.get(S.selId); if (!p || !W()) return; for (const t of prjTrts(p)){ const {d, L} = prjGap(p, t); if (L.length) await persist("traitements", t._id, d, `Complétée depuis le projet ${p.ref} : ${L.join(", ")}`); } toast("Fiche du registre complétée avec les données du projet"); render(); },
+  async "vio-fill"(){ const v = S.data.violations.get(S.selId); if (!v || !W()) return; const x = vioFromTrt(v); const u = {...v}; if (!String(u.categoriesPersonnes||"").trim()) u.categoriesPersonnes = x.pers.join(", "); if (!String(u.categoriesDonnees||"").trim()) u.categoriesDonnees = x.don.join(", "); await persist("violations", v._id, u, "Personnes et données reprises des fiches liées"); toast("Personnes et données reprises des traitements liés"); render(); },
+  async "cons-gen"(){ const n = await consGenAll(); toast(n ? `${n} échéance${n>1?"s":""} de suppression programmée${n>1?"s":""}` : "Toutes les durées ont déjà une échéance."); render(); },
+  async "aipd-ok"(){ const a = S.data.aipd.get(S.selId); if (!a || !W()) return; await _p25("aipd", a._id, {...a, aRevoir:null}, "Analyse relue : toujours valable"); toast("Analyse confirmée"); render(); }
+};
+
+/* ================= 2026.12.09-a : rapport critique, tendances 2026, synthèse direction, carte des liens ================= */
+
+/* ---------- Tendances réglementaires et cyber (mises à jour avec chaque version d'Égide) ---------- */
+const TRENDS_MAJ = "2026-12-09";
+const isIA = t => /\bia\b|intelligence artificielle|copilot|ai foundry|chatgpt|mistral|openai|gemini|llm/i.test([t.nom, t.outils, t.notes, ...arr(t.stL).map(r=>r.nom+" "+r.role)].join(" "));
+const isRecrut = t => arr(t.personnes).includes("Candidats") || /recrut|candidat/i.test(t.nom||"");
+const hasPj = (t, cats) => piecesOf("traitements", t._id).some(p=>cats.includes(p.categorie));
+const stProven = s => piecesOf("soustraitants", s._id).some(p=>["dpa","contrat"].includes(p.categorie));
+const TRENDS = [
+  {id:"cnil26", d:"2026-04-03", tag:"CNIL", t:"Contrôles CNIL 2026 : la moitié sur la sécurité, et le recrutement", r:"La CNIL consacre 50 % de ses contrôles à la cybersécurité et cible le recrutement et les décisions automatisées (information des candidats, durées, systèmes de tri).", src:["MDP Data, programme CNIL 2026","https://mdp-data.com/programme-cnil-2026-dpo-controles-priorites/"],
+    ap:()=>{ const R = liveTrt().filter(isRecrut); const ia = R.filter(isIA); return ia.length ? {lv:ia.some(t=>t.aipd!=="realisee")?"crit":"warn", txt:`Exposé : ${ia.map(t=>t.ref).join(", ")} combine recrutement et IA${ia.some(t=>t.aipd!=="realisee")?", sans AIPD validée":""}.`} : R.length ? {lv:"warn", txt:`${R.length} fiche${R.length>1?"s":""} de recrutement à vérifier : information des candidats et durée de conservation (2 ans).`} : {lv:"ok", txt:"Pas de traitement de recrutement au registre."}; }},
+  {id:"cef26", d:"2026-03-19", tag:"Europe", t:"Action européenne coordonnée 2026 : la transparence (art. 12 à 14)", r:"25 autorités, sous la coordination de la CNIL, vérifient que les mentions d'information sont complètes, claires et accessibles.", src:["CNIL, CEF 2026","https://www.cnil.fr/fr/cef-2026-obligations-transparence-information"],
+    ap:()=>{ const T = liveTrt(); const ok = T.filter(t=>hasPj(t,["information"])).length; const p = T.length ? Math.round(100*ok/T.length) : 0; return {lv:p>=80?"ok":p>=50?"warn":"crit", txt:`${ok} fiche${ok>1?"s":""} sur ${T.length} ont une mention d'information déposée (${p} %).`}; }},
+  {id:"aiact", d:"2026-07-24", tag:"IA", t:"AI Act : transparence depuis août 2026, haut risque reporté à décembre 2027", r:"Le règlement 2026/1744 reporte les obligations des systèmes à haut risque de l'annexe III (dont le recrutement) au 2 décembre 2027 ; l'article 50 (transparence) s'applique depuis le 2 août 2026, et la maîtrise de l'IA (art. 4) reste due.", src:["donneespersonnelles.fr, omnibus IA","https://www.donneespersonnelles.fr/omnibus-numerique-ia"],
+    ap:()=>{ const T = liveTrt().filter(isIA); const fia = items("formations").some(f=>/\bia\b|intelligence artificielle/i.test(f.intitule||"") && f.statut==="realisee"); return T.length ? {lv:fia?"warn":"crit", txt:`${T.length} traitement${T.length>1?"s":""} utilise${T.length>1?"nt":""} l'IA (${T.slice(0,4).map(t=>t.ref).join(", ")}).${fia?"":" Aucune formation à l'IA enregistrée (art. 4)."}`} : {lv:"ok", txt:"Aucun usage d'IA déclaré au registre : à vérifier auprès des directions."}; }},
+  {id:"omni", d:"2026-10-21", tag:"RGPD", t:"Réforme du RGPD (Digital Omnibus) : toujours en négociation", r:"Le Conseil a arrêté sa position le 21 octobre 2026 ; le Parlement doit encore se prononcer. Rien ne change aujourd'hui : notification des violations sous 72 heures, registre obligatoire.", src:["Juriotech, Digital Omnibus","https://juriotech.com/articles/digital-omnibus-rgpd-ou-en-est-on"],
+    ap:()=>({lv:"info", txt:"Aucune action à engager ; ne pas anticiper un délai de 96 heures ni un allègement du registre."})},
+  {id:"nis2", d:"2026-11-17", tag:"Cyber", t:"NIS 2 : la loi Résilience adoptée par l'Assemblée nationale", r:"Adoptée en première lecture le 17 novembre 2026, commission mixte paritaire annoncée le 10 décembre. Environ 15 000 entités ; incidents à signaler en 24 heures, 72 heures puis un mois ; référentiel ReCyF de l'ANSSI.", src:["Pilote NIS2, loi Résilience","https://www.pilote-nis2.fr/guides/loi-resilience-nis2-france"],
+    ap:()=>({lv:"warn", txt:`Périmètre à qualifier pour ${S.org.raisonSociale||"l'entreprise"} (effectif, secteur, rôle de fournisseur d'entités essentielles) ; les clients soumis à NIS 2 exigeront des clauses de sécurité.`})},
+  {id:"anssi", d:"2026-03-11", tag:"Cyber", t:"Menace : les exfiltrations de données en forte hausse", r:"Le panorama 2025 de l'ANSSI (mars 2026) recense 196 exfiltrations de données (+51 %) et 128 rançongiciels ; les attaquants passent par les prestataires et les équipements de bordure.", src:["Shattered, panorama ANSSI","https://shattered.io/fr/panorama-cybermenace-anssi-2025/"],
+    ap:()=>{ const st = items("soustraitants").filter(s=>s.statut!=="termine" && s.contrat!=="signe"); const it = liveTrt().filter(t=>!arr(t.securite).some(m=>/mfa|mots de passe/i.test(m))); return {lv:st.length||it.length>3?"crit":"warn", txt:`${st.length} prestataire${st.length>1?"s":""} sans contrat signé${st.some(s=>/scc|infog/i.test(s.nom+s.prestation))?", dont l'infogérant":""} ; ${it.length} fiche${it.length>1?"s":""} sans authentification forte déclarée.`}; }},
+  {id:"sanc", d:"2026-09-27", tag:"Sanctions", t:"Sanctions : sécurité, habilitations et information après violation", r:"2025 : 83 sanctions pour 487 M€. Début 2026 : Free Mobile et Free (42 M€ au total) pour la sécurité et l'information après une violation ; France Travail (5 M€) pour l'authentification et les habilitations.", src:["donneespersonnelles.fr, sanctions 2026","https://www.donneespersonnelles.fr/sanctions-cnil-2026"],
+    ap:()=>{ const T = liveTrt().filter(t=>!String(t.acces||"").trim()); return {lv:T.length>liveTrt().length/2?"warn":"ok", txt:`${T.length} fiche${T.length>1?"s":""} sans profils d'accès décrits ; ${items("violations").filter(v=>v.risque==="eleve" && v.infoPersonnes!=="faite").length} violation(s) à risque élevé sans information des personnes.`}; }},
+  {id:"pixel", d:"2026-07-22", tag:"CNIL", t:"Pixels de suivi dans les e-mails : recommandation de la CNIL", r:"La CNIL encadre les pixels qui mesurent l'ouverture des e-mails : consentement requis hors mesure strictement nécessaire.", src:["CNIL, actualités","https://www.cnil.fr/fr/actualites"],
+    ap:()=>{ const T = liveTrt().filter(t=>/newsletter|prospect|marketing|e-?mailing|hubspot/i.test([t.nom, ...arr(t.stL).map(r=>r.nom)].join(" "))); return T.length ? {lv:"warn", txt:`Vérifier le recueil du consentement aux pixels pour ${T.map(t=>t.ref).join(", ")}.`} : {lv:"ok", txt:"Pas d'envoi d'e-mails marketing au registre."}; }},
+  {id:"geoveh", d:"2026-06-30", tag:"CNIL", t:"Véhicules connectés : recommandation sur la localisation", r:"La CNIL a publié sa recommandation sur l'utilisation des données de localisation des véhicules connectés.", src:["CNIL, listes","https://www.cnil.fr/fr/listes?page=1"],
+    ap:()=>{ const T = liveTrt().filter(t=>/vehicul|flotte|parc auto/i.test(t.nom||"")); return T.length ? {lv:"info", txt:`À confronter avec ${T.map(t=>t.ref).join(", ")} (géolocalisation éventuelle, temps de pause, désactivation).`} : {lv:"ok", txt:"Pas de flotte de véhicules au registre."}; }}
+];
+
+/* ---------- Maturité par domaine, fondée sur les preuves ---------- */
+const lvlOf = p => p>=90?5:p>=70?4:p>=45?3:p>=20?2:1;
+const LVL_L = ["","Initial","Partiel","Défini","Maîtrisé","Optimisé"];
+const pc = (a,b) => b ? Math.round(100*a/b) : 0;
+function matDomains(){
+  const T = liveTrt(), A = T.filter(t=>t.statut==="actif"), ST = items("soustraitants").filter(s=>s.statut!=="termine");
+  const D = [];
+  const compl = T.length ? Math.round(T.reduce((n,t)=>n+completeness(t),0)/T.length) : 0;
+  const rev = T.filter(t=>(t.derniereRevue||"") >= addDays(-365)).length;
+  D.push({k:"Registre", p:Math.round(compl*.5 + pc(A.length,T.length)*.25 + pc(rev,T.length)*.25), dec:`${A.length}/${T.length} fiches validées, complétude ${compl} %`, prv:`${rev} revues depuis moins d'un an`, gap:T.length-A.length?`${T.length-A.length} fiche(s) encore en brouillon`:compl<90?"Complétude sous 90 %":""});
+  const infD = T.filter(t=>arr(t.infoModes).length||String(t.informationPersonnes||"").trim()).length, infP = T.filter(t=>hasPj(t,["information"])).length;
+  D.push({k:"Information des personnes", p:Math.round(pc(infP,T.length)*.7 + pc(infD,T.length)*.3), dec:`${infD} fiches disent comment informer`, prv:`${infP} mentions déposées`, gap:infP<T.length?`${T.length-infP} fiche(s) sans mention prouvée`:""});
+  const dem = items("demandes"), rep = dem.filter(d=>d.dateReponse), inT = rep.filter(d=>d.dateReponse<=echeanceDDR(d)).length;
+  const proc = pjItems().some(p=>/proc[ée]dure.*(droit|demande)|exercice des droits/i.test(p.nom||""));
+  D.push({k:"Droits des personnes", p:rep.length ? pc(inT,rep.length) : proc ? 55 : 30, dec:rep.length?`${rep.length} demandes traitées`:"Aucune demande reçue", prv:rep.length?`${inT} dans le délai légal`:proc?"Procédure déposée":"Procédure jamais éprouvée", gap:rep.length&&inT<rep.length?`${rep.length-inT} réponse(s) hors délai`:!rep.length&&!proc?"Aucune procédure de traitement des demandes":""});
+  const sigD = ST.filter(s=>s.contrat==="signe").length, sigP = ST.filter(s=>s.contrat==="signe" && stProven(s)).length;
+  D.push({k:"Sous-traitance (art. 28)", p:Math.round(pc(sigP,ST.length)*.7 + pc(sigD,ST.length)*.3), dec:`${sigD}/${ST.length} contrats déclarés signés`, prv:`${sigP} prouvés par une pièce`, gap:ST.length-sigP?`${ST.length-sigP} contrat(s) non prouvé(s)`:""});
+  const sec5 = T.filter(t=>arr(t.securite).length>=5).length, mfa = T.filter(t=>arr(t.securite).some(m=>/mfa|mots de passe/i.test(m))).length, jr = T.filter(t=>arr(t.securite).some(m=>/journalis|traçab/i.test(m))).length;
+  const vioL = items("violations").filter(v=>v.notifCnil==="faite" && v.dateNotifCnil && new Date(v.dateNotifCnil)>deadline72(v)).length;
+  D.push({k:"Sécurité", p:Math.max(0, Math.round(pc(sec5,T.length)*.4 + pc(mfa,T.length)*.3 + pc(jr,T.length)*.3) - vioL*10), dec:`${sec5} fiches avec 5 mesures ou plus`, prv:`MFA déclarée sur ${mfa}, journalisation sur ${jr}`, gap:mfa<T.length?`${T.length-mfa} fiche(s) sans authentification forte déclarée`:""});
+  const req = T.filter(t=>["requise","realisee"].includes(t.aipd)), val = req.filter(t=>linkedTo("aipd",t._id).some(a=>a.statut==="validee"));
+  D.push({k:"Analyses d'impact", p:req.length ? pc(val.length, req.length) : 80, dec:`${req.length} traitement(s) à AIPD`, prv:`${val.length} AIPD validée(s)`, gap:req.length-val.length?`${req.length-val.length} AIPD non validée(s)`:""});
+  const ech = A.filter(t=>linkedTo("conservation",t._id).length).length, late = items("conservation").filter(c=>isLive("conservation",c) && c.echeance && c.echeance<today()).length;
+  D.push({k:"Conservation", p:Math.max(0, pc(ech, A.length) - late*5), dec:`${ech}/${A.length} traitements avec échéance`, prv:`${items("conservation").flatMap(c=>arr(c.purges)).length} purge(s) prouvée(s)`, gap:late?`${late} suppression(s) en retard`:A.length-ech?`${A.length-ech} traitement(s) sans échéance`:""});
+  const IA = T.filter(isIA), iaOk = IA.filter(t=>t.aipd==="realisee" || (String(t.decisionDetail||"").trim() && arr(t.securite).length>=5)).length;
+  const fia = items("formations").some(f=>/\bia\b|intelligence artificielle/i.test(f.intitule||"") && f.statut==="realisee");
+  if (IA.length) D.push({k:"Intelligence artificielle", p:Math.round(pc(iaOk, IA.length)*.7 + (fia?30:0)), dec:`${IA.length} traitement(s) avec IA`, prv:`${iaOk} encadré(s)${fia?", formation IA tenue":", pas de formation IA"}`, gap:IA.length-iaOk?`${IA.length-iaOk} usage(s) d'IA non encadré(s)`:!fia?"Maîtrise de l'IA (art. 4) non démontrée":""});
+  const fo = items("formations").filter(f=>f.statut==="realisee" && f.date>=addDays(-365)); const part = fo.reduce((n,f)=>n+nbPart(f),0); const eff = +S.org.effectif || 0;
+  D.push({k:"Sensibilisation", p:eff ? Math.min(100, pc(part, eff)) : fo.length ? 50 : 10, dec:`${fo.length} session(s) sur 12 mois`, prv:`${part} participant(s)${eff?` pour ${eff} salariés`:""}`, gap:!fo.length?"Aucune session sur 12 mois":eff&&part<eff?`${eff-part} salarié(s) non sensibilisé(s)`:""});
+  return D.map(x=>({...x, l:lvlOf(x.p)}));
+}
+
+/* ---------- Les risques principaux ---------- */
+function risksTop(){
+  const T = liveTrt(), R = [], ref = L => L.slice(0,6).map(t=>t.ref).join(", ");
+  const ST = items("soustraitants").filter(s=>s.statut!=="termine" && !(s.contrat==="signe" && stProven(s)));
+  if (ST.length) R.push({t:"Fuite ou usage abusif chez un prestataire", p:Math.min(4,1+Math.ceil(ST.length/3)), i:ST.some(s=>arr(s.traitementIds).some(id=>arr(S.data.traitements.get(id)?.sensibles).length))?4:3, why:`${ST.length} prestataire(s) sans contrat article 28 prouvé : ${ST.slice(0,4).map(s=>s.nom).join(", ")}${ST.length>4?"…":""}.`, m:"Obtenir et déposer les DPA, en commençant par les prestataires qui accèdent à des données sensibles ou à tout le système d'information."});
+  const RI = T.filter(t=>isRecrut(t) && isIA(t));
+  if (RI.length) R.push({t:"Recrutement assisté par l'IA non conforme", p:RI.some(t=>t.aipd!=="realisee")?3:2, i:3, why:`${ref(RI)} : thème prioritaire des contrôles CNIL 2026 ; haut risque au sens de l'AI Act à partir du 2 décembre 2027.`, m:"Valider l'AIPD, décrire l'intervention humaine, informer les candidats de l'usage de l'IA."});
+  const noInfo = T.filter(t=>!hasPj(t,["information"]));
+  if (noInfo.length > T.length*.2) R.push({t:"Information des personnes insuffisante", p:3, i:2, why:`${noInfo.length} traitement(s) sans mention déposée, pendant l'action européenne 2026 sur la transparence.`, m:"Générer les mentions par public (salariés, candidats, clients) et les rattacher aux fiches."});
+  const noMfa = T.filter(t=>!arr(t.securite).some(m=>/mfa|mots de passe/i.test(m)));
+  if (noMfa.length) R.push({t:"Compromission de comptes et exfiltration", p:noMfa.length>T.length/2?3:2, i:4, why:`${noMfa.length} fiche(s) sans authentification forte déclarée ; exfiltrations en hausse de 51 % selon l'ANSSI.`, m:"Généraliser la MFA, revoir les habilitations chaque semestre, journaliser les accès."});
+  const sens = T.filter(t=>arr(t.sensibles).length && (!String(t.sensiblesJustif||"").trim() || !["realisee","non_requise"].includes(t.aipd)));
+  if (sens.length) R.push({t:"Données sensibles insuffisamment encadrées", p:2, i:4, why:`${ref(sens)} : exception de l'article 9.2 ou analyse d'impact manquante.`, m:"Justifier chaque exception de l'article 9.2 et limiter l'accès au strict nécessaire."});
+  const noEch = T.filter(t=>t.statut==="actif" && !linkedTo("conservation",t._id).length), late = items("conservation").filter(c=>isLive("conservation",c) && c.echeance && c.echeance<today());
+  if (noEch.length || late.length) R.push({t:"Conservation excessive", p:late.length?3:2, i:2, why:`${noEch.length} traitement(s) sans échéance de suppression, ${late.length} suppression(s) en retard (motif de la sanction Free Mobile en 2026).`, m:"Programmer toutes les échéances et exiger une preuve de purge."});
+  const hue = T.filter(t=>t.transfertHorsUE && !String(t.transfertGaranties||"").trim() && !arr(t.stL).some(r=>r.gar && r.gar!=="verif"));
+  if (hue.length) R.push({t:"Transferts hors UE non encadrés", p:2, i:3, why:`${ref(hue)}.`, m:"Documenter les garanties : décision d'adéquation (DPF), clauses contractuelles types, analyse d'impact du transfert."});
+  const IAG = T.filter(t=>/copilot|chatgpt|ia g[ée]n[ée]rative/i.test([t.nom, t.outils, ...arr(t.stL).map(r=>r.nom+" "+r.role)].join(" ")));
+  if (IAG.length && !items("formations").some(f=>/\bia\b|intelligence artificielle/i.test(f.intitule||""))) R.push({t:"Usage non maîtrisé de l'IA générative", p:3, i:3, why:`${ref(IAG)} sans formation des utilisateurs (art. 4 de l'AI Act).`, m:"Charte d'usage de l'IA, formation « IA au travail », paramétrage des droits d'accès de Copilot."});
+  return R.map(r=>({...r, s:r.p*r.i})).sort((a,b)=>b.s-a.s).slice(0,5);
+}
+function decisionsDir(Rk){
+  const D = Rk.map(r=>({t:{"Fuite ou usage abusif chez un prestataire":"Imposer la signature d'un DPA avant tout nouveau contrat et fixer une échéance pour régulariser les contrats en cours",
+    "Recrutement assisté par l'IA non conforme":"Décider de poursuivre ou suspendre l'outil d'IA de recrutement tant que l'AIPD n'est pas validée",
+    "Information des personnes insuffisante":"Valider la publication des mentions d'information auprès des salariés, candidats et clients",
+    "Compromission de comptes et exfiltration":"Arbitrer le déploiement de l'authentification forte sur tous les accès et le budget associé",
+    "Données sensibles insuffisamment encadrées":"Désigner un responsable pour chaque traitement de données sensibles",
+    "Conservation excessive":"Rendre obligatoires les purges annuelles, avec preuve, dans chaque direction",
+    "Transferts hors UE non encadrés":"Privilégier les prestataires hébergeant en Europe pour les nouveaux achats",
+    "Usage non maîtrisé de l'IA générative":"Adopter une charte d'usage de l'IA et rendre la formation obligatoire avant ouverture des licences"}[r.t]||r.m, q:r.p*r.i>=9?"T1 2027":"S1 2027"}));
+  D.push({t:"Faire qualifier l'éligibilité de l'entreprise à NIS 2 (loi Résilience) et désigner un pilote cyber", q:"T1 2027"});
+  const crit = allAlerts().filter(a=>a.sev==="crit").length;
+  if (crit > 10) D.push({t:`Allouer du temps ou un appui au DPO : ${crit} points urgents ne peuvent être résorbés sans moyens supplémentaires`, q:"Immédiat"});
+  return D.slice(0,7);
+}
+function failures(P){
+  const T = today(), F = [];
+  const act = items("actions").filter(a=>a.statut!=="fait" && a.echeance && a.echeance<T); if (act.length) F.push(`${act.length} action${act.length>1?"s":""} du plan en retard, dont : ${act.slice(0,3).map(a=>`« ${a.titre} »`).join(", ")}.`);
+  const late = items("conservation").filter(c=>isLive("conservation",c) && c.echeance && c.echeance<T); if (late.length) F.push(`${late.length} suppression${late.length>1?"s":""} programmée${late.length>1?"s":""} non réalisée${late.length>1?"s":""} à l'échéance.`);
+  const dem = items("demandes").filter(d=>d.dateReponse && d.dateReponse>echeanceDDR(d)); if (dem.length) F.push(`${dem.length} demande${dem.length>1?"s":""} de droits traitée${dem.length>1?"s":""} hors du délai légal.`);
+  const vio = items("violations").filter(v=>v.notifCnil==="faite" && v.dateNotifCnil && new Date(v.dateNotifCnil)>deadline72(v)); if (vio.length) F.push(`${vio.length} violation${vio.length>1?"s":""} notifiée${vio.length>1?"s":""} à la CNIL après 72 heures.`);
+  const old = liveTrt().filter(t=>t.statut==="actif" && (t.derniereRevue||"") < addDays(-365)); if (old.length) F.push(`${old.length} fiche${old.length>1?"s":""} non revue${old.length>1?"s":""} depuis plus d'un an.`);
+  const stOld = items("soustraitants").filter(s=>s.statut!=="termine" && s.contrat!=="signe" && String(s.dateCreation||"9999") < addDays(-180)); if (stOld.length) F.push(`${stOld.length} prestataire${stOld.length>1?"s":""} sans contrat signé depuis plus de six mois.`);
+  const aipd = liveTrt().filter(t=>t.aipd==="requise" && !linkedTo("aipd",t._id).length); if (aipd.length) F.push(`${aipd.length} analyse${aipd.length>1?"s":""} d'impact requise${aipd.length>1?"s":""} jamais lancée${aipd.length>1?"s":""}.`);
+  const fo = items("formations").filter(f=>f.statut==="planifiee" && f.date && f.date<T); if (fo.length) F.push(`${fo.length} session${fo.length>1?"s":""} de formation prévue${fo.length>1?"s":""} et non confirmée${fo.length>1?"s":""}.`);
+  return F;
+}
+const arTon = () => { try{ return localStorage.getItem("egide-ar-ton") || "critique"; }catch{ return "critique"; } };
+const TON_L = {factuel:"Factuel", critique:"Critique", severe:"Très critique"};
+function verdict(D, Rk){
+  const avg = D.length ? D.reduce((n,x)=>n+x.l,0)/D.length : 0; const weak = D.filter(x=>x.l<=2); const ton = arTon();
+  const head = avg>=4 ? "La conformité est maîtrisée" : avg>=3 ? "La conformité est engagée mais incomplète" : avg>=2 ? "La conformité reste fragile" : "La conformité n'est pas maîtrisée";
+  const proof = D.filter(x=>/contrat|mention/i.test(x.prv) && x.p<50).map(x=>x.k.toLowerCase());
+  const s = [
+    `${head} (maturité moyenne ${avg.toFixed(1)} sur 5).`,
+    weak.length ? `${weak.length} domaine${weak.length>1?"s sont":" est"} au niveau 1 ou 2 : ${weak.map(x=>x.k.toLowerCase()).join(", ")}.` : "Aucun domaine n'est au niveau le plus faible.",
+    proof.length ? `L'écart entre ce qui est déclaré et ce qui est prouvé est important pour : ${proof.join(", ")}. En cas de contrôle, seul ce qui est prouvé compte.` : "",
+    Rk[0] ? `Le risque principal est « ${Rk[0].t.toLowerCase()} ».` : ""
+  ];
+  if (ton==="severe") s.push("Sans décision de la direction sur les points ci-dessous, ces écarts se reproduiront l'an prochain.");
+  if (ton==="factuel") return s.slice(0,2).join(" ");
+  return s.filter(Boolean).join(" ");
+}
+
+/* ---------- Pages du rapport ---------- */
+const _amp28 = arMorePages;
+arMorePages = function(k, h){
+  const pages = _amp28(k, h); const {run, foot, nextP, Y} = h; const ton = arTon();
+  const D = matDomains(), Rk = risksTop(), Dc = decisionsDir(Rk), F = failures();
+  const lvc = l => ["","#C8243D","#E07A2E","#B86A06","#0088CE","#1F8A52"][l];
+  pages.push(`<section class="pg">${run("Notre niveau réel")}
+    <div class="sh" style="--c:#C8243D"><span class="n">91</span><div><h2>Notre niveau réel de maturité</h2><p>Évaluation sur 5, fondée sur les preuves déposées dans Égide</p></div></div>
+    <div class="verdict"><b>L'avis du DPO</b><p data-ed="verdict">${esc(verdict(D, Rk))}</p></div>
+    <table class="mat"><thead><tr><th>Domaine</th><th>Niveau</th><th>Déclaré</th><th>Prouvé</th><th>Écart principal</th></tr></thead><tbody>${D.map(x=>`<tr><td><b>${esc(x.k)}</b></td><td><span class="lvl" style="--lc:${lvc(x.l)}">${"●".repeat(x.l)}${"○".repeat(5-x.l)}</span><br><small>${x.l} · ${LVL_L[x.l]}</small></td><td>${esc(x.dec)}</td><td>${esc(x.prv)}</td><td>${x.gap?esc(x.gap):"—"}</td></tr>`).join("")}</tbody></table>
+    <p class="note">Niveaux : 1 initial, 2 partiel, 3 défini, 4 maîtrisé, 5 optimisé. Un contrat « signé » sans pièce déposée, ou une mention prévue mais non déposée, ne compte que pour 30 % : en cas de contrôle, seule la preuve compte.</p>
+    ${foot(nextP())}</section>`);
+  pages.push(`<section class="pg">${run("Ce qui n'a pas fonctionné")}
+    <div class="sh" style="--c:#B86A06"><span class="n">92</span><div><h2>Ce qui n'a pas fonctionné et les risques</h2><p>Les écarts de l'année et les 5 risques principaux</p></div></div>
+    <h3>Ce qui n'a pas fonctionné</h3>
+    ${F.length?`<ul class="fail" data-ed="echecs">${F.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="note">Aucun écart mesurable dans Égide : vérifiez que les échéances et les actions y sont bien suivies.</p>`}
+    <h3>Les 5 risques principaux</h3>
+    <table class="risk"><thead><tr><th>Risque</th><th>Probabilité</th><th>Impact</th><th>Pourquoi</th><th>Mesure attendue</th></tr></thead><tbody>${Rk.map((r,i)=>`<tr><td><b>${i+1}. ${esc(r.t)}</b></td><td><span class="pill ${r.p>=3?"crit":r.p===2?"warn":"info"}">${r.p}/4</span></td><td><span class="pill ${r.i>=4?"crit":r.i===3?"warn":"info"}">${r.i}/4</span></td><td>${esc(r.why)}</td><td>${esc(r.m)}</td></tr>`).join("")}</tbody></table>
+    ${ton!=="factuel"?`<p class="note">Probabilité et impact sont estimés sur 4 à partir des données du registre, des priorités de contrôle de la CNIL et de l'état de la menace : ils servent à hiérarchiser, pas à mesurer.</p>`:""}
+    ${foot(nextP())}</section>`);
+  pages.push(`<section class="pg">${run("Contexte 2026")}
+    <div class="sh" style="--c:#003865"><span class="n">93</span><div><h2>Réglementation et cybermenace : ce qui change pour nous</h2><p>Veille arrêtée au ${fmtD(TRENDS_MAJ)}, appliquée à notre registre</p></div></div>
+    <div class="trends">${TRENDS.map(x=>{ const a = x.ap(); return `<div class="trend ${a.lv}"><div class="tr-h"><span class="tr-tag">${esc(x.tag)}</span><b>${esc(x.t)}</b><small>${fmtD(x.d)}</small></div><p>${esc(x.r)}</p><p class="tr-a"><span class="pill ${a.lv==="ok"?"ok":a.lv==="crit"?"crit":a.lv==="warn"?"warn":"info"}">${a.lv==="ok"?"Maîtrisé":a.lv==="crit"?"Exposé":a.lv==="warn"?"À traiter":"À suivre"}</span> ${esc(a.txt)}</p><span class="tr-src">Source : ${esc(x.src[0])} · ${esc(x.src[1])}</span></div>`; }).join("")}</div>
+    ${foot(nextP())}</section>`);
+  pages.push(`<section class="pg">${run("Décisions attendues")}
+    <div class="sh" style="--c:#800064"><span class="n">94</span><div><h2>Décisions attendues de la direction</h2><p>Ce que le DPO ne peut pas décider seul</p></div></div>
+    <p class="lead" data-ed="decisions-intro">${ton==="severe"?"Ces décisions conditionnent la conformité de l'entreprise. Sans arbitrage, les mêmes écarts figureront dans le rapport de l'an prochain.":"Ces arbitrages découlent directement des risques ci-dessus. Ils sont proposés à la direction générale avec une échéance."}</p>
+    <table class="dec"><thead><tr><th>#</th><th>Décision</th><th>Échéance proposée</th><th>Décision prise</th></tr></thead><tbody>${Dc.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.t)}</td><td>${esc(d.q)}</td><td class="sig">☐ Oui &nbsp; ☐ Non &nbsp; ☐ Reportée</td></tr>`).join("")}</tbody></table>
+    ${foot(nextP())}</section>`);
+  return pages;
+};
+const _arb28 = arBuild;
+arBuild = function(Y, o){
+  const r = _arb28(Y, o);
+  const map = {91:11, 92:12, 93:13, 94:14, 11:15, 12:16};
+  r.body = r.body.replace(/(<span class="(?:n|tn)">)(\d+)(<\/span>)/g, (m, a, n, b) => map[n] ? a + map[n] + b : m);
+  const D = matDomains(), Rk = risksTop();
+  const box = `<div class="verdict mini"><b>L'avis du DPO · ton ${esc(TON_L[arTon()].toLowerCase())}</b><p>${esc(verdict(D, Rk))}</p></div>`;
+  r.body = r.body.replace(`<h3>Les messages clés</h3>`, box + `<h3>Les messages clés</h3>`);
+  return r;
+};
+const _vr28 = vRapport;
+vRapport = function(){
+  let h = _vr28(); const ton = arTon();
+  const bar = `<section class="arton"><div><b>Ton du rapport</b><span class="muted">Il règle la sévérité de l'avis du DPO et des pages d'analyse.</span></div><div class="seg">${Object.entries(TON_L).map(([k,l])=>`<label><input type="radio" name="arton" data-arton="${k}" ${ton===k?"checked":""}><span>${l}</span></label>`).join("")}</div><button class="btn" data-action="dir-open">${I.report}Synthèse pour la direction</button></section>`;
+  return h.replace(`<section class="arhero">`, bar + `<section class="arhero">`);
+};
+document.addEventListener("change", e => { const v = e.target?.dataset?.arton; if (!v) return; try{ localStorage.setItem("egide-ar-ton", v); }catch{} toast(`Ton du rapport : ${TON_L[v].toLowerCase()}`); });
+
+/* ---------- Synthèse d'une page pour la direction ---------- */
+function vDirection(){
+  const D = matDomains(), Rk = risksTop(), Dc = decisionsDir(Rk), si = scoreInfo(); const T = liveTrt();
+  const lvc = l => ["","#C8243D","#E07A2E","#B86A06","#0088CE","#1F8A52"][l];
+  const tr = TRENDS.map(x=>({...x, a:x.ap()})).filter(x=>["crit","warn"].includes(x.a.lv)).slice(0,4);
+  return `<div class="head"><div><h1>Synthèse pour la direction</h1><p class="muted">${esc(S.org.raisonSociale||"")} · protection des données au ${fmtD(today())}</p></div><div class="actions"><button class="btn" data-action="dir-word">${I.dl}Exporter en Word</button><button class="btn" data-action="dir-print">${I.pdf}Imprimer</button><button class="btn ghost" data-action="nav" data-view="rapport">${I.back}Rapport annuel</button></div></div>
+  <div class="dirp">
+    <section class="dir-top"><div class="dir-score" style="--sc:${ringCol(si.score||0)}"><b>${si.score??0}</b><small>/100</small><span>Score de conformité</span></div>
+      <div class="dir-v"><b>L'avis du DPO</b><p>${esc(verdict(D, Rk))}</p></div>
+      <div class="dir-k">${[["Traitements",T.length],["Points urgents",si.crit||0],["Sous-traitants sans contrat prouvé",items("soustraitants").filter(s=>s.statut!=="termine" && !(s.contrat==="signe"&&stProven(s))).length],["AIPD à valider",T.filter(t=>t.aipd==="requise").length]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div></section>
+    <section class="dir-mat"><h2>Maturité par domaine</h2>${D.map(x=>`<div class="dm"><span>${esc(x.k)}</span><span class="dm-b"><i style="width:${x.l*20}%;background:${lvc(x.l)}"></i></span><b>${x.l}/5</b></div>`).join("")}</section>
+    <section class="dir-r"><h2>Les 5 risques principaux</h2><ol>${Rk.map(r=>`<li><b>${esc(r.t)}</b><span>${esc(r.why)}</span></li>`).join("")}</ol></section>
+    <section class="dir-d"><h2>Décisions attendues</h2><ol>${Dc.map(d=>`<li>${esc(d.t)} <small>· ${esc(d.q)}</small></li>`).join("")}</ol></section>
+    <section class="dir-t"><h2>Ce qui change dehors</h2><ul>${tr.map(x=>`<li><b>${esc(x.t)}</b> — ${esc(x.a.txt)}</li>`).join("")}</ul><p class="hint">Veille arrêtée au ${fmtD(TRENDS_MAJ)}. Détail et sources dans le rapport annuel.</p></section>
+  </div>`;
+}
+
+/* ---------- Carte des liens ---------- */
+const REL_MODS = [["projets","Projets"],["aipd","AIPD"],["soustraitants","Sous-traitants"],["violations","Violations"],["demandes","Demandes"],["conservation","Conservation"],["actions","Actions"],["mentions","Mentions"],["traitements","Traitements"]];
+function relOf(mod, t){
+  const G = {};
+  const put = (k, L) => { L = L.filter(Boolean); if (L.length) G[k] = (G[k]||[]).concat(L.filter(x=>!(G[k]||[]).some(y=>y._id===x._id))); };
+  if (mod==="traitements"){
+    put("projets", items("projets").filter(p=>arr(p.traitementIds).includes(t._id) || t.projetId===p._id));
+    ["aipd","violations","demandes","conservation","actions"].forEach(m=>put(m, linkedTo(m, t._id)));
+    put("soustraitants", arr(t.stL).map(stOf));
+    put("mentions", piecesOf("traitements", t._id).filter(p=>p.categorie==="information").map(p=>({...p, _pj:1})));
+  } else {
+    const T = arr(t.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean);
+    if (mod==="soustraitants"){ put("traitements", items("traitements").filter(x=>arr(x.stL).some(r=>r.stId===t._id))); put("violations", items("violations").filter(v=>arr(v.stNoms).includes(t.nom))); put("demandes", items("demandes").filter(d=>arr(d.traitementIds).some(id=>arr(S.data.traitements.get(id)?.stL).some(r=>r.stId===t._id)))); }
+    else put("traitements", T);
+    if (mod==="projets"){ put("aipd", items("aipd").filter(a=>a.projetId===t._id)); put("soustraitants", T.flatMap(x=>arr(x.stL).map(stOf))); }
+    if (mod==="aipd"){ put("projets", t.projetId ? [S.data.projets.get(t.projetId)] : []); put("soustraitants", T.flatMap(x=>arr(x.stL).map(stOf))); }
+    if (mod==="violations"){ put("soustraitants", arr(t.stNoms).map(n=>stFind(n))); put("actions", items("actions").filter(a=>arr(a.traitementIds).some(id=>arr(t.traitementIds).includes(id)) && String(a.dateCreation||"")>=String(t.dateDecouverte||"9"))); }
+    if (mod==="demandes") put("soustraitants", T.flatMap(x=>arr(x.stL).map(stOf)));
+  }
+  return G;
+}
+function relMap(mod, t){
+  const G = relOf(mod, t); const keys = REL_MODS.filter(([k])=>G[k] && k!==mod).slice(0,8);
+  if (!keys.length) return `<div class="relmap empty"><p class="muted">Aucun lien pour l'instant.</p></div>`;
+  const pos = [[1,1],[1,2],[1,3],[2,3],[3,3],[3,2],[3,1],[2,1]]; const xy = ([r,c]) => [(c-.5)*100/3, (r-.5)*100/3];
+  const cards = keys.map(([k,l],i)=>{ const p = pos[i]; const L = G[k]; const M = MODS[k];
+    return `<div class="rel-g ${M?.cls||"m-gen"}" style="grid-area:${p[0]}/${p[1]}"><span class="rel-h">${esc(l)} <b>${L.length}</b></span>${L.slice(0,4).map(x=>x._pj?`<button class="rel-i" data-action="pj-open" data-id="${esc(x._id)}">${esc(x.nom||"Mention")}</button>`:`<button class="rel-i" data-action="open" data-mod="${k}" data-id="${esc(x._id)}">${esc(x.ref||"")} ${esc(titleOf(k,x)||"")}</button>`).join("")}${L.length>4?`<span class="muted">+ ${L.length-4}</span>`:""}</div>`; }).join("");
+  const lines = keys.map((_,i)=>{ const [x,y] = xy(pos[i]); return `<line x1="50" y1="50" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join("");
+  return `<div class="relmap"><svg class="rel-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${cards}<div class="rel-c ${MODS[mod]?.cls||""}" style="grid-area:2/2"><small>${esc(MODS[mod]?.single||"")}</small><b>${esc(t.ref||"")}</b><span>${esc(titleOf(mod,t)||"")}</span></div></div>`;
+}
+const _vtd28b = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vtd28b(); const t = S.data.traitements.get(S.selId); if (!t) return h;
+  if (S.linksOpen===t._id){ const a = h.indexOf(`<div class="linkline">`); if (a>=0){ const b = h.indexOf(`</div>`, a)+6; const seg = h.slice(a,b); const tog = (seg.match(/<button type="button" class="btn sm ghost lk-tog"[\s\S]*?<\/button>/)||[""])[0]; const aipd = (seg.match(/<button class="lnk" data-action="aipd-from-trt">[\s\S]*?<\/button>/)||[""])[0]; h = h.slice(0,a) + `<div class="linkline">${tog}${aipd}</div>` + relMap("traitements", t) + h.slice(b); } }
+  else h = h.replace(/(<button type="button" class="btn sm ghost lk-tog"[^>]*>)(Voir les éléments liés)/, "$1Voir la carte des liens");
+  return h;
+};
+const _vd28 = vDetail;
+vDetail = function(){
+  let h = _vd28(); const t = S.data[S.mod]?.get(S.selId); if (!t || S.mod==="traitements") return h;
+  const G = relOf(S.mod, t); const n = Object.values(G).reduce((a,b)=>a+b.length,0); const open = S.relOpen===t._id;
+  const btn = `<button class="btn" data-action="rel-tog" aria-expanded="${open}">${I.flow}Liens <span class="sug-n">${n}</span></button>`;
+  h = h.replace(`<button class="btn" data-action="pdf-fiche">`, btn + `<button class="btn" data-action="pdf-fiche">`);
+  let extra = open ? `<section class="panel relp"><div class="panel-h"><h2>Carte des liens</h2></div><div class="panel-b">${relMap(S.mod, t)}</div></section>` : "";
+  if (S.mod==="projets" && W()){ const T = prjTrts(t); const gaps = T.map(x=>({x, g:prjGap(t,x).L})).filter(z=>z.g.length);
+    if (gaps.length) extra += `<div class="notice">${I.info}<div style="flex:1"><b>La fiche du registre peut être complétée avec les données du projet</b><br><span class="muted">${gaps.map(z=>`${esc(z.x.ref)} : ${esc(z.g.join(", "))}`).join(" · ")}</span></div><button class="btn sm primary" data-action="prj-fill">Compléter la fiche</button></div>`;
+    if (["production","service"].includes(t.statut) && T.some(x=>x.statut==="brouillon")) extra += `<div class="notice warn">${I.alert}<div style="flex:1"><b>Le projet est en service mais sa fiche est encore en brouillon.</b></div>${T.filter(x=>x.statut==="brouillon").map(x=>`<button class="btn sm" data-action="open" data-mod="traitements" data-id="${esc(x._id)}">Valider ${esc(x.ref)}</button>`).join("")}</div>`;
+    if (!T.length && t.donneesPerso==="oui") extra += `<div class="notice">${I.info}<div style="flex:1"><b>Aucune fiche du registre n'est liée à ce projet.</b> La fiche reprendra les finalités, personnes, données, prestataires et durée saisies dans « Données du projet ».</div><button class="btn sm primary" data-action="prj-trt">Créer la fiche</button></div>`; }
+  if (S.mod==="violations"){ const x = vioFromTrt(t); if (x.T.length && W() && (!String(t.categoriesPersonnes||"").trim() || !String(t.categoriesDonnees||"").trim())) extra += `<div class="notice">${I.info}<div style="flex:1"><b>Reprendre les personnes et les données des traitements liés</b><br><span class="muted">${esc(x.pers.slice(0,5).join(", "))} · ${esc(x.don.slice(0,5).join(", "))}</span></div><button class="btn sm primary" data-action="vio-fill">Reprendre</button></div>`;
+    if (x.st.length && !arr(t.stNoms).length) extra += `<div class="notice">${I.info}<div>Prestataires des traitements liés : <b>${esc(x.st.join(", "))}</b>. Si l'incident vient de l'un d'eux, cochez-le dans la fiche : il apparaîtra dans son historique.</div></div>`; }
+  if (S.mod==="demandes"){ const T = arr(t.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean); const st = [...new Set(T.flatMap(x=>arr(x.stL).map(r=>r.nom).filter(Boolean)))], ou = [...new Set(T.flatMap(x=>String(x.outils||"").split(/[,;]+/).map(s=>s.trim()).filter(Boolean)))];
+    if (st.length || ou.length) extra += `<section class="panel"><div class="panel-h"><h2>Où chercher et qui prévenir</h2></div><div class="panel-b"><dl class="kv">${ou.length?`<dt>Outils à interroger</dt><dd>${esc(ou.join(", "))}</dd>`:""}${st.length?`<dt>Prestataires à solliciter</dt><dd>${esc(st.join(", "))}<br><span class="hint">Ils doivent vous aider à répondre (art. 28.3.e) et appliquer une rectification ou un effacement (art. 19).</span></dd>`:""}</dl></div></section>`; }
+  if (S.mod==="soustraitants"){ const V = items("violations").filter(v=>arr(v.stNoms).includes(t.nom)); if (V.length) extra += `<section class="panel"><div class="panel-h"><h2>Incidents impliquant ce prestataire</h2><span class="pill t-crit">${V.length}</span></div><div class="panel-b"><div class="chips">${V.map(v=>`<button class="chip" data-action="open" data-mod="violations" data-id="${esc(v._id)}">${esc(v.ref||"")} · ${esc(v.titre||"")}</button>`).join("")}</div></div></section>`;
+    const T = items("traitements").filter(x=>arr(x.stL).some(r=>r.stId===t._id)); if (T.length) extra += `<section class="panel"><div class="panel-h"><h2>Ce qu'il fait pour chaque traitement</h2></div><div class="panel-b"><table class="tbl"><thead><tr><th>Traitement</th><th>Prestation</th><th>Hébergement</th></tr></thead><tbody>${T.map(x=>{ const r = arr(x.stL).find(r=>r.stId===t._id)||{}; return `<tr><td><button class="lnk" data-action="open" data-mod="traitements" data-id="${esc(x._id)}">${esc(x.ref)} ${esc(x.nom)}</button></td><td>${esc(r.role||"—")}</td><td>${esc(HEB_OPTS.find(o=>o[0]===r.heb)?.[1]||r.lieu||"—")}</td></tr>`; }).join("")}</tbody></table><p class="hint">Le contrat, le pays et les garanties se modifient ici : les fiches de traitement se mettent à jour automatiquement.</p></div></section>`; }
+  if (S.mod==="aipd" && t.aRevoir && W()) extra += `<div class="notice warn">${I.alert}<div style="flex:1"><b>Analyse à revoir</b> : la fiche ${esc(t.aRevoir.fiche)} a changé le ${fmtD(t.aRevoir.date)}.</div><button class="btn sm" data-action="aipd-ok">L'analyse reste valable</button></div>`;
+  if (!extra) return h;
+  const a = h.indexOf(`<header class="dhero">`); const b = a>=0 ? h.indexOf(`</header>`, a) : -1;
+  return b>=0 ? h.slice(0, b+9) + extra + h.slice(b+9) : h + extra;
+};
+
+/* Conservation : bouton de programmation groupée */
+const _vl28 = vList;
+vList = function(){ let h = _vl28(); if (S.mod==="conservation" && W()){ const n = consMissing().filter(t=>t.statut==="actif" && (arr(t.consL).length || t.conservation)).length; if (n) h = h.replace(`<div class="actions">`, `<div class="actions"><button class="btn primary" data-action="cons-gen">${I.plus}Programmer ${n} suppression${n>1?"s":""}</button>`); } return h; };
+/* Registre : mode guidé */
+const _vtl28 = vTrtList;
+vTrtList = function(){ let h = _vtl28(); if (W()) h = h.replace(`<div class="actions">`, `<div class="actions"><button class="btn" data-action="wiz-open">${I.spark}Mode guidé</button>`); return h; };
+
+/* ---------- Densité d'affichage ---------- */
+const densGet = () => { try{ return localStorage.getItem("egide-dense")==="1"; }catch{ return false; } };
+document.documentElement.classList.toggle("dense", densGet());
+
+const lot28bActions = {
+  "dir-open"(){ go("direction"); },
+  "dir-print"(){ try{ window.print(); }catch{ toast("L'impression n'est pas disponible ici : exportez en Word."); } },
+  async "dir-word"(){ const D = matDomains(), Rk = risksTop(), Dc = decisionsDir(Rk);
+    const B = [["h1","Synthèse pour la direction"],["p",`${S.org.raisonSociale||""} · ${fmtD(today())}`],["h2","L'avis du DPO"],["p",verdict(D,Rk)],["h2","Maturité par domaine"],["ul",D.map(x=>`${x.k} : ${x.l}/5 (${LVL_L[x.l]}). ${x.gap||"Pas d'écart majeur."}`)],["h2","Les 5 risques principaux"],["ul",Rk.map(r=>`${r.t} — ${r.why} Mesure : ${r.m}`)],["h2","Décisions attendues"],["ul",Dc.map(d=>`${d.t} (${d.q})`)],["h2","Ce qui change dehors"],["ul",TRENDS.map(x=>`${x.t} — ${x.ap().txt} (source : ${x.src[0]}, ${x.src[1]})`)]];
+    try{ const b = await docxFrom(B, {title:"Synthèse pour la direction"}); save(`synthese-direction-${slugOrg()}-${today()}.docx`, b); }catch(e){ writeError(e); } },
+  "rel-tog"(){ S.relOpen = S.relOpen===S.selId ? null : S.selId; render(); },
+  "dense-tog"(){ const v = !densGet(); try{ localStorage.setItem("egide-dense", v?"1":"0"); }catch{} document.documentElement.classList.toggle("dense", v); toast(v?"Affichage compact":"Affichage confortable"); }
+};
+const _vo28 = vOrg;
+vOrg = function(){ const h = _vo28(); const d = densGet();
+  return h + `<section class="panel"><div class="panel-h"><h2>Affichage</h2></div><div class="panel-b"><p class="muted" style="margin:0 0 10px">Le mode compact réduit les espacements pour afficher plus de lignes à l'écran. Ce réglage reste propre à ce navigateur.</p><button class="btn" data-action="dense-tog">${d?"Revenir à l'affichage confortable":"Passer en affichage compact"}</button></div></section>`; };
+
+/* ================= 2026.12.09-a : formations approfondies, films animés, histoire des données ================= */
+
+/* ---------- Moteur de films ----------
+   Un film = une suite de scènes de quelques secondes : fond, acteurs animés, sous-titre, narration facultative. */
+const FILM = {el:null, sl:null, i:0, t0:0, el0:0, paused:false, raf:0, voice:false, subs:true};
+const fx = (e, x, y, s=4, a="pop", d=0, extra) => ({e, x, y, s, a, d, ...(extra||{})});
+const tx = (txt, x, y, cls="paper", a="pop", d=0, w) => ({txt, x, y, cls, a, d, w});
+function filmScene(sc){
+  const parts = (sc.art||[]).map(o=>{ const st = `left:${o.x}%;top:${o.y}%;--d:${o.d||0}s;${o.s?`--s:${o.s};`:""}${o.w?`width:${o.w}%;`:""}`;
+    return o.txt!=null ? `<span class="fo fa-${o.a} ${o.cls||""}" style="${st}">${esc(o.txt)}</span>` : `<span class="fo fe fa-${o.a}" style="${st}" aria-hidden="true">${o.e}</span>`; }).join("");
+  return `<div class="fscene" style="--bg:${sc.bg||"linear-gradient(135deg,#003865,#0088CE)"}">${sc.year?`<span class="fyear fa-zoom">${esc(sc.year)}</span>`:""}${sc.label?`<span class="flabel fa-l">${esc(sc.label)}</span>`:""}${parts}</div>`;
+}
+function filmHTML(sl){
+  const n = sl.scenes.length; const tot = sl.scenes.reduce((a,s)=>a+(s.d||6),0);
+  return `<div class="slide sfilm"><h2 class="ai" style="--i:0">🎬 ${esc(sl.t)}</h2>${sl.lead?`<p class="lead ai" style="--i:1">${esc(sl.lead)}</p>`:""}
+    <div class="film ai" style="--i:2" data-film="1" role="region" aria-label="Film : ${esc(sl.t)}">
+      <div class="fstage" id="fstage">${filmScene(sl.scenes[0])}</div>
+      <div class="fsub" id="fsub" ${FILM.subs?"":"hidden"}>${esc(sl.scenes[0].cap||"")}</div>
+      <div class="fctl"><button type="button" class="fbtn" data-action="film-play" aria-label="Lecture ou pause" id="fplay">❚❚</button><button type="button" class="fbtn" data-action="film-prev" aria-label="Scène précédente">⏮</button><button type="button" class="fbtn" data-action="film-next" aria-label="Scène suivante">⏭</button>
+        <div class="flmbar" id="flmbar">${sl.scenes.map((s,i)=>`<button type="button" class="flmseg" data-action="film-go" data-j="${i}" style="flex:${s.d||6}" aria-label="Scène ${i+1}"><i></i></button>`).join("")}</div>
+        <span class="ftime" id="ftime">0:00 / ${Math.floor(tot/60)}:${String(Math.round(tot%60)).padStart(2,"0")}</span>
+        <button type="button" class="fbtn ${FILM.subs?"on":""}" data-action="film-subs" aria-label="Sous-titres" title="Sous-titres">CC</button>${"speechSynthesis" in window?`<button type="button" class="fbtn ${FILM.voice?"on":""}" data-action="film-voice" aria-label="Narration" title="Narration">🔊</button>`:""}</div>
+    </div><p class="fhint ai" style="--i:3">${n} scènes · lecture automatique · cliquez sur la barre pour naviguer</p></div>`;
+}
+function filmStart(sl){
+  FILM.sl = sl; FILM.i = 0; FILM.el0 = 0; FILM.t0 = performance.now(); FILM.paused = matchMedia("(prefers-reduced-motion: reduce)").matches; cancelAnimationFrame(FILM.raf);
+  const p = $("#fplay"); if (p) p.textContent = FILM.paused ? "▶" : "❚❚";
+  filmShow(0, true); FILM.raf = requestAnimationFrame(filmTick);
+}
+function filmShow(i, keepT){
+  const sl = FILM.sl; if (!sl) return; FILM.i = Math.max(0, Math.min(sl.scenes.length-1, i));
+  const st = $("#fstage"), sb = $("#fsub"); if (!st) return; const sc = sl.scenes[FILM.i];
+  st.innerHTML = filmScene(sc); if (sb){ sb.textContent = sc.cap||""; sb.classList.remove("in"); void sb.offsetWidth; sb.classList.add("in"); }
+  if (!keepT){ FILM.el0 = sl.scenes.slice(0, FILM.i).reduce((a,s)=>a+(s.d||6),0); FILM.t0 = performance.now(); }
+  if (FILM.voice && !FILM.paused) filmSpeak(sc.cap);
+}
+function filmSpeak(t){ try{ speechSynthesis.cancel(); if (!t) return; const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; const v = speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang)); if (v) u.voice = v; u.rate = 1.02; speechSynthesis.speak(u); }catch{} }
+function filmTick(now){
+  if (!document.getElementById("fstage") || !FILM.sl){ cancelAnimationFrame(FILM.raf); try{ speechSynthesis.cancel(); }catch{} FILM.sl = null; return; }
+  const sl = FILM.sl; const tot = sl.scenes.reduce((a,s)=>a+(s.d||6),0);
+  const el = FILM.paused ? FILM.el0 : FILM.el0 + (now - FILM.t0)/1000;
+  let acc = 0, idx = 0; for (let k=0;k<sl.scenes.length;k++){ const d = sl.scenes[k].d||6; if (el < acc + d){ idx = k; break; } acc += d; idx = k; }
+  if (idx !== FILM.i && el < tot) filmShow(idx, true);
+  const segs = document.querySelectorAll("#flmbar .flmseg i"); let a2 = 0; sl.scenes.forEach((s,k)=>{ const d = s.d||6; const f = Math.max(0, Math.min(1, (el - a2)/d)); if (segs[k]) segs[k].style.width = (f*100).toFixed(1)+"%"; a2 += d; });
+  const tm = $("#ftime"); if (tm){ const e = Math.min(el, tot); tm.textContent = `${Math.floor(e/60)}:${String(Math.floor(e%60)).padStart(2,"0")} / ${Math.floor(tot/60)}:${String(Math.round(tot%60)).padStart(2,"0")}`; }
+  if (el >= tot && !FILM.paused){ FILM.paused = true; FILM.el0 = tot; const p = $("#fplay"); if (p) p.textContent = "↻"; }
+  FILM.raf = requestAnimationFrame(filmTick);
+}
+const filmActions = {
+  "film-play"(){ if (!FILM.sl) return; const tot = FILM.sl.scenes.reduce((a,s)=>a+(s.d||6),0);
+    if (FILM.paused){ if (FILM.el0 >= tot){ FILM.el0 = 0; filmShow(0, true); } FILM.paused = false; FILM.t0 = performance.now(); if (FILM.voice) filmSpeak(FILM.sl.scenes[FILM.i].cap); }
+    else { FILM.el0 += (performance.now()-FILM.t0)/1000; FILM.paused = true; try{ speechSynthesis.cancel(); }catch{} }
+    const p = $("#fplay"); if (p) p.textContent = FILM.paused ? "▶" : "❚❚"; $("#fstage")?.classList.toggle("paused", FILM.paused); },
+  "film-go"(el){ filmShow(+el.dataset.j); if (FILM.paused){ FILM.el0 = FILM.sl.scenes.slice(0, FILM.i).reduce((a,s)=>a+(s.d||6),0); } },
+  "film-next"(){ filmActions["film-go"]({dataset:{j:FILM.i+1}}); },
+  "film-prev"(){ filmActions["film-go"]({dataset:{j:FILM.i-1}}); },
+  "film-subs"(el){ FILM.subs = !FILM.subs; const s = $("#fsub"); if (s) s.hidden = !FILM.subs; el.classList.toggle("on", FILM.subs); },
+  "film-voice"(el){ FILM.voice = !FILM.voice; el.classList.toggle("on", FILM.voice); if (FILM.voice && !FILM.paused) filmSpeak(FILM.sl?.scenes[FILM.i]?.cap); else try{ speechSynthesis.cancel(); }catch{} },
+  "vf-flip"(el){ const k = P.i+":"+el.dataset.j; P.vf = P.vf || {}; P.vf[k] = !P.vf[k]; el.classList.toggle("open", P.vf[k]); el.setAttribute("aria-pressed", P.vf[k]); }
+};
+
+/* ---------- Nouveaux types de diapositives ---------- */
+const _sh28 = slideHTML;
+slideHTML = function(sl){
+  if (sl.k==="film") return filmHTML(sl);
+  if (sl.k==="vf") return `<div class="slide"><h2 class="ai" style="--i:0">${esc(sl.t)}</h2><p class="lead ai" style="--i:1">${esc(sl.lead||"Vrai ou faux ? Cliquez sur chaque carte pour découvrir la réponse.")}</p><div class="svf">${sl.n.map(([a,v,e],j)=>{ const o = !!(P.vf||{})[P.i+":"+j]; return `<button type="button" class="vfc ai ${o?"open":""}" style="--i:${j+2}" data-action="vf-flip" data-j="${j}" aria-pressed="${o}"><span class="vf-f"><b>${esc(a)}</b><small>Vrai ou faux ?</small></span><span class="vf-b ${v?"ok":"no"}"><em>${v?"Vrai":"Faux"}</em><span>${esc(e)}</span></span></button>`; }).join("")}</div></div>`;
+  if (sl.k==="era") return `<div class="slide sera" style="--ec:${sl.c||"#0088CE"}"><div class="era-y ai" style="--i:0"><span data-count="${esc(sl.year)}">${esc(sl.year)}</span></div><div class="era-b"><span class="era-e ai" style="--i:1">${sl.emoji||"📜"}</span><h2 class="ai" style="--i:2">${esc(sl.t)}</h2><p class="lead ai" style="--i:3">${esc(sl.txt)}</p>${sl.so?`<p class="era-so ai" style="--i:4"><b>Et alors ?</b> ${esc(sl.so)}</p>`:""}</div></div>`;
+  return _sh28(sl);
+};
+const _rp28 = renderPres;
+renderPres = function(){ _rp28.apply(this, arguments); const sl = SLIDES[P.i]; if (P.open && sl?.k==="film" && !P.stillFilm) filmStart(sl); else if (!sl || sl.k!=="film"){ FILM.sl = null; try{ speechSynthesis.cancel(); }catch{} } P.stillFilm = false; };
+
+/* ---------- Le parcours « Histoire des données personnelles » ---------- */
+const BG = {nuit:"linear-gradient(160deg,#0b1d33,#1e3a5f)", sepia:"linear-gradient(160deg,#5b4636,#a08060)", gris:"linear-gradient(160deg,#2b2f36,#59606b)", bleu:"linear-gradient(135deg,#003865,#0088CE)", plum:"linear-gradient(135deg,#4a0f3d,#800064)", vert:"linear-gradient(135deg,#0d4d3a,#1F8A52)", rouge:"linear-gradient(135deg,#5c0f1d,#C8243D)", aube:"linear-gradient(135deg,#1e3a5f,#BA6AA7)"};
+const FILM_HIST = {k:"film", t:"Cent trente ans de données personnelles", lead:"Une minute pour comprendre d'où vient le RGPD.", scenes:[
+  {d:6, bg:BG.sepia, year:"1890", cap:"1890 : deux avocats américains, Warren et Brandeis, réclament un « droit d'être laissé tranquille » face aux photographes et à la presse.", art:[fx("📷",18,30,5,"pop",.2), fx("📰",62,34,4.5,"l",.6), tx("The Right to Privacy",40,68,"paper","pop",1.1)]},
+  {d:6, bg:BG.sepia, year:"1890", cap:"La même année, les cartes perforées de Hollerith accélèrent le recensement américain : on sait désormais compter et trier des millions de personnes.", art:[fx("🗂️",20,32,5,"fall",.1), fx("⚙️",48,30,4.5,"spin",.4), fx("👥",72,34,5,"pop",.8)]},
+  {d:7, bg:BG.gris, year:"1940", cap:"Sous l'Occupation, des fichiers recensant les personnes selon leur religion servent à persécuter. Cette mémoire explique la protection renforcée des données sensibles.", art:[fx("🗄️",30,34,5.5,"pop",.2), tx("Fichiers",56,40,"stamp","zoom",.8)]},
+  {d:7, bg:BG.nuit, year:"1974", cap:"1974 : le projet SAFARI veut relier tous les fichiers administratifs par un identifiant unique. Le journal Le Monde titre : « Safari ou la chasse aux Français ».", art:[fx("🖥️",20,30,5,"pop",.2), fx("🔗",45,34,4,"pulse",.6), tx("SAFARI",66,36,"stamp","zoom",1)]},
+  {d:6, bg:BG.bleu, year:"1978", cap:"6 janvier 1978 : la loi Informatique et libertés crée la CNIL, l'une des premières autorités indépendantes au monde chargées de protéger les données.", art:[fx("⚖️",24,32,5,"pop",.2), fx("🏛️",58,32,5,"r",.6), tx("Loi du 6 janvier 1978",36,70,"paper","pop",1.1)]},
+  {d:6, bg:BG.bleu, year:"1981", cap:"1981 : la Convention 108 du Conseil de l'Europe devient le premier traité international sur la protection des données. Le 28 janvier est depuis la journée européenne de la protection des données.", art:[fx("🇪🇺",30,30,5,"pop",.2), fx("✍️",58,36,4,"l",.7)]},
+  {d:6, bg:BG.aube, year:"2013", cap:"2013 : les révélations d'Edward Snowden sur la surveillance de masse font de la protection des données une question politique mondiale.", art:[fx("🛰️",22,26,4.5,"float",.1), fx("👁️",52,36,5,"pulse",.5), fx("🌍",76,30,4.5,"spin",.9)]},
+  {d:6, bg:BG.rouge, year:"2018", cap:"2018 : le scandale Cambridge Analytica révèle l'exploitation de données de dizaines de millions d'utilisateurs de Facebook à des fins électorales.", art:[fx("📱",24,34,5,"pop",.2), fx("🗳️",56,34,4.5,"r",.6), tx("87 millions de profils",34,70,"paper","pop",1)]},
+  {d:7, bg:BG.vert, year:"25 mai 2018", cap:"Le 25 mai 2018, le RGPD s'applique dans toute l'Union européenne : mêmes règles pour tous, sanctions jusqu'à 4 % du chiffre d'affaires mondial.", art:[fx("🛡️",30,30,6,"zoom",.2), fx("🇪🇺",62,34,4.5,"pop",.7)]},
+  {d:7, bg:BG.plum, year:"Aujourd'hui", cap:"Aujourd'hui, l'IA, la cybersécurité et les sanctions record prolongent cette histoire. Chacun de nous en écrit une page à chaque fois qu'il manipule une donnée.", art:[fx("🤖",20,30,5,"float",.2), fx("🔐",48,34,4.5,"pop",.6), fx("🧑‍💼",74,32,5,"r",1)]}
+]};
+const COURSE_HIST = {id:"histoire", t:"De la fiche au RGPD : l'histoire des données personnelles", short:"Histoire des données", pub:"Tous les salariés", dur:"40 min", c:"#5b4636", c2:"#800064",
+ art:{main:"📜", orbit:["🗂️","⚖️","🇪🇺","🛰️","🛡️"]}, intitule:"Histoire des données personnelles : comprendre pour mieux protéger",
+ pitch:"Des cartes perforées à l'IA : les grandes affaires qui ont fait naître nos droits, racontées en films animés, frises et cas réels.",
+ chapters:[
+ {ch:"Introduction", slides:[
+  {k:"cover", t:"De la fiche au RGPD", s:"L'histoire des données personnelles · environ 40 minutes"},
+  {k:"big", emoji:"🧭", eyebrow:"Pourquoi raconter cette histoire ?", msg:"Chaque règle du RGPD est née d'un abus réel.", sub:"Comprendre ces abus, c'est comprendre pourquoi nos gestes du quotidien comptent."},
+  FILM_HIST
+ ]},
+ {ch:"Avant l'informatique", slides:[
+  {k:"era", year:"1890", emoji:"📷", c:"#8a6d4b", t:"Le droit d'être laissé tranquille", txt:"Face aux appareils photo portatifs et à la presse à scandale, Samuel Warren et Louis Brandeis publient « The Right to Privacy » dans la Harvard Law Review.", so:"L'idée qu'une personne contrôle ce que l'on sait d'elle est plus ancienne qu'Internet."},
+  {k:"era", year:"1890", emoji:"🗂️", c:"#8a6d4b", t:"Compter, trier, classer", txt:"Les cartes perforées d'Herman Hollerith permettent de dépouiller le recensement américain en quelques mois au lieu de plusieurs années.", so:"Dès qu'on peut trier des personnes en masse, on peut aussi les cibler."},
+  {k:"big", emoji:"🕯️", eyebrow:"Une mémoire qui oblige", msg:"Sous l'Occupation, des fichiers ont servi à identifier et persécuter des personnes en raison de leur religion ou de leurs origines.", sub:"C'est pour cela que les données révélant l'origine, la religion, les opinions ou la santé sont interdites par principe (article 9 du RGPD)."},
+  {k:"cards", t:"Ce que ces années nous ont appris", c:[["Un fichier n'est jamais neutre","Il peut servir une autre finalité que celle pour laquelle il a été créé.","🗄️"],["Certaines données sont plus dangereuses","Origine, religion, santé, opinions : leur détournement a des conséquences graves.","⚠️"],["Croiser, c'est surveiller","Relier des fichiers entre eux révèle bien plus que chacun pris isolément.","🔗"],["Il faut un contre-pouvoir","Une autorité indépendante doit pouvoir contrôler les fichiers.","🏛️"]]}
+ ]},
+ {ch:"L'affaire SAFARI et la loi de 1978", slides:[
+  {k:"film", t:"21 mars 1974 : l'affaire SAFARI", lead:"Comment un article de journal a fait naître la CNIL.", scenes:[
+   {d:6, bg:BG.nuit, year:"1974", cap:"Le ministère de l'Intérieur prépare SAFARI : un « système automatisé pour les fichiers administratifs et le répertoire des individus ».", art:[fx("🏢",22,30,5,"pop",.2), fx("💾",52,34,4.5,"fall",.5), fx("🗃️",74,32,4.5,"fall",.8)]},
+   {d:6, bg:BG.nuit, cap:"L'idée : un identifiant unique, le numéro de sécurité sociale, pour relier police, impôts, santé et emploi.", art:[fx("🚔",14,26,3.8,"l",.1), fx("💶",14,58,3.8,"l",.3), fx("🏥",80,26,3.8,"r",.5), fx("💼",80,58,3.8,"r",.7), tx("N° unique",42,42,"stamp","zoom",1)]},
+   {d:6, bg:BG.gris, cap:"Le 21 mars 1974, Le Monde révèle le projet sous le titre « Safari ou la chasse aux Français ». L'opinion s'inquiète.", art:[fx("📰",30,32,6,"zoom",.2), tx("« Safari ou la chasse aux Français »",22,70,"paper","pop",.8,56)]},
+   {d:6, bg:BG.bleu, cap:"Le gouvernement suspend le projet et confie à une commission le soin de proposer des garde-fous.", art:[fx("✋",30,32,5.5,"pop",.2), fx("📝",60,34,4.5,"r",.6)]},
+   {d:7, bg:BG.bleu, year:"1978", cap:"Le 6 janvier 1978, la loi Informatique et libertés pose ses principes : finalité déterminée, droit d'accès, données exactes, et une CNIL pour contrôler.", art:[fx("⚖️",24,30,5,"pop",.2), fx("🏛️",56,30,5,"pop",.6), tx("CNIL",44,66,"stamp","zoom",1.1)]},
+   {d:6, bg:BG.vert, cap:"Près de cinquante ans plus tard, ces principes sont toujours au cœur du RGPD. Et le numéro de sécurité sociale reste strictement encadré.", art:[fx("🛡️",36,30,6,"zoom",.2), fx("✅",64,36,4,"pop",.8)]}
+  ]},
+  {k:"era", year:"1978", emoji:"⚖️", c:"#0088CE", t:"La loi Informatique et libertés", txt:"« L'informatique doit être au service de chaque citoyen. Elle ne doit porter atteinte ni à l'identité humaine, ni aux droits de l'homme, ni à la vie privée. » (article 1er)", so:"La CNIL devient l'une des premières autorités administratives indépendantes de France."},
+  {k:"cards", t:"Les principes de 1978, toujours d'actualité", num:true, c:[["Une finalité précise","On collecte pour un objectif déterminé, et pas pour « au cas où »."],["Le droit d'accès","Chacun peut savoir ce qu'un fichier contient sur lui."],["Des données exactes","Elles doivent être tenues à jour, et rectifiées si besoin."],["Un contrôle indépendant","La CNIL contrôle, conseille et sanctionne."]]}
+ ]},
+ {ch:"L'Europe protège ses citoyens", slides:[
+  {k:"timeline", t:"La construction européenne", lead:"En trente ans, la protection des données devient un droit fondamental.", n:[["1981","Convention 108","Premier traité international sur la protection des données (Conseil de l'Europe)."],["1995","Directive 95/46","Des règles communes, mais transposées différemment dans chaque pays."],["2000","Charte des droits fondamentaux","Son article 8 consacre le droit à la protection des données."],["2009","Traité de Lisbonne","La Charte devient juridiquement contraignante."],["2016","RGPD adopté","Le 27 avril, un règlement unique, directement applicable."]]},
+  {k:"big", emoji:"🇪🇺", eyebrow:"Un droit fondamental", msg:"En Europe, la protection des données n'est pas un simple réglage commercial : c'est un droit fondamental, au même titre que la liberté d'expression.", sub:"Article 8 de la Charte des droits fondamentaux de l'Union européenne."}
+ ]},
+ {ch:"Internet et les grands scandales", slides:[
+  {k:"film", t:"2013-2018 : cinq ans qui ont tout changé", lead:"Les affaires qui ont précipité le RGPD et ses suites.", scenes:[
+   {d:6, bg:BG.aube, year:"2013", cap:"Juin 2013 : Edward Snowden révèle des programmes de surveillance de masse des communications par les services américains.", art:[fx("🛰️",20,26,4.5,"float",.1), fx("📡",48,34,4.5,"pulse",.5), fx("👁️",74,30,5,"pop",.9)]},
+   {d:6, bg:BG.bleu, year:"2014", cap:"Mai 2014 : la Cour de justice de l'Union européenne consacre le « droit à l'oubli » face aux moteurs de recherche (arrêt Google Spain).", art:[fx("🔍",26,32,5,"pop",.2), fx("🧽",58,34,4.5,"r",.6)]},
+   {d:6, bg:BG.plum, year:"2015", cap:"Octobre 2015 : saisie par Max Schrems, un étudiant autrichien, la Cour invalide le Safe Harbor, le cadre des transferts vers les États-Unis.", art:[fx("🧑‍🎓",22,32,5,"pop",.2), fx("⚖️",50,32,5,"pop",.6), fx("🚫",76,34,4,"zoom",1)]},
+   {d:6, bg:BG.rouge, year:"2018", cap:"Mars 2018 : Cambridge Analytica a exploité les données de quelque 87 millions de profils Facebook pour cibler des électeurs.", art:[fx("📱",24,34,5,"shake",.2), fx("🎯",56,32,5,"pop",.6), fx("🗳️",80,34,4,"r",1)]},
+   {d:6, bg:BG.vert, year:"25 mai 2018", cap:"Deux mois plus tard, le RGPD entre en application. Il devient une référence mondiale, copiée du Brésil au Japon.", art:[fx("🛡️",36,30,6,"zoom",.2), fx("🌍",66,34,4.5,"spin",.7)]}
+  ]},
+  {k:"vf", t:"Vrai ou faux ?", n:[["Le RGPD est né en 2018.",false,"Il a été adopté le 27 avril 2016 et s'applique depuis le 25 mai 2018."],["Une personne seule peut faire annuler un accord international sur les données.",true,"Max Schrems a obtenu l'invalidation du Safe Harbor (2015) puis du Privacy Shield (2020)."],["Le droit à l'oubli permet d'effacer un article de presse.",false,"Il permet de demander le déréférencement d'un résultat de recherche, pas de supprimer l'article lui-même."],["Le 28 janvier est la journée européenne de la protection des données.",true,"Elle célèbre la signature de la Convention 108, le 28 janvier 1981."]]}
+ ]},
+ {ch:"Le RGPD et ses sanctions", slides:[
+  {k:"stats", t:"Le RGPD en chiffres", lead:"Un même texte pour toute l'Union, avec de vraies sanctions.", n:[[2018,"","","année d'application, le 25 mai"],[4,"","%","du chiffre d'affaires mondial : l'amende maximale"],[72,"","h","pour notifier une violation à la CNIL"],[487,"","M€","d'amendes prononcées par la CNIL en 2025"]]},
+  {k:"timeline", t:"Les sanctions qui ont marqué", lead:"Des géants du numérique aux entreprises françaises.", n:[["2019","Google · 50 M€","Première grande amende de la CNIL : information et consentement insuffisants."],["2020","Schrems II","La Cour invalide le Privacy Shield ; les transferts vers les États-Unis doivent être réexaminés."],["2023","Meta · 1,2 Md€","Record européen, pour des transferts de données vers les États-Unis."],["2025","Google, Shein","325 M€ et 150 M€ pour des cookies déposés sans consentement valable."],["2026","Free, France Travail","42 M€ et 5 M€ pour des failles de sécurité et des habilitations trop larges."]]},
+  {k:"big", emoji:"🔐", eyebrow:"La leçon des sanctions 2026", msg:"Ce qui coûte cher aujourd'hui, ce sont les accès mal protégés et les données gardées trop longtemps.", sub:"Mots de passe faibles, comptes partagés, droits d'accès trop larges : ce sont aussi nos gestes quotidiens."}
+ ]},
+ {ch:"Aujourd'hui et demain", slides:[
+  {k:"cards", t:"Les nouveaux défis", c:[["L'intelligence artificielle","L'AI Act encadre les usages : transparence depuis août 2026, systèmes à haut risque comme le recrutement à partir de décembre 2027.","🤖"],["La cybersécurité","Les vols de données ont fortement augmenté, souvent en passant par un prestataire.","🛡️"],["NIS 2","La loi Résilience étend les obligations de cybersécurité à des milliers d'entreprises françaises.","🏭"],["Un RGPD en débat","L'Union discute d'une simplification, sans rien changer aux règles actuelles pour l'instant.","🇪🇺"]]},
+  {k:"dodont", t:"Ce que l'histoire nous demande au quotidien", yes:["Ne collecter que ce dont on a vraiment besoin","Se demander à quoi pourrait servir un fichier dans de mauvaises mains","Protéger particulièrement les données sensibles","Signaler sans attendre un fichier exposé ou envoyé par erreur"], no:["Croiser des fichiers « pour voir »","Garder des données « au cas où »","Utiliser un outil non autorisé avec des données de collègues ou de clients","Penser que « ça n'intéresse personne »"]},
+  {k:"contact", t:"Vos interlocuteurs"}
+ ]}
+ ],
+ quiz:[
+  {q:"Quelle affaire a conduit à la création de la CNIL ?", o:["L'affaire SAFARI","Le scandale Cambridge Analytica","Les révélations d'Edward Snowden"], a:0, e:"Le projet SAFARI, révélé par Le Monde en 1974, a conduit à la loi Informatique et libertés du 6 janvier 1978 et à la création de la CNIL."},
+  {q:"Depuis quand le RGPD s'applique-t-il ?", o:["1er janvier 2016","25 mai 2018","6 janvier 1978"], a:1, e:"Adopté en 2016, il s'applique depuis le 25 mai 2018."},
+  {q:"Pourquoi les données révélant la religion ou l'origine sont-elles interdites par principe ?", o:["Parce qu'elles sont difficiles à stocker","Parce que leur détournement a déjà servi à persécuter des personnes","Parce qu'elles n'ont aucune valeur"], a:1, e:"L'histoire, notamment les fichiers de l'Occupation, a montré la gravité de leur détournement."},
+  {q:"Que célèbre la journée européenne de la protection des données, le 28 janvier ?", o:["L'entrée en application du RGPD","La signature de la Convention 108 en 1981","La création de la CNIL"], a:1, e:"La Convention 108 du Conseil de l'Europe, premier traité international en la matière, a été signée le 28 janvier 1981."},
+  {q:"Qu'a permis l'arrêt Google Spain de 2014 ?", o:["De demander le déréférencement d'un résultat de recherche","De supprimer tout article de presse","D'interdire les moteurs de recherche"], a:0, e:"C'est le « droit à l'oubli » face aux moteurs de recherche.", lv:2},
+  {q:"Qui a obtenu l'invalidation du Safe Harbor puis du Privacy Shield ?", o:["La Commission européenne","Max Schrems, un militant autrichien","La CNIL"], a:1, e:"Ses recours ont abouti aux arrêts Schrems I (2015) et Schrems II (2020).", lv:2},
+  {q:"Quel est le montant maximal d'une amende RGPD ?", o:["1 million d'euros","20 millions d'euros ou 4 % du chiffre d'affaires mondial","10 % du bénéfice"], a:1, e:"Le montant le plus élevé des deux est retenu."},
+  {q:"Pour quels manquements Free et France Travail ont-ils été sanctionnés en 2026 ?", o:["Des cookies sans consentement","Des failles de sécurité et des habilitations trop larges","Une absence de DPO"], a:1, e:"Ces sanctions rappellent que la sécurité des accès est une priorité.", lv:3}
+ ]};
+COURSES.push(COURSE_HIST);
+
+/* ---------- Enrichir les quatre formations existantes ---------- */
+function addTo(id, opts){ const c = COURSES.find(x=>x.id===id); if (!c) return; const end = c.chapters.findIndex(ch=>/conclure/i.test(ch.ch));
+  if (opts.intro){ const ch0 = c.chapters[0]; ch0.slides.splice(Math.min(ch0.slides.length, opts.at||2), 0, ...opts.intro); }
+  if (opts.chapter){ c.chapters.splice(end<0?c.chapters.length:end, 0, opts.chapter); }
+  if (opts.quiz) (c.quiz = c.quiz||[]).push(...opts.quiz);
+  if (opts.dur) c.dur = opts.dur; }
+addTo("essentiel", {dur:"55 min", intro:[
+  {k:"film", t:"Le voyage d'une donnée", lead:"De la collecte à la suppression : ce qui arrive à une information vous concernant.", scenes:[
+   {d:5, bg:BG.bleu, label:"1. Collecter", cap:"Tout commence par un formulaire : on ne demande que ce qui est nécessaire, et on dit pourquoi.", art:[fx("📝",28,32,5,"pop",.2), fx("🙂",62,34,4.5,"r",.6)]},
+   {d:5, bg:BG.bleu, label:"2. Ranger", cap:"La donnée est stockée dans un outil sécurisé, accessible aux seules personnes qui en ont besoin.", art:[fx("🗄️",30,32,5,"fall",.2), fx("🔐",60,34,4.5,"pop",.7)]},
+   {d:5, bg:BG.aube, label:"3. Utiliser", cap:"Elle sert l'objectif annoncé, et pas un autre : la paie reste la paie.", art:[fx("🎯",34,32,5.5,"zoom",.2), fx("✅",64,36,4,"pop",.8)]},
+   {d:5, bg:BG.plum, label:"4. Partager", cap:"Si un prestataire y accède, un contrat l'oblige à la protéger comme nous.", art:[fx("🤝",30,32,5,"pop",.2), fx("📄",60,34,4.5,"r",.6)]},
+   {d:5, bg:BG.vert, label:"5. Supprimer", cap:"Une fois la durée de conservation atteinte, la donnée est supprimée ou anonymisée. Le cycle est bouclé.", art:[fx("🗑️",34,32,5.5,"pop",.2), fx("⏳",64,34,4.5,"spin",.6)]}
+  ]}], at:3,
+ chapter:{ch:"L'IA au travail", slides:[
+  {k:"big", emoji:"🤖", eyebrow:"Nouveau réflexe", msg:"Avant de coller un texte dans un outil d'IA, demandez-vous : contient-il des données personnelles ou confidentielles ?", sub:"Un outil non autorisé peut conserver vos saisies, voire s'en servir pour s'entraîner."},
+  {k:"dodont", t:"Utiliser l'IA sans risque", yes:["Utiliser les outils autorisés par l'entreprise (par exemple Copilot dans notre environnement)","Anonymiser les exemples : « un candidat » plutôt qu'un nom","Relire et vérifier ce que l'IA produit","Signaler un résultat discriminant ou une fuite"], no:["Copier un CV, un bulletin de paie ou un contrat dans un outil grand public","Laisser l'IA décider seule d'un recrutement ou d'une sanction","Croire que l'IA ne se trompe pas","Partager des documents à toute l'entreprise sans vérifier les droits d'accès"]},
+  {k:"scenario", t:"Cas pratique", who:"👩‍💼", sit:"Une collègue colle vingt CV dans un assistant IA gratuit pour gagner du temps sur un tri.", q:"Quel est le problème ?", a:"Les CV sont des données personnelles confiées à un outil non autorisé, qui peut les conserver hors de l'Union. Il faut utiliser l'outil validé par l'entreprise et garder une décision humaine sur chaque candidature."},
+  {k:"vf", t:"Vrai ou faux ?", n:[["Depuis août 2026, un chatbot doit indiquer qu'il est une IA.",true,"C'est l'obligation de transparence de l'article 50 de l'AI Act."],["Un outil d'IA peut écarter seul un candidat.",false,"Une décision importante ne peut reposer uniquement sur un traitement automatisé : une personne doit intervenir (art. 22 du RGPD)."],["Copilot voit tout ce que je peux ouvrir.",true,"Il s'appuie sur vos droits d'accès : des partages trop larges deviennent visibles très facilement."]]}
+ ]},
+ quiz:[{q:"Vous voulez résumer un contrat client avec une IA. Que faites-vous ?", o:["Je le colle dans un outil grand public","J'utilise l'outil autorisé par l'entreprise","Je l'envoie à un ami qui a un abonnement"], a:1, e:"Seuls les outils validés offrent des garanties de confidentialité et d'hébergement.", lv:1}]});
+addTo("cyber", {dur:"55 min", intro:[
+  {k:"film", t:"Anatomie d'une attaque", lead:"Comment un simple e-mail mène à un vol de données.", scenes:[
+   {d:5, bg:BG.nuit, label:"Jour 1", cap:"Un e-mail imite un prestataire connu : « Votre facture est disponible, connectez-vous. »", art:[fx("📧",30,32,5,"pop",.2), fx("🎣",60,32,4.5,"r",.6)]},
+   {d:5, bg:BG.nuit, cap:"La victime saisit son mot de passe, puis accepte par réflexe une demande d'authentification sur son téléphone.", art:[fx("🔑",28,32,5,"pop",.2), fx("📲",58,34,4.5,"shake",.7)]},
+   {d:5, bg:BG.gris, label:"Jours 2 à 20", cap:"L'attaquant se déplace discrètement et repère les dossiers sensibles : paie, clients, contrats.", art:[fx("🕵️",24,32,5,"l",.2), fx("📂",54,30,4,"pop",.6), fx("📂",70,40,4,"pop",.9)]},
+   {d:5, bg:BG.rouge, label:"Jour 21", cap:"Il copie les données vers l'extérieur, puis exige une rançon en menaçant de les publier.", art:[fx("📤",30,32,5,"r",.2), fx("💰",62,32,5,"pulse",.7)]},
+   {d:6, bg:BG.vert, label:"Ce qui l'aurait arrêté", cap:"Repérer l'e-mail, refuser une demande d'authentification inattendue, et signaler tout de suite : chaque étape pouvait être bloquée.", art:[fx("🛑",30,32,5.5,"zoom",.2), fx("📣",62,34,4.5,"pop",.7)]}
+  ]}], at:2,
+ chapter:{ch:"Les menaces de 2026", slides:[
+  {k:"cards", t:"Ce qui a changé", c:[["Le vol de données sans chiffrement","Les attaquants copient et menacent de publier, plutôt que de bloquer les postes.","📤"],["L'attaque par le prestataire","Infogérant, éditeur, sous-traitant : ils sont devenus une porte d'entrée privilégiée.","🔗"],["La fatigue d'authentification","Des dizaines de demandes envoyées jusqu'à ce que la victime accepte.","📲"],["La voix et la vidéo truquées","Un faux dirigeant demande un virement urgent au téléphone ou en visio.","🎭"],["Le QR code piégé","Un QR code dans un e-mail ou une affiche mène à une fausse page de connexion.","🔳"]]},
+  {k:"vf", t:"Vrai ou faux ?", n:[["Si je n'ai rien demandé, je refuse la notification d'authentification.",true,"Une demande inattendue signifie souvent que quelqu'un connaît déjà votre mot de passe : refusez et signalez."],["Un appel vidéo de mon directeur suffit à prouver que c'est bien lui.",false,"Les deepfakes imitent désormais voix et visage : vérifiez par un autre canal avant tout virement ou envoi sensible."],["Un QR code reçu par e-mail est toujours sûr.",false,"C'est un moyen courant de contourner les filtres anti-hameçonnage."]]}
+ ]},
+ quiz:[{q:"Votre téléphone affiche une demande de connexion que vous n'avez pas faite. Que faites-vous ?", o:["J'accepte pour qu'elle disparaisse","Je la refuse et je préviens le service informatique","J'attends qu'elle expire"], a:1, e:"C'est le signe qu'un tiers connaît votre mot de passe.", lv:1}]});
+addTo("rh", {dur:"50 min", intro:[
+  {k:"film", t:"Le parcours d'un candidat", lead:"Ce que vit un candidat, et ce que le RGPD exige à chaque étape.", scenes:[
+   {d:5, bg:BG.bleu, label:"La candidature", cap:"Le candidat postule : il doit savoir qui traite son CV, pourquoi, et combien de temps.", art:[fx("📄",30,32,5,"pop",.2), fx("🧑",62,34,4.5,"r",.6)]},
+   {d:5, bg:BG.aube, label:"Le tri", cap:"Un outil peut aider à trier, mais un recruteur doit garder la décision et pouvoir l'expliquer.", art:[fx("🤖",28,32,4.5,"pop",.2), fx("🧑‍💼",58,32,5,"pop",.6)]},
+   {d:5, bg:BG.plum, label:"L'entretien", cap:"On ne pose que des questions liées au poste : ni projet familial, ni santé, ni opinions.", art:[fx("💬",34,32,5,"pop",.2), fx("🚫",64,34,4,"zoom",.8)]},
+   {d:5, bg:BG.vert, label:"Après", cap:"Sans suite ? Le CV est supprimé au plus tard deux ans après le dernier contact, sauf accord du candidat.", art:[fx("🗑️",34,32,5,"pop",.2), fx("⏳",64,34,4.5,"spin",.6)]}
+  ]}], at:2,
+ chapter:{ch:"Recruter avec l'IA", slides:[
+  {k:"big", emoji:"🔎", eyebrow:"Priorité de contrôle 2026", msg:"En 2026, la CNIL contrôle en priorité le recrutement et les décisions automatisées.", sub:"Information des candidats, durées de conservation et outils de tri sont examinés."},
+  {k:"bullets", t:"Les règles à respecter", b:["Informer les candidats de l'usage d'un outil d'IA et de sa logique","Garder une décision humaine sur chaque candidature écartée","Vérifier que l'outil ne discrimine pas (âge, sexe, origine, handicap)","Réaliser une analyse d'impact avant le déploiement","Anticiper l'AI Act : le recrutement sera un usage à haut risque à partir du 2 décembre 2027"]},
+  {k:"vf", t:"Vrai ou faux ?", n:[["On peut garder un CV cinq ans « pour un futur poste ».",false,"La durée de référence est de deux ans après le dernier contact, sauf accord du candidat pour plus."],["Un candidat peut demander pourquoi il a été écarté par un outil.",true,"Il a droit à une information sur la logique et à une intervention humaine."],["Rechercher le profil Facebook privé d'un candidat est autorisé.",false,"Seules les informations professionnelles et pertinentes pour le poste peuvent être consultées."]]}
+ ]},
+ quiz:[{q:"Un outil d'IA trie les candidatures. Que faut-il garantir ?", o:["Rien, l'outil est fiable","Une décision humaine et l'information des candidats","Que les candidats ne le sachent pas"], a:1, e:"C'est une exigence du RGPD (art. 22) et une priorité de contrôle de la CNIL en 2026.", lv:2}]});
+addTo("marketing", {dur:"50 min", intro:[
+  {k:"film", t:"La vie d'un e-mail de prospection", lead:"Du fichier au clic : ce qui le rend légal.", scenes:[
+   {d:5, bg:BG.bleu, label:"Le fichier", cap:"Entre professionnels, on peut prospecter si le message concerne le métier du destinataire et qu'il peut s'y opposer.", art:[fx("📇",30,32,5,"pop",.2), fx("🏢",62,34,4.5,"r",.6)]},
+   {d:5, bg:BG.aube, label:"L'envoi", cap:"Chaque e-mail indique clairement l'expéditeur et un lien de désinscription qui fonctionne.", art:[fx("📧",32,32,5,"pop",.2), fx("🔗",62,36,4,"pulse",.7)]},
+   {d:5, bg:BG.plum, label:"Le pixel", cap:"Mesurer qui ouvre l'e-mail grâce à un pixel suppose, sauf exception, le consentement du destinataire (recommandation CNIL 2026).", art:[fx("👁️",32,32,5,"pop",.2), fx("✔️",62,36,4,"zoom",.8)]},
+   {d:5, bg:BG.vert, label:"La désinscription", cap:"Une demande d'opposition est appliquée sans délai, dans tous les outils et chez les prestataires.", art:[fx("🛑",34,32,5,"pop",.2), fx("✅",64,36,4,"pop",.7)]}
+  ]}], at:2,
+ chapter:{ch:"Pixels et traceurs en 2026", slides:[
+  {k:"cards", t:"Ce que la CNIL attend", c:[["Pixels dans les e-mails","Consentement nécessaire pour mesurer l'ouverture individuelle, hors usages strictement techniques.","👁️"],["Cookies","Refuser doit être aussi simple qu'accepter : un bouton « Tout refuser » au même niveau.","🍪"],["Preuve","Gardez la trace du consentement : date, version de la bannière, choix exprimé.","🧾"]]},
+  {k:"vf", t:"Vrai ou faux ?", n:[["Un bandeau cookies sans bouton « Refuser » est conforme s'il y a un lien « Paramétrer ».",false,"Refuser doit être aussi facile qu'accepter : la CNIL l'a sanctionné à plusieurs reprises."],["Mesurer l'ouverture d'une newsletter est toujours libre.",false,"Le pixel de suivi individuel demande en principe le consentement."],["On peut prospecter un professionnel par e-mail sans son accord préalable.",true,"Si le message concerne sa profession et qu'il peut s'y opposer facilement."]]}
+ ]},
+ quiz:[{q:"Votre outil d'e-mailing mesure les ouvertures avec un pixel. Que faut-il ?", o:["Rien de particulier","En principe, le consentement du destinataire","Une déclaration à la CNIL"], a:1, e:"C'est l'objet de la recommandation de la CNIL sur les pixels dans les courriers électroniques.", lv:2}]});
+setCourse(CUR?.id||"essentiel");
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
@@ -13867,6 +14900,9 @@ function pdfFormation(el){
         if (sl.k==="stats") doc.kv(sl.n.map(([v,pre,suf,l])=>[`${pre}${v} ${suf}`.trim(), l]));
         if (sl.k==="icons"||sl.k==="flow") doc.kv(sl.n.map(([e,b,t],i)=>[sl.k==="flow"?`${i+1}. ${b}`:b, t]));
         if (sl.k==="timeline") doc.kv(sl.n.map(([w,b,t])=>[`${w} · ${b}`, t]));
+        if (sl.k==="film") doc.kv(sl.scenes.map((x,i)=>[x.year||x.label||("Scène "+(i+1)), x.cap||""]));
+        if (sl.k==="vf") doc.kv(sl.n.map(([a,v,e])=>[(v?"Vrai · ":"Faux · ")+a, e]));
+        if (sl.k==="era"){ doc.para(sl.year+" · "+sl.txt, {gap:2}); if (sl.so) doc.callout(sl.so, "info", "Et alors ?"); }
         if (sl.k==="big"){ doc.callout(sl.msg+(sl.sub?" "+sl.sub:""), "info", sl.eyebrow||"À retenir"); }
         if (sl.k==="compare"){ const w=[44,67,67]; doc.table(sl.h.map((x,j)=>({h:nos(x),w:w[j]||60, hc:/✓/.test(x)?RGB.ok:/✕/.test(x)?RGB.crit:undefined})), sl.r.map(r=>r.map((c,j)=>j===0?{t:c,b:true}:c))); }
         if (sl.k==="scenario"){ doc.callout(sl.sit, "info", "Situation"); doc.para(sl.q, {style:"bold", gap:2}); doc.callout(sl.a, "ok", "La bonne réaction"); }
