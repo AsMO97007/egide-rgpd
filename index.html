@@ -1971,6 +1971,7 @@ textarea.g1:focus{overflow-y:auto}
 #w-support .sup-c{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px}
 #w-support .sup-c .hint{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #w-support .sup-c .hint .lnk{text-align:left}
+.radios.sup-r label{padding:12px 16px}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3396,7 +3397,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.10-c";
+const EGIDE_VERSION = "2026.12.10-d";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -14802,7 +14803,10 @@ supportBlock = function(d){
   let out = h.slice(0,a) + cards + h.slice(b+6);
   out = out.split(`</button> · <button`).join(`</button><button`);
   const tools = [...new Set([...String(d.outils||"").split(/[,;\n]/).map(x=>x.trim()), ...arr(d.stL).map(r=>String(r.nom||"").trim())].filter(Boolean))];
-  out = out.replace(/<div class="sup-c"><span class="sup-h">Outils informatiques<\/span>[\s\S]*?<\/div>(?=\s*(?:<div class="sup-c">|<\/div>))/, `<div class="sup-c"><span class="sup-h">Outils informatiques</span>${tools.length?`<div class="chips">${tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:`<span class="muted">Indiquez les logiciels dans « Outils et logiciels utilisés » (rubrique Collecte, accès et droits) et les prestataires dans « Destinataires et transferts ».</span>`}</div>`);
+  { const st = out.indexOf(`<div class="sup-c"><span class="sup-h">Outils informatiques</span>`);
+    if (st>=0){ const after = st + `<div class="sup-c"><span class="sup-h">Outils informatiques</span>`.length;
+      const end = out.startsWith(`<div class="chips">`, after) ? out.indexOf(`</div></div>`, after) + 12 : out.indexOf(`</span></div>`, after) + 13;
+      if (end > after) out = out.slice(0, st) + `<div class="sup-c"><span class="sup-h">Outils informatiques</span>${tools.length?`<div class="chips">${tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:`<span class="muted">Indiquez les logiciels dans « Outils et logiciels utilisés » (rubrique Collecte, accès et droits) et les prestataires dans « Destinataires et transferts ».</span>`}</div>` + out.slice(end); } }
   return out;
 };
 
