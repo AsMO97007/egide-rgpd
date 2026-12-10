@@ -1930,6 +1930,13 @@ textarea.tpl{width:100%;box-sizing:border-box;font:inherit;font-size:.86rem;line
 .era-e{font-size:2.6em;display:block;margin-bottom:6px}
 .era-so{padding:10px 14px;border-left:4px solid var(--ec);background:color-mix(in srgb,var(--ec) 10%,transparent);border-radius:0 10px 10px 0}
 @media (max-width:700px){.slide.sera{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* Lot 29 : bloc déroulant des catégories hors traitements */
+.ddk{width:100%;align-self:stretch;box-sizing:border-box}
+.ddk .ddu-g{display:grid!important;width:100%;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))!important;justify-items:stretch;align-items:start}
+.ddk .ddu{width:auto;justify-self:stretch}
+.ddk .ddu.open{grid-column:1/-1}
+#dd-panel > .dd-h,.ddk > .dd-h{padding:0;border-radius:0;flex-direction:row;background:none}
+#dd-panel > .ddu-g,.ddk > .ddu-g{padding:0;border-radius:0;background:none}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3355,7 +3362,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.09-a";
+const EGIDE_VERSION = "2026.12.09-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -13323,7 +13330,7 @@ const lot3Actions = {
 
 /* ---------- Branchement des actions (appelé après la création de « actions ») ---------- */
 function ext25Wire(){
-  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions, lot28aActions, lot28bActions, filmActions);
+  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions, lot28aActions, lot28bActions, filmActions, lot29Actions);
   const _open = actions.open;
   actions.open = function(el){
     if (S.selMode && S.view==="list" && el.dataset.mod==="traitements" && S.mod==="traitements"){ const id = el.dataset.id; S.sel = S.sel || new Set(); S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); render(); return; }
@@ -14547,6 +14554,84 @@ addTo("marketing", {dur:"50 min", intro:[
  ]},
  quiz:[{q:"Votre outil d'e-mailing mesure les ouvertures avec un pixel. Que faut-il ?", o:["Rien de particulier","En principe, le consentement du destinataire","Une déclaration à la CNIL"], a:1, e:"C'est l'objet de la recommandation de la CNIL sur les pixels dans les courriers électroniques.", lv:2}]});
 setCourse(CUR?.id||"essentiel");
+
+/* ================= Lot 29 : catégories de données en bloc déroulant dans toutes les fonctionnalités ================= */
+/* Même présentation que la fiche de traitement : une carte par catégorie, que l'on déplie pour choisir les données précises. */
+const DDK_DET = k => k==="donnees" ? "donneesDetail" : k+"Detail";
+const ddkObj = ctx => ctx==="wiz" ? S.wiz?.d : S.draft;
+S.ddOpenK = S.ddOpenK || {};
+function ddPanelK(d, k, ctx){
+  const dk = DDK_DET(k), det = d[dk] || {}, on = arr(d[k]), key = ctx+":"+k, open = S.ddOpenK[key];
+  const arrAttr = ctx==="wiz" ? "data-wizarr" : "data-arr";
+  const com = c => { try { return typeof ddCommon==="function" ? ddCommon(c, d) : []; } catch { return []; } };
+  const one = c => { const sel = arr(det[c]); const list = [...new Set([...(DD[c]||[]), ...sel])]; const isOn = on.includes(c); const o = open===c;
+    const desc = sel.length ? `<small class="ddu-sel">${esc(sel.join(", "))}</small>` : (typeof DONNEES_DESC!=="undefined" && DONNEES_DESC[c] ? `<small class="cdesc">${esc(DONNEES_DESC[c])}</small>` : "");
+    const cm = com(c).filter(x=>!sel.includes(x));
+    return `<div class="ddu ${isOn?"on":""} ${o?"open":""}">
+      <div class="ddu-h"><label class="ddu-cb"><input type="checkbox" ${arrAttr}="${k}" data-ddcat="${k}" data-ddctx="${ctx}" value="${esc(c)}" ${isOn?"checked":""}><span><b>${esc(c)}</b>${desc}</span></label>
+      <button type="button" class="ddu-t" data-action="ddk-tog" data-k="${k}" data-ctx="${ctx}" data-c="${esc(c)}" aria-expanded="${o}" title="Choisir les données de cette catégorie">${sel.length?`<span class="dd-k">${sel.length}/${list.length}</span>`:isOn?`<span class="dd-k warn">À préciser</span>`:""}<span class="chev" aria-hidden="true"></span></button></div>
+      ${o?`<div class="dd-b">${cm.length?`<div class="dd-com"><span>Données courantes : ${esc(cm.join(", "))}</span><button type="button" class="btn sm" data-action="ddk-common" data-k="${k}" data-ctx="${ctx}" data-c="${esc(c)}">Les cocher</button></div>`:""}<div class="dd-l">${list.map(x=>`<label><input type="checkbox" data-ddx="${esc(c)}" data-ddk="${k}" data-ddctx="${ctx}" value="${esc(x)}" ${sel.includes(x)?"checked":""}>${esc(x)}</label>`).join("")}</div>
+      <div class="dd-add"><input type="text" placeholder="Autre donnée…" aria-label="Autre donnée : ${esc(c)}" data-ddxo="${esc(c)}" data-ddk="${k}" data-ddctx="${ctx}"><button type="button" class="btn sm" data-action="ddk-add" data-k="${k}" data-ctx="${ctx}" data-c="${esc(c)}">Ajouter</button></div></div>`:""}</div>`; };
+  const nDet = Object.values(det).reduce((n,v)=>n+arr(v).length,0);
+  return `<div class="dd ddk" id="ddk-${ctx}-${k}"><div class="dd-h"><span class="muted">${on.length} catégorie${on.length>1?"s":""} cochée${on.length>1?"s":""}${nDet?` · ${nDet} donnée${nDet>1?"s":""} précisée${nDet>1?"s":""}`:""} · dépliez une catégorie pour choisir ses données</span></div>
+    <div class="ddu-g">${DONNEES.map(one).join("")}</div>
+    <span class="hint">Choisir une donnée coche sa catégorie. Décocher une catégorie retire ses données, avec la possibilité d'annuler.</span></div>`;
+}
+const ddkRedraw = (k, ctx) => { const el = document.getElementById(`ddk-${ctx}-${k}`); const d = ddkObj(ctx); if (el && d) el.outerHTML = ddPanelK(d, k, ctx); };
+const ddkDirty = ctx => { if (ctx!=="wiz"){ S.dirty = true; try { refreshEdit(); } catch {} } };
+function ddkSet(ctx, k, c, vals, add){
+  const d = ddkObj(ctx); if (!d) return; const dk = DDK_DET(k); const det = {...(d[dk]||{})}; const s = new Set(arr(det[c]));
+  vals.forEach(v=>add ? s.add(v) : s.delete(v)); det[c] = [...s]; if (!det[c].length) delete det[c]; d[dk] = det;
+  if (add && !arr(d[k]).includes(c)) d[k] = [...arr(d[k]), c];
+  S.ddOpenK[ctx+":"+k] = c; ddkDirty(ctx); ddkRedraw(k, ctx);
+}
+document.addEventListener("change", e => {
+  const el = e.target; const ds = el.dataset || {};
+  if (ds.ddx){ ddkSet(ds.ddctx, ds.ddk, ds.ddx, [el.value], el.checked); return; }
+  if (ds.ddcat){ const k = ds.ddcat, ctx = ds.ddctx, c = el.value, key = ctx+":"+k;
+    if (el.checked) S.ddOpenK[key] = c; else if (S.ddOpenK[key]===c) S.ddOpenK[key] = null;
+    setTimeout(()=>{ const d = ddkObj(ctx); if (!d) return; const dk = DDK_DET(k);
+      if (!el.checked && arr(d[dk]?.[c]).length){ const keep = d[dk][c]; const det = {...d[dk]}; delete det[c]; d[dk] = det; ddkRedraw(k, ctx);
+        toastUndo(`Données de « ${c.replace(/ \(.*\)$/,"")} » retirées`, async()=>{ const d2 = ddkObj(ctx); if (!d2) return; d2[dk] = {...(d2[dk]||{}), [c]:keep}; d2[k] = [...new Set([...arr(d2[k]), c])]; ddkDirty(ctx); ddkRedraw(k, ctx); }); }
+      else ddkRedraw(k, ctx); }, 0);
+  }
+});
+document.addEventListener("keydown", e => { const el = e.target; if (e.key==="Enter" && el.dataset?.ddxo){ e.preventDefault(); ddkAdd(el.dataset.ddctx, el.dataset.ddk, el.dataset.ddxo); } });
+function ddkAdd(ctx, k, c){
+  const inp = document.querySelector(`input[data-ddxo="${CSS.escape(c)}"][data-ddk="${k}"][data-ddctx="${ctx}"]`); const v = String(inp?.value||"").trim(); if (!v) return;
+  ddkSet(ctx, k, c, [v], true); setTimeout(()=>document.querySelector(`input[data-ddxo="${CSS.escape(c)}"][data-ddk="${k}"][data-ddctx="${ctx}"]`)?.focus(), 0);
+}
+const lot29Actions = {
+  "ddk-tog"(el){ const key = el.dataset.ctx+":"+el.dataset.k, c = el.dataset.c; S.ddOpenK[key] = S.ddOpenK[key]===c ? null : c; ddkRedraw(el.dataset.k, el.dataset.ctx); },
+  "ddk-add"(el){ ddkAdd(el.dataset.ctx, el.dataset.k, el.dataset.c); },
+  "ddk-common"(el){ const d = ddkObj(el.dataset.ctx); if (!d) return; let cm = []; try { cm = ddCommon(el.dataset.c, d); } catch {} ddkSet(el.dataset.ctx, el.dataset.k, el.dataset.c, cm, true); },
+};
+/* Remplace la grille de cases par le bloc déroulant */
+const ddkSwap = (h, attr, k, panel) => { const m = h.indexOf(`${attr}="${k}"`); if (m<0) return h; const st = h.lastIndexOf(`<div class="checks`, m); const end = st>=0 ? h.indexOf(`</div>`, st) : -1; return end>0 ? h.slice(0, st) + panel + h.slice(end+6) : h; };
+/* Formulaires génériques (projets…) */
+const _rf29 = renderField;
+renderField = function(f, d, first){
+  const h = _rf29(f, d, first);
+  return f.t==="checks" && f.items===DONNEES ? ddkSwap(h, "data-arr", f.k, ddPanelK(d, f.k, "draft")) : h;
+};
+/* Finalisation du registre : même bloc que la fiche */
+const _fe29 = finEditor;
+finEditor = function(key, d){ return key==="donnees" ? ddPanel(d) + nirHint(d) : _fe29(key, d); };
+/* Mode guidé */
+const _vw29 = vWiz;
+vWiz = function(){ const h = _vw29(); const d = S.wiz?.d; return d ? ddkSwap(h, "data-wizarr", "donnees", ddPanelK(d, "donnees", "wiz")) : h; };
+const _wtd29 = wizToDraft;
+wizToDraft = function(w){ const d = _wtd29(w); if (w.donneesDetail && Object.keys(w.donneesDetail).length) d.donneesDetail = structuredClone(w.donneesDetail); return d; };
+/* Projet → fiche : les données précisées suivent */
+const _pf29 = prjFill;
+prjFill = function(t, d){ const r = _pf29(t, d); const det = t.pDonneesDetail || {}; if (Object.keys(det).length && !Object.keys(d.donneesDetail||{}).length) d.donneesDetail = structuredClone(det); return r; };
+/* Fiche projet : affichage des données précisées */
+const _vd29 = vDetail;
+vDetail = function(){
+  let h = _vd29(); if (S.mod!=="projets") return h; const t = S.data.projets?.get(S.selId); const det = Object.entries(t?.pDonneesDetail||{}).filter(([,v])=>arr(v).length); if (!det.length) return h;
+  const blk = `<dt>Données précisées</dt><dd><div class="ddv">${det.map(([c,v])=>`<div class="ddv-r"><span class="ddv-c">${esc(c.replace(/ \(.*\)$/,""))}</span><div class="chips">${arr(v).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></dd>`;
+  const i = h.indexOf(`<dt>Catégories de données</dt>`); if (i<0) return h; const j = h.indexOf(`</dd>`, i); return j>0 ? h.slice(0, j+5) + blk + h.slice(j+5) : h;
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
