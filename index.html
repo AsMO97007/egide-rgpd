@@ -3397,7 +3397,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.10-d";
+const EGIDE_VERSION = "2026.12.10-e";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -14810,6 +14810,49 @@ supportBlock = function(d){
   return out;
 };
 
+/* ================= Lot 29f : export PDF des fiches fidèle au rôle ================= */
+const respNamesOf = t => new Set([...arr(t.respL).map(r=>norm2(r.nom||"")), ...splitNames(t.roleClient).map(norm2)].filter(Boolean));
+const stOwnNames = t => { const L = arr(t.stL).map(r=>String(r.nom||"").trim()).filter(Boolean); return L.length ? L : splitNames(t.sousTraitants); };
+const stBoth = t => roleOf(t)==="responsable" ? [] : stOwnNames(t).filter(n=>respNamesOf(t).has(norm2(n)));
+function stNamesClean(t){
+  const ex = roleOf(t)==="responsable" ? new Set() : respNamesOf(t); const seen = new Set();
+  return [...stOwnNames(t), ...linkedTo("soustraitants", t._id).map(x=>x.nom)].filter(n=>{ const k = norm2(n||""); if (!k || seen.has(k) || ex.has(k)) return false; seen.add(k); return true; });
+}
+function respPdfText(t){
+  const L = arr(t.respL).filter(x=>String(x.nom||"").trim()); const lab = (o,v) => o.find(x=>x[0]===v)?.[1] || "";
+  if (!L.length) return t.roleClient || "";
+  return L.map(x=>[x.nom.trim() + (x.qual?` (${({responsable:"responsable de traitement",conjoint:"responsable conjoint",distinct:"responsable distinct"})[x.qual]||""})`:""), x.contact, x.pays, x.acte?`${RESP_TXT[roleOf(t)]?.acte||"Accord"} : ${lab(RESP_ACTE,x.acte).toLowerCase()}`:"", x.ref].filter(Boolean).join(" - ")).join(" ; ");
+}
+const RESP_ROW_LABELS = ["Responsable de traitement","Responsables conjoints","Responsables distincts"];
+function trtRows(t){
+  const R = trtRows0(t).filter(Boolean); const r = roleOf(t); const out = [];
+  for (const row of R){
+    if (row[0]==="Rôle de l'entreprise"){ out.push(["Rôle de l'entreprise", ROLE_UI[r].l]); continue; }
+    if (row[0]==="Destinataires internes" && r!=="responsable") out.push([RESP_TXT[r].t, respPdfText(t) || "Non renseigné"]);
+    if (row[0]==="Sous-traitants"){ out.push(["Sous-traitants", stNamesClean(t).join(", ")]); continue; }
+    out.push(row);
+  }
+  return out;
+}
+/* Fiche : un organisme ne peut pas être à la fois responsable et sous-traitant pour le même traitement */
+const _al29f = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al29f(t); const both = stBoth(t);
+  if (both.length) a.push({sev:"warn", t:"Organisme déclaré deux fois", s:`${both.join(", ")} figure à la fois parmi les ${RESP_TXT[roleOf(t)].t.toLowerCase()} et parmi les sous-traitants. Retirez-le des sous-traitants si l'entreprise ne lui confie aucune prestation.`});
+  return a; };
+const _vtd29f = vTrtDetail;
+vTrtDetail = function(){
+  const h = _vtd29f(); const t = S.data.traitements.get(S.selId); if (!t) return h; const both = stBoth(t); if (!both.length || !W()) return h;
+  const box = `<div class="notice warn st-both">${I.alert}<div><b>${esc(both.join(", "))}</b> est aussi déclaré comme sous-traitant de cette fiche. Dans l'export PDF, il n'apparaît que comme ${esc(RESP_TXT[roleOf(t)].t.toLowerCase())}.<div class="row-act"><button type="button" class="btn sm" data-action="st-both-clean">Retirer des sous-traitants</button></div></div></div>`;
+  return h.replace(/(<dt>Sous-traitants<\/dt><dd>)/, m=>m+box);
+};
+Object.assign(lot29Actions, { async "st-both-clean"(){
+  const t = S.data.traitements.get(S.selId); if (!t || !W()) return; const ex = respNamesOf(t);
+  const d = structuredClone(t); d.stL = (arr(d.stL).length ? arr(d.stL) : splitNames(d.sousTraitants).map(nom=>({...RL.stL.empty, nom}))).filter(r=>!ex.has(norm2(r.nom||""))); RL.stL.sync(d);
+  await persist("traitements", t._id, d, "Sous-traitants : organisme responsable retiré");
+  for (const s of S.data.soustraitants.values()) if (arr(s.traitementIds).includes(t._id) && ex.has(norm2(s.nom||""))){ const s2 = {...structuredClone(s), traitementIds: arr(s.traitementIds).filter(x=>x!==t._id)}; await _p25("soustraitants", s._id, s2, "Lien retiré : organisme responsable du traitement"); }
+  toast("Retiré des sous-traitants"); render();
+} });
+
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
 const clean = t => { const {_id, ...rest} = t; return {id:_id, ...rest}; };
@@ -15003,7 +15046,7 @@ async function pdfRun(filename, build){
 const toneRGB = tone => RGB[tone]||RGB.ink;
 const optCell = (o,k) => k ? {t:optL(o,k), c:toneRGB(optT(o,k)), b:true} : "";
 const orgRows = () => { const o=S.org; return [["Responsable du traitement",o.raisonSociale],["SIREN",o.siren],["Adresse",o.adresse],["Représentant légal",o.responsableNom],["Délégué à la protection des données",[o.dpoNom,o.dpoNumero&&"n° "+o.dpoNumero,o.dpoEmail,o.dpoTel].filter(Boolean).join(" · ")]]; };
-const trtRows = t => [
+const trtRows0 = t => [
   ["Rôle de l'entreprise",ROLES[t.role||"responsable"]+(t.roleClient?" - "+t.roleClient:"")],
   ["Direction concernée",t.service],["Pilote opérationnel",t.pilote],["Source des données",t.source],
   ["Finalités et bases légales",finText(t)],["Base(s) légale(s)",basesLabel(t,true)],["Justification",t.baseLegaleDetail],["Information des personnes",infoText(t)],
@@ -15087,9 +15130,9 @@ function pdfFiche(){
     if (mod==="traitements"){
       const R = trtRows(t).filter(Boolean); const pick = labels => R.filter(r=>labels.includes(r[0]));
       doc.h2("Identification"); doc.kv(pick(["Rôle de l'entreprise","Direction concernée","Pilote opérationnel","Source des données"]));
-      doc.h2("Finalité et base légale"); doc.kv(pick(["Finalité(s)","Base légale","Justification","Information des personnes"]));
+      doc.h2("Finalité et base légale"); doc.kv(pick(["Finalités et bases légales","Base(s) légale(s)","Justification","Information des personnes"]));
       doc.h2("Personnes et données"); doc.kv(pick(["Personnes concernées","Catégories de données","Données sensibles","Exception art. 9.2"]));
-      doc.h2("Destinataires et transferts"); doc.kv(pick(["Destinataires internes","Destinataires externes","Sous-traitants","Transfert hors UE"]));
+      doc.h2("Destinataires et transferts"); doc.kv(pick(["Responsable de traitement","Responsables conjoints","Responsables distincts","Destinataires internes","Destinataires externes","Sous-traitants","Transfert hors UE"]));
       doc.h2("Conservation et sécurité"); doc.kv(pick(["Conservation (base active)","Archivage intermédiaire","Mesures de sécurité"]));
       doc.h2("Suivi et conformité"); doc.kv([...pick(["Décision automatisée","Analyse d'impact","Dernière revue","Prochaine revue"]), ["Notes", t.notes]]);
     } else {
