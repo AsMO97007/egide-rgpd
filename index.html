@@ -1965,6 +1965,12 @@ textarea.g1:focus{overflow-y:auto}
 .respv-r .rbadge{margin-left:0}
 .respv-r small{flex-basis:100%;color:var(--muted)}
 .respv-r .chip.ok{color:var(--ok)}
+/* Lot 29e : support du traitement */
+.radios.sup-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.radios.sup-r{grid-template-columns:minmax(0,1fr)}}
+#w-support .sup-c{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px}
+#w-support .sup-c .hint{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#w-support .sup-c .hint .lnk{text-align:left}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3390,7 +3396,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.10-b";
+const EGIDE_VERSION = "2026.12.10-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -14782,6 +14788,22 @@ vTrtDetail = function(){
   const lab = (o, v) => o.find(x=>x[0]===v)?.[1] || "";
   const html = rows.length ? `<div class="respv">${rows.map(x=>`<div class="respv-r"><b>${esc(x.nom)}</b> ${x.qual?`<span class="rbadge ${ROLE_UI[x.qual==="responsable"?"responsable":x.qual]?.c||""}">${esc(lab(RESP_QUAL,x.qual))}</span>`:""}${x.acte?` <span class="chip ${x.acte==="signe"?"ok":""}">${esc(T.acte.replace(/ \(art\. \d+\)/,""))} : ${esc(lab(RESP_ACTE,x.acte).toLowerCase())}</span>`:""}<small>${esc([x.contact, x.pays, x.ref].filter(Boolean).join(" · "))}</small></div>`).join("")}</div>` : `<span class="muted">Non renseigné</span>`;
   return h.replace(`<dt>Destinataires internes</dt>`, `<dt>${esc(T.t)}</dt><dd>${html}</dd><dt>Destinataires internes</dt>`);
+};
+
+/* ================= Lot 29e : support du traitement en cartes, comme les autres choix ================= */
+SUPPORTS.informatique.d = "Logiciels, fichiers, messagerie, cloud";
+SUPPORTS.papier.d = "Dossiers, formulaires, classeurs";
+SUPPORTS.mixte.d = "Papier et informatique, par exemple des documents numérisés";
+const _sb29 = supportBlock;
+supportBlock = function(d){
+  const h = _sb29(d); const s = d.support||"";
+  const a = h.indexOf(`<div class="seg" role="radiogroup"`); if (a<0) return h; const b = h.indexOf(`</div>`, a); if (b<0) return h;
+  const cards = `<div class="radios sup-r" role="radiogroup" aria-label="Support du traitement">${Object.entries(SUPPORTS).map(([k,o])=>`<label class="${s===k?"on":""}"><input type="radio" name="support" data-field="support" value="${k}" ${s===k?"checked":""}><span><b>${esc(o.l)}</b><small>${esc(o.d||"")}</small></span></label>`).join("")}</div>`;
+  let out = h.slice(0,a) + cards + h.slice(b+6);
+  out = out.split(`</button> · <button`).join(`</button><button`);
+  const tools = [...new Set([...String(d.outils||"").split(/[,;\n]/).map(x=>x.trim()), ...arr(d.stL).map(r=>String(r.nom||"").trim())].filter(Boolean))];
+  out = out.replace(/<div class="sup-c"><span class="sup-h">Outils informatiques<\/span>[\s\S]*?<\/div>(?=\s*(?:<div class="sup-c">|<\/div>))/, `<div class="sup-c"><span class="sup-h">Outils informatiques</span>${tools.length?`<div class="chips">${tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:`<span class="muted">Indiquez les logiciels dans « Outils et logiciels utilisés » (rubrique Collecte, accès et droits) et les prestataires dans « Destinataires et transferts ».</span>`}</div>`);
+  return out;
 };
 
 /* ================= Exports ================= */
