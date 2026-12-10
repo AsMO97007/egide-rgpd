@@ -1937,6 +1937,34 @@ textarea.tpl{width:100%;box-sizing:border-box;font:inherit;font-size:.86rem;line
 .ddk .ddu.open{grid-column:1/-1}
 #dd-panel > .dd-h,.ddk > .dd-h{padding:0;border-radius:0;flex-direction:row;background:none}
 #dd-panel > .ddu-g,.ddk > .ddu-g{padding:0;border-radius:0;background:none}
+/* Lot 29b : rôles */
+.rolebar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rtab{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;cursor:pointer;box-shadow:none;margin:0}
+.rtab i{width:9px;height:9px;border-radius:50%;background:var(--rc,#003865);flex:none}
+.rtab b{font-weight:600;color:var(--heading)}
+.rtab .num{color:var(--muted);font-size:.8rem}
+.rtab:hover{border-color:var(--rc,var(--primary))}
+.rtab.on{background:color-mix(in srgb,var(--rc,#003865) 12%,var(--surface));border-color:var(--rc,#003865)}
+.r-resp{--rc:#003865}.r-conj{--rc:#800064}.r-dist{--rc:#0088CE}.r-st{--rc:#B3591B}
+[data-theme="dark"] .r-resp,.dark .r-resp{--rc:#97C7EC}
+.rolenote{border-left:4px solid var(--rc);background:color-mix(in srgb,var(--rc) 8%,var(--surface));border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:.88rem}
+.rolenote b{color:var(--rc)}
+.rbadge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;color:var(--rc);background:color-mix(in srgb,var(--rc) 13%,transparent);border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);margin:0 6px 0 8px;vertical-align:middle;white-space:nowrap}
+.rcli{font-size:.78rem;color:var(--muted);margin-right:6px;vertical-align:middle}
+.row-i.rr:not(.r-resp){box-shadow:inset 4px 0 0 var(--rc)}
+/* Lot 29c : champs extensibles */
+textarea{resize:vertical}
+textarea.g1{resize:vertical;min-height:0;overflow-y:hidden;field-sizing:content;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+textarea.g1:focus{overflow-y:auto}
+/* Lot 29d : responsables de traitement */
+.resp-b{border-left:4px solid var(--rc);padding-left:12px}
+.rc-sum{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.9rem;color:var(--heading)}
+.respv{display:grid;gap:8px}
+.respv-r{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.respv-r b{color:var(--heading)}
+.respv-r .rbadge{margin-left:0}
+.respv-r small{flex-basis:100%;color:var(--muted)}
+.respv-r .chip.ok{color:var(--ok)}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3362,7 +3390,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.09-b";
+const EGIDE_VERSION = "2026.12.10-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -13883,9 +13911,7 @@ function droitsOf(t){
 function trt28Block(d){
   const B = basesOf(d); const v = k => esc(d[k]||"");
   const ta = (k, l, h, ph, show=true) => `<div class="f full" data-w28="${k}" ${show?"":"hidden"}><label for="e-${k}">${l}</label><textarea id="e-${k}" data-field="${k}" placeholder="${esc(ph||"")}">${v(k)}</textarea>${h?`<span class="hint">${h}</span>`:""}</div>`;
-  return `<section class="panel fs fs2 sx-d" id="s-col">
-    <header class="fs-h"><span class="fs-ic" aria-hidden="true">${I.user}</span><div class="fs-tt"><span class="fs-step">Collecte, accès et droits</span><h2>Collecte, accès et droits</h2><p>Comment les données arrivent, combien de personnes sont concernées, qui y accède et quels droits s'appliquent.</p></div></header>
-    <div class="fs-b form-grid">
+  return trtSec("s-col", "Collecte, accès et droits", "Art. 13 · 15 à 22", `
       <div class="f"><label for="e-volume">Nombre de personnes concernées</label><select id="e-volume" data-field="volume"><option value="">Choisir…</option>${Q_VOLS.filter(x=>x[0]!=="inconnu").map(([k,l])=>`<option value="${k}" ${d.volume===k?"selected":""}>${l}</option>`).join("")}<option value="inconnu" ${d.volume==="inconnu"?"selected":""}>Je ne sais pas</option></select><span class="hint">Utile pour l'AIPD et pour évaluer une violation.</span></div>
       <div class="f"><label for="e-collecte">Les données sont collectées</label><select id="e-collecte" data-field="collecte"><option value="">Choisir…</option>${Object.entries(COLLECTE).map(([k,l])=>`<option value="${k}" ${d.collecte===k?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="f"><label for="e-dateMeo">Mis en œuvre depuis</label><input type="date" id="e-dateMeo" data-field="dateMeo" value="${v("dateMeo")}"></div>
@@ -13898,7 +13924,7 @@ function trt28Block(d){
       ${ta("decisionDetail","Décision automatisée : logique et intervention humaine","Ce que fait l'outil, qui vérifie le résultat, comment la personne conteste.","Ex. : l'outil classe les candidatures ; un recruteur relit toutes les candidatures écartées", !!d.decisionAuto)}
       ${ta("accordConjoint","Accord de responsabilité conjointe (art. 26)","Qui fait quoi entre les responsables, et où trouver l'accord.","Ex. : accord du 12/03/2026 avec la société X ; X répond aux demandes de droits", d.role==="conjoint")}
       <div class="f full"><span class="lbl">Droits applicables</span><div class="chips drt" id="w28-droits">${droitsOf(d).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><span class="hint">Déduits des bases légales et de la décision automatisée. Ils alimentent la mention d'information.</span></div>
-    </div></section>`;
+    `);
 }
 TRT_SECTIONS.splice(TRT_SECTIONS.findIndex(s=>s.id==="s-dest"), 0, {id:"s-col", t:"Collecte, accès et droits", f:[]});
 TRT_META["s-col"] = {ic:"user", cls:"sx-d", intro:"Comment les données arrivent, qui y accède et quels droits s'appliquent."};
@@ -14631,6 +14657,131 @@ vDetail = function(){
   let h = _vd29(); if (S.mod!=="projets") return h; const t = S.data.projets?.get(S.selId); const det = Object.entries(t?.pDonneesDetail||{}).filter(([,v])=>arr(v).length); if (!det.length) return h;
   const blk = `<dt>Données précisées</dt><dd><div class="ddv">${det.map(([c,v])=>`<div class="ddv-r"><span class="ddv-c">${esc(c.replace(/ \(.*\)$/,""))}</span><div class="chips">${arr(v).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></dd>`;
   const i = h.indexOf(`<dt>Catégories de données</dt>`); if (i<0) return h; const j = h.indexOf(`</dd>`, i); return j>0 ? h.slice(0, j+5) + blk + h.slice(j+5) : h;
+};
+
+/* ================= Lot 29b : rôles distincts dans le registre ================= */
+delete ROLES.soustraitant;
+ROLES.distinct = "Responsable distinct (échange de données avec un autre responsable)";
+ROLES.soustraitant = "Sous-traitant pour le compte d'un client (art. 30.2)";
+const ROLE_UI = {
+  responsable:{l:"Responsable de traitement", s:"Responsable", c:"r-resp", d:"L'entreprise décide seule des finalités et des moyens (art. 30.1)."},
+  conjoint:{l:"Responsables conjoints", s:"Conjoint", c:"r-conj", d:"Finalités et moyens décidés à plusieurs : un accord (art. 26) répartit les obligations."},
+  distinct:{l:"Responsables distincts", s:"Distinct", c:"r-dist", d:"L'entreprise et un autre organisme traitent les mêmes données, chacun pour ses propres finalités."},
+  soustraitant:{l:"Sous-traitant", s:"Sous-traitant", c:"r-st", d:"L'entreprise agit pour le compte d'un client : registre distinct exigé (art. 30.2)."},
+};
+const roleOf = t => ROLE_UI[t?.role] ? t.role : "responsable";
+const ROLE_CLIENT_L = r => r==="conjoint" ? "Responsable(s) conjoint(s)" : r==="distinct" ? "Autre(s) responsable(s)" : "Pour le compte de";
+const roleBadge = (t, full) => { const r = roleOf(t), u = ROLE_UI[r]; return `<span class="rbadge ${u.c}" title="${esc(u.d)}">${esc(full?u.l:u.s)}</span>`; };
+/* Filtre par rôle */
+S.filters.role = S.filters.role || "";
+const _m29 = matches;
+matches = function(mod, t){ if (mod==="traitements" && S.filters?.role && roleOf(t)!==S.filters.role) return false; return _m29(mod, t); };
+const _vtl29 = vTrtList;
+vTrtList = function(){
+  let h = _vtl29(); const all = items("traitements").filter(t=>t.statut!=="archive"); const cur = S.filters?.role || "";
+  const n = r => all.filter(t=>roleOf(t)===r).length;
+  const bar = `<div class="rolebar" role="tablist" aria-label="Rôle de l'entreprise">
+    <button type="button" role="tab" class="rtab ${cur?"":"on"}" aria-selected="${!cur}" data-action="role-f" data-r=""><b>Tous</b><span class="num">${all.length}</span></button>
+    ${Object.entries(ROLE_UI).map(([k,u])=>`<button type="button" role="tab" class="rtab ${u.c} ${cur===k?"on":""}" aria-selected="${cur===k}" data-action="role-f" data-r="${k}"><i aria-hidden="true"></i><b>${esc(u.l)}</b><span class="num">${n(k)}</span></button>`).join("")}</div>
+    ${cur?`<div class="rolenote ${ROLE_UI[cur].c}"><b>${esc(ROLE_UI[cur].l)}</b> · ${esc(ROLE_UI[cur].d)}</div>`:""}`;
+  const k = h.indexOf(`<div class="panel"><div class="list-h has-md"`); return k>=0 ? h.slice(0,k) + bar + h.slice(k) : h;
+};
+const _tr29 = trtRow;
+trtRow = function(t){
+  let h = _tr29(t); const r = roleOf(t);
+  h = h.replace(`class="row-i `, `class="row-i rr ${ROLE_UI[r].c} `);
+  if (r!=="responsable"){ const k = h.indexOf("<small>"); if (k>=0) h = h.slice(0,k) + roleBadge(t) + (t.roleClient?`<span class="rcli">${esc(t.roleClient)}</span>`:"") + h.slice(k); }
+  return h;
+};
+/* Formulaire : le rôle « distinct » affiche le champ de l'autre responsable */
+const _vte29 = vTrtEdit;
+vTrtEdit = function(){
+  let h = _vte29(); const d = S.draft; if (!d) return h;
+  if (d.role==="distinct") h = h.replace(/<div class="f" id="w-roleClient"\s+hidden>/, `<div class="f" id="w-roleClient">`).replace(`<label for="e-roleClient">Pour le compte de</label>`, `<label for="e-roleClient">${ROLE_CLIENT_L("distinct")}</label>`);
+  return h.replace(`<span class="hint">Le RGPD exige un registre distinct pour les traitements réalisés en tant que sous-traitant.</span>`, `<span class="hint" id="role-hint">${esc(ROLE_UI[roleOf(d)].d)}</span>`);
+};
+document.addEventListener("change", e => { const el = e.target; if (el.id!=="e-role") return; const r = el.value;
+  const w = $("#w-roleClient"); if (w){ w.hidden = r==="responsable"; const lb = w.querySelector("label"); if (lb) lb.textContent = ROLE_CLIENT_L(r); }
+  const hh = $("#role-hint"); if (hh) hh.textContent = ROLE_UI[r]?.d || ""; });
+/* Alerte : responsable distinct sans organisme */
+const _al29 = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al29(t); if (t.role==="distinct" && !String(t.roleClient||"").trim()) a.push({sev:"info", t:"Autre responsable à préciser", s:"Indiquez l'organisme avec lequel les données sont échangées et ce qui lui est transmis."}); return a; };
+/* Fiche : badge du rôle */
+const _vtd29 = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vtd29(); const t = S.data.traitements.get(S.selId); if (!t) return h;
+  const txt = `<small>Rôle de l'entreprise</small>${esc(optL(ROLES, t.role||"responsable"))}`;
+  return h.replace(txt, `<small>Rôle de l'entreprise</small>${roleBadge(t, true)}`);
+};
+Object.assign(lot29Actions, { "role-f"(el){ S.filters = {...(S.filters||{}), role:el.dataset.r||""}; render(); } });
+
+/* ================= Lot 29c : tous les champs de texte s'étirent ================= */
+/* Les champs d'une ligne deviennent des zones de texte d'une ligne, extensibles ; Entrée n'y ajoute pas de retour à la ligne. */
+function growify(root){
+  (root||document).querySelectorAll('input[type="text"][data-field]:not([list]):not([data-nogrow])').forEach(inp=>{
+    const ta = document.createElement("textarea");
+    for (const a of inp.attributes){ if (!["type","value","size"].includes(a.name)) ta.setAttribute(a.name, a.value); }
+    ta.rows = 1; ta.value = inp.value; ta.classList.add("g1"); ta.dataset.one = "1";
+    const foc = document.activeElement===inp; const ss = inp.selectionStart, se = inp.selectionEnd;
+    inp.replaceWith(ta); if (foc){ ta.focus(); try{ ta.setSelectionRange(ss, se); }catch{} }
+  });
+}
+new MutationObserver(ms=>{ for (const m of ms) for (const n of m.addedNodes) if (n.nodeType===1) growify(n.matches?.('input[type="text"][data-field]') ? n.parentElement : n); }).observe(document.documentElement, {childList:true, subtree:true});
+document.addEventListener("keydown", e => { const el = e.target; if (e.key==="Enter" && el.dataset?.one==="1" && !e.isComposing){ e.preventDefault(); } }, true);
+document.addEventListener("input", e => { const el = e.target; if (el.dataset?.one==="1" && /[\r\n]/.test(el.value)){ const p = el.selectionStart; el.value = el.value.replace(/[\r\n]+/g," "); try{ el.setSelectionRange(p, p); }catch{} } }, true);
+setTimeout(()=>growify(document), 0);
+
+/* ================= Lot 29d : responsables de traitement (client, conjoints, distincts) ================= */
+const RESP_QUAL = [["responsable","Responsable de traitement (client)"],["conjoint","Responsable conjoint"],["distinct","Responsable distinct"]];
+const RESP_ACTE = [["signe","Signé"],["en_cours","En cours de signature"],["non","Aucun"],["inconnu","À vérifier"]];
+const respQualDef = role => role==="conjoint" ? "conjoint" : role==="distinct" ? "distinct" : "responsable";
+const RESP_TXT = {
+  soustraitant:{t:"Responsable de traitement", h:"Le client pour le compte duquel l'entreprise traite les données. Le registre de sous-traitant doit le nommer, avec son représentant et son DPO le cas échéant (art. 30.2).", add:"+ Ajouter un responsable de traitement", acte:"Contrat de sous-traitance (art. 28)"},
+  conjoint:{t:"Responsables conjoints", h:"Les organismes qui décident avec l'entreprise des finalités et des moyens. L'accord de l'article 26 répartit les obligations, notamment l'information et la réponse aux demandes de droits.", add:"+ Ajouter un responsable conjoint", acte:"Accord de responsabilité conjointe (art. 26)"},
+  distinct:{t:"Responsables distincts", h:"Les organismes qui reçoivent ou partagent ces données pour leurs propres finalités. Chacun reste seul responsable de son traitement.", add:"+ Ajouter un responsable distinct", acte:"Convention d'échange de données"},
+};
+RL.respL = {text:"roleClient", add:"+ Ajouter un responsable", empty:{nom:"",qual:"",contact:"",pays:"",acte:"",ref:""},
+  fields:[{k:"nom",lab:"Organisme",ph:"Nom de l'organisme"},{k:"qual",lab:"Qualité",sel:RESP_QUAL,ph:"Selon le rôle de la fiche"},{k:"contact",lab:"Contact ou DPO",ph:"Nom, fonction, e-mail"},{k:"pays",lab:"Pays",ph:"Ex. : France"},{k:"acte",lab:"Accord ou contrat",sel:RESP_ACTE,ph:"Choisir…"},{k:"ref",lab:"Référence et répartition",ph:"Date de l'accord, qui informe les personnes, qui répond aux demandes…"}],
+  sync:d=>{ if (!Array.isArray(d.respL)) d.respL = []; d.respL.forEach(r=>{ if (!r.qual) r.qual = respQualDef(d.role); }); d.roleClient = d.respL.map(r=>String(r.nom||"").trim()).filter(Boolean).join(", "); },
+  from:d=>splitNames(d.roleClient).map(nom=>({nom,qual:respQualDef(d.role),contact:"",pays:"",acte:"",ref:""}))};
+MJ_ROWS.respL = ["nom","qual","contact","pays","acte","ref"];
+MJ_SEL.respL = {qual:()=>RESP_QUAL.map(x=>x[0]), acte:()=>RESP_ACTE.map(x=>x[0])};
+function respBlock(d){
+  const r = roleOf(d), T = RESP_TXT[r] || RESP_TXT.soustraitant;
+  return `<div class="f full resp-b ${ROLE_UI[r].c}" id="w-respL" ${r==="responsable"?"hidden":""}><span class="lbl" id="respL-t">${esc(T.t)}</span><span class="hint" id="respL-h">${esc(T.h)} <b id="respL-a">Colonne « Accord ou contrat » : ${esc(T.acte)}.</b></span>${rlEditor(d,"respL")}</div>`;
+}
+const respRedrawTexts = r => { const T = RESP_TXT[r]; const w = $("#w-respL"); if (!w) return; w.hidden = !T; if (!T) return;
+  w.className = `f full resp-b ${ROLE_UI[r].c}`; $("#respL-t").textContent = T.t; $("#respL-h").innerHTML = `${esc(T.h)} <b id="respL-a">Colonne « Accord ou contrat » : ${esc(T.acte)}.</b>`;
+  const add = w.querySelector('[data-action="rl-add"][data-k="respL"]'); if (add) add.textContent = T.add; };
+const _ds29 = destSection;
+destSection = function(d){ return respBlock(d) + _ds29(d); };
+/* Le champ de l'identification renvoie vers ce bloc */
+const _vte29d = vTrtEdit;
+vTrtEdit = function(){
+  let h = _vte29d(); const d = S.draft; if (!d) return h;
+  const a = h.indexOf(`<div class="f" id="w-roleClient"`); if (a<0) return h; const b = h.indexOf(`</div>`, a); if (b<0) return h;
+  const r = roleOf(d);
+  h = h.slice(0,a) + `<div class="f" id="w-roleClient" ${r==="responsable"?"hidden":""}><label>${esc(ROLE_CLIENT_L(r))}</label><div class="rc-sum"><span id="rc-names">${esc(d.roleClient||"Aucun organisme renseigné")}</span><button type="button" class="lnk" data-action="jump" data-to="s-dest">Renseigner dans « Destinataires et transferts »</button></div></div>` + h.slice(b+6);
+  const T = RESP_TXT[r]; if (T) h = h.replace(`>${RL.respL.add}</button>`, `>${T.add}</button>`);
+  return h;
+};
+document.addEventListener("change", e => { const el = e.target; if (el.id==="e-role"){ respRedrawTexts(el.value); if (S.draft){ const prev = respQualDef(S.draft.role); setTimeout(()=>{ if (!S.draft) return; arr(S.draft.respL).forEach(x=>{ if (!x.qual || x.qual===prev) x.qual = respQualDef(el.value); }); if ($("#rl-respL")) rlRedraw("respL"); }, 0); } } });
+document.addEventListener("input", e => { if (e.target.dataset?.rl==="respL") setTimeout(()=>{ const n = $("#rc-names"); if (n && S.draft) n.textContent = S.draft.roleClient || "Aucun organisme renseigné"; }, 0); });
+/* Points d'attention */
+const _al29d = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al29d(t); const r = roleOf(t); if (r==="responsable") return a;
+  const L = arr(t.respL).filter(x=>String(x.nom||"").trim());
+  const miss = L.filter(x=>!["signe"].includes(x.acte)); if (miss.length) a.push({sev:r==="distinct"?"info":"warn", t:r==="soustraitant"?"Contrat de sous-traitance à vérifier":r==="conjoint"?"Accord de responsabilité conjointe à vérifier":"Convention d'échange à vérifier", s:`${miss.map(x=>x.nom).join(", ")} : ${RESP_TXT[r].acte.toLowerCase()} non signé ou à vérifier.`});
+  return a; };
+/* Fiche : affichage sous « Destinataires et transferts » */
+const _vtd29d = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vtd29d(); const t = S.data.traitements.get(S.selId); if (!t) return h; const r = roleOf(t); if (r==="responsable") return h;
+  const T = RESP_TXT[r]; const L = arr(t.respL).filter(x=>String(x.nom||"").trim());
+  const rows = L.length ? L : splitNames(t.roleClient).map(nom=>({nom}));
+  const lab = (o, v) => o.find(x=>x[0]===v)?.[1] || "";
+  const html = rows.length ? `<div class="respv">${rows.map(x=>`<div class="respv-r"><b>${esc(x.nom)}</b> ${x.qual?`<span class="rbadge ${ROLE_UI[x.qual==="responsable"?"responsable":x.qual]?.c||""}">${esc(lab(RESP_QUAL,x.qual))}</span>`:""}${x.acte?` <span class="chip ${x.acte==="signe"?"ok":""}">${esc(T.acte.replace(/ \(art\. \d+\)/,""))} : ${esc(lab(RESP_ACTE,x.acte).toLowerCase())}</span>`:""}<small>${esc([x.contact, x.pays, x.ref].filter(Boolean).join(" · "))}</small></div>`).join("")}</div>` : `<span class="muted">Non renseigné</span>`;
+  return h.replace(`<dt>Destinataires internes</dt>`, `<dt>${esc(T.t)}</dt><dd>${html}</dd><dt>Destinataires internes</dt>`);
 };
 
 /* ================= Exports ================= */
