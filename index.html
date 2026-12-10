@@ -3431,7 +3431,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.10-g";
+const EGIDE_VERSION = "2026.12.10-h";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -14899,7 +14899,7 @@ function alertPlan(t, a){
   if (/^(Vérifier la nécessité d'une AIPD|AIPD requise mais non lancée)/.test(T)){
     const A = linkedTo("aipd", t._id)[0];
     if (A) B("Ouvrir l'AIPD", "open", {mod:"aipd", id:A._id}, true); else if (W()) B("Lancer l'AIPD", "aipd-from-trt", {}, true);
-    if (/^Vérifier/.test(T) && W()){ B("Marquer « requise »", "alr-aipd", {v:"requise"}); B("Marquer « non requise »", "alr-aipd", {v:"non_requise"}); }
+    if (/^Vérifier/.test(T) && W()){ B("Marquer « requise »", "alr-aipd", {v:"requise"}); if (t.aipd==="non_requise") B("Confirmer « non requise »", "alr-aipd-ok"); else B("Marquer « non requise »", "alr-aipd", {v:"non_requise"}); }
   } else if (/^AIPD (en cours|à revoir)/.test(T)){ const A = linkedTo("aipd", t._id)[0]; if (A) B("Ouvrir l'AIPD", "open", {mod:"aipd", id:A._id}, true); }
   else if (/^Écart avec le projet/.test(T)){
     const g = ptAllGaps(t).filter(x=>x.patch); if (g.length && W()) B(g.length>1 ? `Tout reporter (${g.length})` : "Reporter dans la fiche", "pt-all", {}, true);
@@ -14945,6 +14945,23 @@ Object.assign(lot29Actions, {
   "nav-mod"(el){ go("list", el.dataset.mod); },
   "alr-tog"(){ S.alrOpen = !S.alrOpen; const p = document.querySelector(".alr-p"); const L = $("#alr-list"); if (!p || !L){ render(); return; } L.hidden = !S.alrOpen; p.classList.toggle("open", S.alrOpen); const b = p.querySelector(".alr-sum"); b.setAttribute("aria-expanded", S.alrOpen); b.querySelector(".alr-more").firstChild.textContent = S.alrOpen ? "Masquer" : "Afficher les points"; },
 });
+
+
+/* ================= Lot 29i : confirmer qu'une AIPD n'est pas requise ================= */
+/* La confirmation vaut tant que les éléments de risque de la fiche ne changent pas. */
+const aipdSig = t => JSON.stringify([[...arr(t.sensibles)].sort(), [...arr(t.donnees)].sort(), [...arr(t.personnes)].sort(), !!t.decisionAuto, t.volume||"", t.aipd||""]);
+const aipdOkValid = t => t.aipd==="non_requise" && t.aipdVerif && t.aipdVerif.sig===aipdSig(t);
+const _al29i = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al29i(t); return aipdOkValid(t) ? a.filter(x=>x.t!=="Vérifier la nécessité d'une AIPD") : a; };
+Object.assign(lot29Actions, { async "alr-aipd-ok"(){
+  const t = S.data.traitements.get(S.selId); if (!t || !W()) return;
+  const d = {...structuredClone(t), aipd:"non_requise", aipdVerif:{le:today(), par:S.org?.dpoNom||"", sig:""}}; d.aipdVerif.sig = aipdSig(d);
+  await persistTrt(t, d, "Analyse d'impact : non requise, vérification confirmée", "Confirmé : AIPD non requise. Le point reviendra si les données ou les personnes concernées changent.");
+} });
+/* Fiche : la vérification est visible */
+const _vtd29i = vTrtDetail;
+vTrtDetail = function(){ const h = _vtd29i(); const t = S.data.traitements.get(S.selId); if (!t || !aipdOkValid(t)) return h;
+  return h.replace(`<dt>Analyse d'impact</dt><dd>${esc(AIPD_FLAG[t.aipd]||"—")}</dd>`, `<dt>Analyse d'impact</dt><dd>${esc(AIPD_FLAG[t.aipd])}<small class="muted" style="display:block">Vérification confirmée le ${fmtD(t.aipdVerif.le)}${t.aipdVerif.par?` par ${esc(t.aipdVerif.par)}`:""}</small></dd>`); };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
