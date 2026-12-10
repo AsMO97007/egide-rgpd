@@ -1972,6 +1972,40 @@ textarea.g1:focus{overflow-y:auto}
 #w-support .sup-c .hint{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #w-support .sup-c .hint .lnk{text-align:left}
 .radios.sup-r label{padding:12px 16px}
+/* Lot 29g : points à revoir actionnables */
+.alerts.alr-l li.alr{display:block;border-top:1px solid var(--line)}
+.alerts.alr-l li.alr:first-child{border-top:0}
+.alerts.alr-l .alr-main{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;box-shadow:none;margin:0;padding:14px 20px 8px;font:inherit;color:inherit;cursor:pointer;border-radius:0}
+.alerts.alr-l .alr-main:hover{background:color-mix(in srgb,var(--primary) 5%,transparent)}
+.alerts.alr-l .alr-main[disabled]{cursor:default}
+.alerts.alr-l .alr-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.alerts.alr-l .alr-txt .t{font-weight:600;color:var(--heading)}
+.alerts.alr-l .alr-txt .s{font-size:.86rem;color:var(--muted)}
+.alerts.alr-l .alr-go{flex:none;align-self:center;font-size:.82rem;font-weight:600;color:var(--primary);white-space:nowrap}
+.alerts.alr-l .alr-acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px 38px}
+.alerts.alr-l li.alr:not(:has(.alr-acts)) .alr-main{padding-bottom:14px}
+@media (max-width:700px){.alerts.alr-l .alr-main{flex-wrap:wrap}.alerts.alr-l .alr-go{flex-basis:100%;padding-left:16px}.alerts.alr-l .alr-acts{padding-left:20px}}
+.alr-flash{animation:alrFlash 1.8s ease-out}
+@keyframes alrFlash{0%,35%{box-shadow:0 0 0 3px var(--primary)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.alr-flash{animation:none;outline:3px solid var(--primary)}}
+.alerts.alr-l .alr-acts .btn{width:auto!important;flex:none;display:inline-flex!important;align-items:center;gap:6px;padding:6px 14px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--surface)!important;color:var(--heading)!important;font-size:.84rem!important;font-weight:600;text-align:center;box-shadow:none!important}
+.alerts.alr-l .alr-acts .btn:hover{border-color:var(--primary)!important;color:var(--primary)!important}
+.alerts.alr-l .alr-acts .btn.primary{background:var(--primary)!important;border-color:var(--primary)!important;color:#fff!important}
+.alerts.alr-l .alr-acts .btn.primary:hover{filter:brightness(1.08);color:#fff!important}
+/* Lot 29h : points à revoir repliés */
+.alr-p .alr-sum{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;width:100%;text-align:left;background:none;border:0;box-shadow:none;margin:0;padding:16px 20px;font:inherit;color:inherit;cursor:pointer;border-radius:inherit}
+.alr-p .alr-sum:hover{background:color-mix(in srgb,var(--primary) 4%,transparent)}
+.alr-p .alr-h{display:inline-flex;align-items:baseline;gap:8px}
+.alr-p .alr-h b{font-size:1.05rem;color:var(--heading)}
+.alr-p .alr-h .num{color:var(--muted);font-weight:600}
+.alr-p .alr-cs{display:inline-flex;flex-wrap:wrap;gap:6px;flex:1}
+.alr-c{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2,#F2F4F7);color:var(--ink)}
+.alr-c i{width:8px;height:8px;border-radius:50%;background:#9AA4B2}
+.alr-c.crit i{background:var(--crit,#CD0037)}.alr-c.warn i{background:var(--warn,#B3591B)}
+.alr-p .alr-more{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--primary);white-space:nowrap}
+.alr-p .alr-more .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.alr-p.open .alr-more .chev{transform:rotate(-135deg) translateY(-2px)}
+.alr-p.open .alr-sum{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3397,7 +3431,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.10-e";
+const EGIDE_VERSION = "2026.12.10-g";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -14778,7 +14812,7 @@ document.addEventListener("input", e => { if (e.target.dataset?.rl==="respL") se
 const _al29d = MODS.traitements.alerts;
 MODS.traitements.alerts = function(t){ const a = _al29d(t); const r = roleOf(t); if (r==="responsable") return a;
   const L = arr(t.respL).filter(x=>String(x.nom||"").trim());
-  const miss = L.filter(x=>!["signe"].includes(x.acte)); if (miss.length) a.push({sev:r==="distinct"?"info":"warn", t:r==="soustraitant"?"Contrat de sous-traitance à vérifier":r==="conjoint"?"Accord de responsabilité conjointe à vérifier":"Convention d'échange à vérifier", s:`${miss.map(x=>x.nom).join(", ")} : ${RESP_TXT[r].acte.toLowerCase()} non signé ou à vérifier.`});
+  const miss = L.filter(x=>!["signe"].includes(x.acte)); if (miss.length) a.push({k:"resp-acte", sev:r==="distinct"?"info":"warn", t:r==="soustraitant"?"Contrat de sous-traitance à vérifier":r==="conjoint"?"Accord de responsabilité conjointe à vérifier":"Convention d'échange à vérifier", s:`${miss.map(x=>x.nom).join(", ")} : ${RESP_TXT[r].acte.toLowerCase()} non signé ou à vérifier.`});
   return a; };
 /* Fiche : affichage sous « Destinataires et transferts » */
 const _vtd29d = vTrtDetail;
@@ -14852,6 +14886,65 @@ Object.assign(lot29Actions, { async "st-both-clean"(){
   for (const s of S.data.soustraitants.values()) if (arr(s.traitementIds).includes(t._id) && ex.has(norm2(s.nom||""))){ const s2 = {...structuredClone(s), traitementIds: arr(s.traitementIds).filter(x=>x!==t._id)}; await _p25("soustraitants", s._id, s2, "Lien retiré : organisme responsable du traitement"); }
   toast("Retiré des sous-traitants"); render();
 } });
+
+
+/* ================= Lot 29g : « Points à revoir » cliquables et actionnables ================= */
+const ALR_SEC = [[/AIPD|analyse d'impact|décision automatisée/i,"s-suivi"],[/revue/i,"s-suivi"],[/base légale|finalit|intérêt légitime|consentement|mention|information des personnes/i,"s-fin"],[/sensible|infraction|catégories|personnes concernées|NIR/i,"s-pers"],[/collecte|habilitation|droits applicables/i,"s-col"],[/sous-trait|destinataire|transfert|contrat|accord|convention|responsable|prestataire|partage|organisme/i,"s-dest"],[/conservation|durée|sécurité|mesure/i,"s-cons"],[/direction|pilote|nom du traitement/i,"s-id"]];
+const SEC_NAME = {"s-id":"Identification","s-fin":"Finalité et base légale","s-pers":"Personnes et données","s-col":"Collecte, accès et droits","s-dest":"Destinataires et transferts","s-cons":"Conservation et sécurité","s-suivi":"Suivi et conformité"};
+function alertPlan(t, a){
+  const T = a.t||"", all = T+" "+(a.s||""); const acts = [];
+  if (/^Fiche complète/.test(T)){ const miss = TRT_SECTIONS.find(x=>!trtSectionDone(t,x)); return {sec: miss?.id || "s-id", acts:[]}; }
+  let sec = (ALR_SEC.find(([re])=>re.test(T)) || ALR_SEC.find(([re])=>re.test(all)) || [])[1] || null;
+  const B = (l, action, attrs={}, primary=false) => acts.push({l, action, attrs, primary});
+  if (/^(Vérifier la nécessité d'une AIPD|AIPD requise mais non lancée)/.test(T)){
+    const A = linkedTo("aipd", t._id)[0];
+    if (A) B("Ouvrir l'AIPD", "open", {mod:"aipd", id:A._id}, true); else if (W()) B("Lancer l'AIPD", "aipd-from-trt", {}, true);
+    if (/^Vérifier/.test(T) && W()){ B("Marquer « requise »", "alr-aipd", {v:"requise"}); B("Marquer « non requise »", "alr-aipd", {v:"non_requise"}); }
+  } else if (/^AIPD (en cours|à revoir)/.test(T)){ const A = linkedTo("aipd", t._id)[0]; if (A) B("Ouvrir l'AIPD", "open", {mod:"aipd", id:A._id}, true); }
+  else if (/^Écart avec le projet/.test(T)){
+    const g = ptAllGaps(t).filter(x=>x.patch); if (g.length && W()) B(g.length>1 ? `Tout reporter (${g.length})` : "Reporter dans la fiche", "pt-all", {}, true);
+    B("Voir le détail", "jump", {to:"pt-card"}); const P = ptProjets(t)[0]; if (P) B("Ouvrir le projet", "open", {mod:"projets", id:P._id});
+    sec = null;
+  } else if (a.k==="resp-acte"){ if (W()) B("Marquer signé", "alr-resp-signe", {}, true); }
+  else if (/^Organisme déclaré deux fois/.test(T)){ if (W()) B("Retirer des sous-traitants", "st-both-clean", {}, true); }
+  else if (/^(Aucune date de revue|Revue annuelle dépassée)/.test(T)){ if (W()) B("Marquer revue aujourd'hui", "alr-revue", {}, true); }
+  else if (/^Direction hors organisation/.test(T)) B("Ouvrir Organisation", "nav", {view:"org"});
+  else if (/^Mention d.information/.test(T)) B("Mettre à jour la mention", "mention-open", {id:t._id}, true);
+  else if (/^Prestataire terminé/.test(T)) B("Voir les sous-traitants", "jump", {to:"s-dest"});
+  return {sec, acts};
+}
+function alertListHTML(t, al){
+  return `<ul class="alerts alr-l">${al.map(a=>{ const {sec, acts} = alertPlan(t, a); const can = W();
+    const main = can ? `data-action="${sec?"alr-edit":"edit"}" ${sec?`data-sec="${sec}"`:""}` : "disabled";
+    const goL = sec ? `Corriger dans « ${SEC_NAME[sec]} »` : "Modifier la fiche";
+    return `<li class="alr"><button type="button" class="alr-main" ${main}><span class="sev ${a.sev}"></span><span class="alr-txt"><span class="t">${esc(a.t)}</span><span class="s">${esc(a.s||"")}</span></span>${can?`<span class="alr-go">${esc(goL)} ›</span>`:""}</button>
+      ${acts.length?`<div class="alr-acts">${acts.map(x=>`<button type="button" class="btn sm ${x.primary?"primary":""}" data-action="${x.action}" ${Object.entries(x.attrs).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ")}>${esc(x.l)}</button>`).join("")}</div>`:""}</li>`; }).join("")}</ul>`;
+}
+const _vtd29g = vTrtDetail;
+vTrtDetail = function(){
+  const h = _vtd29g(); const t = S.data.traitements.get(S.selId); if (!t) return h;
+  const a = h.indexOf(`<div class="panel dalerts">`); if (a<0) return h; const u = h.indexOf(`<ul class="alerts">`, a); const v = u>=0 ? h.indexOf(`</ul>`, u) : -1; if (v<0) return h;
+  const al = MODS.traitements.alerts(t); const open = !!S.alrOpen;
+  const n = k => al.filter(a=>a.sev===k).length; const lab = {crit:"urgent", warn:"important", info:"à améliorer"};
+  const chips = ["crit","warn","info"].filter(k=>n(k)).map(k=>`<span class="alr-c ${k}"><i></i>${n(k)} ${lab[k]}${n(k)>1&&k!=="info"?"s":""}</span>`).join("");
+  const head = `<button type="button" class="alr-sum" data-action="alr-tog" aria-expanded="${open}" aria-controls="alr-list"><span class="alr-h"><b>Points à revoir</b><span class="num">${al.length}</span></span><span class="alr-cs">${chips}</span><span class="alr-more">${open?"Masquer":"Afficher les points"}<span class="chev" aria-hidden="true"></span></span></button>`;
+  const ph = h.indexOf(`<div class="panel-h">`, a); const pe = ph>=0 && ph<u ? h.indexOf(`</div>`, ph)+6 : -1;
+  const before = pe>0 ? h.slice(0,ph) + head + h.slice(pe, u) : h.slice(0,u);
+  return before.replace(`<div class="panel dalerts">`, `<div class="panel dalerts alr-p ${open?"open":""}">`) + `<div id="alr-list" ${open?"":"hidden"}>${alertListHTML(t, al)}</div>` + h.slice(v+5);
+};
+const flashSec = id => { const tryIt = n => { const s = document.getElementById(id); if (!s){ if (n<10) setTimeout(()=>tryIt(n+1), 60); return; }
+  s.scrollIntoView({block:"start", behavior:"auto"}); scrollBy(0,-90); s.classList.remove("alr-flash"); void s.offsetWidth; s.classList.add("alr-flash");
+  setTimeout(()=>s.classList.remove("alr-flash"), 1800); s.querySelector("input:not([type=hidden]),select,textarea")?.focus({preventScroll:true}); }; setTimeout(()=>tryIt(0), 80); setTimeout(()=>{ const s = document.getElementById(id); if (s && Math.abs(s.getBoundingClientRect().top - 90) > 40){ s.scrollIntoView({block:"start"}); scrollBy(0,-90); } }, 450); };
+const persistTrt = async (t, d, label, msg) => { try{ await persist("traitements", t._id, d, label); if (msg) toast(msg); }catch(e){ writeError(e); } render(); };
+Object.assign(lot29Actions, {
+  "alr-edit"(el){ const sec = el.dataset.sec; actions.edit(); if (sec) flashSec(sec); },
+  async "alr-aipd"(el){ const t = S.data.traitements.get(S.selId); if (!t || !W()) return; await persistTrt(t, {...structuredClone(t), aipd:el.dataset.v}, `Analyse d'impact : ${AIPD_FLAG[el.dataset.v]}`, `AIPD marquée « ${AIPD_FLAG[el.dataset.v].toLowerCase()} »`); },
+  async "alr-resp-signe"(){ const t = S.data.traitements.get(S.selId); if (!t || !W()) return; const d = structuredClone(t); d.respL = arr(d.respL).map(x=>String(x.nom||"").trim() ? {...x, acte:"signe"} : x); await persistTrt(t, d, `${RESP_TXT[roleOf(t)]?.acte||"Accord"} marqué signé`, "Accord marqué signé. Pensez à le déposer dans les pièces justificatives."); },
+  async "alr-revue"(){ const t = S.data.traitements.get(S.selId); if (!t || !W()) return; const n = new Date(); const nx = new Date(n); nx.setFullYear(n.getFullYear()+1);
+    await persistTrt(t, {...structuredClone(t), derniereRevue:today(), prochaineRevue:nx.toISOString().slice(0,10)}, "Revue effectuée", `Revue enregistrée · prochaine le ${fmtD(nx.toISOString().slice(0,10))}`); },
+  "nav-mod"(el){ go("list", el.dataset.mod); },
+  "alr-tog"(){ S.alrOpen = !S.alrOpen; const p = document.querySelector(".alr-p"); const L = $("#alr-list"); if (!p || !L){ render(); return; } L.hidden = !S.alrOpen; p.classList.toggle("open", S.alrOpen); const b = p.querySelector(".alr-sum"); b.setAttribute("aria-expanded", S.alrOpen); b.querySelector(".alr-more").firstChild.textContent = S.alrOpen ? "Masquer" : "Afficher les points"; },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
