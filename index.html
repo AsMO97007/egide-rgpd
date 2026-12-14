@@ -3431,7 +3431,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.10-h";
+const EGIDE_VERSION = "2026.12.14-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -14059,7 +14059,7 @@ vTrtDetail = function(){
     {k:"ilBalance", l:"Intérêt légitime : mise en balance", t:"textarea"},
     {k:"decisionDetail", l:"Décision automatisée : logique et intervention humaine", t:"textarea"},
     {k:"accordConjoint", l:"Accord de responsabilité conjointe", t:"textarea"},
-    {k:"dateMeo", l:"Mis en œuvre depuis", t:"date"}
+    {k:"dateMeo", l:"Date de mise en œuvre", t:"date", syn:["mis en œuvre depuis","mis en oeuvre depuis","mise en oeuvre"]}
   ];
   const i = TRT_FIELDS.findIndex(f=>f.k==="personnes"); TRT_FIELDS.splice(i<0?TRT_FIELDS.length:i, 0, ...add.filter(a=>!TRT_FIELDS.some(f=>f.k===a.k)));
 })();
@@ -14962,6 +14962,45 @@ Object.assign(lot29Actions, { async "alr-aipd-ok"(){
 const _vtd29i = vTrtDetail;
 vTrtDetail = function(){ const h = _vtd29i(); const t = S.data.traitements.get(S.selId); if (!t || !aipdOkValid(t)) return h;
   return h.replace(`<dt>Analyse d'impact</dt><dd>${esc(AIPD_FLAG[t.aipd]||"—")}</dd>`, `<dt>Analyse d'impact</dt><dd>${esc(AIPD_FLAG[t.aipd])}<small class="muted" style="display:block">Vérification confirmée le ${fmtD(t.aipdVerif.le)}${t.aipdVerif.par?` par ${esc(t.aipdVerif.par)}`:""}</small></dd>`); };
+
+/* ================= Lot 29j : collecte par un dispositif (drone, caméra, capteur…) ================= */
+delete COLLECTE.mixte;
+COLLECTE.captation = "Par un dispositif : drone, caméra, capteur, géolocalisation (art. 13)";
+COLLECTE.mixte = "Plusieurs de ces modes";
+MODS.projets.opts.collecte = {directe:{l:"Auprès des personnes"}, indirecte:{l:"Auprès d'un tiers"}, captation:{l:"Par un dispositif (drone, caméra, capteur…)"}, mixte:{l:"Plusieurs de ces modes"}};
+WHY.collecte = "Auprès des personnes ou par un dispositif qui les capte (drone, caméra, capteur), l'information se donne au moment de la collecte (art. 13). Auprès d'un tiers, au plus tard dans le mois (art. 14).";
+const COL_HINT = {
+  directe:"Information à donner au moment de la collecte (art. 13) : formulaire, entretien, mention sur l'outil.",
+  indirecte:"Information à donner dans le mois, ou au premier contact (art. 14). Indiquez la source dans « Source des données ».",
+  captation:"Les personnes captées doivent être informées (art. 13) : information affichée ou publiée avant la captation, sur le site ou sur place. Limitez ce qui est capté (cadrage, floutage, durée) aux seules personnes et données utiles.",
+  mixte:"Appliquez l'article 13 pour ce qui est collecté auprès des personnes ou capté, et l'article 14 pour ce qui vient d'un tiers.",
+};
+const _t28b29 = trt28Block;
+trt28Block = function(d){
+  const h = _t28b29(d); const a = h.indexOf(`id="e-collecte"`); if (a<0) return h; const b = h.indexOf(`</select>`, a); if (b<0) return h;
+  return h.slice(0, b+9) + `<span class="hint" id="col-hint">${esc(COL_HINT[d.collecte]||"")}</span>` + h.slice(b+9);
+};
+document.addEventListener("change", e => { if (e.target.id==="e-collecte"){ const hh = $("#col-hint"); if (hh) hh.textContent = COL_HINT[e.target.value] || ""; } });
+
+/* ================= Lot 29k : date de mise en œuvre passée ou prévue ================= */
+const meoFut = v => !!v && v > today();
+const meoHint = v => !v ? "Date de démarrage du traitement. Une date à venir indique une mise en œuvre prévue." : meoFut(v) ? `Mise en œuvre prévue le ${fmtD(v)} : l'AIPD si elle est requise, la mention d'information et les contrats doivent être prêts avant cette date.` : `En place depuis le ${fmtD(v)}.`;
+const _t28b29k = trt28Block;
+trt28Block = function(d){
+  let h = _t28b29k(d);
+  h = h.replace(`<label for="e-dateMeo">Mis en œuvre depuis</label>`, `<label for="e-dateMeo">Date de mise en œuvre</label>`);
+  const a = h.indexOf(`id="e-dateMeo"`); if (a<0) return h; const b = h.indexOf(`>`, a);
+  return h.slice(0, b+1) + `<span class="hint" id="meo-hint">${esc(meoHint(d.dateMeo))}</span>` + h.slice(b+1);
+};
+document.addEventListener("input", e => { if (e.target.id==="e-dateMeo"){ const hh = $("#meo-hint"); if (hh) hh.textContent = meoHint(e.target.value); } });
+document.addEventListener("change", e => { if (e.target.id==="e-dateMeo"){ const hh = $("#meo-hint"); if (hh) hh.textContent = meoHint(e.target.value); } });
+const _vtd29k = vTrtDetail;
+vTrtDetail = function(){ const h = _vtd29k(); const t = S.data.traitements.get(S.selId); if (!t?.dateMeo || !meoFut(t.dateMeo)) return h;
+  return h.replace(`<dt>Mis en œuvre depuis</dt>`, `<dt>Mise en œuvre prévue le</dt>`); };
+const _al29k = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al29k(t);
+  if (meoFut(t.dateMeo) && t.statut==="actif") a.push({sev:"info", t:"Statut « Actif » avant la mise en œuvre", s:`La mise en œuvre est prévue le ${fmtD(t.dateMeo)}. Le statut « Brouillon » serait plus juste d’ici là.`});
+  return a; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
