@@ -2006,6 +2006,238 @@ textarea.g1:focus{overflow-y:auto}
 .alr-p .alr-more .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .alr-p.open .alr-more .chev{transform:rotate(-135deg) translateY(-2px)}
 .alr-p.open .alr-sum{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+/* Lot 29l : droits modifiables */
+.drt-ed{display:flex;flex-direction:column;gap:10px}
+.drt-g{display:flex;flex-wrap:wrap;gap:8px}
+.drt-o{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.86rem;cursor:pointer;margin:0}
+.drt-o input{margin:0;accent-color:var(--primary)}
+.drt-o.on{background:color-mix(in srgb,var(--primary) 10%,var(--surface));border-color:color-mix(in srgb,var(--primary) 45%,var(--line))}
+.drt-o small{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 4px}
+.drt-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.84rem}
+.drt-tag{font-size:.74rem;font-weight:700;color:#800064;background:color-mix(in srgb,#800064 12%,transparent);border-radius:999px;padding:2px 8px}
+.drt-why{margin:0}
+/* Lot 30 */
+.porg{display:grid;gap:6px}.porg-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.porg-r b{color:var(--heading)}.porg-r .rbadge{margin-left:0}.porg-r small{color:var(--muted);flex-basis:100%}
+.checks.checks-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:8px}
+.rolenote .rn-act{display:inline-flex;gap:8px;margin-left:12px;vertical-align:middle}
+.wk{margin:18px 0;padding:0;overflow:hidden}
+.wk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;box-shadow:none;margin:0;padding:16px 20px;font:inherit;color:inherit;cursor:pointer}
+.wk-h > span:first-child{display:flex;flex-direction:column;gap:2px}.wk-h b{font-size:1.05rem;color:var(--heading)}
+.wk-late{color:var(--crit,#CD0037);font-weight:600}
+.wk-b{border-top:1px solid var(--line);padding:6px 0 10px}
+.wk-g{padding:6px 20px}.wk-d{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:6px 0 4px}
+.wk-g.late .wk-d{color:var(--crit,#CD0037)}
+.wk-g ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.wk-g li button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;box-shadow:none;margin:0;padding:8px 10px;border-radius:10px;font:inherit;color:inherit;cursor:pointer}
+.wk-g li button:hover{background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.wk-t{flex:1;display:flex;flex-direction:column;min-width:0}.wk-t b{font-weight:600;color:var(--heading)}.wk-t small{color:var(--muted)}
+.mdot{width:10px;height:10px;border-radius:50%;background:var(--mc,var(--primary));flex:none}
+.wk .alr-more{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;color:var(--primary);white-space:nowrap}
+.wk .alr-more .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg) translateY(-2px)}
+.wk:not(:has(.wk-b)) .alr-more .chev{transform:rotate(45deg) translateY(-2px)}
+.hdiff{margin:4px 0 2px}.hdiff summary{cursor:pointer;color:var(--primary);font-size:.82rem;font-weight:600}
+.hdiff ul{list-style:none;margin:6px 0 0;padding:8px 10px;background:var(--surface-2,#F5F7FA);border-radius:10px;display:grid;gap:6px;font-size:.82rem}
+.hdiff li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.hdiff li b{flex-basis:100%;color:var(--heading)}
+.hd-a{color:var(--muted);text-decoration:line-through}.hd-arr{color:var(--muted)}.hd-b{color:var(--ink)}
+.timeline .hdiff li{padding:0!important;margin:0!important;border:0!important}
+.timeline .hdiff li::before,.timeline .hdiff li::after{display:none!important;content:none!important}
+.hd-a.e{text-decoration:none;font-style:italic}
+/* Lot 30k : sommaire de la fiche */
+.dlay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.dtoc{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.dtoc .steps2-h{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 8px 8px}
+.dtoc-i{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;text-decoration:none;color:inherit}
+.dtoc-i:hover{background:color-mix(in srgb,var(--primary) 7%,transparent)}
+.dtoc-n{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;color:var(--muted)}
+.dtoc-i.ok .dtoc-n{background:var(--ok,#1E8E3E);border-color:var(--ok,#1E8E3E);color:#fff}
+.dtoc-i b{display:block;font-size:.86rem;font-weight:600;color:var(--heading);line-height:1.25}.dtoc-i small{color:var(--muted);font-size:.74rem}
+@media (max-width:1100px){.dlay{grid-template-columns:minmax(0,1fr)}.dtoc{display:none}}
+.dense .dtoc-i{padding:5px 8px}
+/* Lot 30l : choix en cartes */
+.sel-hid{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}
+.selc{display:flex;flex-wrap:wrap;gap:8px}
+.selc-o{appearance:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 14px;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;text-align:left;cursor:pointer;box-shadow:none;flex:1 1 auto}
+.selc-l{flex-direction:column;gap:6px}.selc-l .selc-o{flex:none;width:100%;min-height:40px;padding:8px 12px}
+.selc-o i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);box-sizing:border-box}
+.selc-o:hover{border-color:color-mix(in srgb,var(--primary) 55%,var(--line))}
+.selc-o.on{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--heading);font-weight:600}
+.selc-o.on i{border:5px solid var(--primary)}
+.selc-o:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.dense .selc-o{min-height:36px;padding:6px 12px}
+/* ================= Lot 31 : refonte visuelle ================= */
+@keyframes rise31{from{opacity:0;transform:translateY(10px)}}
+@keyframes arc31{from{stroke-dashoffset:var(--c0)}}
+@keyframes pulse31{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crit) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.rise31{animation:rise31 .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.pulse31{animation:pulse31 1.8s ease-in-out infinite}
+.hs{position:relative;overflow:hidden;border-radius:20px;padding:28px 30px;background:linear-gradient(120deg,var(--hero-a),var(--hero-b));display:flex;flex-wrap:wrap;gap:26px;align-items:center;animation:rise31 .55s cubic-bezier(.2,.7,.2,1) both}
+.hs-halo{position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--plum) 18%,transparent),transparent 70%);pointer-events:none}
+.hs-ring{position:relative;width:132px;height:132px;flex:none}
+.hs-arc{animation:arc31 1.4s cubic-bezier(.2,.7,.2,1) both .15s}
+.hs-val{position:absolute;inset:0;display:grid;place-items:center;text-align:center;align-content:center}
+.hs-val b{font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:2.1rem;line-height:1;color:var(--hero-ink)}
+.hs-val small{font-size:.74rem;color:var(--hero-muted)}
+.hs-txt{position:relative;flex:1 1 380px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.hs-eye{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--plum)}
+.hs-txt h1{margin:0;font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:1.85rem;line-height:1.2;letter-spacing:-.015em;color:var(--hero-ink);text-wrap:balance}
+.hs-txt p{margin:0;color:var(--hero-muted);max-width:62ch}
+.hs-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.hs-act .addwrap{position:relative}
+.hs .onbline{margin-top:4px}
+.hs-spark{position:relative;flex:0 1 230px;display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--hero-muted)}
+.hs-note{font-size:.8rem;line-height:1.4}
+.sc-det{animation:rise31 .35s ease-out both}
+.td .td-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.td-c{appearance:none;display:flex;flex-direction:column;gap:8px;text-align:left;padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;margin:0;box-shadow:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.td-c:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--primary) 40%,var(--line));box-shadow:var(--shadow-raised,0 6px 20px rgba(0,56,101,.08))}
+.td-tag{display:inline-flex;align-items:center;gap:6px;font-size:.73rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.td-tag i{width:7px;height:7px;border-radius:50%}
+.td-c b{font-family:var(--font-display,Sora,sans-serif);font-weight:600;font-size:1.02rem;color:var(--heading);line-height:1.3}
+.td-s{font-size:.86rem;color:var(--muted)}
+.td-cta{margin-top:auto;font-size:.84rem;font-weight:600;color:var(--primary)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.kp-c{appearance:none;display:flex;flex-direction:column;gap:3px;text-align:left;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;margin:0;box-shadow:none;transition:transform .2s,box-shadow .2s}
+.kp-c:hover{transform:translateY(-2px);box-shadow:var(--shadow-raised,0 6px 20px rgba(0,56,101,.08))}
+.kp-t{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.kp-t svg{width:19px;height:19px}
+.kp-c b{margin-top:10px;font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:1.7rem;line-height:1.1;color:var(--heading);font-variant-numeric:tabular-nums}
+.kp-l{font-size:.88rem;color:var(--ink)}
+.kp-c small{font-size:.78rem;color:var(--muted)}
+.kp-bar{display:block;height:6px;border-radius:99px;background:var(--gauge-track);overflow:hidden;margin-top:8px}
+.kp-bar i{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+section.wf{padding:18px 20px}
+.wf-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.wf-h h2{margin:0}
+.wf-late{color:var(--crit)!important;font-weight:700}
+.wf-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wf-d{border-radius:12px;padding:10px;background:var(--surface-2);border:1px solid var(--line);min-height:110px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.wf-d.on{background:var(--primary-soft);border-color:var(--primary)}
+.wf-d.empty b{color:var(--muted)}
+.wf-j{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wf-d > b{font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:1.2rem;color:var(--heading)}
+.wf-e{appearance:none;display:flex;flex-direction:column;text-align:left;font:inherit;font-size:.74rem;line-height:1.25;font-weight:600;padding:5px 7px;border-radius:7px;border:0;margin:0;box-shadow:none;cursor:pointer;background:color-mix(in srgb,var(--ec) 13%,transparent);color:color-mix(in srgb,var(--ec) 80%,var(--ink));border-left:3px solid var(--ec);border-radius:0 7px 7px 0;min-width:0}
+.wf-e small{font-weight:400;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-e:hover{background:color-mix(in srgb,var(--ec) 22%,transparent)}
+.wf-more{font-size:.72rem;color:var(--muted)}
+@media (max-width:900px){.wf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.hs{padding:22px}.hs-txt h1{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){.rise31,.pulse31,.hs,.hs-arc,.sc-det{animation:none}.td-c,.kp-c{transition:none}}
+/* Menu : groupes repliables */
+#nav .grp31{display:flex!important;align-items:center;gap:6px;cursor:pointer;user-select:none;border-radius:8px}
+#nav .grp31:hover{color:var(--rail-ink)}
+#nav .grp31:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#nav .grp31 > span:first-child{flex:1}
+.grp-chev{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s;margin-right:4px}
+.grp31[aria-expanded="false"] .grp-chev{transform:rotate(-45deg)}
+.grp-hot{width:7px;height:7px;border-radius:50%;background:var(--crit)}
+/* Barre de commande */
+#cmdk{position:fixed;inset:0;z-index:9000}
+.ck-back{position:absolute;inset:0;background:rgba(6,21,42,.45);animation:ckf .2s ease-out both}
+#cmdk .ck{position:relative;margin:11vh auto 0;width:min(680px,calc(100% - 32px));border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(0,25,50,.32);overflow:hidden;animation:ckp .22s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ckf{from{opacity:0}}@keyframes ckp{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.ck-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ck-h svg{width:20px;height:20px;color:var(--primary);flex:none}
+.ck-h input{flex:1;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font:inherit;font-size:1.1rem;color:var(--heading);padding:4px 0!important;min-height:0!important}
+#cmdk .ck kbd{font-family:var(--font-mono,monospace);font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--surface)}
+.ck-b{max-height:min(56vh,520px);overflow:auto;padding:8px}
+.ck-g{padding:10px 12px 4px;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ck-o{appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:0;margin:0;background:none;box-shadow:none;font:inherit;color:inherit;cursor:pointer}
+.ck-o.on,.ck-o:hover{background:var(--primary-soft)}
+.ck-ic{width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--ic) 14%,transparent);color:var(--ic)}
+.ck-ic svg{width:17px;height:17px}
+.ck-x{flex:1;min-width:0;display:flex;flex-direction:column}.ck-x b{font-weight:600;color:var(--heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck-x small{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-empty{padding:24px;text-align:center;color:var(--muted)}
+.ck-f{display:flex;flex-wrap:wrap;gap:16px;padding:9px 18px;border-top:1px solid var(--line);background:var(--surface-2);font-size:.78rem;color:var(--muted)}
+.ck-f kbd{margin-right:3px}
+@media (prefers-reduced-motion:reduce){#cmdk .ck,.ck-back{animation:none}.grp-chev{transition:none}}
+/* Registre : avatars, cartes, aperçu */
+.nm31{display:flex!important;gap:12px;align-items:flex-start;min-width:0}
+.nm31 .nm-in{min-width:0;flex:1;display:block}
+.av31{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700;letter-spacing:.02em;margin-top:1px}
+.rolebar{align-items:center}
+.rb-r{margin-left:auto;display:flex}
+.seg31{display:inline-flex;padding:3px;border-radius:10px;background:var(--sunk)}
+.seg31 button{appearance:none;border:0;margin:0;box-shadow:none;border-radius:8px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;color:var(--heading);background:transparent;cursor:pointer}
+.seg31 button[aria-pressed="true"]{background:var(--surface);color:var(--primary);box-shadow:0 1px 2px rgba(0,56,101,.1),inset 0 0 0 1px color-mix(in srgb,var(--primary) 35%,transparent)}
+.pvlay{display:block}
+.pvlay.wide{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.pvlay:not(.wide) .pv{display:none}
+.pv{position:sticky;top:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-raised,0 6px 20px rgba(0,56,101,.06));overflow:hidden;max-height:calc(100vh - 32px);overflow-y:auto}
+.pv.pv-in{animation:pvin .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pvin{from{opacity:.2;transform:translateX(12px)}}
+.pv-h{position:relative;padding:18px 20px;background:linear-gradient(120deg,var(--hero-a),var(--hero-b));display:flex;flex-direction:column;gap:6px}
+.pv-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;margin:0;box-shadow:none;background:color-mix(in srgb,var(--surface) 70%,transparent);font-size:1.2rem;line-height:1;color:var(--hero-ink);cursor:pointer}
+.pv-eye{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--plum)}
+.pv-eye .mono{letter-spacing:0}
+.pv-h h2{margin:0;padding-right:28px;font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:1.2rem;line-height:1.25;color:var(--hero-ink);text-wrap:balance}
+.pv-sub{font-size:.84rem;color:var(--hero-muted)}
+.pv-sub .rbadge{margin-left:2px}
+.pv-b{padding:16px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.pv-ring{display:flex;align-items:center;gap:14px}.pv-ring b{display:block;font-family:var(--font-display,Sora,sans-serif);color:var(--heading)}.pv-ring span{font-size:.84rem;color:var(--muted)}
+.pv-al{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.84rem}
+.pv-al li{padding:6px 10px;border-radius:8px;background:var(--warn-soft);color:var(--warn)}
+.pv-al li.crit{background:var(--crit-soft);color:var(--crit)}
+.pv-al li.more{background:none;color:var(--muted);padding:2px 10px}
+.pv-b dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;font-size:.88rem}
+.pv-b dt{color:var(--muted)}.pv-b dd{margin:0;min-width:0}
+.pv-f{display:block;margin-bottom:4px}.pv-f small{display:block;color:var(--muted);font-size:.78rem}
+.pv-act{display:flex;flex-wrap:wrap;gap:8px}
+.pv-hint{font-size:.76rem;color:var(--muted)}
+.pv-empty{padding:40px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;color:var(--muted)}
+.pv-empty svg{width:40px;height:40px;color:var(--primary);opacity:.6}
+.pv-empty b{color:var(--heading);font-family:var(--font-display,Sora,sans-serif)}
+#rows .row-i.pv-sel{background:var(--primary-soft)!important;box-shadow:inset 4px 0 0 var(--primary)!important}
+.reg-cards #rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;padding:12px}
+.reg-cards #rows .row-i{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px;height:100%;box-sizing:border-box}
+.reg-cards #rows .row-i .c-ref{order:2;font-size:.74rem;color:var(--muted)}
+.reg-cards #rows .row-i .nm{order:1}
+.reg-cards #rows .row-i .nm small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reg-cards #rows .row-i .hide-md{display:none}
+.reg-cards #rows .row-i .hide-sm,.reg-cards #rows .row-i .c-st{order:3}
+.reg-cards .list-h{display:none!important}
+@media (prefers-reduced-motion:reduce){.pv.pv-in{animation:none}}
+.pvlay.wide #rows .row-i.has-md,.pvlay.wide .list-h.has-md{grid-template-columns:var(--cols-md)!important}
+.pvlay.wide .hide-md{display:none!important}
+/* Premiers pas */
+.ew{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:center;padding:30px 34px;border-radius:24px;background:linear-gradient(125deg,var(--hero-a),var(--hero-b));overflow:hidden;margin-bottom:22px}
+.ew-txt h1{margin:6px 0 8px;font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);color:var(--hero-ink);text-wrap:balance}
+.ew-txt>p{margin:0 0 20px;max-width:56ch;color:var(--hero-muted);line-height:1.55}
+.ew-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ew-c{appearance:none;margin:0;text-align:left;font:inherit;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 2px rgba(0,56,101,.05);cursor:pointer;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}
+.ew-c:hover:not(:disabled){transform:translateY(-2px);border-color:var(--primary);box-shadow:0 10px 24px rgba(0,56,101,.1)}
+.ew-c:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ew-c b{font-family:var(--font-display,Sora,sans-serif);color:var(--heading);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ew-c b em{font-style:normal;font-family:var(--font-body,inherit);font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.ew-c>span:last-child{font-size:.85rem;color:var(--muted);line-height:1.45}
+.ew-i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)}
+.ew-i svg{width:20px;height:20px}
+.ew-tour{margin-top:16px;display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.ew-tour svg{width:16px;height:16px}
+.ew-art{width:100%;height:auto}
+@media (max-width:980px){.ew{grid-template-columns:1fr}.ew-art{display:none}.ew-o{grid-template-columns:1fr}}
+/* Brouillon automatique */
+.as31{display:inline-flex;align-items:center;gap:7px;margin-left:14px;font-size:.8rem;color:var(--muted);white-space:nowrap}
+#draft-cmp{white-space:nowrap}
+@media (max-width:1180px){.as31 .as-l{display:none}}
+.as31:empty{display:none}
+.as31 i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.as31.as-in{animation:asin .5s ease}
+@keyframes asin{from{opacity:.2}}
+.as-ban{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;margin:0 0 16px;border-radius:14px;background:var(--primary-soft);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.as-ban>div{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}
+.as-ban b{color:var(--heading)}.as-ban span{font-size:.86rem;color:var(--muted)}
+.as-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface);color:var(--primary)}.as-ic svg{width:18px;height:18px}
+/* Célébration */
+.cel31{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;pointer-events:none;transition:opacity .45s}
+.cel31.out{opacity:0}
+.cel-c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 34px;border-radius:22px;background:var(--surface);box-shadow:0 24px 60px rgba(0,30,60,.25);text-align:center;animation:celpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.cel-c svg{width:72px;height:72px}
+.cel-r{fill:var(--ok-soft);stroke:var(--ok);stroke-width:3}
+.cel-k{fill:none;stroke:var(--ok);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:celk .45s .25s ease forwards}
+.cel-c b{font-family:var(--font-display,Sora,sans-serif);font-size:1.25rem;color:var(--heading)}
+.cel-c span{color:var(--muted);font-size:.9rem;max-width:34ch}
+@keyframes celpop{from{opacity:0;transform:scale(.85)}}
+@keyframes celk{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.cel-c,.cel-k,.as31.as-in{animation:none}.cel-k{stroke-dashoffset:0}}
 
 /* ---------- Carte des flux ---------- */
 .fluxbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -3431,7 +3663,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.14-b";
+const EGIDE_VERSION = "2026.12.18-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -13399,7 +13631,7 @@ const lot3Actions = {
 
 /* ---------- Branchement des actions (appelé après la création de « actions ») ---------- */
 function ext25Wire(){
-  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions, lot28aActions, lot28bActions, filmActions, lot29Actions);
+  Object.assign(actions, lot1Actions, lot2Actions, lot3Actions, lot26Actions, lot28aActions, lot28bActions, filmActions, lot29Actions, lot30Actions);
   const _open = actions.open;
   actions.open = function(el){
     if (S.selMode && S.view==="list" && el.dataset.mod==="traitements" && S.mod==="traitements"){ const id = el.dataset.id; S.sel = S.sel || new Set(); S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); render(); return; }
@@ -13826,7 +14058,7 @@ MODS.traitements.alerts = t => {
   return A;
 };
 const ilJ = t => finL(t).filter(x=>x.b==="interet_legitime" && String(x.j||"").trim()).map(x=>x.j.trim());
-const ilOk = t => !!(String(t.ilBalance||"").trim() || (String(t.ilInteret||"").trim() || ilJ(t).length) && arr(t.securite).length>=5);
+const ilOk = t => !!(ilJ(t).length || String(t.ilBalance||"").trim() || String(t.ilInteret||"").trim());
 function menStale(t){
   const P = piecesOf("traitements", t._id).filter(p=>p.categorie==="information" && p.ajouteLe);
   if (!P.length) return null;
@@ -13846,7 +14078,7 @@ coherence = function(){
   add("warn","Sous-traitants sans traitement", "Ces prestataires ne sont rattachés à aucune fiche : rattachez-les ou passez la relation en « Terminé ».", items("soustraitants").filter(s=>s.statut!=="termine" && !arr(s.traitementIds).length).map(s=>({mod:"soustraitants", id:s._id, l:`${s.ref||""} · ${s.nom}`})));
   add("warn","AIPD à revoir", "La fiche du traitement a changé depuis la validation de l'analyse.", items("aipd").filter(a=>a.aRevoir).map(a=>({mod:"aipd", id:a._id, l:`${a.ref||""} · ${a.titre||""}`})));
   add("warn","AIPD validée mais fiche non à jour", "L'analyse est validée : la fiche doit indiquer « AIPD réalisée ».", T.filter(t=>t.aipd!=="realisee" && linkedTo("aipd",t._id).some(a=>a.statut==="validee")).map(it));
-  add("info","Intérêt légitime sans mise en balance", "Décrivez pourquoi le traitement ne porte pas une atteinte excessive aux droits des personnes (rubrique « Collecte, accès et droits »).", T.filter(t=>basesOf(t).includes("interet_legitime") && !ilOk(t)).map(it));
+  add("info","Intérêt légitime non justifié", "Indiquez l'intérêt poursuivi et pourquoi il ne porte pas une atteinte excessive aux droits des personnes, dans la colonne Justification des finalités.", T.filter(t=>basesOf(t).includes("interet_legitime") && !ilOk(t)).map(it));
   add("warn","Consentement sans modalités de recueil", "Indiquez comment le consentement est recueilli, prouvé et retiré.", T.filter(t=>basesOf(t).includes("consentement") && !String(t.consentModalites||"").trim()).map(it));
   add("warn","Décision automatisée non décrite", "Précisez la logique, l'intervention humaine et le recours offert (art. 22).", T.filter(t=>t.decisionAuto && !String(t.decisionDetail||"").trim()).map(it));
   add("warn","Projets en service avec une fiche en brouillon", "Le projet est en production : validez la fiche du registre.", items("projets").filter(p=>["production","service"].includes(p.statut) && prjTrts(p).some(t=>t.statut==="brouillon")).map(p=>({mod:"projets", id:p._id, l:`${p.ref||""} · ${p.nom}`})));
@@ -13958,20 +14190,17 @@ function trt28Block(d){
       <div class="f"><label for="e-dateMeo">Mis en œuvre depuis</label><input type="date" id="e-dateMeo" data-field="dateMeo" value="${v("dateMeo")}"></div>
       <div class="f full"><label for="e-obligatoire">Caractère obligatoire des réponses</label><input type="text" id="e-obligatoire" data-field="obligatoire" value="${v("obligatoire")}" placeholder="Ex. : obligatoire pour établir la paie ; sans ces données, le salaire ne peut être versé"><span class="hint">À indiquer dans la mention d'information (art. 13.2.e).</span></div>
       <div class="f full"><label for="e-outils">Outils et logiciels utilisés</label><input type="text" id="e-outils" data-field="outils" value="${v("outils")}" placeholder="Ex. : Nibelis, Excel, SharePoint"><span class="hint">Séparés par des virgules. Les prestataires se déclarent plus bas, dans Sous-traitants.</span></div>
-      <div class="f full"><label for="e-acces">Profils qui ont accès aux données</label><textarea id="e-acces" data-field="acces" placeholder="Ex. : 3 gestionnaires paie (accès complet) ; managers (lecture de leur équipe)">${v("acces")}</textarea><span class="hint">Qui voit quoi, et combien de personnes : c'est la base du contrôle des habilitations.</span></div>
       ${ta("consentModalites","Consentement : recueil, preuve et retrait","Comment l'accord est donné, comment vous le prouvez, comment la personne le retire aussi simplement.","Ex. : case à cocher non pré-cochée ; horodatage conservé ; lien de désinscription dans chaque e-mail", B.includes("consentement"))}
-      ${ta("ilInteret","Intérêt légitime : l'intérêt poursuivi",ilJ(d).length?`Déjà indiqué dans les finalités : « ${esc(ilJ(d)[0].slice(0,140))} ». Complétez si besoin.`:"À citer dans la mention d'information (art. 13.1.d).","Ex. : sécuriser le système d'information de l'entreprise", B.includes("interet_legitime"))}
-      ${ta("ilBalance","Intérêt légitime : la mise en balance","Pourquoi le traitement ne porte pas une atteinte excessive aux droits des personnes : attentes raisonnables, garanties, possibilité de s'opposer.","Ex. : données limitées aux journaux techniques, conservées 6 mois, accès réservé à 2 administrateurs, salariés informés par la charte", B.includes("interet_legitime"))}
       ${ta("decisionDetail","Décision automatisée : logique et intervention humaine","Ce que fait l'outil, qui vérifie le résultat, comment la personne conteste.","Ex. : l'outil classe les candidatures ; un recruteur relit toutes les candidatures écartées", !!d.decisionAuto)}
       ${ta("accordConjoint","Accord de responsabilité conjointe (art. 26)","Qui fait quoi entre les responsables, et où trouver l'accord.","Ex. : accord du 12/03/2026 avec la société X ; X répond aux demandes de droits", d.role==="conjoint")}
       <div class="f full"><span class="lbl">Droits applicables</span><div class="chips drt" id="w28-droits">${droitsOf(d).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><span class="hint">Déduits des bases légales et de la décision automatisée. Ils alimentent la mention d'information.</span></div>
     `);
 }
 TRT_SECTIONS.splice(TRT_SECTIONS.findIndex(s=>s.id==="s-dest"), 0, {id:"s-col", t:"Collecte, accès et droits", f:[]});
-TRT_META["s-col"] = {ic:"user", cls:"sx-d", intro:"Comment les données arrivent, qui y accède et quels droits s'appliquent."};
+TRT_META["s-col"] = {ic:"user", cls:"sx-d", intro:"Comment les données arrivent, avec quels outils, et quels droits s'appliquent."};
 const _secDone28 = trtSectionDone;
 function trt28Refresh(){ const d = S.draft; if (!d || S.view!=="edit" || S.mod!=="traitements") return; const B = basesOf(d);
-  const show = {consentModalites:B.includes("consentement"), ilInteret:B.includes("interet_legitime"), ilBalance:B.includes("interet_legitime"), decisionDetail:!!d.decisionAuto, accordConjoint:d.role==="conjoint"};
+  const show = {consentModalites:B.includes("consentement"), decisionDetail:!!d.decisionAuto, accordConjoint:d.role==="conjoint"};
   Object.entries(show).forEach(([k,v])=>{ const w = document.querySelector(`[data-w28="${k}"]`); if (w) w.hidden = !v; });
   const dr = $("#w28-droits"); if (dr) dr.innerHTML = droitsOf(d).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   trtDupHint();
@@ -14021,7 +14250,7 @@ saveDraft = async function(){
     if (was!=="actif"){
       const miss = TRT_CHECKS.filter(c=>!c[2](d)).map(c=>c[1]);
       if (arr(d.sensibles).length && !String(d.sensiblesJustif||"").trim()) miss.push("Exception de l'article 9.2");
-      if (basesOf(d).includes("interet_legitime") && !String(d.ilInteret||"").trim() && !ilJ(d).length) miss.push("Intérêt poursuivi");
+      if (basesOf(d).includes("interet_legitime") && !ilJ(d).length) miss.push("Justification de l'intérêt légitime (colonne Justification des finalités)");
       if (miss.length && !confirmTwice("actif-chk", `Avant de valider la fiche, il manque : ${miss.slice(0,5).join(", ")}${miss.length>5?"…":""}. Cliquez de nouveau sur Enregistrer pour valider quand même, ou repassez-la en Brouillon.`)) return;
     }
   }
@@ -14033,13 +14262,13 @@ const _vtd28 = vTrtDetail;
 vTrtDetail = function(){
   let h = _vtd28(); const t = S.data.traitements.get(S.selId); if (!t) return h;
   const B = basesOf(t);
-  const fin = [B.includes("interet_legitime")&&(t.ilInteret||t.ilBalance) ? `<dt>Intérêt légitime</dt><dd>${t.ilInteret?`<b>Intérêt poursuivi :</b> ${esc(t.ilInteret)}`:""}${t.ilBalance?`<br><b>Mise en balance :</b> ${esc(t.ilBalance)}`:""}</dd>`:"",
+  const fin = [false ? `<dt>Intérêt légitime</dt><dd>${t.ilInteret?`<b>Intérêt poursuivi :</b> ${esc(t.ilInteret)}`:""}${t.ilBalance?`<br><b>Mise en balance :</b> ${esc(t.ilBalance)}`:""}</dd>`:"",
     B.includes("consentement")&&t.consentModalites ? `<dt>Consentement</dt><dd>${esc(t.consentModalites)}</dd>`:"",
     `<dt>Droits applicables</dt><dd><div class="chips drt">${droitsOf(t).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></dd>`].join("");
   const a = h.indexOf(`<dt>Finalités et bases légales</dt>`); if (a>=0){ const b = h.indexOf(`</dd>`, a); if (b>0) h = h.slice(0,b+5) + fin + h.slice(b+5); }
   const col = [t.volume?`<dt>Nombre de personnes</dt><dd>${esc(VOL_L[t.volume]||t.volume)}</dd>`:"", t.collecte?`<dt>Collecte</dt><dd>${esc(COLLECTE[t.collecte]||t.collecte)}</dd>`:"", t.obligatoire?`<dt>Caractère obligatoire</dt><dd>${esc(t.obligatoire)}</dd>`:""].join("");
   h = h.replace(`<dt>Personnes concernées</dt>`, col + `<dt>Personnes concernées</dt>`);
-  const acc = [t.acces?`<dt>Profils d'accès</dt><dd>${esc(t.acces)}</dd>`:"", t.outils?`<dt>Outils et logiciels</dt><dd><div class="chips">${String(t.outils).split(/[,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></dd>`:""].join("");
+  const acc = [t.outils?`<dt>Outils et logiciels</dt><dd><div class="chips">${String(t.outils).split(/[,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></dd>`:""].join("");
   h = h.replace(`<dt>Destinataires internes</dt>`, acc + `<dt>Destinataires internes</dt>`);
   const dec = [t.decisionAuto && t.decisionDetail ? `<dt>Logique de la décision</dt><dd>${esc(t.decisionDetail)}</dd>`:"", t.role==="conjoint" && t.accordConjoint ? `<dt>Accord art. 26</dt><dd>${esc(t.accordConjoint)}</dd>`:"", t.dateMeo?`<dt>Mis en œuvre depuis</dt><dd>${fmtD(t.dateMeo)}</dd>`:""].join("");
   const s = h.indexOf(`<dt>Analyse d'impact</dt>`); if (s>=0) h = h.slice(0,s) + dec + h.slice(s);
@@ -14053,10 +14282,7 @@ vTrtDetail = function(){
     {k:"collecte", l:"Mode de collecte", t:"select", o:COLLECTE, syn:["collecte"]},
     {k:"obligatoire", l:"Caractère obligatoire des réponses", t:"text"},
     {k:"outils", l:"Outils et logiciels", t:"text", syn:["outils","logiciels","applications"]},
-    {k:"acces", l:"Profils d'accès", t:"textarea", syn:["acces","habilitations","profils"]},
     {k:"consentModalites", l:"Consentement : recueil, preuve et retrait", t:"textarea"},
-    {k:"ilInteret", l:"Intérêt légitime : intérêt poursuivi", t:"textarea"},
-    {k:"ilBalance", l:"Intérêt légitime : mise en balance", t:"textarea"},
     {k:"decisionDetail", l:"Décision automatisée : logique et intervention humaine", t:"textarea"},
     {k:"accordConjoint", l:"Accord de responsabilité conjointe", t:"textarea"},
     {k:"dateMeo", l:"Date de mise en œuvre", t:"date", syn:["mis en œuvre depuis","mis en oeuvre depuis","mise en oeuvre"]}
@@ -14158,7 +14384,7 @@ const TRENDS = [
   {id:"anssi", d:"2026-03-11", tag:"Cyber", t:"Menace : les exfiltrations de données en forte hausse", r:"Le panorama 2025 de l'ANSSI (mars 2026) recense 196 exfiltrations de données (+51 %) et 128 rançongiciels ; les attaquants passent par les prestataires et les équipements de bordure.", src:["Shattered, panorama ANSSI","https://shattered.io/fr/panorama-cybermenace-anssi-2025/"],
     ap:()=>{ const st = items("soustraitants").filter(s=>s.statut!=="termine" && s.contrat!=="signe"); const it = liveTrt().filter(t=>!arr(t.securite).some(m=>/mfa|mots de passe/i.test(m))); return {lv:st.length||it.length>3?"crit":"warn", txt:`${st.length} prestataire${st.length>1?"s":""} sans contrat signé${st.some(s=>/scc|infog/i.test(s.nom+s.prestation))?", dont l'infogérant":""} ; ${it.length} fiche${it.length>1?"s":""} sans authentification forte déclarée.`}; }},
   {id:"sanc", d:"2026-09-27", tag:"Sanctions", t:"Sanctions : sécurité, habilitations et information après violation", r:"2025 : 83 sanctions pour 487 M€. Début 2026 : Free Mobile et Free (42 M€ au total) pour la sécurité et l'information après une violation ; France Travail (5 M€) pour l'authentification et les habilitations.", src:["donneespersonnelles.fr, sanctions 2026","https://www.donneespersonnelles.fr/sanctions-cnil-2026"],
-    ap:()=>{ const T = liveTrt().filter(t=>!String(t.acces||"").trim()); return {lv:T.length>liveTrt().length/2?"warn":"ok", txt:`${T.length} fiche${T.length>1?"s":""} sans profils d'accès décrits ; ${items("violations").filter(v=>v.risque==="eleve" && v.infoPersonnes!=="faite").length} violation(s) à risque élevé sans information des personnes.`}; }},
+    ap:()=>{ const n = items("violations").filter(v=>v.risque==="eleve" && v.infoPersonnes!=="faite").length; return {lv:n?"warn":"ok", txt:`${n} violation${n>1?"s":""} à risque élevé sans information des personnes.`}; }},
   {id:"pixel", d:"2026-07-22", tag:"CNIL", t:"Pixels de suivi dans les e-mails : recommandation de la CNIL", r:"La CNIL encadre les pixels qui mesurent l'ouverture des e-mails : consentement requis hors mesure strictement nécessaire.", src:["CNIL, actualités","https://www.cnil.fr/fr/actualites"],
     ap:()=>{ const T = liveTrt().filter(t=>/newsletter|prospect|marketing|e-?mailing|hubspot/i.test([t.nom, ...arr(t.stL).map(r=>r.nom)].join(" "))); return T.length ? {lv:"warn", txt:`Vérifier le recueil du consentement aux pixels pour ${T.map(t=>t.ref).join(", ")}.`} : {lv:"ok", txt:"Pas d'envoi d'e-mails marketing au registre."}; }},
   {id:"geoveh", d:"2026-06-30", tag:"CNIL", t:"Véhicules connectés : recommandation sur la localisation", r:"La CNIL a publié sa recommandation sur l'utilisation des données de localisation des véhicules connectés.", src:["CNIL, listes","https://www.cnil.fr/fr/listes?page=1"],
@@ -14741,9 +14967,9 @@ vTrtEdit = function(){
   if (d.role==="distinct") h = h.replace(/<div class="f" id="w-roleClient"\s+hidden>/, `<div class="f" id="w-roleClient">`).replace(`<label for="e-roleClient">Pour le compte de</label>`, `<label for="e-roleClient">${ROLE_CLIENT_L("distinct")}</label>`);
   return h.replace(`<span class="hint">Le RGPD exige un registre distinct pour les traitements réalisés en tant que sous-traitant.</span>`, `<span class="hint" id="role-hint">${esc(ROLE_UI[roleOf(d)].d)}</span>`);
 };
-document.addEventListener("change", e => { const el = e.target; if (el.id!=="e-role") return; const r = el.value;
+document.addEventListener("change", e => { const el = e.target; if (el.id!=="e-role") return; const r = el.value; setTimeout(()=>{
   const w = $("#w-roleClient"); if (w){ w.hidden = r==="responsable"; const lb = w.querySelector("label"); if (lb) lb.textContent = ROLE_CLIENT_L(r); }
-  const hh = $("#role-hint"); if (hh) hh.textContent = ROLE_UI[r]?.d || ""; });
+  const hh = $("#role-hint"); if (hh) hh.textContent = ROLE_UI[r]?.d || ""; }, 0); });
 /* Alerte : responsable distinct sans organisme */
 const _al29 = MODS.traitements.alerts;
 MODS.traitements.alerts = function(t){ const a = _al29(t); if (t.role==="distinct" && !String(t.roleClient||"").trim()) a.push({sev:"info", t:"Autre responsable à préciser", s:"Indiquez l'organisme avec lequel les données sont échangées et ce qui lui est transmis."}); return a; };
@@ -15001,6 +15227,719 @@ const _al29k = MODS.traitements.alerts;
 MODS.traitements.alerts = function(t){ const a = _al29k(t);
   if (meoFut(t.dateMeo) && t.statut==="actif") a.push({sev:"info", t:"Statut « Actif » avant la mise en œuvre", s:`La mise en œuvre est prévue le ${fmtD(t.dateMeo)}. Le statut « Brouillon » serait plus juste d’ici là.`});
   return a; };
+
+/* ================= Lot 29l : droits applicables modifiables ================= */
+const DROITS_ALL = ["Accès (art. 15)","Rectification (art. 16)","Effacement (art. 17)","Limitation (art. 18)","Portabilité (art. 20)","Opposition (art. 21)","Retrait du consentement (art. 7.3)","Intervention humaine et contestation (art. 22)","Directives post mortem (loi Informatique et Libertés, art. 85)","Réclamation auprès de la CNIL"];
+const droitsAuto = droitsOf;
+droitsOf = function(t){ return Array.isArray(t?.droitsPerso) ? DROITS_ALL.filter(x=>t.droitsPerso.includes(x)) : droitsAuto(t); };
+function droitsEditor(d){
+  const cur = droitsOf(d), auto = droitsAuto(d), perso = Array.isArray(d.droitsPerso);
+  const diff = perso ? [...DROITS_ALL.filter(x=>cur.includes(x)!==auto.includes(x))] : [];
+  return `<div class="drt-ed" id="w28-droits">
+    <div class="drt-g">${DROITS_ALL.map(x=>`<label class="drt-o ${cur.includes(x)?"on":""}"><input type="checkbox" data-drt value="${esc(x)}" ${cur.includes(x)?"checked":""}><span>${esc(x)}</span>${auto.includes(x)?`<small title="Proposé d'après les bases légales">auto</small>`:""}</label>`).join("")}</div>
+    <div class="drt-st">${perso ? `<span class="drt-tag">Personnalisés</span><span class="muted">${diff.length} écart${diff.length>1?"s":""} avec le calcul automatique</span><button type="button" class="lnk" data-action="drt-auto">Revenir au calcul automatique</button>` : `<span class="muted">Calcul automatique d'après les bases légales et la décision automatisée. Cochez ou décochez pour corriger.</span>`}</div>
+    ${perso ? `<div class="f full drt-why"><label for="e-droitsNote">Pourquoi ces droits ?</label><textarea id="e-droitsNote" data-field="droitsNote" rows="2" placeholder="Ex. : effacement exclu, conservation imposée par le Code du travail">${esc(d.droitsNote||"")}</textarea></div>` : ""}
+  </div>`;
+}
+const drtSig = d => JSON.stringify([droitsOf(d), droitsAuto(d), Array.isArray(d.droitsPerso)]);
+const drtRedraw = force => { const w = $("#w28-droits"); if (!w || !S.draft) return; const sig = drtSig(S.draft);
+  if (!force && w.dataset.sig===sig) return; if (!force && w.contains(document.activeElement) && document.activeElement.tagName==="TEXTAREA") return;
+  w.outerHTML = droitsEditor(S.draft); const n = $("#w28-droits"); if (n) n.dataset.sig = sig; };
+const _t28b29l = trt28Block;
+trt28Block = function(d){
+  const h = _t28b29l(d); const a = h.indexOf(`<div class="chips drt" id="w28-droits">`); if (a<0) return h; const b = h.indexOf(`</div>`, a); if (b<0) return h;
+  let out = h.slice(0,a) + droitsEditor(d) + h.slice(b+6);
+  return out.replace(`<span class="hint">Déduits des bases légales et de la décision automatisée. Ils alimentent la mention d'information.</span>`, `<span class="hint">Ils alimentent la mention d'information.</span>`);
+};
+const _t28r29l = trt28Refresh;
+trt28Refresh = function(){ const w = $("#w28-droits"); if (w) w.id = "w28-droits-x"; try { _t28r29l(); } finally { if (w) w.id = "w28-droits"; } if (S.draft && S.view==="edit" && S.mod==="traitements") drtRedraw(); };
+document.addEventListener("change", e => { const el = e.target; if (el.dataset?.drt==null || !S.draft) return;
+  const cur = new Set(droitsOf(S.draft)); el.checked ? cur.add(el.value) : cur.delete(el.value);
+  const list = DROITS_ALL.filter(x=>cur.has(x)); const auto = droitsAuto(S.draft);
+  S.draft.droitsPerso = (list.length===auto.length && list.every(x=>auto.includes(x))) ? null : list;
+  if (S.draft.droitsPerso===null) delete S.draft.droitsPerso;
+  S.dirty = true; try{ refreshEdit(); }catch{} drtRedraw(); });
+Object.assign(lot29Actions, { "drt-auto"(){ if (!S.draft) return; delete S.draft.droitsPerso; S.dirty = true; try{ refreshEdit(); }catch{} drtRedraw(); toast("Droits recalculés d'après les bases légales"); } });
+/* Fiche : signaler la personnalisation */
+const _vtd29l = vTrtDetail;
+vTrtDetail = function(){ const h = _vtd29l(); const t = S.data.traitements.get(S.selId); if (!t || !Array.isArray(t.droitsPerso)) return h;
+  const a = h.indexOf(`<dt>Droits applicables</dt><dd>`); if (a<0) return h; const b = h.indexOf(`</dd>`, a); if (b<0) return h;
+  return h.slice(0,b) + `<small class="muted" style="display:block;margin-top:6px">Personnalisés${t.droitsNote?` : ${esc(t.droitsNote)}`:""}</small>` + h.slice(b); };
+/* Mention d'information : reprend les droits personnalisés */
+const DRT_PHR = {"Accès (art. 15)":"accéder à vos données","Rectification (art. 16)":"les faire rectifier","Effacement (art. 17)":"demander leur effacement","Limitation (art. 18)":"demander la limitation de leur traitement","Portabilité (art. 20)":"en demander la portabilité","Opposition (art. 21)":"vous opposer à leur traitement pour des raisons tenant à votre situation particulière","Retrait du consentement (art. 7.3)":"retirer votre consentement à tout moment, sans remettre en cause ce qui a été fait avant","Intervention humaine et contestation (art. 22)":"demander l'intervention d'une personne, donner votre point de vue et contester une décision automatisée","Directives post mortem (loi Informatique et Libertés, art. 85)":"définir des directives sur le sort de vos données après votre décès"};
+const _mb29l = menBuild;
+menBuild = function(m){
+  const r = _mb29l(m); const F = r.F || []; if (!F.some(t=>Array.isArray(t.droitsPerso))) return r;
+  const D = DROITS_ALL.filter(x=>F.some(t=>droitsOf(t).includes(x))); const ph = D.map(x=>DRT_PHR[x]).filter(Boolean);
+  const list = ph.length>1 ? ph.slice(0,-1).join(", ")+" et "+ph[ph.length-1] : (ph[0]||"");
+  const cnil = D.includes("Réclamation auprès de la CNIL") ? " Vous pouvez introduire une réclamation auprès de la CNIL (cnil.fr)." : "";
+  r.B = r.B.map(blk=>{ if (blk[0]!=="p" || !/^Vous pouvez accéder à vos données/.test(blk[1])) return blk;
+    const k = blk[1].indexOf(" en écrivant à "); const tail = k>=0 ? blk[1].slice(k).replace(/\. Vous pouvez saisir la CNIL \(cnil\.fr\)\./, ".") : ".";
+    return ["p", (list ? `Vous pouvez ${list}` : "Les droits sur ces données sont limités") + (k>=0 ? tail : ".") + cnil]; });
+  return r;
+};
+
+/* ================= Lot 30a : exports alignés sur la fiche ================= */
+const volL = v => (Q_VOLS.find(x=>x[0]===v)||[])[1] || "";
+const supL = v => SUPPORTS[v]?.l || "";
+const TRT_ROWS_EXTRA = t => ({
+  ident: [["Support du traitement", supL(t.support) + (t.support!=="informatique" && t.lieuPapier ? ` (papier : ${t.lieuPapier})` : "")], [meoFut(t.dateMeo) ? "Mise en œuvre prévue le" : "Date de mise en œuvre", t.dateMeo ? fmtD(t.dateMeo) : ""]],
+  col: [["Mode de collecte", COLLECTE[t.collecte]||""], ["Nombre de personnes concernées", volL(t.volume)], ["Caractère obligatoire des réponses", t.obligatoire||""], ["Outils et logiciels", t.outils||""],
+    ["Droits applicables", droitsOf(t).join(", ") + (Array.isArray(t.droitsPerso) ? ` (personnalisés${t.droitsNote?` : ${t.droitsNote}`:""})` : "")],
+    ["Consentement : recueil, preuve et retrait", t.consentModalites||""], ["Décision automatisée : logique et intervention humaine", t.decisionDetail||""], ["Accord de responsabilité conjointe", t.accordConjoint||""]].filter(([,v],i)=>i<5 || String(v||"").trim()),
+});
+const _tr30 = trtRows;
+trtRows = function(t){
+  const R = _tr30(t); const X = TRT_ROWS_EXTRA(t); const out = [];
+  for (const r of R){ out.push(r);
+    if (r?.[0]==="Source des données") out.push(...X.ident);
+    if (r?.[0]==="Données sensibles") out.push(...X.col); }
+  if (!R.some(r=>r?.[0]==="Source des données")) out.push(...X.ident);
+  return out;
+};
+const PDF_COL_LABELS = ["Mode de collecte","Nombre de personnes concernées","Caractère obligatoire des réponses","Outils et logiciels","Droits applicables","Consentement : recueil, preuve et retrait","Décision automatisée : logique et intervention humaine","Accord de responsabilité conjointe"];
+/* Excel : responsables et droits personnalisés */
+IMP_ROWS.respL = {l:"Responsables détaillés (organisme | qualité | contact | pays | accord | référence)", syn:["responsables detailles","responsables de traitement","responsables conjoints"]};
+IMP_PLAIN.respL = t => arr(t.respL).filter(r=>String(r.nom||"").trim()).map(r=>[r.nom, (RESP_QUAL.find(x=>x[0]===r.qual)||[])[1]||"", r.contact, r.pays, (RESP_ACTE.find(x=>x[0]===r.acte)||[])[1]||"", r.ref].map(x=>String(x||"").replace(/\|/g,"/")).join(" | ")).join("\n");
+if (!TRT_FIELDS.some(f=>f.k==="respL")) TRT_FIELDS.push({k:"respL", l:IMP_ROWS.respL.l, t:"rows", syn:IMP_ROWS.respL.syn, plain:t=>{ try{ return IMP_PLAIN.respL(t); }catch{ return ""; } }});
+if (!TRT_FIELDS.some(f=>f.k==="droitsPerso")){
+  const i = TRT_FIELDS.findIndex(f=>f.k==="personnes");
+  TRT_FIELDS.splice(i<0?TRT_FIELDS.length:i, 0, {k:"droitsPerso", l:"Droits applicables (si personnalisés)", t:"checks", items:DROITS_ALL, syn:["droits applicables","droits"]}, {k:"droitsNote", l:"Droits : justification", t:"textarea"});
+}
+const _rp30 = rowsParse;
+rowsParse = function(k, raw){
+  if (k!=="respL") return _rp30(k, raw);
+  const lines = String(raw??"").split(/\r?\n/).map(s=>s.replace(/^\s*[-•*]\s*/,"").trim()).filter(Boolean);
+  return lines.map(l=>{ const [nom="",qual="",contact="",pays="",acte="",...ref] = l.split("|").map(x=>x.trim()); return {nom, qual:optPick(RESP_QUAL,qual)||"", contact, pays, acte:optPick(RESP_ACTE,acte)||"", ref:ref.join(" | ")}; }).filter(r=>r.nom);
+};
+const _is30 = impSync;
+impSync = function(d, keys){ const r = _is30(d, keys); if (keys?.has?.("respL") && Array.isArray(d.respL)) RL.respL.sync(d); return r; };
+
+/* ================= Lot 30b : PDF de fiche plus lisible ================= */
+/* Un intertitre n'est jamais laissé seul en bas de page : il emmène au moins trois lignes avec lui. */
+setTimeout(()=>{ try { const _h2p30 = Pdf.prototype.h2; Pdf.prototype.h2 = function(t, color){ if (!this.ensure(46) && this.y > 60) this.space(5); return _h2p30.call(this, t, color); }; } catch {} }, 0);
+
+/* ================= Lot 30c : registre des activités de sous-traitance (art. 30.2) ================= */
+const stTrts = () => items("traitements").filter(t=>roleOf(t)==="soustraitant" && t.statut!=="archive" && !t.exemple);
+const clientsOf = t => { const L = arr(t.respL).filter(r=>String(r.nom||"").trim()); return L.length ? L : splitNames(t.roleClient).map(nom=>({nom})); };
+function pdfRegistreST(){
+  const L = stTrts(); if (!L.length) return toast("Aucune fiche où l'entreprise agit comme sous-traitant.");
+  const o = S.org||{};
+  pdfRun(`${slugOrg()}-registre-sous-traitant-${today()}.pdf`, J=>{
+    const doc = new Pdf(J, {title:"Registre des activités de traitement effectuées en tant que sous-traitant", subtitle:"Article 30.2 du RGPD · "+fmtD(today()), kicker:o.raisonSociale||"", color:RGB.orange||[179,89,27]});
+    doc.kv([["Sous-traitant", o.raisonSociale||""], ["Adresse", [o.adresse, o.cp, o.ville].filter(Boolean).join(" ")], ["Délégué à la protection des données", [o.dpoNom, o.dpoEmail].filter(Boolean).join(", ")], ["Nombre d'activités", String(L.length)]].filter(([,v])=>String(v||"").trim()));
+    L.forEach(t=>{
+      doc.h2(`${t.ref?t.ref+" · ":""}${t.nom}`);
+      const cl = clientsOf(t);
+      doc.kv([
+        ["Responsable(s) de traitement", cl.map(r=>[r.nom, r.contact].filter(Boolean).join(" - ")).join(" ; ") || "Non renseigné"],
+        ["Catégories de traitements effectués pour le compte du responsable", [t.finalites, t.outils?`Outils : ${t.outils}`:""].filter(Boolean).join(" · ")],
+        ["Sous-traitants ultérieurs", stNamesClean(t).join(", ") || "Aucun"],
+        ["Transferts hors Union européenne", t.transfertHorsUE ? [t.transfertPays, t.transfertGaranties?`garanties : ${t.transfertGaranties}`:""].filter(Boolean).join(" - ") || "Oui" : "Non"],
+        ["Mesures de sécurité", [...arr(t.securite), t.securiteAutre].filter(Boolean).join(", ") || "Non renseigné"],
+        ["Contrat de sous-traitance (art. 28)", cl.map(r=>`${r.nom} : ${(RESP_ACTE.find(x=>x[0]===r.acte)||[])[1]?.toLowerCase()||"à vérifier"}`).join(" ; ")],
+      ]);
+    });
+    return doc;
+  });
+}
+async function xlsxRegistreST(){
+  const L = stTrts(); if (!L.length) return toast("Aucune fiche où l'entreprise agit comme sous-traitant.");
+  if (!S.dl) return toast("Téléchargement indisponible dans cette vue.");
+  let out;
+  try{
+    const XLSX = await loadXLSX();
+    const head = ["Référence","Activité","Responsable(s) de traitement","Contact du responsable","Catégories de traitements","Sous-traitants ultérieurs","Transfert hors UE","Pays et garanties","Mesures de sécurité","Contrat art. 28"];
+    const rows = L.map(t=>{ const cl = clientsOf(t); return [t.ref||"", t.nom||"", cl.map(r=>r.nom).join("; "), cl.map(r=>r.contact).filter(Boolean).join("; "), t.finalites||"", stNamesClean(t).join("; "), t.transfertHorsUE?"Oui":"Non", [t.transfertPays, t.transfertGaranties].filter(Boolean).join(" - "), [...arr(t.securite), t.securiteAutre].filter(Boolean).join("; "), cl.map(r=>`${r.nom} : ${(RESP_ACTE.find(x=>x[0]===r.acte)||[])[1]||"à vérifier"}`).join("; ")]; });
+    const ws = XLSX.utils.aoa_to_sheet([head, ...rows]); ws["!cols"] = head.map((h,i)=>({wch:[12,34,30,28,46,30,12,30,40,30][i]}));
+    const o = S.org||{};
+    const info = XLSX.utils.aoa_to_sheet([["Registre des activités de traitement effectuées en tant que sous-traitant (art. 30.2 RGPD)"],[],["Sous-traitant", o.raisonSociale||""],["Délégué à la protection des données", [o.dpoNom,o.dpoEmail].filter(Boolean).join(", ")],["Édité le", fmtD(today())]]); info["!cols"] = [{wch:40},{wch:60}];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, info, "Sous-traitant"); XLSX.utils.book_append_sheet(wb, ws, "Activités");
+    out = XLSX.write(wb, {bookType:"xlsx", type:"array"});
+  }catch(e){ console.error(e); return toast("Le fichier Excel n'a pas pu être créé. Vérifiez votre connexion et réessayez."); }
+  await save(`${slugOrg()}-registre-sous-traitant-${today()}.xlsx`, new Blob([out], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+}
+const lot30Actions = { "pdf-registre-st": pdfRegistreST, "xlsx-registre-st": xlsxRegistreST };
+/* Boutons : onglet « Sous-traitant » du registre et page des exports */
+const _vtl30 = vTrtList;
+vTrtList = function(){
+  const h = _vtl30(); if ((S.filters?.role||"")!=="soustraitant") return h;
+  const n = stTrts().length;
+  return h.replace(/(<div class="rolenote r-st">[\s\S]*?)(<\/div>)/, `$1<span class="rn-act"><button type="button" class="btn sm" data-action="pdf-registre-st" ${S.dl&&n?"":"disabled"}>${I.dl}Registre art. 30.2 (PDF)</button><button type="button" class="btn sm" data-action="xlsx-registre-st" ${S.dl&&n?"":"disabled"}>${I.dl}Excel</button></span>$2`);
+};
+const _vb30 = vBackup;
+vBackup = function(){
+  const h = _vb30(); const n = stTrts().length; const can = !!S.dl;
+  const panel = `<div class="panel"><h2>Registre de sous-traitant</h2><p class="muted">Les ${n} activité${n>1?"s":""} réalisée${n>1?"s":""} pour le compte de clients, avec leurs responsables de traitement : le registre distinct exigé par l'article 30.2 du RGPD.</p><div class="row-act"><button class="btn" data-action="pdf-registre-st" ${can&&n?"":"disabled"}>${I.pdf}PDF</button><button class="btn" data-action="xlsx-registre-st" ${can&&n?"":"disabled"}>${I.dl}Excel</button></div></div>`;
+  const k = h.indexOf(`<div class="panel"><h2>Registre en PDF</h2>`); if (k<0) return h; const e = h.indexOf(`</div>`, h.indexOf(`data-action="pdf-registre"`, k)); return e>0 ? h.slice(0, e+6) + panel + h.slice(e+6) : h;
+};
+
+/* ================= Lot 30d : rôle de chaque organisme dès le projet ================= */
+const PORG_QUAL = [["soustraitant","Sous-traitant"],["destinataire","Destinataire"],["responsable","Responsable (client)"],["conjoint","Responsable conjoint"],["distinct","Responsable distinct"]];
+RL.pOrgL = {text:"pPrestataires", add:"+ Ajouter un organisme", empty:{nom:"",qual:"",role:"",heb:""},
+  fields:[{k:"nom",lab:"Organisme",ph:"Ex. : Karos, SNCF Sûreté générale"},{k:"qual",lab:"Son rôle",sel:PORG_QUAL,ph:"Choisir…"},{k:"role",lab:"Ce qu'il fait des données",ph:"Ex. : application de covoiturage"},{k:"heb",lab:"Hébergement",sel:HEB_OPTS,ph:"Lieu…"}],
+  sync:d=>{ d.pPrestataires = arr(d.pOrgL).filter(r=>String(r.nom||"").trim()).map(r=>[r.nom, r.role, (HEB_OPTS.find(x=>x[0]===r.heb)||[])[1]||""].join(" | ")).join("\n"); },
+  from:d=>String(d.pPrestataires||"").split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[0]).map(([nom, role="", heb=""])=>({nom, qual:"soustraitant", role, heb:HEB_GUESS(heb)}))};
+const pOrgRows = t => (Array.isArray(t.pOrgL) && t.pOrgL.length ? t.pOrgL : RL.pOrgL.from(t)).filter(r=>String(r.nom||"").trim());
+const _rf30 = renderField;
+renderField = function(f, d, first){
+  if (f.k!=="pPrestataires" || S.mod!=="projets") return _rf30(f, d, first);
+  const blank = !arr(d.pOrgL).length && !String(d.pPrestataires||"").trim();
+  return `<div class="f full" id="w-pOrgL"><span class="lbl">Organismes qui auront accès aux données</span><span class="hint">Pour chacun, indiquez son rôle : un sous-traitant agit pour vous, un destinataire reçoit les données pour ses propres besoins, et si c'est l'organisme qui décide, c'est lui le responsable de traitement.</span>${rlEditor(d,"pOrgL")}${blank?"":""}</div>`;
+};
+prjRowsPrest = function(t){ return pOrgRows(t).filter(r=>(r.qual||"soustraitant")==="soustraitant").map(r=>({...RL.stL.empty, nom:r.nom, role:r.role||"", heb:r.heb||"", lieu:(HEB_OPTS.find(x=>x[0]===r.heb)||[])[1]||""})); };
+const _pf30 = prjFill;
+prjFill = function(t, d){
+  const r = _pf30(t, d); const O = pOrgRows(t);
+  const dest = O.filter(x=>x.qual==="destinataire"); const resp = O.filter(x=>["responsable","conjoint","distinct"].includes(x.qual));
+  if (dest.length){ const have = new Set(arr(d.dexL).map(x=>norm2(x.nom||""))); const add = dest.filter(x=>!have.has(norm2(x.nom))).map(x=>({...RL.dexL.empty, nom:x.nom, prec:x.role||""})); if (add.length){ d.dexL = [...arr(d.dexL).filter(x=>String(x.nom||"").trim()), ...add]; RL.dexL.sync(d); } }
+  if (resp.length){
+    const have = new Set(arr(d.respL).map(x=>norm2(x.nom||""))); const add = resp.filter(x=>!have.has(norm2(x.nom))).map(x=>({...RL.respL.empty, nom:x.nom, qual:x.qual, ref:x.role||""}));
+    if (add.length){ d.respL = [...arr(d.respL).filter(x=>String(x.nom||"").trim()), ...add]; }
+    if (!d.role || d.role==="responsable") d.role = resp.some(x=>x.qual==="responsable") ? "soustraitant" : resp.some(x=>x.qual==="conjoint") ? "conjoint" : "distinct";
+    RL.respL.sync(d);
+  }
+  return r;
+};
+/* Fiche projet : les organismes avec leur rôle */
+const _vd30 = vDetail;
+vDetail = function(){
+  const h = _vd30(); if (S.mod!=="projets") return h; const t = S.data.projets.get(S.selId); if (!t) return h; const O = pOrgRows(t); if (!O.length) return h;
+  const lab = v => (PORG_QUAL.find(x=>x[0]===v)||[])[1]?.replace(/ \(.*\)$/,"") || "Rôle à préciser";
+  const blk = `<div class="porg">${O.map(r=>`<div class="porg-r"><b>${esc(r.nom)}</b><span class="rbadge ${r.qual==="soustraitant"?"r-st":r.qual==="destinataire"?"r-resp":ROLE_UI[r.qual]?.c||"r-resp"}">${esc(lab(r.qual))}</span>${r.role?`<small>${esc(r.role)}</small>`:""}</div>`).join("")}</div>`;
+  return h.replace(/(<dt>Prestataires qui auront accès aux données<\/dt><dd>)[\s\S]*?(<\/dd>)/, `<dt>Organismes qui auront accès aux données</dt><dd>${blk}$2`);
+};
+
+/* ================= Lot 30e : critères de risque CNIL dans la fiche ================= */
+const critOf = t => arr(t.criteresAipd).filter(c=>CRITERES.includes(c));
+const critBlock = d => `<div class="f full" id="w-critA"><span class="lbl">Critères de risque relevés</span><span class="hint">Les 9 critères des lignes directrices européennes. Deux critères ou plus : une AIPD est en principe obligatoire.</span><div class="checks checks-2">${CRITERES.map(c=>`<label><input type="checkbox" data-arr="criteresAipd" value="${esc(c)}" ${critOf(d).includes(c)?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div><span class="hint" id="crit-n">${critOf(d).length>=2?`<b>${critOf(d).length} critères : AIPD en principe obligatoire.</b>`:`${critOf(d).length} critère coché.`}</span></div>`;
+const _vte30 = vTrtEdit;
+vTrtEdit = function(){
+  const h = _vte30(); const d = S.draft; if (!d) return h;
+  const a = h.indexOf(`<select id="e-aipd"`); if (a<0) return h; const b = h.indexOf(`</div>`, a); if (b<0) return h;
+  return h.slice(0, b+6) + critBlock(d) + h.slice(b+6);
+};
+document.addEventListener("change", e => { if (e.target.dataset?.arr==="criteresAipd") setTimeout(()=>{ const n = $("#crit-n"); if (n && S.draft){ const k = critOf(S.draft).length; n.innerHTML = k>=2 ? `<b>${k} critères : AIPD en principe obligatoire.</b>` : `${k} critère coché.`; } }, 0); });
+const _vtd30 = vTrtDetail;
+vTrtDetail = function(){ const h = _vtd30(); const t = S.data.traitements.get(S.selId); if (!t || !critOf(t).length) return h;
+  const a = h.indexOf(`<dt>Analyse d'impact</dt>`); if (a<0) return h; const b = h.indexOf(`</dd>`, a); if (b<0) return h;
+  return h.slice(0, b+5) + `<dt>Critères de risque</dt><dd><div class="chips">${critOf(t).map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div></dd>` + h.slice(b+5); };
+/* Le report depuis le projet coche les critères au lieu d'écrire dans les notes */
+const _ptg30 = ptGaps;
+ptGaps = function(t, p){
+  const G = _ptg30(t, p).filter(g=>g.k!=="criteres"); const crit = prjCrit(p).filter(c=>CRITERES.includes(c)); const miss = crit.filter(c=>!critOf(t).includes(c));
+  if (miss.length && !arr(t.prjIgnore).includes(p._id+":criteres")) G.push({p, key:p._id+":criteres", k:"criteres", t:`Critères de risque relevés dans le projet : ${miss.map(c=>String(c).split(/[(:—–-]/)[0].trim().toLowerCase()).join(", ")}.`, fix:"Cocher ces critères dans la fiche (rubrique Suivi et conformité).", patch:d=>{ d.criteresAipd = [...new Set([...critOf(d), ...miss])]; }});
+  return G;
+};
+const _pa30 = prefillAipd;
+prefillAipd = function(d, t, force){ _pa30(d, t, force); const c = critOf(t); if (c.length) d.criteres = [...new Set([...arr(d.criteres), ...c])]; };
+const _al30 = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al30(t); const c = critOf(t);
+  if (c.length>=2 && (!t.aipd || t.aipd==="non_requise")) a.push({sev:"warn", t:"AIPD en principe obligatoire", s:`${c.length} critères de risque cochés dans la fiche, alors que l'AIPD est indiquée « ${AIPD_FLAG[t.aipd||"non_requise"]?.toLowerCase()||"non requise"} ».`});
+  return a; };
+if (!TRT_FIELDS.some(f=>f.k==="criteresAipd")){ const i = TRT_FIELDS.findIndex(f=>f.k==="derniereRevue"); TRT_FIELDS.splice(i<0?TRT_FIELDS.length:i, 0, {k:"criteresAipd", l:"Critères de risque (AIPD)", t:"checks", items:CRITERES, syn:["criteres de risque","criteres aipd"]}); }
+const _tr30e = trtRows;
+trtRows = function(t){ const R = _tr30e(t); const i = R.findIndex(r=>r?.[0]==="Analyse d'impact"); if (i>=0 && critOf(t).length) R.splice(i+1, 0, ["Critères de risque", critOf(t).join(" ; ")]); return R; };
+
+/* ================= Lot 30f : demandes de droits et droits applicables de la fiche ================= */
+const DEM_DROIT = {acces:"Accès (art. 15)", rectification:"Rectification (art. 16)", effacement:"Effacement (art. 17)", limitation:"Limitation (art. 18)", portabilite:"Portabilité (art. 20)", opposition:"Opposition (art. 21)", consentement:"Retrait du consentement (art. 7.3)"};
+const demHors = d => { const D = DEM_DROIT[d.type]; if (!D) return []; return arr(d.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean).filter(t=>!droitsOf(t).includes(D)); };
+const demWhy = t => Array.isArray(t.droitsPerso) && t.droitsNote ? t.droitsNote : `Bases légales de la fiche : ${basesOf(t).map(b=>baseOf(b)?.l||b).join(", ") || "non renseignées"}.`;
+const _ald30 = MODS.demandes.alerts;
+MODS.demandes.alerts = function(d){ const a = _ald30 ? _ald30(d) : []; const H = demHors(d);
+  if (H.length && !["cloturee","refusee"].includes(d.statut)) a.push({sev:"warn", t:"Droit non prévu par la fiche", s:`${DEM_DROIT[d.type]} : ${H.map(t=>`« ${t.nom} »`).join(", ")} ne le prévoit pas. Vérifiez avant de répondre et motivez un éventuel refus.`});
+  return a; };
+const _vd30f = vDetail;
+vDetail = function(){
+  const h = _vd30f(); if (S.mod!=="demandes") return h; const d = S.data.demandes.get(S.selId); if (!d) return h; const H = demHors(d); if (!H.length) return h;
+  const box = `<div class="notice warn dem-hors">${I.alert||""}<div><b>Ce droit n'est pas prévu par ${H.length>1?"les fiches liées":"la fiche liée"}.</b>${H.map(t=>`<div class="dh-r"><button type="button" class="lnk" data-action="open" data-mod="traitements" data-id="${esc(t._id)}">${esc(t.ref?t.ref+" · ":"")}${esc(t.nom)}</button> : ${esc(demWhy(t))}</div>`).join("")}<small class="muted">Un refus doit être motivé et indiquer la possibilité de saisir la CNIL (art. 12.4).</small></div></div>`;
+  const k = h.indexOf(`<div class="panel`); return k>=0 ? h.slice(0,k) + box + h.slice(k) : box + h;
+};
+
+/* ================= Lot 30g : échéance des accords et contrats des responsables ================= */
+if (!RL.respL.fields.some(f=>f.k==="fin")) RL.respL.fields.splice(5, 0, {k:"fin", lab:"Échéance", date:true});
+RL.respL.empty.fin = "";
+const finIn = (iso, n) => iso && iso <= addDays(n);
+const _al30g = MODS.traitements.alerts;
+MODS.traitements.alerts = function(t){ const a = _al30g(t); if (roleOf(t)==="responsable") return a;
+  const L = arr(t.respL).filter(r=>String(r.nom||"").trim() && r.fin);
+  const past = L.filter(r=>r.fin < today()), soon = L.filter(r=>r.fin >= today() && finIn(r.fin, 60));
+  const acte = RESP_TXT[roleOf(t)]?.acte || "Accord";
+  if (past.length) a.push({k:"resp-fin", sev:"crit", t:`${acte.replace(/ \(art\. \d+\)/,"")} arrivé à échéance`, s:past.map(r=>`${r.nom} : échu le ${fmtD(r.fin)}`).join(" ; ")});
+  if (soon.length) a.push({k:"resp-fin", sev:"warn", t:`${acte.replace(/ \(art\. \d+\)/,"")} à renouveler`, s:soon.map(r=>`${r.nom} : échéance le ${fmtD(r.fin)}`).join(" ; ")});
+  return a; };
+
+/* ================= Lot 30h : points à revoir actionnables dans toutes les fonctionnalités ================= */
+const GEN_PLAN = {
+  aipd:[[/non finalisée|Consultation préalable/,"valid"],[/à revoir/,"cadre",[["L'analyse reste valable","aipd-ok",{},true]]],[/Revue de l'AIPD dépassée/,"cadre",[["Marquer revue aujourd'hui","gen-set",{set:"revue-aipd"},true]]],[/Risque|Risques/,"risques"],[/principe/,"princ"]],
+  violations:[[/Risque pour les personnes/,"eval"],[/Notifi/,"eval",[["Notification faite","gen-set",{set:"notif-cnil"},true],["Ouvrir le téléservice CNIL","ext",{href:"https://notifications.cnil.fr/notifications/index"}]]],[/Informer les personnes/,"eval",[["Personnes informées","gen-set",{set:"info-pers"},true]]]],
+  soustraitants:[[/Contrat à renouveler|Contrat échu/,"contrat",[["Renouvelé pour un an","gen-set",{set:"st-renew"},true]]],[/Aucun contrat|en négociation/,"contrat",[["Marquer signé","gen-set",{set:"st-sign"},true]]],[/Contrat signé à joindre/,"contrat"],[/Aucun traitement/,"ident"],[/Transfert/,"loc"]],
+  demandes:[[/Identité à vérifier/,"inst",[["Identité vérifiée","gen-set",{set:"dem-id"},true]]],[/Réponse à envoyer|Délai de réponse/,"inst",[["Réponse envoyée aujourd'hui","gen-set",{set:"dem-close"},true]]],[/Droit non prévu/,"dem"]],
+  projets:[[/Fiche du registre|sans fiche du registre/,"liens",[["Créer la fiche","prj-trt",{},true]]],[/AIPD requise/,"qualif",[["Lancer l'AIPD","prj-aipd",{},true]]],[/Avis du DPO|avis défavorable/,"accomp"],[/AI Act/,"ia"],[/Privacy by design/,"pbd"],[/qualifier|question/,"qualif"]],
+  actions:[[/./,"act",[["Marquer faite","gen-set",{set:"act-done"},true]]]],
+};
+const GEN_SET = {
+  "revue-aipd": t => ({prochaineRevue: addMonths(today(), 12)}),
+  "notif-cnil": t => ({notifCnil:"faite", dateNotifCnil: t.dateNotifCnil || new Date().toISOString().slice(0,16)}),
+  "info-pers": t => ({infoPersonnes:"faite", dateInfoPersonnes: t.dateInfoPersonnes || today()}),
+  "st-renew": t => ({echeance: addMonths(t.echeance && t.echeance>today() ? t.echeance : today(), 12)}),
+  "st-sign": t => ({contrat:"signe", dateContrat: t.dateContrat || today()}),
+  "dem-id": t => ({identiteVerifiee:true}),
+  "dem-close": t => ({statut:"cloturee", dateReponse: t.dateReponse || today()}),
+  "act-done": t => ({statut:"fait", dateRealisation: t.dateRealisation || today()}),
+};
+const GEN_MSG = {"revue-aipd":"Revue enregistrée · prochaine dans un an","notif-cnil":"Notification à la CNIL enregistrée","info-pers":"Information des personnes enregistrée","st-renew":"Échéance repoussée d'un an","st-sign":"Contrat marqué signé. Pensez à le joindre.","dem-id":"Identité marquée vérifiée","dem-close":"Demande clôturée","act-done":"Action marquée faite"};
+function genPlan(mod, t, a){
+  const P = (GEN_PLAN[mod]||[]).find(([re])=>re.test(a.t||"")); const secs = MODS[mod].sections||[];
+  let sec = P?.[1] && secs.some(s=>s.id===P[1]) ? P[1] : null;
+  if (!sec){ const words = norm(String(a.t||"")+" "+String(a.s||"")).split(/\W+/).filter(w=>w.length>4); let best = 0; for (const s of secs){ const hay = norm([s.t, ...s.fields.map(f=>f.l)].join(" ")); const n = words.filter(w=>hay.includes(w)).length; if (n>best){ best = n; sec = s.id; } } }
+  const acts = (P?.[2]||[]).filter(()=>W()).map(([l, action, attrs, primary])=>({l, action, attrs, primary}));
+  if (mod==="demandes" && /Droit non prévu/.test(a.t||"")) demHors(t).slice(0,2).forEach(x=>acts.push({l:`Ouvrir ${x.ref||"la fiche"}`, action:"open", attrs:{mod:"traitements", id:x._id}}));
+  return {sec, acts};
+}
+const genSecName = (mod, id) => (MODS[mod].sections.find(s=>s.id===id)||{}).t || "";
+function genAlertList(mod, t, al){
+  return `<ul class="alerts alr-l">${al.map(a=>{ const {sec, acts} = genPlan(mod, t, a); const can = W();
+    const main = can ? `data-action="${sec?"gen-edit":"edit"}" ${sec?`data-sec="${sec}"`:""}` : "disabled";
+    return `<li class="alr"><button type="button" class="alr-main" ${main}><span class="sev ${a.sev}"></span><span class="alr-txt"><span class="t">${esc(a.t)}</span><span class="s">${esc(a.s||"")}</span></span>${can?`<span class="alr-go">${sec?`Corriger dans « ${esc(genSecName(mod,sec))} »`:"Modifier"} ›</span>`:""}</button>
+      ${acts.length?`<div class="alr-acts">${acts.map(x=>x.action==="ext" ? `<a class="btn sm" href="${esc(x.attrs.href)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>` : `<button type="button" class="btn sm ${x.primary?"primary":""}" data-action="${x.action}" ${Object.entries(x.attrs).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ")}>${esc(x.l)}</button>`).join("")}</div>`:""}</li>`; }).join("")}</ul>`;
+}
+const _vd30h = vDetail;
+vDetail = function(){
+  const h = _vd30h(); const mod = S.mod; if (!MODS[mod] || mod==="traitements") return h; const t = S.data[mod]?.get(S.selId); if (!t) return h;
+  const a = h.indexOf(`<div class="panel dalerts">`); if (a<0) return h; const u = h.indexOf(`<ul class="alerts">`, a); const v = u>=0 ? h.indexOf(`</ul>`, u) : -1; if (v<0) return h;
+  const al = MODS[mod].alerts(t); const open = !!S.alrOpen;
+  const n = k => al.filter(x=>x.sev===k).length; const lab = {crit:"urgent", warn:"important", info:"à améliorer"};
+  const chips = ["crit","warn","info"].filter(k=>n(k)).map(k=>`<span class="alr-c ${k}"><i></i>${n(k)} ${lab[k]}${n(k)>1&&k!=="info"?"s":""}</span>`).join("");
+  const head = `<button type="button" class="alr-sum" data-action="alr-tog" aria-expanded="${open}" aria-controls="alr-list"><span class="alr-h"><b>Points à revoir</b><span class="num">${al.length}</span></span><span class="alr-cs">${chips}</span><span class="alr-more">${open?"Masquer":"Afficher les points"}<span class="chev" aria-hidden="true"></span></span></button>`;
+  const ph = h.indexOf(`<div class="panel-h">`, a); const pe = ph>=0 && ph<u ? h.indexOf(`</div>`, ph)+6 : -1;
+  const before = pe>0 ? h.slice(0,ph) + head + h.slice(pe, u) : h.slice(0,u);
+  return before.replace(`<div class="panel dalerts">`, `<div class="panel dalerts alr-p ${open?"open":""}">`) + `<div id="alr-list" ${open?"":"hidden"}>${genAlertList(mod, t, al)}</div>` + h.slice(v+5);
+};
+Object.assign(lot30Actions, {
+  "gen-edit"(el){ const sec = el.dataset.sec; actions.edit(); if (sec) flashSec("sec-"+sec); },
+  async "gen-set"(el){ const mod = S.mod, t = S.data[mod]?.get(S.selId); const f = GEN_SET[el.dataset.set]; if (!t || !f || !W()) return;
+    try{ await persist(mod, t._id, {...structuredClone(t), ...f(t)}, GEN_MSG[el.dataset.set]||"Mise à jour"); toast(GEN_MSG[el.dataset.set]||"Enregistré"); }catch(e){ writeError(e); } render(); },
+});
+
+/* ================= Lot 30i : « Ma semaine » sur l'accueil ================= */
+function weekItems(){
+  const end = addDays(7), L = [];
+  for (const m of MOD_KEYS){ const f = MODS[m]?.dates; if (!f) continue;
+    for (const t of items(m)){ if (t.exemple) continue; let D = []; try { D = f(t)||[]; } catch {} D.forEach(x=>{ if (x.d && x.d<=end) L.push({d:x.d, l:x.l, mod:m, id:t._id, nom:titleOf(m,t), ref:t.ref}); }); } }
+  for (const t of items("traitements")){ if (t.exemple || t.statut==="archive") continue;
+    if (t.dateMeo && t.dateMeo>=today() && t.dateMeo<=end) L.push({d:t.dateMeo, l:"Mise en œuvre prévue", mod:"traitements", id:t._id, nom:t.nom, ref:t.ref});
+    arr(t.respL).filter(r=>r.fin && r.fin<=end && String(r.nom||"").trim()).forEach(r=>L.push({d:r.fin, l:`Échéance de l'accord avec ${r.nom}`, mod:"traitements", id:t._id, nom:t.nom, ref:t.ref})); }
+  return L.sort((a,b)=>a.d.localeCompare(b.d) || ALPHA(a.nom,b.nom));
+}
+const dayLab = d => { const t = today(); if (d<t) return "En retard"; if (d===t) return "Aujourd'hui"; if (d===addDays(1)) return "Demain"; const s = new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"long"}); return s.charAt(0).toUpperCase()+s.slice(1); };
+function weekBlock(){
+  const L = weekItems(); const open = S.weekOpen!==false;
+  const groups = []; L.forEach(x=>{ const k = x.d<today() ? "0" : x.d; let g = groups.find(g=>g.k===k); if (!g) groups.push(g = {k, lab:dayLab(x.d), late:x.d<today(), L:[]}); g.L.push(x); });
+  const late = L.filter(x=>x.d<today()).length;
+  return `<section class="wk panel"><button type="button" class="wk-h" data-action="week-tog" aria-expanded="${open}"><span><b>Ma semaine</b><span class="muted">${L.length ? `${L.length} échéance${L.length>1?"s":""} d'ici au ${fmtD(addDays(7))}${late?` · <span class="wk-late">${late} en retard</span>`:""}` : "Rien à échéance dans les 7 prochains jours"}</span></span>${L.length?`<span class="alr-more">${open?"Masquer":"Afficher"}<span class="chev" aria-hidden="true"></span></span>`:""}</button>
+    ${L.length && open ? `<div class="wk-b">${groups.map(g=>`<div class="wk-g ${g.late?"late":""}"><div class="wk-d">${esc(g.lab)}</div><ul>${g.L.map(x=>`<li><button type="button" data-action="open" data-mod="${x.mod}" data-id="${esc(x.id)}"><span class="mdot" style="background:rgb(${(MODRGB[x.mod]||[0,136,206]).join(",")})" aria-hidden="true"></span><span class="wk-t"><b>${esc(x.l)}</b><small>${esc(x.ref?x.ref+" · ":"")}${esc(x.nom||"")}${g.late?` · prévu le ${fmtD(x.d)}`:""}</small></span><span class="muted">›</span></button></li>`).join("")}</ul></div>`).join("")}</div>` : ""}</section>`;
+}
+const _vdb30 = vDashboard;
+vDashboard = function(){ const h = _vdb30(); const a = h.indexOf(`<section class="nxt">`); const i = a>=0 ? h.indexOf(`</section>`, a) : h.indexOf(`</section>`, Math.max(h.indexOf(`<section class="cscore`),0)); return i<0 ? h : h.slice(0, i+10) + weekBlock() + h.slice(i+10); };
+Object.assign(lot30Actions, { "week-tog"(){ S.weekOpen = S.weekOpen===false; render(); } });
+
+/* ================= Lot 30j : historique comparé (avant / après) ================= */
+const HIST_SKIP = new Set(["history","dateMaj","dateCreation","_id","aRevoir","exemple"]);
+function histDiff(mod, prev, body){
+  try{
+    if (!prev) return {};
+    const F = new Map(importFields(mod).map(f=>[f.k, f])); const ch = [];
+    const val = (f, o) => { let v = ""; try { v = xlsCell(f, o); } catch {} return String(v??"").replace(/\s+/g," ").trim(); };
+    for (const [k, f] of F){ if (HIST_SKIP.has(k)) continue; const a = val(f, prev), b = val(f, body); if (a!==b) ch.push({l:f.l.replace(/ \(.*\)$/,""), a:a.slice(0,160), b:b.slice(0,160)}); if (ch.length>=12) break; }
+    return ch.length ? {ch} : {};
+  }catch{ return {}; }
+}
+const _hb30 = historyBlock;
+historyBlock = function(t){
+  let h = _hb30(t); const H = [...arr(t.history)].reverse();
+  H.forEach(x=>{ if (!arr(x.ch).length) return; const li = `<li><span><b>${esc(x.action)}</b> · ${fmtDT(x.at)} · <span data-uid="${esc(x.by||"")}">${x.by?"…":"Exemple fourni"}</span></span></li>`;
+    const det = `<li><span><b>${esc(x.action)}</b> · ${fmtDT(x.at)} · <span data-uid="${esc(x.by||"")}">${x.by?"…":"Exemple fourni"}</span></span><details class="hdiff"><summary>${x.ch.length} changement${x.ch.length>1?"s":""}</summary><ul>${x.ch.map(c=>`<li><b>${esc(c.l)}</b><span class="hd-a ${c.a?"":"e"}">${esc(c.a||"vide")}</span><span class="hd-arr" aria-hidden="true">→</span><span class="hd-b">${esc(c.b||"vide")}</span></li>`).join("")}</ul></details></li>`;
+    h = h.replace(li, det); });
+  return h;
+};
+
+/* ================= Lot 30k : sommaire sur la fiche consultée ================= */
+function divEnd(h, start){ let i = start, depth = 0; const re = /<div\b|<\/div>/g; re.lastIndex = start; let m; while ((m = re.exec(h))){ if (m[0]==="</div>"){ depth--; if (depth===0) return m.index+6; } else depth++; } return -1; }
+const _vtd30k = vTrtDetail;
+vTrtDetail = function(){
+  const h = _vtd30k(); const t = S.data.traitements.get(S.selId); if (!t) return h;
+  const a = h.indexOf(`<div class="dcards">`); if (a<0) return h; const e = divEnd(h, a); if (e<0) return h;
+  const secs = TRT_SECTIONS.filter(s=>h.includes(`id="d-${s.id}"`));
+  const nav = `<nav class="dtoc" aria-label="Sommaire de la fiche"><div class="steps2-h">Sommaire</div>${secs.map((s,i)=>{ const ok = (()=>{ try { return trtSectionDone(t, s); } catch { return false; } })();
+    return `<a href="#d-${s.id}" data-action="jump" data-to="d-${s.id}" class="dtoc-i ${ok?"ok":""}"><span class="dtoc-n">${ok?"✓":i+1}</span><span><b>${esc(SEC_NAME[s.id]||s.t)}</b><small>${ok?"Renseignée":"À compléter"}</small></span></a>`; }).join("")}</nav>`;
+  return h.slice(0,a) + `<div class="dlay">${nav}` + h.slice(a, e) + `</div>` + h.slice(e);
+};
+
+/* ================= Lot 30l : choix courts présentés en cartes ================= */
+/* Toute liste de 2 à 4 options exclusives devient une rangée de cartes ; la liste d'origine reste dans la page, masquée, et reçoit le choix. */
+let SELC_N = 0;
+function selCardify(h){
+  return h.replace(/<select\b([^>]*)>([\s\S]*?)<\/select>/g, (m, attrs, body) => {
+    if (!/data-field=/.test(attrs) || /data-rl=|data-nocards|data-field="p_/.test(attrs)) return m;
+    const opts = [...body.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/g)].map(o=>({v:(o[1].match(/value="([^"]*)"/)||[])[1]??"", sel:/\bselected\b/.test(o[1]), l:o[2].replace(/<[^>]+>/g,"").trim()})).filter(o=>o.v!=="");
+    if (opts.length<2 || opts.length>4) return m;
+    let id = (attrs.match(/\bid="([^"]+)"/)||[])[1]; let a2 = attrs;
+    if (!id){ id = "selc-"+(++SELC_N); a2 += ` id="${id}"`; }
+    a2 = /class="/.test(a2) ? a2.replace(/class="/, 'class="sel-hid ') : a2 + ' class="sel-hid"';
+    const long = opts.some(o=>o.l.length>34);
+    return `<select${a2} tabindex="-1" aria-hidden="true">${body}</select><div class="selc ${long?"selc-l":""}" role="radiogroup" data-for="${id}">${opts.map(o=>`<button type="button" role="radio" class="selc-o ${o.sel?"on":""}" aria-checked="${o.sel}" data-v="${o.v}"><i aria-hidden="true"></i><span>${o.l}</span></button>`).join("")}</div>`;
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest?.(".selc-o"); if (!b) return; e.preventDefault(); const g = b.closest(".selc"); const s = document.getElementById(g.dataset.for); if (!s) return;
+  s.value = b.dataset.v; s.dispatchEvent(new Event("input", {bubbles:true})); s.dispatchEvent(new Event("change", {bubbles:true}));
+  setTimeout(()=>{ const g2 = document.querySelector(`.selc[data-for="${CSS.escape(g.dataset.for)}"]`); const s2 = document.getElementById(g.dataset.for); if (!g2 || !s2) return; g2.querySelectorAll(".selc-o").forEach(x=>{ const on = x.dataset.v===s2.value; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); }, 0); });
+document.addEventListener("keydown", e => { const b = e.target.closest?.(".selc-o"); if (!b || !["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key)) return; e.preventDefault();
+  const L = [...b.parentElement.querySelectorAll(".selc-o")]; const i = L.indexOf(b) + (["ArrowRight","ArrowDown"].includes(e.key) ? 1 : -1); const n = L[(i+L.length)%L.length]; n.focus(); n.click(); });
+const _vte30l = vTrtEdit; vTrtEdit = function(){ return selCardify(_vte30l()); };
+const _ve30l = vEdit; vEdit = function(){ return selCardify(_ve30l()); };
+
+/* ================= Lot 31 : refonte visuelle (maquettes du 18/12/2026) ================= */
+const RM31 = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+const tileGrad = c => `linear-gradient(150deg, color-mix(in srgb, ${c} 55%, #ffffff) 0%, ${c} 55%, color-mix(in srgb, ${c} 78%, #000000) 100%)`;
+const TONE31 = {crit:["var(--crit)","var(--crit-soft)"], warn:["var(--warn)","var(--warn-soft)"], info:["var(--primary)","var(--primary-soft)"], ok:["var(--ok)","var(--ok-soft)"]};
+function cutSection(h, startMarker){ const a = h.indexOf(startMarker); if (a<0) return [h, ""]; let depth = 0, i = a; const re = /<section\b|<\/section>/g; re.lastIndex = a; let m; while ((m = re.exec(h))){ if (m[0]==="</section>"){ depth--; if (!depth){ i = m.index+10; break; } } else depth++; } return [h.slice(0,a) + h.slice(i), h.slice(a, i)]; }
+
+/* ---------- Bandeau d'accueil ---------- */
+function heroScore(){
+  const {score} = scoreInfo(); const sc = score ?? 0;
+  const H = [...(S.hist||new Map()).values()].filter(r=>typeof r.score==="number").sort((a,b)=>a.mois.localeCompare(b.mois));
+  const cur = today().slice(0,7); const pts = [...H.filter(r=>r.mois<cur).slice(-5).map(r=>({m:r.mois, s:r.score})), {m:cur, s:sc}];
+  const prev = H.filter(r=>r.mois<cur).slice(-1)[0];
+  const delta = prev ? sc - prev.score : null;
+  const al = allAlerts().filter(a=>a.sev!=="info"); const urg = al.filter(a=>a.sev==="crit").length;
+  const title = !S.data.traitements.size ? "Bienvenue : commençons votre registre"
+    : delta==null ? `Votre score de conformité est de ${sc} sur 100`
+    : delta>0 ? `Votre registre a gagné ${delta} point${delta>1?"s":""} ce mois-ci` : delta<0 ? `Votre score a reculé de ${-delta} point${delta<-1?"s":""} ce mois-ci` : "Votre score est stable ce mois-ci";
+  const A = nextActions(); const gain = A.length ? Math.min(30, A.length*3) : 0;
+  const sub = !S.data.traitements.size ? "Décrivez un premier traitement : Égide vous guidera pour le reste."
+    : urg ? `${urg} point${urg>1?"s":""} urgent${urg>1?"s":""} demande${urg>1?"nt":""} votre attention. Commencez par là : chaque action réglée fait monter le score.`
+    : A.length ? "Rien d'urgent. Les actions ci-dessous font progresser le registre." : "Tout est en ordre. Beau travail.";
+  const col = sc>=80 ? "var(--ok)" : sc>=50 ? "var(--primary)" : "var(--warn)";
+  const C = 2*Math.PI*48, off = C*(1-sc/100);
+  let spark = "";
+  if (pts.length>=2){ const W = 230, Hh = 64, mn = Math.min(...pts.map(p=>p.s))-5, mx = Math.max(...pts.map(p=>p.s))+5;
+    const xy = pts.map((p,i)=>[4+i*(W-8)/(pts.length-1), Hh-6-(p.s-mn)/(mx-mn||1)*(Hh-12)]);
+    const mlab = m => new Date(m+"-15T12:00:00").toLocaleDateString("fr-FR",{month:"long"});
+    spark = `<div class="hs-spark"><span>Évolution sur ${pts.length} mois</span><svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Score passé de ${pts[0].s} à ${sc}"><path d="${xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xy.at(-1)[0]}" cy="${xy.at(-1)[1]}" r="5" fill="var(--primary)" stroke="var(--surface)" stroke-width="2"/></svg><span>${esc(mlab(pts[0].m))} ${pts[0].s} → ${esc(mlab(cur))} ${sc}</span></div>`; }
+  else if (S.data.traitements.size) spark = `<div class="hs-spark"><span>Suivi mensuel</span><span class="hs-note">La courbe apparaîtra le mois prochain : le score est relevé chaque mois.</span></div>`;
+  return `<section class="hs" aria-label="Votre registre aujourd'hui">
+    <div class="hs-halo" aria-hidden="true"></div>
+    <div class="hs-ring"><svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Score de conformité : ${sc} sur 100"><circle cx="66" cy="66" r="48" fill="none" stroke="var(--gauge-track)" stroke-width="12"/><circle class="hs-arc" cx="66" cy="66" r="48" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--c0:${C.toFixed(1)}" transform="rotate(-90 66 66)"/></svg><div class="hs-val"><b>${sc}</b><small>sur 100</small></div></div>
+    <div class="hs-txt"><span class="hs-eye">${greeting()}</span><h1>${esc(title)}</h1><p>${esc(sub)}</p>
+      <div class="hs-act">${A.length?`<button type="button" class="btn primary" data-action="nxt-go" data-a="${esc(A[0].act)}">${urg?"Commencer par l'urgent":"Commencer"}</button>`:""}<button type="button" class="btn" data-action="score-tog" aria-expanded="${!!S.scoreOpen}">${S.scoreOpen?"Masquer le détail du score":"Voir le détail du score"}</button>__ADD__</div>
+      __ONB__
+    </div>
+    ${spark}
+  </section>`;
+}
+/* ---------- Aujourd'hui : trois cartes ---------- */
+function todayCards(){
+  const A = nextActions(); if (!A.length) return "";
+  const top = A.slice(0,3);
+  return `<section class="td"><div class="sec-t"><h2>Aujourd'hui</h2>${A.length>3?`<button type="button" class="lnk" data-action="nxt-tog">${S.nxtOpen?"Masquer la liste":`Voir les ${A.length} actions`}</button>`:""}</div>
+    <div class="td-g">${top.map((a,i)=>{ const [c, s] = TONE31[a.tone]||TONE31.info; return `<button type="button" class="td-c rise31" style="--d:${0.08+i*0.08}s" data-action="nxt-go" data-a="${esc(a.act)}">
+      <span class="td-h"><span class="td-tag" style="background:${s};color:${c}"><i class="${a.tone==="crit"?"pulse31":""}" style="background:${c}"></i>${esc(a.tag)}</span></span>
+      <b>${esc(a.t)}</b><span class="td-s">${esc(a.sub||"")}</span><span class="td-cta">${esc(a.cta)} →</span></button>`; }).join("")}</div></section>`;
+}
+/* ---------- Chiffres clés ---------- */
+function kpiTiles(){
+  const T = liveTrt(); const ok = T.filter(t=>completeness(t)===100).length;
+  const AI = items("aipd").filter(a=>!a.exemple); const aiV = AI.filter(a=>a.statut==="validee").length;
+  const ST = items("soustraitants").filter(s=>s.statut!=="termine" && !s.exemple); const stS = ST.filter(s=>s.contrat==="signe").length;
+  const AC = items("actions").filter(a=>!a.exemple); const acF = AC.filter(a=>a.statut==="fait").length;
+  const pc = (a,b) => b ? Math.round(a/b*100) : 0;
+  const K = [
+    [T.length, `fiche${T.length>1?"s":""} de traitement`, `${ok} complète${ok>1?"s":""}`, pc(ok,T.length), "#0088ce", "traitements", "doc"],
+    [AI.length ? `${aiV} / ${AI.length}` : "0", "AIPD validées", AI.length ? `${pc(aiV,AI.length)} %` : "Aucune AIPD pour l'instant", pc(aiV,AI.length), "#800064", "aipd", "shield"],
+    [ST.length - stS, `contrat${ST.length-stS>1?"s":""} à faire signer`, `${stS} signé${stS>1?"s":""} sur ${ST.length}`, pc(stS,ST.length), "#2a6496", "soustraitants", "building"],
+    [`${pc(acF,AC.length)} %`, "du plan d'actions réalisé", `${acF} sur ${AC.length}`, pc(acF,AC.length), "#1f8a52", "actions", "check"]
+  ];
+  return `<section class="kp">${K.map(([n,l,s,p,c,m,ic],i)=>`<button type="button" class="kp-c rise31" style="--d:${0.15+i*0.06}s" data-action="list" data-mod="${m}"><span class="kp-t" style="background:${tileGrad(c)}">${(I[MODS[m]?.icon]||I[ic]||"").replace("<svg",'<svg aria-hidden="true"')}</span><b>${esc(n)}</b><span class="kp-l">${esc(l)}</span><span class="kp-bar"><i style="width:${p}%;background:${p===100?"var(--ok)":p>=60?"var(--primary)":"var(--warn)"}"></i></span><small>${esc(s)}</small></button>`).join("")}</section>`;
+}
+/* ---------- Ma semaine en frise ---------- */
+function weekFrieze(){
+  const L = weekItems(); const t0 = today(); const late = L.filter(x=>x.d<t0);
+  const days = Array.from({length:7}, (_,i)=>addDays(i));
+  const ev = x => { const m = MODS[x.mod]; const c = `rgb(${(MODRGB[x.mod]||[0,136,206]).join(",")})`; return `<button type="button" class="wf-e" data-action="open" data-mod="${x.mod}" data-id="${esc(x.id)}" title="${esc(x.l+" · "+(x.ref?x.ref+" · ":"")+(x.nom||""))}" style="--ec:${c}">${esc(x.l)}<small>${esc(x.nom||"")}</small></button>`; };
+  return `<section class="wf panel"><div class="wf-h"><h2>Ma semaine</h2><span class="muted">${L.length?`${L.length-late.length} échéance${L.length-late.length>1?"s":""} d'ici au ${fmtD(addDays(6))}`:"Rien à échéance dans les 7 prochains jours"}${late.length?` · <button type="button" class="lnk wf-late" data-action="nav" data-view="alertes">${late.length} en retard</button>`:""}</span></div>
+    <div class="wf-g">${days.map((d,i)=>{ const E = L.filter(x=>x.d===d); const dt = new Date(d+"T12:00:00");
+      return `<div class="wf-d ${i===0?"on":""} ${E.length?"":"empty"}"><span class="wf-j">${i===0?"Aujourd'hui":dt.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</span><b>${dt.getDate()}</b>${E.slice(0,3).map(ev).join("")}${E.length>3?`<span class="wf-more">+${E.length-3}</span>`:""}</div>`; }).join("")}</div></section>`;
+}
+/* ---------- Assemblage ---------- */
+const _vdb31 = vDashboard;
+vDashboard = function(){
+  let h = _vdb31(); if (!allLoaded() && S.dbOk!==false) return h;
+  let score, nxt, wk;
+  [h, score] = cutSection(h, `<section class="cscore`);
+  [h, nxt] = cutSection(h, `<section class="nxt">`);
+  [h, wk] = cutSection(h, `<section class="wk panel">`);
+  const w0 = h.indexOf(`<section class="welcome">`); if (w0<0) return h;
+  let welcome; [h, welcome] = cutSection(h, `<section class="welcome">`);
+  const grab = cls => { const a = welcome.indexOf(`<div class="${cls}">`); if (a<0) return ""; const e = divEnd(welcome, a); return e>0 ? welcome.slice(a, e) : ""; };
+  const add = grab("addwrap"), onb = grab("onbline");
+  const hero = heroScore().replace("__ADD__", add.replace('class="btn primary" data-action="toggle-add"', 'class="btn" data-action="toggle-add"')).replace("__ONB__", onb);
+  const block = hero + (S.scoreOpen ? `<div class="sc-det">${score}</div>` : "") + todayCards() + (S.nxtOpen ? nxt : "") + kpiTiles() + weekFrieze();
+  return h.slice(0, w0) + block + h.slice(w0);
+};
+Object.assign(lot30Actions, {
+  "score-tog"(){ S.scoreOpen = !S.scoreOpen; render(); },
+  "nxt-tog"(){ S.nxtOpen = !S.nxtOpen; render(); },
+});
+
+/* ---------- Menu : groupes repliables ---------- */
+const railClosed = () => { try { return new Set(JSON.parse(localStorage.getItem("egide-rail-closed")||"[]")); } catch { return new Set(); } };
+function railGroups(){
+  const nav = $("#nav"); if (!nav) return; const closed = railClosed();
+  let grp = null, list = [];
+  const flush = () => { if (!grp) return; const name = grp.textContent.trim(); const cur = list.some(x=>x.getAttribute("aria-current")==="page"); const isClosed = closed.has(name) && !cur;
+    const hot = list.some(x=>x.querySelector(".cnt i"));
+    grp.classList.add("grp31"); grp.setAttribute("role","button"); grp.tabIndex = 0; grp.setAttribute("aria-expanded", String(!isClosed)); grp.dataset.g = name;
+    grp.innerHTML = `<span>${esc(name)}</span>${isClosed && hot ? '<i class="grp-hot" title="Points à traiter"></i>' : ""}<span class="grp-chev" aria-hidden="true"></span>`;
+    list.forEach(x=>{ x.hidden = isClosed; }); };
+  [...nav.children].forEach(el=>{ if (el.classList.contains("grp")){ flush(); grp = el; list = []; } else if (grp) list.push(el); });
+  flush();
+}
+const _rn31 = renderNav;
+renderNav = function(){ _rn31(); try { railGroups(); } catch {} };
+const railToggle = g => { const s = railClosed(); s.has(g) ? s.delete(g) : s.add(g); try { localStorage.setItem("egide-rail-closed", JSON.stringify([...s])); } catch {} renderNav(); };
+document.addEventListener("click", e => { const g = e.target.closest?.(".grp31"); if (g){ e.preventDefault(); railToggle(g.dataset.g); } });
+document.addEventListener("keydown", e => { const g = e.target.closest?.(".grp31"); if (g && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); railToggle(g.dataset.g); } });
+
+/* ---------- Barre de commande : chercher ou agir ---------- */
+const CMDS = [
+  ["Nouvelle fiche de traitement","Créer une fiche dans le registre","new",{mod:"traitements"},"traitement fiche registre creer ajouter nouveau"],
+  ["Mode guidé","Créer une fiche question par question","wiz-open",{},"guide assistant creer fiche pas a pas"],
+  ["Nouvelle analyse d'impact (AIPD)","Ouvrir une AIPD vierge","new",{mod:"aipd"},"aipd analyse impact creer nouvelle"],
+  ["Nouveau projet","Évaluer un projet dès sa conception","new",{mod:"projets"},"projet privacy design creer nouveau"],
+  ["Ajouter un sous-traitant","Prestataire, contrat article 28","new",{mod:"soustraitants"},"sous traitant prestataire fournisseur contrat ajouter nouveau"],
+  ["Déclarer une violation de données","Le délai de 72 h démarre à la découverte","new",{mod:"violations"},"violation incident fuite perte vol cnil notifier declarer"],
+  ["Enregistrer une demande de droits","Accès, effacement, opposition…","new",{mod:"demandes"},"demande droit acces effacement opposition rectification personne"],
+  ["Nouvelle action","Ajouter au plan d'actions","new",{mod:"actions"},"action plan tache faire"],
+  ["Programmer une suppression","Durées de conservation","new",{mod:"conservation"},"conservation suppression duree archivage purge"],
+  ["Registre en PDF","À remettre en cas de contrôle","pdf-registre",{},"registre pdf telecharger exporter controle cnil article 30"],
+  ["Registre de sous-traitant (art. 30.2)","PDF","pdf-registre-st",{},"registre sous traitant 30.2 pdf client"],
+  ["Tout le registre en Excel","Un classeur avec un onglet par fonctionnalité","xlsx-all",{},"excel xlsx exporter classeur tout"],
+  ["Contrôle de cohérence","Pilotage","nav",{view:"pilotage"},"coherence controle pilotage verifier incoherence"],
+  ["Rapport annuel","Bilan du DPO","nav",{view:"rapport"},"rapport annuel bilan direction"],
+  ["Revue annuelle","Campagne de revue des fiches","nav",{view:"revue"},"revue annuelle campagne"],
+  ["Points à traiter","Tous les points, du plus urgent au moins urgent","nav",{view:"alertes"},"points alertes urgent traiter"],
+  ["Organisation","Raison sociale, DPO, directions","nav",{view:"org"},"organisation entreprise dpo directions"],
+  ["Passer en mode nuit","Apparence","theme",{m:"dark"},"nuit sombre theme apparence dark"],
+  ["Passer en mode jour","Apparence","theme",{m:"light"},"jour clair theme apparence light"],
+];
+const CK = {open:false, q:"", i:0, items:[]};
+function ckItems(q){
+  const w = norm(q.replace(/^>\s*/,"")).split(/\s+/).filter(Boolean); const onlyAct = /^>/.test(q.trim());
+  const cmdOk = c => !w.length || w.every(x=>norm(c[0]+" "+c[4]).includes(x));
+  const acts = CMDS.filter(cmdOk).slice(0, w.length ? 6 : 7).map(c=>({k:"act", l:c[0], s:c[1], a:c[2], d:c[3], m:c[2]==="new"?c[3].mod:null}));
+  let recs = [];
+  if (!onlyAct && w.length){ for (const m of MOD_KEYS){ if (!S.loaded[m]) continue; for (const t of items(m)){ const h = searchHay(t); if (w.every(x=>h.includes(x))) recs.push({k:"rec", m, t, sc:(norm(titleOf(m,t)).includes(w[0])?2:1)}); } }
+    recs = recs.sort((a,b)=>b.sc-a.sc || ALPHA(titleOf(a.m,a.t), titleOf(b.m,b.t))).slice(0,6).map(r=>({k:"rec", l:titleOf(r.m,r.t), s:[r.t.ref, MODS[r.m].single].filter(Boolean).join(" · "), m:r.m, id:r.t._id})); }
+  const all = w.length && !onlyAct ? [{k:"all", l:`Voir tous les résultats pour « ${q.trim()} »`, s:"Recherche complète", m:null}] : [];
+  return {groups:[["Actions", acts], ["Fiches", recs], ["", all]].filter(([,L])=>L.length)};
+}
+function ckRender(){
+  let el = $("#cmdk"); if (!CK.open){ el?.remove(); return; }
+  const {groups} = ckItems(CK.q); CK.items = groups.flatMap(([,L])=>L); CK.i = Math.min(CK.i, Math.max(0, CK.items.length-1));
+  let n = -1;
+  const ic = it => { const m = it.m && MODS[it.m]; const c = m ? `rgb(${(MODRGB[it.m]||[0,136,206]).join(",")})` : "var(--primary)"; const svg = it.k==="act" ? (it.a==="new" ? I.plus : it.a==="theme" ? (I.moon||I.spark||I.gauge) : I[m?.icon]||I.report||I.doc) : it.k==="all" ? I.search : I[m?.icon]||I.doc; return `<span class="ck-ic" style="--ic:${c}">${(svg||"").replace("<svg",'<svg aria-hidden="true"')}</span>`; };
+  const body = groups.length ? groups.map(([g,L])=>`${g?`<div class="ck-g">${esc(g)}</div>`:""}${L.map(it=>{ n++; return `<button type="button" class="ck-o ${n===CK.i?"on":""}" data-ck="${n}" role="option" aria-selected="${n===CK.i}">${ic(it)}<span class="ck-x"><b>${esc(it.l)}</b><small>${esc(it.s||"")}</small></span>${n===CK.i?'<kbd>Entrée</kbd>':""}</button>`; }).join("")}`).join("") : `<div class="ck-empty">Aucune action ni fiche pour « ${esc(CK.q)} ».</div>`;
+  const html = `<div class="ck-back" data-ck-close></div><div class="ck" role="dialog" aria-modal="true" aria-label="Chercher ou agir"><div class="ck-h">${I.search.replace("<svg",'<svg aria-hidden="true"')}<input id="ck-q" type="text" value="${esc(CK.q)}" placeholder="Chercher une fiche ou une action…" aria-label="Chercher ou agir" autocomplete="off" role="combobox" aria-expanded="true"><kbd>Échap</kbd></div><div class="ck-b" role="listbox">${body}</div><div class="ck-f"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>&gt;</kbd> uniquement les actions</span></div></div>`;
+  if (!el){ el = document.createElement("div"); el.id = "cmdk"; document.body.appendChild(el); el.innerHTML = html; const q = $("#ck-q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  else { el.querySelector(".ck-b").innerHTML = body; }
+  el.querySelector(".ck-o.on")?.scrollIntoView({block:"nearest"});
+}
+const ckOpen = (q="") => { CK.open = true; CK.q = q; CK.i = 0; ckRender(); };
+const ckClose = () => { CK.open = false; ckRender(); };
+function ckRun(it){
+  if (!it) return; ckClose();
+  if (it.k==="rec"){ actions.open({dataset:{mod:it.m, id:it.id}}); return; }
+  if (it.k==="all"){ actions["sr-q"]?.({dataset:{q:CK.q.trim()}}); return; }
+  if (it.a==="nav"){ go(it.d.view); return; }
+  const f = actions[it.a]; if (f) f({dataset:{...it.d}, closest:()=>null, getAttribute:()=>null});
+}
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); e.stopImmediatePropagation(); CK.open ? ckClose() : ckOpen(""); return; }
+  if (!CK.open) return;
+  if (e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); ckClose(); }
+  else if (e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); e.stopImmediatePropagation(); const n = CK.items.length; if (n){ CK.i = (CK.i + (e.key==="ArrowDown"?1:-1) + n) % n; ckRender(); } }
+  else if (e.key==="Enter" && e.target.id==="ck-q"){ e.preventDefault(); e.stopImmediatePropagation(); ckRun(CK.items[CK.i]); }
+}, true);
+document.addEventListener("input", e => { if (e.target.id==="ck-q"){ CK.q = e.target.value; CK.i = 0; ckRender(); } });
+document.addEventListener("click", e => { if (!CK.open) return; const o = e.target.closest?.("[data-ck]"); if (o){ e.preventDefault(); e.stopPropagation(); ckRun(CK.items[+o.dataset.ck]); return; } if (e.target.closest?.("[data-ck-close]")) ckClose(); }, true);
+document.addEventListener("focusin", e => { if (e.target.id==="gq" && !CK.open){ const v = e.target.value; e.target.blur(); ckOpen(v); } });
+setTimeout(()=>{ const g = $("#gq"); if (g){ g.placeholder = "Chercher ou agir…"; g.setAttribute("aria-label","Chercher une fiche ou une action"); } }, 0);
+
+/* ---------- Registre : avatars, vue cartes, panneau d'aperçu ---------- */
+const AV_COL = [["#e2f1fa","#0072ad"],["#f6e5f1","#800064"],["#dff3f1","#137067"],["#fcefd9","#8a4f04"],["#e1eaf3","#003865"],["rgba(107,79,187,.12)","#5a3fa8"],["#fbe4e8","#a81e33"]];
+const avOf = s => { const w = String(s||"").replace(/[’']/g," ").split(/[\s\-–,/]+/).filter(x=>x && !/^(direction|service|pole|pôle|des|de|du|d|et|la|le|les|l|en|aux|au)$/i.test(x));
+  const ini = (w.length>=2 ? w.slice(0,3).map(x=>x[0]) : [String(w[0]||"?").slice(0,3)]).join("").toUpperCase().slice(0,3);
+  let h = 0; for (const c of norm(s||"")) h = (h*31 + c.charCodeAt(0)) >>> 0; const [bg, fg] = AV_COL[h % AV_COL.length]; return {ini, bg, fg}; };
+const regView = () => { try { return localStorage.getItem("egide-reg-view")||"list"; } catch { return "list"; } };
+const _tr31 = trtRow;
+trtRow = function(t){
+  let h = _tr31(t); const a = avOf(t.service); const pv = S.pv===t._id;
+  h = h.replace(`<span class="nm">`, `<span class="nm nm31"><span class="av31" style="background:${a.bg};color:${a.fg}" title="${esc(t.service||"Direction non renseignée")}" aria-hidden="true">${esc(t.service?a.ini:"?")}</span><span class="nm-in">`);
+  const k = h.indexOf(`</small></span>`); if (k>0) h = h.slice(0, k) + `</small></span></span>` + h.slice(k+15);
+  if (pv) h = h.replace(`class="row-i `, `class="row-i pv-sel `);
+  return h;
+};
+function pvHTML(t){
+  if (!t) return `<div class="pv-empty">${I.doc||""}<b>Aperçu d'une fiche</b><span>Cliquez sur une fiche pour l'afficher ici, sans quitter la liste. Les flèches haut et bas passent d'une fiche à l'autre.</span></div>`;
+  const p = completeness(t); const C = 2*Math.PI*26; const col = p===100 ? "var(--ok)" : p>=60 ? "var(--primary)" : "var(--warn)";
+  const al = MODS.traitements.alerts(t).filter(a=>a.sev!=="info"); const r = roleOf(t);
+  const fins = finL(t).filter(x=>x.f.trim());
+  return `<div class="pv-h"><button type="button" class="pv-x" data-action="pv-close" aria-label="Fermer l'aperçu">×</button><span class="pv-eye">Aperçu${t.ref?` · <span class="mono">${esc(t.ref)}</span>`:""}</span><h2>${esc(t.nom||"Sans nom")}</h2><span class="pv-sub">${esc(t.service||"Direction non renseignée")} · ${roleBadge(t, true)}</span></div>
+    <div class="pv-b">
+      <div class="pv-ring"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Complète à ${p} %"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--gauge-track)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p/100)).toFixed(1)}" transform="rotate(-90 32 32)"/></svg><div><b>Complète à ${p} %</b><span>${al.length ? `${al.length} point${al.length>1?"s":""} à revoir` : "Aucun point à revoir"}</span></div></div>
+      ${al.length ? `<ul class="pv-al">${al.slice(0,3).map(a=>`<li class="${a.sev}">${esc(a.t)}</li>`).join("")}${al.length>3?`<li class="more">et ${al.length-3} autre${al.length-3>1?"s":""}</li>`:""}</ul>` : ""}
+      <dl>
+        <dt>Finalités</dt><dd>${fins.length ? fins.slice(0,3).map(x=>`<span class="pv-f">${esc(x.f.trim())}<small>${esc(baseOf(x.b)?.l||"Base légale à préciser")}</small></span>`).join("") : '<span class="muted">Non renseignées</span>'}</dd>
+        <dt>Personnes</dt><dd>${arr(t.personnes).length ? esc(arr(t.personnes).join(", ")) : '<span class="muted">Non renseignées</span>'}</dd>
+        <dt>Données</dt><dd>${arr(t.donnees).length ? esc(arr(t.donnees).slice(0,4).map(x=>x.replace(/ \(.*\)$/,"")).join(", ")) + (arr(t.donnees).length>4?"…":"") : '<span class="muted">Non renseignées</span>'}</dd>
+        <dt>Prochaine revue</dt><dd>${t.prochaineRevue ? fmtD(t.prochaineRevue) : '<span class="muted">À planifier</span>'}</dd>
+      </dl>
+      <div class="pv-act"><button type="button" class="btn primary" data-action="open" data-mod="traitements" data-id="${esc(t._id)}">Ouvrir la fiche</button>${W()?`<button type="button" class="btn" data-action="open-edit" data-mod="traitements" data-id="${esc(t._id)}">${I.edit||""}Modifier</button>`:""}</div>
+      <span class="pv-hint">Flèches haut et bas pour passer d'une fiche à l'autre · Échap pour fermer</span>
+    </div>`;
+}
+const pvWide = () => innerWidth >= 1100;
+const _vtl31 = vTrtList;
+vTrtList = function(){
+  let h = _vtl31(); const v = regView();
+  const seg = `<div class="seg31" role="group" aria-label="Affichage du registre"><button type="button" data-action="reg-view" data-v="list" aria-pressed="${v==="list"}">Liste</button><button type="button" data-action="reg-view" data-v="cards" aria-pressed="${v==="cards"}">Cartes</button></div>`;
+  h = h.replace(/(<div class="rolebar"[\s\S]*?)(<\/div>)/, `$1<div class="rb-r">${seg}</div>$2`);
+  if (!h.includes('class="seg31"')) h = seg + h;
+  const a = h.indexOf(`<div class="panel"><div class="list-h has-md"`); if (a<0) return h; const e = divEnd(h, a); if (e<0) return h;
+  const t = S.pv ? S.data.traitements.get(S.pv) : null; if (S.pv && !t) S.pv = null;
+  return h.slice(0, a) + `<div class="pvlay ${v==="cards"?"reg-cards":""} ${pvWide()?"wide":""}">` + h.slice(a, e) + `<aside class="pv" id="pv" aria-live="polite">${pvHTML(t)}</aside></div>` + h.slice(e);
+};
+function pvShow(id){ S.pv = id; const pv = $("#pv"); if (!pv){ render(); return; } pv.innerHTML = pvHTML(S.data.traitements.get(id)); pv.classList.remove("pv-in"); void pv.offsetWidth; pv.classList.add("pv-in");
+  document.querySelectorAll("#rows .row-i").forEach(r=>r.classList.toggle("pv-sel", r.dataset.id===id)); document.querySelector(`#rows .row-i[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:"nearest"}); }
+document.addEventListener("click", e => {
+  if (S.view!=="list" || S.mod!=="traitements" || !pvWide() || e.ctrlKey || e.metaKey || e.shiftKey || S.selMode) return;
+  const r = e.target.closest?.('#rows .row-i[data-action="open"]'); if (!r || e.target.closest("input,label,a")) return;
+  e.preventDefault(); e.stopPropagation(); pvShow(r.dataset.id);
+}, true);
+document.addEventListener("dblclick", e => { if (S.view!=="list" || S.mod!=="traitements") return; const r = e.target.closest?.('#rows .row-i[data-action="open"]'); if (r) actions.open({dataset:{mod:"traitements", id:r.dataset.id}}); });
+document.addEventListener("keydown", e => {
+  if (S.view!=="list" || S.mod!=="traitements" || !S.pv || CK.open || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")) return;
+  if (e.key==="Escape"){ S.pv = null; const pv = $("#pv"); if (pv) pv.innerHTML = pvHTML(null); document.querySelectorAll("#rows .pv-sel").forEach(r=>r.classList.remove("pv-sel")); return; }
+  if (e.key!=="ArrowDown" && e.key!=="ArrowUp") return; const R = [...document.querySelectorAll("#rows .row-i[data-id]")]; const i = R.findIndex(r=>r.dataset.id===S.pv); const n = R[i + (e.key==="ArrowDown"?1:-1)];
+  if (n){ e.preventDefault(); pvShow(n.dataset.id); }
+});
+Object.assign(lot30Actions, {
+  "pv-close"(){ S.pv = null; const pv = $("#pv"); if (pv) pv.innerHTML = pvHTML(null); document.querySelectorAll("#rows .pv-sel").forEach(r=>r.classList.remove("pv-sel")); },
+  "reg-view"(el){ try { localStorage.setItem("egide-reg-view", el.dataset.v); } catch {} render(); },
+});
+
+/* ---------- Premiers pas : accueil d'un registre vide ---------- */
+function emptyWelcome(){
+  const art = `<svg class="ew-art" viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="ewg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0088ce"/><stop offset="1" stop-color="#003865"/></linearGradient></defs>
+    <circle cx="110" cy="88" r="78" fill="var(--primary-soft)"/><circle cx="178" cy="34" r="10" fill="var(--plum)" opacity=".18"/><circle cx="36" cy="128" r="7" fill="var(--ok)" opacity=".3"/>
+    <rect x="62" y="40" width="96" height="112" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+    <rect x="76" y="60" width="52" height="8" rx="4" fill="var(--heading)" opacity=".75"/><rect x="76" y="78" width="68" height="6" rx="3" fill="var(--line-2)"/><rect x="76" y="92" width="58" height="6" rx="3" fill="var(--line-2)"/><rect x="76" y="106" width="64" height="6" rx="3" fill="var(--line-2)"/>
+    <path d="M150 96l26 10v20c0 16-11 27-26 32-15-5-26-16-26-32v-20z" fill="url(#ewg)"/><path d="M139 126l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const O = [
+    ["import-open", "traitements", I.up, "Importer votre registre", "Un fichier Excel ou CSV existant : les colonnes sont reconnues automatiquement.", "Le plus rapide"],
+    ["new", "traitements", I.doc||I.plus, "Partir d'un modèle", "Paie, recrutement, vidéoprotection, messagerie : plus de 40 fiches pré-remplies.", ""],
+    ["nav-org", "", I.org, "Présenter l'entreprise", "Raison sociale, directions et DPO : tout l'outil s'appuie dessus.", ""],
+  ];
+  return `<section class="ew rise31"><div class="ew-txt"><span class="hs-eye">${greeting()}</span><h1>Bienvenue dans Égide</h1><p>Votre registre est vide pour l'instant. Choisissez par où commencer : vous pourrez tout modifier ensuite.</p>
+    <div class="ew-o">${O.map(([a,m,ic,t,d,tag],i)=>`<button type="button" class="ew-c rise31" style="--d:${0.1+i*0.07}s" ${a==="nav-org"?`data-action="nav" data-view="org"`:`data-action="${a}" data-mod="${m}"`} ${W()||a==="nav-org"?"":"disabled"}><span class="ew-i">${ic}</span><b>${esc(t)}${tag?`<em>${esc(tag)}</em>`:""}</b><span>${esc(d)}</span></button>`).join("")}</div>
+    <button type="button" class="lnk ew-tour" data-action="tour5">${I.play||""}Visite guidée en 5 étapes, 2 minutes</button></div>${art}</section>`;
+}
+const _vd31e = vDashboard;
+vDashboard = function(){
+  const h = _vd31e(); const nTot = MOD_KEYS.reduce((n,k)=>n+S.data[k].size,0);
+  if (nTot || !allLoaded()) return h;
+  const a = h.indexOf(`<section class="hs"`); if (a<0) return h; const [h2, cut] = cutSection(h, `<section class="hs"`);
+  let rest = h2.slice(a); ["td","kp"].forEach(c=>{ rest = cutSection(rest, `<section class="${c}"`)[0]; });
+  return h2.slice(0, a) + emptyWelcome() + rest;
+};
+
+/* Visite courte (5 étapes) sur la base de la visite complète */
+const TOUR_FULL = TOUR.slice();
+const TOUR_5 = [
+  {sel:".hs, .ew", t:"Votre registre en un coup d'œil", d:"Le score de conformité et son évolution, avec le bouton pour commencer par le plus urgent."},
+  {sel:".td, .ew-o", t:"Aujourd'hui", d:"Les trois actions qui comptent le plus maintenant. Un clic vous emmène directement au bon endroit."},
+  {sel:"#gq", t:"Chercher ou agir", d:"Ctrl K (ou Cmd K) depuis n'importe quelle page : une fiche, un prestataire, ou une action comme « Ajouter un sous-traitant »."},
+  {sel:'#nav [data-mod="traitements"]', t:"Le registre des traitements", d:"Le cœur de l'article 30. Cliquez sur une fiche pour l'aperçu, double-cliquez pour l'ouvrir."},
+  {sel:'#nav [data-view="pilotage"]', t:"Pilotage", d:"La situation par direction, les relances prêtes à envoyer et la préparation d'un contrôle CNIL."},
+];
+const _tr31r = tourRender;
+tourRender = function(){
+  _tr31r(); if (!S.tour) return; const st = TOUR[S.tour.i]; const el = document.querySelector(st.sel); const card = $("#tour .tour-card"); if (!el || !card || innerWidth < 760) return;
+  const r = el.getBoundingClientRect(); if (r.width < 420) return;
+  const below = r.bottom + 14, ch = card.offsetHeight;
+  card.style.left = Math.max(16, Math.min(r.left + 24, innerWidth - card.offsetWidth - 16)) + "px";
+  card.style.top = (below + ch < innerHeight - 12 ? below : Math.max(12, r.top - ch - 14)) + "px";
+};
+Object.assign(lot30Actions, {
+  "tour5"(){ TOUR.splice(0, TOUR.length, ...TOUR_5); S.tour = {i:0}; if (S.view!=="dashboard") go("dashboard"); window.scrollTo(0,0); setTimeout(tourRender, 80); },
+});
+lot30Actions["tour-start"] = function(){ TOUR.splice(0, TOUR.length, ...TOUR_FULL); S.tour = {i:0}; if (S.view!=="dashboard") go("dashboard"); setTimeout(tourRender, 60); };
+CMDS.push(["Visite guidée en 5 étapes","Découvrir l'essentiel d'Égide en 2 minutes","tour5",{},"tour visite aide premiers pas decouvrir"]);
+
+/* ---------- Saisie : brouillon enregistré automatiquement ---------- */
+const AS_KEY = "egide-autosave";
+const asGet = () => { try { return JSON.parse(localStorage.getItem(AS_KEY)||"null"); } catch { return null; } };
+const asClear = () => { try { localStorage.removeItem(AS_KEY); } catch {} };
+const hhmm = t => new Date(t).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+let asLast = "";
+function asTick(){
+  if (S.view!=="edit" || !S.draft || !S.dirty || !MODS[S.mod]) return;
+  let s; try { s = JSON.stringify(S.draft); } catch { return; } if (s===asLast) return; asLast = s;
+  const t = Date.now(); try { localStorage.setItem(AS_KEY, JSON.stringify({mod:S.mod, id:S.draft._id||"", t, d:S.draft})); } catch { return; }
+  S.asAt = t; const el = $("#as31"); if (el){ el.innerHTML = asLabel(); el.classList.remove("as-in"); void el.offsetWidth; el.classList.add("as-in"); }
+}
+const asLabel = () => S.asAt ? `<i aria-hidden="true"></i><span title="Brouillon enregistré automatiquement dans ce navigateur"><span class="as-l">Brouillon enregistré · </span>${hhmm(S.asAt)}</span>` : "";
+setInterval(asTick, 2500);
+document.addEventListener("visibilitychange", () => { if (document.hidden) asTick(); });
+function asBanner(){
+  const a = asGet(); if (!a || !S.draft || a.mod!==S.mod || (a.id||"")!==(S.draft._id||"") || S.asOffer===false) return "";
+  if (S.dirty || S.asAt) return "";
+  const cur = a.id ? S.data[a.mod]?.get(a.id) : null; if (cur && (cur.majLe||cur.updatedAt||"") > new Date(a.t).toISOString()) { asClear(); return ""; }
+  let same = false; try { same = JSON.stringify(a.d)===JSON.stringify(S.draft); } catch {} if (same) return "";
+  const dt = new Date(a.t); const nm = titleOf(a.mod, a.d) || "Sans nom";
+  return `<div class="as-ban rise31" role="status"><span class="as-ic">${I.clock||I.doc||""}</span><div><b>Un brouillon non enregistré a été retrouvé</b><span>« ${esc(nm)} », modifié le ${dt.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} à ${hhmm(a.t)}.</span></div><button type="button" class="btn sm primary" data-action="as-restore">Reprendre ce brouillon</button><button type="button" class="btn sm ghost" data-action="as-drop">Ignorer</button></div>`;
+}
+const asWrap = h => {
+  h = h.replace(/(<span class="muted" id="draft-cmp"[^>]*>[^<]*<\/span>)/, `$1<span class="as31 as-in" id="as31" aria-live="polite">${asLabel()}</span>`);
+  const b = asBanner(); if (b){ const k = h.indexOf(`<form class="form" id="edit-form"`); h = k>0 ? h.slice(0,k) + b + h.slice(k) : b + h; }
+  return h;
+};
+const _ve31 = vEdit; vEdit = function(){ return asWrap(_ve31()); };
+const _vte31 = vTrtEdit; vTrtEdit = function(){ return asWrap(_vte31()); };
+const _se31 = startEdit;
+startEdit = function(mod, draft){ S.asAt = null; S.asOffer = true; asLast = ""; return _se31(mod, draft); };
+
+/* ---------- Saisie : célébration à 100 % ---------- */
+function celebrate(nm){
+  document.querySelector(".cel31")?.remove();
+  const el = document.createElement("div"); el.className = "cel31"; el.setAttribute("role","status");
+  el.innerHTML = `${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : confettiHTML()}<div class="cel-c"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="cel-r"/><path d="M20 33l8 8 16-18" class="cel-k"/></svg><b>Fiche complète</b><span>« ${esc(nm)} » est prête pour un contrôle.</span></div>`;
+  document.body.appendChild(el); setTimeout(()=>el.classList.add("out"), 2600); setTimeout(()=>el.remove(), 3100);
+}
+const _sd31 = saveDraft;
+saveDraft = async function(...a){
+  const mod = S.mod, d = S.draft; const prev = d?._id ? S.data[mod]?.get(d._id) : null;
+  const before = prev ? completeness(prev) : 0;
+  const r = await _sd31.apply(this, a);
+  if (!S.draft && S.justSaved){ asClear(); S.asAt = null;
+    if (mod==="traitements"){ const t = S.data.traitements.get(S.justSaved.id); if (t && completeness(t)===100 && before<100) setTimeout(()=>celebrate(t.nom||"Fiche"), 250); } }
+  return r;
+};
+Object.assign(lot30Actions, {
+  "as-restore"(){ const a = asGet(); if (!a || !S.draft) return; S.draft = a.d; S.dirty = true; S.asAt = a.t; S.asOffer = false; render(); toast("Brouillon repris"); },
+  "as-drop"(){ asClear(); S.asOffer = false; render(); },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
@@ -15269,7 +16208,7 @@ function pdfFiche(){
   pdfRun(`${slugOrg()}-${slug(t.ref||titleOf(mod,t))}-${today()}.pdf`, J=>{
     const doc = new Pdf(J, {title:titleOf(mod,t)+(t.exemple?" (exemple)":""), subtitle:[t.ref, MODS[mod].long].filter(Boolean).join(" · "), kicker:S.org.raisonSociale||"", color});
     const st = mod==="traitements" ? [optL(STATUTS,t.statut),optT(STATUTS,t.statut)] : [optL(MODS[mod].opts.statut,t.statut),optT(MODS[mod].opts.statut,t.statut)];
-    const pl=[st]; if (mod==="traitements") pl.push([`Fiche complète à ${completeness(t)} %`, completeness(t)===100?"ok":"info"]);
+    const pl=[st]; if (mod==="traitements"){ pl.push([ROLE_UI[roleOf(t)].l, roleOf(t)==="responsable"?"neutral":"info"]); pl.push([`Fiche complète à ${completeness(t)} %`, completeness(t)===100?"ok":"info"]); }
     if (mod==="aipd"){ const l=aipdMax(t,true); if(l) pl.push(["Risque résiduel : "+RLVL[l].l.replace("Risque ",""), RLVL[l].tone]); }
     pl.push(["Mise à jour le "+fmtD((t.dateMaj||"").slice(0,10)),"neutral"]);
     doc.pills(pl);
@@ -15278,12 +16217,13 @@ function pdfFiche(){
     if (al.length) doc.callout(al.map(a=>"- "+a.t+" : "+a.s).join("\n"), al.some(a=>a.sev==="crit")?"crit":"warn", "Points d'attention");
     if (mod==="traitements"){
       const R = trtRows(t).filter(Boolean); const pick = labels => R.filter(r=>labels.includes(r[0]));
-      doc.h2("Identification"); doc.kv(pick(["Rôle de l'entreprise","Direction concernée","Pilote opérationnel","Source des données"]));
+      doc.h2("Identification"); doc.kv(pick(["Rôle de l'entreprise","Direction concernée","Pilote opérationnel","Source des données","Support du traitement","Date de mise en œuvre","Mise en œuvre prévue le"]));
       doc.h2("Finalité et base légale"); doc.kv(pick(["Finalités et bases légales","Base(s) légale(s)","Justification","Information des personnes"]));
       doc.h2("Personnes et données"); doc.kv(pick(["Personnes concernées","Catégories de données","Données sensibles","Exception art. 9.2"]));
+      doc.h2("Collecte, accès et droits"); doc.kv(pick(PDF_COL_LABELS));
       doc.h2("Destinataires et transferts"); doc.kv(pick(["Responsable de traitement","Responsables conjoints","Responsables distincts","Destinataires internes","Destinataires externes","Sous-traitants","Transfert hors UE"]));
       doc.h2("Conservation et sécurité"); doc.kv(pick(["Conservation (base active)","Archivage intermédiaire","Mesures de sécurité"]));
-      doc.h2("Suivi et conformité"); doc.kv([...pick(["Décision automatisée","Analyse d'impact","Dernière revue","Prochaine revue"]), ["Notes", t.notes]]);
+      doc.h2("Suivi et conformité"); doc.kv([...pick(["Décision automatisée","Analyse d'impact","Critères de risque","Dernière revue","Prochaine revue"]), ["Notes", t.notes]]);
     } else {
       MODS[mod].sections.forEach(sec=>{
         doc.h2(sec.t+(sec.sub?" · "+sec.sub:""));
@@ -15457,8 +16397,8 @@ function nextRef(mod){
 async function persist(mod, id, data, action){
   const now = new Date().toISOString();
   const prev = S.data[mod].get(id);
-  const hist = [...arr(prev?.history), {at:now, by:S.uid||null, action}].slice(-40);
   const {_id, ...body} = data;
+  const hist = [...arr(prev?.history), {at:now, by:S.uid||null, action, ...histDiff(mod, prev, body)}].slice(-40);
   const doc = {...body, dateMaj:now, dateCreation: body.dateCreation || now, history:hist};
   await S.db.collection(mod).doc(id).set(doc);
   S.data[mod].set(id, {...doc, _id:id});
