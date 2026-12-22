@@ -3951,6 +3951,49 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .h41-d{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:700}
 .h41-d.g{color:var(--ok)}.h41-d.b{color:var(--crit)}
 
+/* ===== Lot 42 : recherche sur internet ===== */
+.wb42-cta{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0 0 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--primary) 28%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface))}
+.wb42-cta>div{flex:1;min-width:0}.wb42-cta b{display:block;color:var(--heading)}.wb42-cta small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}
+.wb-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--primary),#6B4FBB)}.wb-ic svg{width:19px;height:19px}
+@media (max-width:640px){.wb42-cta{flex-wrap:wrap}.wb42-cta .btn{width:100%}}
+.wb42{position:fixed;inset:0;z-index:2000}.wb42[hidden]{display:none}
+.wb42-back{position:absolute;inset:0;background:rgba(0,20,40,.35)}
+.wb42-p{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--bg,var(--surface));box-shadow:-10px 0 40px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.wb42-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.wb42-h h2{margin:2px 0 0;font-size:1.3rem;color:var(--heading)}
+.wb-e{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.wb-st{list-style:none;margin:0;padding:10px 24px 14px;display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line)}
+.wb-st li{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:600;color:var(--muted);padding:4px 10px 4px 4px;border-radius:99px;background:var(--sunk)}
+.wb-st li span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.74rem;background:var(--surface);color:var(--muted)}.wb-st li span svg{width:13px;height:13px}
+.wb-st li.on{background:var(--primary-soft);color:var(--primary)}.wb-st li.on span{background:var(--primary);color:#fff}
+.wb-st li.ok span{background:var(--ok);color:#fff}
+.wb42-b{flex:1;overflow:auto;padding:18px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.wb-l{margin:0;color:var(--ink);font-size:.92rem;line-height:1.5}
+.wb-tools{display:flex;gap:14px;align-items:center;font-size:.85rem}
+.wb-sl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.wb-sl li+li{border-top:1px solid var(--line)}
+.wb-sl label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;cursor:pointer}.wb-sl input{margin-top:3px;accent-color:var(--primary);width:16px;height:16px}
+.wb-sl b{display:block;color:var(--heading);font-size:.92rem}.wb-sl small{display:block;color:var(--muted);font-size:.8rem}
+.wb-f{position:sticky;bottom:-24px;margin:auto -24px -24px;padding:14px 24px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.wb-ai{display:flex;gap:10px;flex-wrap:wrap}.wb-ai a.btn{text-decoration:none}
+.wb-p summary{cursor:pointer;color:var(--primary);font-weight:600;font-size:.88rem}
+.wb-pt,.wb-raw{width:100%;margin-top:8px;font:.8rem/1.45 ui-monospace,Menlo,monospace;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;resize:vertical}
+.wb-r{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.wb-r.faible{border-color:color-mix(in srgb,var(--crit) 35%,var(--line))}
+.wb-r header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wb-r header b{color:var(--heading);font-size:1rem;margin-right:4px}
+.wb-rem{margin:0;font-size:.84rem;color:var(--muted)}.wb-rem.crit{color:var(--crit)}
+.wb-it{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wb-it label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:var(--surface-2,var(--sunk));cursor:pointer}
+.wb-it li.dis label{opacity:.6;cursor:default}
+.wb-it input{margin-top:3px;accent-color:var(--primary);width:16px;height:16px;flex:none}
+.wb-it label>span{min-width:0;display:flex;flex-direction:column;gap:1px}
+.wb-it b{font-size:.86rem;color:var(--heading)}.wb-it a,.wb-v{font-size:.84rem;overflow-wrap:anywhere}.wb-it a{color:var(--primary)}
+.wb-it small{font-size:.76rem;color:var(--muted)}
+.wb-src summary{cursor:pointer;font-size:.8rem;color:var(--muted)}.wb-src ul{margin:6px 0 0;padding-left:18px;font-size:.8rem}.wb-src a{color:var(--primary);overflow-wrap:anywhere}
+.wb-done{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.wb-done .wb-ic{background:var(--ok)}.wb-done b{color:var(--heading);font-size:1.05rem}.wb-done p{margin:4px 0 0;font-size:.9rem}
+.wb42-d .st-facts{margin:0}
+
 </style>
 
 <div class="app">
@@ -4386,7 +4429,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-h";
+const EGIDE_VERSION = "2026.12.22-i";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18089,6 +18132,218 @@ vPilotage = function(){
   const cur = histNow(); const k = rows.findIndex(r=>r.mois===cur.mois); if (k<0) rows.push(cur); else rows[k] = cur;
   return h.replace(/<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mois<\/th>[\s\S]*?<\/table><\/div>/, histTable41(rows));
 };
+
+/* ================= Lot 42 : recherche sur internet des informations des prestataires ================= */
+/* Égide ne peut pas interroger internet lui-même (navigateur, sans serveur). Il prépare une consigne précise pour
+   Copilot ou Claude, qui font la recherche web, puis il relit la réponse, la confronte à ce qui est déjà saisi,
+   et n'importe que ce que le DPO coche. Les liens sont ajoutés aux pièces ; les champs vides sont complétés. */
+const WB = {open:false, step:1, sel:new Set(), raw:"", res:[], err:"", busy:false, only:null};
+const httpsOk = u => typeof u==="string" && /^https:\/\/[^\s"'<>]+$/i.test(u.trim()) && u.length < 600;
+const clean42 = (v, n=300) => String(v==null?"":v).replace(/[\u0000-\u001f]/g," ").trim().slice(0, n);
+const stLive42 = () => items("soustraitants").filter(s=>s.statut!=="termine" && !s.exemple);
+function stNeed42(s){
+  const have = new Set(piecesOf("soustraitants", s._id).map(p=>p.categorie));
+  const miss = []; if (!have.has("dpa") && !have.has("contrat")) miss.push("DPA"); if (!s.pays?.trim()) miss.push("hébergement"); if (s.horsUE && !s.garanties?.trim()) miss.push("garanties"); if (!s.certifications?.trim()) miss.push("certifications");
+  const old = !s.veille?.date || s.veille.date < addDays(-365);
+  return {miss, old, need: miss.length>0 || old};
+}
+function wbPrompt(L){
+  return `Tu es un assistant de recherche pour le délégué à la protection des données (DPO) de ${S.org.rs||S.org.nom||"notre entreprise"}.
+Pour chaque prestataire ci-dessous, cherche sur internet les informations PUBLIQUES suivantes, en privilégiant les pages officielles du prestataire (site, centre de confiance, mentions légales) et, pour le Data Privacy Framework, la liste officielle https://www.dataprivacyframework.gov/list.
+
+Prestataires (nom tel qu'enregistré chez nous, puis la prestation) :
+${L.map((s,i)=>`${i+1}. ${s.nom}${s.prestation?` — ${String(s.prestation).slice(0,120)}`:""}${s.pays?` (hébergement connu : ${s.pays})`:""}`).join("\n")}
+
+Pour chacun, trouve :
+- le site officiel ;
+- l'accord de traitement des données (DPA, « Data Processing Agreement », « accord de sous-traitance ») ;
+- la liste des sous-traitants ultérieurs (« sub-processors ») ;
+- la politique de confidentialité ;
+- le centre de confiance ou la page sécurité, s'il existe ;
+- où les données sont hébergées (France, Union européenne, ou pays hors UE) ;
+- les pays hors UE d'où les données peuvent être consultées ou traitées ;
+- la garantie de transfert annoncée (Data Privacy Framework, clauses contractuelles types, décision d'adéquation, BCR) ;
+- s'il figure sur la liste du Data Privacy Framework (true, false, ou null si tu n'as pas pu vérifier) ;
+- les certifications annoncées (ISO 27001, HDS, SecNumCloud, SOC 2…).
+
+Règles impératives :
+- N'invente jamais une adresse : ne donne que des liens que tu as réellement trouvés, en https. Sinon mets null.
+- Donne pour chaque prestataire la liste des pages consultées dans "sources".
+- Si tu n'es pas sûr d'avoir trouvé le bon prestataire (homonyme), dis-le dans "remarques" et mets "confiance": "faible".
+- Réponds UNIQUEMENT par un tableau JSON, sans texte autour, au format exact suivant :
+
+[
+  {
+    "nom": "nom tel qu'indiqué dans la liste",
+    "site": "https://…",
+    "dpa": "https://… ou null",
+    "sousTraitantsUlterieurs": "https://… ou null",
+    "politiqueConfidentialite": "https://… ou null",
+    "centreConfiance": "https://… ou null",
+    "hebergement": "France | Union européenne | texte court, ou null",
+    "paysHorsUE": ["États-Unis"],
+    "garanties": "texte court ou null",
+    "dpf": true,
+    "certifications": ["ISO 27001"],
+    "confiance": "haute | moyenne | faible",
+    "remarques": "texte court ou null",
+    "sources": ["https://…"]
+  }
+]`;
+}
+/* ---------- Lecture de la réponse ---------- */
+function wbParse(raw){
+  let t = String(raw||"").replace(/```(?:json)?/gi, "").trim(); const a = t.indexOf("["), b = t.lastIndexOf("]");
+  if (a<0 || b<a) throw new Error("Aucun tableau JSON trouvé dans la réponse. Demandez à l'assistant de répondre uniquement par le tableau JSON.");
+  let J; try { J = JSON.parse(t.slice(a, b+1)); } catch(e){ throw new Error("La réponse n'est pas un JSON valide (" + e.message.slice(0,80) + "). Recopiez-la en entier, sans la modifier."); }
+  if (!Array.isArray(J)) throw new Error("La réponse doit être un tableau.");
+  const ST = items("soustraitants").filter(s=>s.statut!=="termine");
+  const find = n => { const k = norm2(n); if (!k) return null; return ST.find(s=>norm2(s.nom)===k) || ST.find(s=>{ const m = norm2(s.nom); return m.length>3 && (k.includes(m) || m.includes(k)); }) || null; };
+  return J.slice(0, 200).filter(x=>x && typeof x==="object").map(x=>{
+    const st = find(x.nom); const src = arr(x.sources).filter(httpsOk).slice(0, 12);
+    const r = {nom:clean42(x.nom, 120), st, conf:["haute","moyenne","faible"].includes(x.confiance)?x.confiance:"moyenne", rem:clean42(x.remarques, 400), src, dpf: x.dpf===true ? true : x.dpf===false ? false : null, items:[]};
+    if (!st) return r;
+    const have = new Set(piecesOf("soustraitants", st._id).map(p=>p.lien).filter(Boolean));
+    const link = (k, u, l, cat) => { if (!httpsOk(u)) return; u = u.trim(); r.items.push({k, kind:"lien", l, val:u, cat, cur: have.has(u) ? "déjà dans les pièces" : "", on: !have.has(u) && r.conf!=="faible", dis: have.has(u)}); };
+    link("dpa", x.dpa, `Accord de traitement (DPA) · ${st.nom}`, "dpa");
+    link("sst", x.sousTraitantsUlterieurs, `Sous-traitants ultérieurs · ${st.nom}`, "rapport");
+    link("pc", x.politiqueConfidentialite, `Politique de confidentialité · ${st.nom}`, "information");
+    link("cc", x.centreConfiance, `Centre de confiance · ${st.nom}`, "rapport");
+    const fld = (k, l, val, cur, def) => { val = clean42(val, 200); if (!val) return; const same = norm2(val)===norm2(cur||""); if (same) return; r.items.push({k, kind:"champ", l, val, cur:clean42(cur, 200), on: def && r.conf!=="faible", dis:false}); };
+    fld("pays", "Pays d'hébergement", x.hebergement, st.pays, !st.pays?.trim());
+    const hue = arr(x.paysHorsUE).map(v=>clean42(v, 40)).filter(Boolean);
+    if (hue.length && !st.horsUE) r.items.push({k:"horsUE", kind:"champ", l:"Accès ou hébergement hors UE", val:`Oui : ${hue.join(", ")}`, cur:"Non", on:r.conf!=="faible", dis:false, hue});
+    const gar = clean42(x.garanties, 200) || (x.dpf===true ? `Data Privacy Framework (selon la recherche du ${fmtD(today())}, à confirmer sur dataprivacyframework.gov)` : "");
+    fld("garanties", "Garanties de transfert", gar, st.garanties, !st.garanties?.trim() && (hue.length>0 || st.horsUE));
+    fld("certifications", "Certifications", arr(x.certifications).map(v=>clean42(v, 40)).filter(Boolean).join(", "), st.certifications, !st.certifications?.trim());
+    if (httpsOk(x.site) && !arr(st.veille?.sources).length) r.site = x.site.trim();
+    return r;
+  });
+}
+/* ---------- Import ---------- */
+async function wbApply(){
+  if (WB.busy || !W()) return; WB.busy = true; wbRender(); let nF = 0, nL = 0, nS = 0;
+  try {
+    for (const r of WB.res.filter(r=>r.st)){
+      const sel = r.items.filter(i=>i.on && !i.dis); const st = S.data.soustraitants.get(r.st._id); if (!st) continue;
+      const upd = {...structuredClone(st)}; const done = [];
+      for (const i of sel.filter(i=>i.kind==="lien")){
+        if (!S.db || typeof S.pieces?.set!=="function") break;
+        const id = S.db.collection("pieces").doc().id; const doc = {nom:i.l, lien:i.val, ext:"lien", mime:"text/uri-list", taille:0, asset:"", mod:"soustraitants", recId:st._id, categorie:i.cat||"autre", description:`Trouvé sur internet le ${fmtD(today())}${r.src.length?" · sources : "+r.src.slice(0,3).join(" ; "):""}`, ajoutePar:S.uid||null, ajouteLe:new Date().toISOString()};
+        await S.db.collection("pieces").doc(id).set(doc); S.pieces.set(id, {...doc, _id:id}); nL++; done.push(i.l.split(" · ")[0].toLowerCase());
+      }
+      for (const i of sel.filter(i=>i.kind==="champ")){
+        if (i.k==="horsUE"){ upd.horsUE = true; if (!upd.pays?.trim() || /france|union europ/i.test(upd.pays)) upd.pays = [upd.pays, ...i.hue].filter(Boolean).join(", "); }
+        else upd[i.k] = i.val; nF++; done.push(i.l.toLowerCase());
+      }
+      upd.veille = {date:today(), dpf:r.dpf, conf:r.conf, rem:r.rem, sources:r.src, site:r.site||st.veille?.site||""};
+      await persist("soustraitants", st._id, upd, done.length ? `Recherche internet importée : ${done.join(", ")}` : "Recherche internet : rien de nouveau");
+      try { jrn39(`recherche internet importée pour ${st.nom}${done.length?` (${done.join(", ")})`:""}`, "soustraitants", st._id); } catch {}
+      nS++;
+    }
+  } catch(e){ writeError(e); }
+  WB.busy = false; WB.step = 4; WB.done = {nF, nL, nS}; AUTO_CACHE = null; S.lastWrite = Date.now(); render(); wbRender();
+}
+/* ---------- Panneau ---------- */
+function wbOpen(only){
+  WB.open = true; WB.step = 1; WB.err = ""; WB.res = []; WB.raw = ""; WB.only = only || null;
+  WB.sel = new Set(only ? [only] : stLive42().filter(s=>stNeed42(s).need).map(s=>s._id)); wbRender();
+}
+function wbRender(){
+  let el = document.querySelector(".wb42"); if (!WB.open){ if (el) el.hidden = true; return; }
+  if (!el){ el = document.createElement("div"); el.className = "wb42"; document.body.appendChild(el); } el.hidden = false;
+  const L = stLive42(); const chosen = L.filter(s=>WB.sel.has(s._id));
+  const steps = ["Prestataires","Recherche","Réponse","Import"].map((l,i)=>`<li class="${WB.step===i+1?"on":WB.step>i+1?"ok":""}"><span>${WB.step>i+1?I.check:i+1}</span>${l}</li>`).join("");
+  let body = "";
+  if (WB.step===1){
+    body = L.length ? `<p class="wb-l">Égide a présélectionné les prestataires à qui il manque un accord de traitement, un lieu d'hébergement, des garanties ou des certifications, ou dont la dernière recherche date de plus d'un an.</p>
+      <div class="wb-tools"><button type="button" class="lnk" data-wb="all">Tout cocher</button><button type="button" class="lnk" data-wb="none">Tout décocher</button><span class="muted">${chosen.length} sélectionné${chosen.length>1?"s":""} sur ${L.length}</span></div>
+      <ul class="wb-sl">${L.map(s=>{ const n = stNeed42(s); return `<li><label><input type="checkbox" data-wbs="${esc(s._id)}" ${WB.sel.has(s._id)?"checked":""}><span><b>${esc(s.nom)}</b><small>${n.miss.length?`Manque : ${esc(n.miss.join(", "))}`:"Rien ne manque"}${s.veille?.date?` · dernière recherche le ${fmtD(s.veille.date)}`:" · jamais recherché"}</small></span></label></li>`; }).join("")}</ul>`
+      : `<div class="allgood">${I.info}<span>Aucun prestataire actif. Ajoutez vos sous-traitants, ou utilisez « Prestataires cités dans les fiches » dans la page Sous-traitants.</span></div>`;
+    body += `<div class="wb-f"><span></span><button type="button" class="btn primary" data-wb="go2" ${chosen.length?"":"disabled"}>Préparer la recherche (${chosen.length}) →</button></div>`;
+  }
+  if (WB.step===2){
+    const P = wbPrompt(chosen); const big = chosen.length > 15;
+    body = `<p class="wb-l">Égide ne peut pas aller sur internet lui-même. Votre assistant le fait à sa place : copiez la consigne, collez-la dans <b>Copilot</b> (avec la recherche web activée) ou dans <b>Claude</b>, puis revenez coller la réponse.</p>
+      ${big?`<div class="notice warn">${I.alert}<div>${chosen.length} prestataires : pour une recherche plus fiable, faites-en 10 à 15 à la fois (revenez à l'étape 1 pour en décocher).</div></div>`:""}
+      <div class="wb-ai"><button type="button" class="btn primary" data-wb="copy">${I.copy||I.check}Copier la consigne</button><a class="btn" href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener noreferrer">Ouvrir Copilot ↗</a><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Ouvrir Claude ↗</a></div>
+      <details class="wb-p"><summary>Voir la consigne</summary><textarea readonly rows="12" class="wb-pt">${esc(P)}</textarea></details>
+      <div class="wb-f"><button type="button" class="btn" data-wb="back">← Retour</button><button type="button" class="btn primary" data-wb="go3">J'ai la réponse →</button></div>`;
+  }
+  if (WB.step===3){
+    body = `<p class="wb-l">Collez ici la réponse complète de l'assistant (le tableau JSON), ou importez le fichier .json qu'il vous a donné.</p>
+      <textarea class="wb-raw" rows="12" placeholder='[ { "nom": "…", "dpa": "https://…", … } ]' aria-label="Réponse de l'assistant">${esc(WB.raw)}</textarea>
+      <div class="wb-ai"><label class="btn sm">${I.upload||""}Importer un fichier .json<input type="file" accept=".json,.txt,application/json" data-wbf hidden></label></div>
+      ${WB.err?`<div class="notice crit">${I.alert}<div>${esc(WB.err)}</div></div>`:""}
+      <div class="wb-f"><button type="button" class="btn" data-wb="back">← Retour</button><button type="button" class="btn primary" data-wb="parse">Analyser la réponse →</button></div>`;
+  }
+  if (WB.step===4 && WB.done){
+    const d = WB.done;
+    body = `<div class="wb-done"><span class="wb-ic">${I.check}</span><div><b>Import terminé</b><p>${d.nS} prestataire${d.nS>1?"s":""} mis à jour : ${d.nL} lien${d.nL>1?"s":""} ajouté${d.nL>1?"s":""} aux pièces, ${d.nF} information${d.nF>1?"s":""} complétée${d.nF>1?"s":""}. Les fiches de traitement concernées se mettent à jour automatiquement.</p><p class="muted">Ces informations sont publiques et déclaratives : relisez le DPA avant de le considérer comme signé. Le contrat reste à joindre en pièce signée.</p></div></div>
+      <div class="wb-f"><span></span><button type="button" class="btn primary" data-wb="close">Fermer</button></div>`;
+  } else if (WB.step===4){
+    const R = WB.res; const ok = R.filter(r=>r.st), ko = R.filter(r=>!r.st); const n = ok.reduce((s,r)=>s+r.items.filter(i=>i.on && !i.dis).length, 0);
+    body = `<p class="wb-l">Vérifiez avant d'importer. Ce qui est déjà renseigné n'est remplacé que si vous le cochez. Les résultats à faible confiance sont décochés.</p>
+      ${ok.map((r,ri)=>`<section class="wb-r ${r.conf}"><header><b>${esc(r.st.nom)}</b>${r.conf!=="haute"?`<span class="pill ${r.conf==="faible"?"t-crit":"t-warn"}">Confiance ${r.conf}</span>`:""}${r.dpf===true?`<span class="pill t-ok">Data Privacy Framework</span>`:r.dpf===false?`<span class="pill t-neutral">Absent du DPF</span>`:""}</header>
+        ${r.rem?`<p class="wb-rem">${esc(r.rem)}</p>`:""}
+        ${r.items.length?`<ul class="wb-it">${r.items.map((i,ii)=>`<li class="${i.dis?"dis":""}"><label><input type="checkbox" data-wbi="${ri}:${ii}" ${i.on?"checked":""} ${i.dis?"disabled":""}><span><b>${esc(i.l)}</b>${i.kind==="lien"?`<a href="${esc(i.val)}" target="_blank" rel="noopener noreferrer">${esc(i.val.replace(/^https:\/\/(www\.)?/,"").slice(0,70))}</a>`:`<span class="wb-v">${esc(i.val)}</span>`}${i.cur?`<small>${i.kind==="lien"?esc(i.cur):`Actuellement : ${esc(i.cur)}`}</small>`:""}</span></label></li>`).join("")}</ul>`:`<p class="muted wb-rem">Rien de nouveau par rapport à la fiche.</p>`}
+        ${r.src.length?`<details class="wb-src"><summary>${r.src.length} source${r.src.length>1?"s":""} consultée${r.src.length>1?"s":""}</summary><ul>${r.src.map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https:\/\//,"").slice(0,90))}</a></li>`).join("")}</ul></details>`:`<p class="wb-rem crit">Aucune source donnée : vérifiez chaque lien avant d'importer.</p>`}</section>`).join("")}
+      ${ko.length?`<div class="notice warn">${I.alert}<div>Non reconnus dans Égide : ${esc(ko.map(r=>r.nom).join(", "))}. Vérifiez l'orthographe ou créez d'abord le sous-traitant.</div></div>`:""}
+      <div class="wb-f"><button type="button" class="btn" data-wb="back">← Retour</button><button type="button" class="btn primary" data-wb="apply" ${n&&!WB.busy&&W()?"":"disabled"}>${WB.busy?"Import en cours…":`Importer ${n} élément${n>1?"s":""}`}</button></div>`;
+  }
+  el.innerHTML = `<div class="wb42-back" data-wb="close"></div><aside class="wb42-p" role="dialog" aria-modal="true" aria-label="Rechercher sur internet"><header class="wb42-h"><div><span class="wb-e">Sous-traitants</span><h2>Rechercher sur internet</h2></div><button type="button" class="hp37-x" data-wb="close" aria-label="Fermer">${I.close}</button></header><ol class="wb-st">${steps}</ol><div class="wb42-b">${body}</div></aside>`;
+  const ta = el.querySelector(".wb-raw"); if (ta) ta.oninput = () => { WB.raw = ta.value; };
+}
+async function wbCopy(){
+  const P = wbPrompt(stLive42().filter(s=>WB.sel.has(s._id)));
+  try { await navigator.clipboard.writeText(P); toast("Consigne copiée : collez-la dans Copilot ou Claude"); }
+  catch { const d = document.querySelector(".wb-p"); if (d){ d.open = true; const t = d.querySelector("textarea"); t.focus(); t.select(); try { document.execCommand("copy"); toast("Consigne copiée"); } catch { toast("Copiez la consigne affichée (Ctrl+C)"); } } }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-wb]"); if (!b || !b.closest(".wb42")) return; const k = b.dataset.wb; e.preventDefault();
+  if (k==="close"){ WB.open = false; WB.done = null; wbRender(); return; }
+  if (k==="all"){ stLive42().forEach(s=>WB.sel.add(s._id)); }
+  if (k==="none"){ WB.sel.clear(); }
+  if (k==="go2") WB.step = 2;
+  if (k==="go3") WB.step = 3;
+  if (k==="back"){ WB.step = Math.max(1, WB.step-1); WB.err = ""; }
+  if (k==="copy"){ wbCopy(); return; }
+  if (k==="parse"){ try { WB.res = wbParse(WB.raw); WB.err = ""; if (!WB.res.length) throw new Error("Le tableau est vide."); WB.step = 4; WB.done = null; } catch(x){ WB.err = x.message; } }
+  if (k==="apply"){ wbApply(); return; }
+  wbRender();
+});
+document.addEventListener("change", e => {
+  if (!e.target.closest?.(".wb42")) return;
+  const s = e.target.dataset.wbs; if (s){ e.target.checked ? WB.sel.add(s) : WB.sel.delete(s); wbRender(); return; }
+  const i = e.target.dataset.wbi; if (i){ const [a,b] = i.split(":").map(Number); WB.res[a].items[b].on = e.target.checked; wbRender(); return; }
+  if (e.target.matches("[data-wbf]")){ const f = e.target.files?.[0]; if (!f) return; if (f.size > 2e6){ WB.err = "Fichier trop volumineux."; wbRender(); return; } f.text().then(t=>{ WB.raw = t; WB.err = ""; wbRender(); }); }
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape" && WB.open){ WB.open = false; wbRender(); e.preventDefault(); } });
+
+/* ---------- Points d'entrée ---------- */
+const _vl42 = vList;
+vList = function(){
+  const h = _vl42.apply(this, arguments); if (S.mod!=="soustraitants" || !W()) return h;
+  const L = stLive42(); const N = L.filter(s=>stNeed42(s).need);
+  const band = `<section class="wb42-cta rise31"><span class="wb-ic">${I.search||I.spark||I.check}</span><div><b>Compléter depuis internet</b><small>${N.length?`${N.length} prestataire${N.length>1?"s":""} sans DPA, hébergement, garanties ou certifications connus, ou à revérifier. Copilot ou Claude cherche, Égide vérifie et importe.`:"Tous vos prestataires ont été recherchés il y a moins d'un an."}</small></div><button type="button" class="btn ${N.length?"primary":""}" data-action="wb42">${N.length?`Rechercher (${N.length})`:"Relancer une recherche"}</button></section>`;
+  const k = h.indexOf(`<div class="fbar">`); return k>0 ? h.slice(0,k) + band + h.slice(k) : band + h;
+};
+const _vd42 = vDetail;
+vDetail = function(){
+  let h = _vd42.apply(this, arguments); if (S.mod!=="soustraitants") return h; const st = S.data.soustraitants.get(S.selId); if (!st) return h;
+  const v = st.veille;
+  const card = `<section class="dcard sx-d wb42-d"><header class="dcard-h"><div><h2>Vu sur internet</h2><span class="muted" style="font-size:.8rem">${v?.date?`Dernière recherche le ${fmtD(v.date)}${v.conf&&v.conf!=="haute"?` · confiance ${esc(v.conf)}`:""}`:"Aucune recherche pour l'instant"}</span></div>${W()?`<button type="button" class="btn sm" data-action="wb42" data-id="${esc(st._id)}">${v?.date?"Mettre à jour":"Chercher sur internet"}</button>`:""}</header>
+    ${v?.date?`<div class="dcard-b"><div class="st-facts"><div><small>Data Privacy Framework</small><b>${v.dpf===true?"Certifié":v.dpf===false?"Non certifié":"Non vérifié"}</b></div><div><small>Hébergement</small><b>${esc(st.pays||"—")}${st.horsUE?" · accès hors UE":""}</b></div><div><small>Certifications</small><b>${esc(st.certifications||"—")}</b></div></div>${v.rem?`<p class="muted" style="font-size:.85rem;margin:10px 0 0">${esc(v.rem)}</p>`:""}${arr(v.sources).length?`<details class="wb-src"><summary>${arr(v.sources).length} source${arr(v.sources).length>1?"s":""}</summary><ul>${arr(v.sources).filter(httpsOk).map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https:\/\//,"").slice(0,90))}</a></li>`).join("")}</ul></details>`:""}</div>`:""}</section>`;
+  if (v?.date) h = h.replace("Ce prestataire n'est pas dans le catalogue d'Égide.", "Ce prestataire n'est pas dans le catalogue d'Égide : les liens trouvés sur internet sont dans les pièces justificatives.");
+  const k = h.indexOf(`<section class="dcard sx-d st-cat"`); if (k>0) return h.slice(0,k) + card + h.slice(k);
+  const j = h.indexOf(`<section class="dcard`); return j>0 ? h.slice(0,j) + card + h.slice(j) : h + card;
+};
+const _sa42 = MODS.soustraitants.alerts;
+MODS.soustraitants.alerts = t => { const a = _sa42(t); if (t.statut!=="termine" && !t.exemple && t.veille?.date && t.veille.date < addDays(-365)) a.push({sev:"info", t:"Informations publiques à revérifier", s:`Dernière recherche sur internet le ${fmtD(t.veille.date)} : DPA, sous-traitants ultérieurs et garanties évoluent souvent.`}); return a; };
+Object.assign(lot30Actions, { "wb42"(el){ if (!W()) return; wbOpen(el?.dataset?.id || null); } });
+CMDS.push(["Rechercher les prestataires sur internet", "DPA, sous-traitants ultérieurs, hébergement, Data Privacy Framework", "wb42", {}, norm("internet recherche web dpa sous traitants prestataires copilot dpf certifications contrats")]);
+HELP38.web = ["La recherche sur internet", "Égide prépare une consigne pour Copilot ou Claude, qui cherchent sur internet le DPA, la liste des sous-traitants ultérieurs, le lieu d'hébergement, le Data Privacy Framework et les certifications de vos prestataires. Égide relit la réponse, la compare à vos fiches et n'importe que ce que vous cochez.", "Ce sont des informations publiques et déclaratives : elles ne remplacent pas le contrat signé, qu'il faut toujours joindre."];
+HELP_AT.push([".wb42-cta b", ()=>"web"]);
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
