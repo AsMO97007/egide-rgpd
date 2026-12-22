@@ -3917,12 +3917,20 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 /* ===== Lot 40 : anneau des violations ===== */
 .vr40 .vr-t{padding:0 10px;text-align:center;gap:1px}
 .vr40 .vr-t b{white-space:nowrap;letter-spacing:-.01em}
-.vr40.done .vr-t b{font-size:.66rem}
-.vr40.big.done .vr-t b{font-size:.8rem}
+.vr40.done .vr-t b{font-size:.56rem;font-family:inherit;font-weight:800;max-width:100%;overflow:hidden;text-overflow:clip}
+.vr40.big.done .vr-t b{font-size:.7rem}
+.vr40.done .vr-t{padding:0 10px}.vr40.big.done .vr-t{padding:0 13px}
+.vr40.done .vr-t small{font-size:.54rem}
 .vr40 .vr-t i{display:block;width:16px;height:16px;line-height:0}.vr40.big .vr-t i{width:22px;height:22px;margin-bottom:2px}
 .vr40 .vr-t i svg{width:100%;height:100%}
 .vr40 .vr-a{transition:none}
 .vr40.big .vr-t small{font-size:.64rem;white-space:nowrap}
+/* anneau « réglé » : coche + deux mots courts, même taille que le reste du texte */
+.vr40.done .vr-t b,.vr40.big.done .vr-t b{font-size:.6rem;font-weight:700;color:var(--muted)!important;font-family:inherit}
+.vr40.done .vr-t small,.vr40.big.done .vr-t small{font-size:.6rem;font-weight:700;color:var(--ok)}
+.vr40.big.done .vr-t i{width:26px;height:26px;margin-bottom:3px}
+.vio40-cl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);font-size:.88rem}
+.vio40-cl span{color:var(--heading)}
 
 /* ===== Lot 41 : sélecteurs de vue, tableau d'évolution ===== */
 .seg31{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,56,101,.05)}
@@ -3993,6 +4001,12 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .wb-done{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
 .wb-done .wb-ic{background:var(--ok)}.wb-done b{color:var(--heading);font-size:1.05rem}.wb-done p{margin:4px 0 0;font-size:.9rem}
 .wb42-d .st-facts{margin:0}
+.heb43{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;cursor:default}
+.heb43-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.heb43-m{flex-basis:100%;font-size:.7rem;color:var(--muted);line-height:1.1}
+.heb43-t.more{text-decoration:underline dotted color-mix(in srgb,var(--muted) 60%,transparent);text-underline-offset:3px}
+
+/* Lot 43 : pas de style propre */
 
 </style>
 
@@ -4429,7 +4443,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-i";
+const EGIDE_VERSION = "2026.12.22-n";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -17865,8 +17879,8 @@ async function sweep39(){
     /* 3. Traitements → échéances de suppression */
     for (const c of items("conservation").filter(c=>!MODS.conservation.closed.includes(c.statut))){
       const L = arr(c.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean); if (L.length!==1) continue; const t = L[0];
-      if (t.statut==="archive") n += await put39("conservation", c, {statut:"suspendue"}, `traitement ${t.ref||""} archivé : purge suspendue`);
-      else if (t.service?.trim() && c.service!==t.service) n += await put39("conservation", c, {service:t.service, contact:c.contact || t.pilote || ""}, `direction reprise de la fiche ${t.ref||""}`);
+      if (t.statut==="archive") continue;
+      if (t.service?.trim() && c.service!==t.service) n += await put39("conservation", c, {service:t.service, contact:c.contact || t.pilote || ""}, `direction reprise de la fiche ${t.ref||""}`);
     }
   }
   /* 4. Ce qui se déduit */
@@ -18062,7 +18076,7 @@ const vioSettled = t => t.statut==="close" || t.notifCnil==="faite" || (!needsCn
 vioRing = function(t, big){
   const dl = deadline72(t); const R = big?44:30, C = 2*Math.PI*R, sz = (R+8)*2, sw = big?9:7;
   const done = vioSettled(t); let frac = 1, col = "var(--ok)", main = "", sub = "", icon = "";
-  if (done){ icon = I.check; main = t.notifCnil==="faite" ? "Notifiée" : "Non requise"; sub = t.notifCnil==="faite" ? "CNIL" : "notification"; }
+  if (done){ icon = I.check; main = t.notifCnil==="faite" ? "CNIL" : "Notification"; sub = t.notifCnil==="faite" ? "notifiée" : "non requise"; }
   else if (!dl){ frac = 0; col = "var(--muted)"; main = "—"; sub = "heure à saisir"; }
   else { const h = (dl - Date.now())/36e5; frac = h<0 ? 1 : Math.max(0, Math.min(1, h/72)); col = h<24 ? "var(--crit)" : h<48 ? "var(--warn)" : "var(--primary)";
     main = h<0 ? `+${Math.floor(-h)} h` : `${Math.floor(h)} h`; sub = h<0 ? "délai dépassé" : "restantes"; }
@@ -18089,6 +18103,20 @@ vioNext = function(t){
 };
 const _va40 = MODS.violations.alerts;
 MODS.violations.alerts = t => { const a = _va40(t); if (vioConflict(t)) a.unshift({sev:"crit", t:"Notification « non requise » alors qu'un risque est évalué", s:"Un risque pour les personnes impose de notifier la CNIL sous 72 h (art. 33). Si le risque est en réalité improbable, choisissez « Pas de risque » et justifiez-le ; sinon, notifiez."}); return a; };
+
+/* ---------- Clôturer vraiment, en un clic (avec annulation) ---------- */
+const vioCanClose = t => t && t.statut!=="close" && vioNext(t)[1]==="Clôturer";
+async function vioClose(id){
+  const t = S.data.violations.get(id); if (!vioCanClose(t) || !W()) return; const prev = structuredClone(t);
+  try { await persist("violations", id, {...structuredClone(t), statut:"close", dateCloture:today()}, "Violation clôturée"); } catch(e){ writeError(e); return; }
+  AUTO_CACHE = null; S.lastWrite = Date.now(); render();
+  toastUndo(`${t.ref||"Violation"} clôturée`, async()=>{ try { await persist("violations", id, prev, "Clôture annulée"); render(); } catch(e){ writeError(e); } });
+}
+const _vb40 = vioBand;
+vioBand = function(){ return _vb40().replace(/data-action="open" data-mod="violations" data-id="([^"]+)">Clôturer</g, 'data-action="vio-close" data-id="$1">Clôturer<'); };
+const _vbn40 = MODS.violations.banner;
+MODS.violations.banner = t => { const h = _vbn40(t); if (!vioCanClose(t) || !W()) return h; const btn = `<div class="vio40-cl"><span>Tout est fait : la violation peut être clôturée. Elle reste inscrite au registre des violations.</span><button type="button" class="btn primary" data-action="vio-close" data-id="${esc(t._id)}">${I.check}Clôturer la violation</button></div>`; const k = h.lastIndexOf("</section>"); const j = k>0 ? h.lastIndexOf("</div>", k) : -1; return j>0 ? h.slice(0,j) + btn + h.slice(j) : h + btn; };
+Object.assign(lot30Actions, { "vio-close"(el){ vioClose(el.dataset.id); } });
 
 /* ================= Lot 41 : sélecteurs de vue et tableau d'évolution ================= */
 /* ---------- Sélecteurs de vue : une icône par choix ---------- */
@@ -18291,8 +18319,16 @@ function wbRender(){
       ${ko.length?`<div class="notice warn">${I.alert}<div>Non reconnus dans Égide : ${esc(ko.map(r=>r.nom).join(", "))}. Vérifiez l'orthographe ou créez d'abord le sous-traitant.</div></div>`:""}
       <div class="wb-f"><button type="button" class="btn" data-wb="back">← Retour</button><button type="button" class="btn primary" data-wb="apply" ${n&&!WB.busy&&W()?"":"disabled"}>${WB.busy?"Import en cours…":`Importer ${n} élément${n>1?"s":""}`}</button></div>`;
   }
+  const keep = el.dataset.step===String(WB.step) ? el.querySelector(".wb42-b")?.scrollTop || 0 : 0; el.dataset.step = WB.step;
   el.innerHTML = `<div class="wb42-back" data-wb="close"></div><aside class="wb42-p" role="dialog" aria-modal="true" aria-label="Rechercher sur internet"><header class="wb42-h"><div><span class="wb-e">Sous-traitants</span><h2>Rechercher sur internet</h2></div><button type="button" class="hp37-x" data-wb="close" aria-label="Fermer">${I.close}</button></header><ol class="wb-st">${steps}</ol><div class="wb42-b">${body}</div></aside>`;
   const ta = el.querySelector(".wb-raw"); if (ta) ta.oninput = () => { WB.raw = ta.value; };
+  if (keep){ const bd = el.querySelector(".wb42-b"); if (bd) bd.scrollTop = keep; }
+}
+/* Mise à jour sur place, sans redessiner le panneau (la position de lecture ne bouge pas) */
+function wbCounts(){
+  const el = document.querySelector(".wb42"); if (!el) return;
+  if (WB.step===1){ const L = stLive42(); const n = L.filter(s=>WB.sel.has(s._id)).length; const t = el.querySelector(".wb-tools .muted"); if (t) t.textContent = `${n} sélectionné${n>1?"s":""} sur ${L.length}`; const b = el.querySelector('[data-wb="go2"]'); if (b){ b.textContent = `Préparer la recherche (${n}) →`; b.disabled = !n; } }
+  if (WB.step===4 && !WB.done){ const n = WB.res.filter(r=>r.st).reduce((s,r)=>s+r.items.filter(i=>i.on && !i.dis).length, 0); const b = el.querySelector('[data-wb="apply"]'); if (b){ b.textContent = `Importer ${n} élément${n>1?"s":""}`; b.disabled = !n || WB.busy || !W(); } }
 }
 async function wbCopy(){
   const P = wbPrompt(stLive42().filter(s=>WB.sel.has(s._id)));
@@ -18302,8 +18338,7 @@ async function wbCopy(){
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-wb]"); if (!b || !b.closest(".wb42")) return; const k = b.dataset.wb; e.preventDefault();
   if (k==="close"){ WB.open = false; WB.done = null; wbRender(); return; }
-  if (k==="all"){ stLive42().forEach(s=>WB.sel.add(s._id)); }
-  if (k==="none"){ WB.sel.clear(); }
+  if (k==="all" || k==="none"){ k==="all" ? stLive42().forEach(s=>WB.sel.add(s._id)) : WB.sel.clear(); document.querySelectorAll(".wb42 [data-wbs]").forEach(c=>{ c.checked = WB.sel.has(c.dataset.wbs); }); wbCounts(); return; }
   if (k==="go2") WB.step = 2;
   if (k==="go3") WB.step = 3;
   if (k==="back"){ WB.step = Math.max(1, WB.step-1); WB.err = ""; }
@@ -18314,8 +18349,8 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   if (!e.target.closest?.(".wb42")) return;
-  const s = e.target.dataset.wbs; if (s){ e.target.checked ? WB.sel.add(s) : WB.sel.delete(s); wbRender(); return; }
-  const i = e.target.dataset.wbi; if (i){ const [a,b] = i.split(":").map(Number); WB.res[a].items[b].on = e.target.checked; wbRender(); return; }
+  const s = e.target.dataset.wbs; if (s){ e.target.checked ? WB.sel.add(s) : WB.sel.delete(s); wbCounts(); return; }
+  const i = e.target.dataset.wbi; if (i){ const [a,b] = i.split(":").map(Number); WB.res[a].items[b].on = e.target.checked; wbCounts(); return; }
   if (e.target.matches("[data-wbf]")){ const f = e.target.files?.[0]; if (!f) return; if (f.size > 2e6){ WB.err = "Fichier trop volumineux."; wbRender(); return; } f.text().then(t=>{ WB.raw = t; WB.err = ""; wbRender(); }); }
 });
 document.addEventListener("keydown", e => { if (e.key==="Escape" && WB.open){ WB.open = false; wbRender(); e.preventDefault(); } });
@@ -18344,6 +18379,70 @@ Object.assign(lot30Actions, { "wb42"(el){ if (!W()) return; wbOpen(el?.dataset?.
 CMDS.push(["Rechercher les prestataires sur internet", "DPA, sous-traitants ultérieurs, hébergement, Data Privacy Framework", "wb42", {}, norm("internet recherche web dpa sous traitants prestataires copilot dpf certifications contrats")]);
 HELP38.web = ["La recherche sur internet", "Égide prépare une consigne pour Copilot ou Claude, qui cherchent sur internet le DPA, la liste des sous-traitants ultérieurs, le lieu d'hébergement, le Data Privacy Framework et les certifications de vos prestataires. Égide relit la réponse, la compare à vos fiches et n'importe que ce que vous cochez.", "Ce sont des informations publiques et déclaratives : elles ne remplacent pas le contrat signé, qu'il faut toujours joindre."];
 HELP_AT.push([".wb42-cta b", ()=>"web"]);
+
+/* ---------- Liste des sous-traitants : hébergement résumé en une ligne ---------- */
+const ZONES43 = [
+  ["France", /\bfrance\b|paris|roubaix|gravelines|strasbourg/i],
+  ["UE", /union europ|\bue\b|\beu\b|europe|emea|allemagne|irlande|pays-bas|belgique|luxembourg|espagne|italie|su[eè]de|finlande|danemark|autriche|pologne|portugal|francfort|frankfurt|dublin|amsterdam/i],
+  ["Royaume-Uni", /royaume-uni|\buk\b|londres|london/i],
+  ["Suisse", /suisse|switzerland|zurich|gen[eè]ve/i],
+  ["États-Unis", /[ée]tats[- ]unis|\busa?\b|am[ée]rique du nord|united states|north america/i],
+  ["Canada", /canada/i],
+  ["Asie", /\bapac\b|asie|asia|singapour|japon|inde\b/i],
+];
+function hebShort43(t){
+  const s0 = String(t.pays||"").trim(); if (!s0) return "";
+  const s = s0.replace(/hors\s+(de\s+l['’]\s*)?(ue|union europ[ée]enne|europe)/ig, " ").replace(/europe-\w+\d*/ig, " ");
+  const z = ZONES43.filter(([,re])=>re.test(s)).map(([l])=>l); if (z.includes("France") && z.includes("UE") && !/union europ|\bue\b|europe|emea/i.test(s.replace(/france/ig,""))) z.splice(z.indexOf("UE"), 1);
+  const choix = /au choix|selon (la|le) (r[ée]gion|compte|client|offre)|selon l'organisation/i.test(s);
+  if (!z.length) return s0.length > 28 ? s0.slice(0, 26).trim() + "…" : s0;
+  return (choix ? "Au choix : " : "") + z.slice(0, 3).join(", ") + (z.length > 3 ? "…" : "");
+}
+(()=>{ const c = MODS.soustraitants.columns?.find(x=>x.h==="Hébergement"); if (!c) return;
+  c.w = "205px";
+  c.v = t => { const full = String(t.pays||"").trim(); const sh = hebShort43(t); const more = full && sh !== full;
+    return full ? `<span class="heb43" title="${esc(full)}"><span class="heb43-t ${more?"more":""}">${esc(sh)}</span>${t.horsUE?'<span class="pill t-warn">Hors UE</span>':""}</span>` : `<span class="muted">—</span>${t.horsUE?' <span class="pill t-warn">Hors UE</span>':""}`; };
+})();
+
+/* ================= Lot 43 : traitement supprimé ou archivé → purges, actions et AIPD liées ================= */
+const trtOff43 = id => { const t = S.data.traitements.get(id); return !t || t.statut==="archive"; };
+const offWhy43 = ids => ids.every(id=>!S.data.traitements.has(id)) ? "traitement supprimé" : "traitement archivé";
+const actIds43 = a => a.lienMod==="traitements" && a.lienId ? [a.lienId] : (!a.lienMod ? arr(a.traitementIds) : []);
+async function orphan43(){
+  let n = 0;
+  for (const c of items("conservation")){
+    const ids = arr(c.traitementIds); if (!ids.length) continue; const off = ids.every(trtOff43);
+    if (off && !MODS.conservation.closed.includes(c.statut)){ const why = offWhy43(ids); n += await put39("conservation", c, {statut:"suspendue", suspAuto:why}, `purge suspendue (${why}) : ${c.titre||""}`); }
+    else if (!off && c.statut==="suspendue" && c.suspAuto){ n += await put39("conservation", c, {statut:"planifiee", suspAuto:""}, `purge réactivée (traitement restauré) : ${c.titre||""}`); }
+  }
+  for (const a of items("actions")){
+    const ids = actIds43(a); if (!ids.length) continue; const off = ids.every(trtOff43);
+    if (off && a.statut!=="fait"){ const why = offWhy43(ids); n += await put39("actions", a, {statut:"fait", dateRealisation:today(), autoClosed:true, closedWhy43:why}, `action close (${why}) : ${a.titre||""}`); }
+    else if (!off && a.statut==="fait" && a.closedWhy43){ n += await put39("actions", a, {statut:"a_faire", dateRealisation:"", autoClosed:false, closedWhy43:""}, `action rouverte (traitement restauré) : ${a.titre||""}`); }
+  }
+  return n;
+}
+const _sw43 = sweep39;
+sweep39 = async function(){ const n = auto39("sync") ? await orphan43() : 0; return n + await _sw43(); };
+const _dm43 = deleteMany;
+deleteMany = async function(pairs){ await _dm43(pairs); if (pairs.some(([m])=>m==="traitements")) sched39(200); };
+const _tr43 = trRestore;
+trRestore = async function(x){ const r = await _tr43(x); sched39(400); return r; };
+/* AIPD dont le traitement n'existe plus */
+const _aa43 = MODS.aipd.alerts;
+MODS.aipd.alerts = t => { const a = _aa43 ? _aa43(t) : []; const ids = arr(t.traitementIds); if (ids.length && t.statut!=="validee" && ids.every(trtOff43)) a.unshift({sev:"warn", t:"Traitement lié supprimé ou archivé", s:"Rattachez cette AIPD à un autre traitement, ou validez-la pour l'archiver comme pièce de l'historique."}); return a; };
+/* Avertir avant la suppression */
+const _db43 = deleteBlock;
+deleteBlock = function(t){
+  let h = _db43(t); if (S.mod!=="traitements" || !S.confirmDel || !t) return h;
+  const P = items("conservation").filter(c=>!MODS.conservation.closed.includes(c.statut) && arr(c.traitementIds).length && arr(c.traitementIds).every(id=>id===t._id || trtOff43(id))).length;
+  const A = items("actions").filter(a=>a.statut!=="fait" && actIds43(a).length && actIds43(a).every(id=>id===t._id || trtOff43(id))).length;
+  const AI = linkedTo("aipd", t._id).length;
+  const bits = [P?`${P} purge${P>1?"s":""} programmée${P>1?"s":""} ser${P>1?"ont":"a"} suspendue${P>1?"s":""}`:"", A?`${A} action${A>1?"s":""} liée${A>1?"s":""} ser${A>1?"ont":"a"} close${A>1?"s":""}`:"", AI?`${AI} AIPD rattachée${AI>1?"s":""} sera signalée${AI>1?"s":""}`:""].filter(Boolean);
+  if (!bits.length) return h;
+  const add = ` ${bits.join(", ").replace(/^./, c=>c.toUpperCase())}${auto39("sync")?" ; tout sera rétabli si vous la restaurez depuis la corbeille.":"."}`;
+  return h.replace(/Vous pourrez la restaurer\./, m => m + add);
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
