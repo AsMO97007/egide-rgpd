@@ -3482,6 +3482,108 @@ body:has(#edit-form) .chatfab{bottom:calc(92px + env(safe-area-inset-bottom,0px)
 .prj-pick-l label[hidden]{display:none}
 .prj-pick-l b{display:block;font-size:.86rem;color:var(--heading)}
 .prj-pick-l small{display:block;font-size:.76rem;color:var(--muted)}
+/* ===== Lot 34 : retours du 22 décembre ===== */
+.head .sp-ic.set,.head .sp-ic{color:var(--heading);background:var(--surface);border:1px solid var(--line-2)!important;box-shadow:none;min-height:40px;padding:0 14px!important;border-radius:12px!important;font-weight:600;box-sizing:border-box}
+.head .sp-ic svg{color:var(--muted)}.head .sp-ic.set svg{color:var(--primary)}
+.head .sp-ic:hover{border-color:var(--primary)!important;color:var(--primary)}
+/* prestataires */
+.stdisc34 .panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.disc34-l{display:flex;flex-direction:column;gap:8px}
+.disc34-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);flex-wrap:wrap}
+.disc34-av{width:36px;height:36px;border-radius:10px;background:var(--sunk);display:grid;place-items:center;font-weight:800;font-size:.76rem;color:var(--heading);flex:none}
+.disc34-x{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}.disc34-x b{color:var(--heading)}.disc34-x small{color:var(--muted);font-size:.78rem}
+.disc34-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--sunk);gap:2px;flex-wrap:wrap}
+.disc34-seg button{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.disc34-seg button[aria-checked="true"]{background:var(--surface);color:var(--heading);box-shadow:0 1px 3px rgba(0,56,101,.15)}
+.disc34-seg button[aria-checked="true"][data-v="relier"]{color:var(--primary)}.disc34-seg button[aria-checked="true"][data-v="non"]{color:var(--crit)}
+.disc34-seg button:focus-visible{outline:2px solid var(--primary)}
+.disc34-h{font-size:.8rem;margin:10px 0 0}
+.flash34{animation:fl34 1.6s ease}@keyframes fl34{0%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 35%,transparent)}}
+/* à faire par échéance */
+.af34-r{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ech34{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+.ech34-g{display:grid;grid-template-columns:130px 4px minmax(0,1fr);gap:0 14px}
+.ech34-g::before{content:"";grid-column:2;grid-row:1;border-radius:4px;background:var(--line-2)}
+.ech34-g.late::before{background:var(--crit)}.ech34-g.today::before{background:var(--primary)}.ech34-g.asap::before{background:var(--warn)}
+.ech34-l{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-top:12px}
+.ech34-l b{color:var(--heading);font-family:var(--font-display,Sora,sans-serif)}.ech34-l span{font-size:.78rem;color:var(--muted)}
+.ech34-g.late .ech34-l b{color:var(--crit)}
+.ech34-c{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:8px}
+.ech34-i{appearance:none;margin:0;font:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.ech34-i:hover{transform:translateY(-1px);border-color:var(--primary);box-shadow:0 8px 20px rgba(0,56,101,.08)}
+.ech34-x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ech34-x b{color:var(--heading)}.ech34-x small{color:var(--muted);font-size:.82rem}
+.ech34-go{font-weight:700;color:var(--primary);white-space:nowrap;font-size:.86rem}
+.ech34-more{font-size:.8rem;color:var(--muted);padding-left:6px}
+@media (max-width:700px){.ech34-g{grid-template-columns:4px minmax(0,1fr)}.ech34-g::before{grid-column:1;grid-row:1/3}.ech34-l{grid-column:2;grid-row:1;align-items:flex-start;text-align:left;padding:0 0 6px}.ech34-c{grid-column:2;grid-row:2}.ech34-i{flex-wrap:wrap}}
+/* AIPD */
+.ai34-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:12px}
+.ai34-c{appearance:none;margin:0;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ai34-c:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,56,101,.1)}
+.ai34-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ai34-h b{color:var(--heading);line-height:1.3}
+.ai34-m{display:flex;align-items:flex-end;gap:14px}.ai34-m .vs34{flex:1;margin:0}
+.vs34 li.cur .vs-d{background:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
+.vs34 b{font-size:.74rem}
+.ai34-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.ai34-r small{font-size:.7rem;color:var(--muted)}
+.ai34-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}.ai34-f b{color:var(--heading)}.ai34-f .lnk{font-weight:700;white-space:nowrap}
+/* violations */
+.vio34{display:flex;flex-direction:column;gap:12px}
+.vio34-c{display:grid;grid-template-columns:auto minmax(0,1fr) 250px;gap:22px;align-items:center;padding:18px 22px;border-radius:18px;border:1px solid var(--line);border-left:5px solid var(--warn);background:var(--surface)}
+.vio34-c.late{border-left-color:var(--crit)}
+.vio34-x{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vio34-t{display:flex;align-items:center;gap:10px}
+.vio34-n{all:unset;cursor:pointer;font-family:var(--font-display,Sora,sans-serif);font-weight:700;font-size:1.08rem;color:var(--heading)}.vio34-n:hover{color:var(--primary)}.vio34-n:focus-visible{outline:2px solid var(--primary)}
+.vio34-x .vs32{margin-top:6px}
+.vio34-a{display:flex;flex-direction:column;gap:8px;padding-left:20px;border-left:1px solid var(--line)}
+.vio34-k{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.vio34-a b{color:var(--heading);font-size:.92rem}
+.vio34-a .btn{justify-content:center}
+@media (max-width:1000px){.vio34-c{grid-template-columns:auto minmax(0,1fr)}.vio34-a{grid-column:1/-1;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:600px){.vio34-c{grid-template-columns:1fr}}
+/* registre en tableau */
+.reg34{display:block}
+.rt34{display:grid!important;grid-template-columns:104px minmax(0,2.4fr) minmax(0,1.3fr) minmax(0,1.1fr) 124px 78px 104px!important;align-items:center;gap:12px;padding:11px 18px!important;text-align:left}
+.rt34-h{padding:10px 18px!important;border-bottom:1px solid var(--line)}
+.rt34-s{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.rt34-s i{font-style:normal;font-size:.62rem;opacity:.5}.rt34-s.on{color:var(--heading)}.rt34-s.on i{opacity:1;color:var(--primary)}
+.rt34-s:hover{color:var(--primary)}.rt34-s:focus-visible{outline:2px solid var(--primary);border-radius:4px}
+.rt34-ref{font-size:.76rem;color:var(--muted)}
+.rt34-nm{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.rt34-nm b{color:var(--heading);font-weight:700;line-height:1.3}
+.rt34-nm .rbadge{font-size:.68rem}
+.rt34-dir,.rt34-base{font-size:.86rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt34-c{display:flex;flex-direction:column;gap:3px}.rt34-c small{font-size:.74rem;color:var(--muted)}
+.rt34-bar{height:6px;border-radius:9px;background:var(--gauge-track);overflow:hidden}.rt34-bar i{display:block;height:100%;border-radius:9px}
+.rt34-n{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:99px;font-size:.76rem;font-weight:800;box-sizing:border-box}
+.rt34-n.w{background:var(--warn-soft);color:var(--warn)}.rt34-n.c{background:var(--crit-soft);color:var(--crit)}
+.rt34-ok{color:var(--ok)}.rt34-ok svg{width:16px;height:16px}
+#rows .rt34:hover{background:var(--primary-soft)}
+@media (max-width:1100px){.rt34{grid-template-columns:92px minmax(0,2fr) minmax(0,1fr) 110px 64px 96px!important}.rt34>:nth-child(4){display:none}}
+@media (max-width:760px){.rt34{grid-template-columns:minmax(0,1fr) 64px 92px!important}.rt34>:nth-child(1),.rt34>:nth-child(3),.rt34>:nth-child(4),.rt34>:nth-child(5){display:none}}
+/* projets */
+.ph34{display:flex;gap:4px;margin:0 0 16px;overflow-x:auto;padding-bottom:4px}
+.ph34-b{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:120px;display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 24px;background:var(--surface);border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);color:var(--heading)}
+.ph34-b.first{padding-left:14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.ph34-b small{font-size:.74rem;font-weight:700;opacity:.8}.ph34-b b{font-family:var(--font-display,Sora,sans-serif);font-size:1.15rem}
+.ph34-b:hover{background:var(--primary-soft)}.ph34-b.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.ph34-b:focus-visible{outline:2px solid var(--primary)}
+/* pilotage */
+.ctl34{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ctl34-t{all:unset;cursor:pointer;padding:7px 13px;border-radius:11px;font-size:.84rem;font-weight:800;color:var(--tc);background:var(--surface);border:1px solid var(--line)}
+.ctl34-t b{opacity:.85;margin-left:3px}.ctl34-t:hover{border-color:var(--tc)}
+.ctl34-t.on{background:var(--tc);color:#fff;border-color:var(--tc)}
+.ctl34-t:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* histoire : lecture */
+.rd34 .rd34-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;max-width:880px}
+.rd34-i{display:grid;grid-template-columns:96px 14px minmax(0,1fr);gap:0 14px;align-items:start}
+.rd34-y{font-family:var(--font-display,Sora,sans-serif);font-weight:700;color:var(--plum);text-align:right;padding-top:2px;font-size:1rem}
+.rd34-d{position:relative;align-self:stretch}.rd34-d::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line-2)}
+.rd34-d::after{content:"";position:absolute;left:1px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--primary);box-sizing:border-box}
+.rd34-i:first-child .rd34-d::before{top:8px}.rd34-i:last-child .rd34-d::before{bottom:auto;height:10px}
+.rd34-i p{margin:0 0 16px;font-size:1.02rem;line-height:1.6;color:var(--ink)}
+@media (max-width:640px){.rd34-i{grid-template-columns:58px 14px minmax(0,1fr)}.rd34-y{font-size:.86rem}}
+
+.slide.rd34{justify-content:flex-start!important;overflow-y:auto;padding-top:28px!important;padding-bottom:28px!important}
+.slide.rd34 h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.rd34-i p{font-size:.98rem;margin-bottom:12px}
+
 </style>
 
 <div class="app">
@@ -3917,7 +4019,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.18-d";
+const EGIDE_VERSION = "2026.12.22-a";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -16665,6 +16767,203 @@ Object.assign(lot30Actions, {
 /* Pilotage : accès aux pages retirées du menu */
 const _vp33 = vPilotage;
 vPilotage = function(){ const h = _vp33(); const links = `<div class="pl33"><span>Aussi dans le pilotage :</span>${[["revue","Revue annuelle"],["rapport","Rapport annuel"],["flux","Carte des flux"],["copilot","Copilot"]].map(([v,l])=>`<button type="button" class="lnk" data-action="nav" data-view="${v}">${l}</button>`).join("")}</div>`; const k = h.indexOf(`<div class="doctabs" role="tablist"`); return k>0 ? h.slice(0,k) + links + h.slice(k) : links + h; };
+
+/* ================= Lot 34 : retours du 22 décembre ================= */
+
+/* ---------- Menu : Actualités juste sous Accueil ---------- */
+(()=>{ [NAV33, NAV33_CORR].forEach(L=>{ L.forEach(e=>{ if (e.items) e.items = e.items.filter(k=>k!=="news"); }); const i = L.findIndex(e=>e.k==="dashboard"); if (!L.some(e=>e.k==="news")) L.splice(i+1, 0, {k:"news"}); }); })();
+
+/* ---------- Prestataires cités : trois choix par nom ---------- */
+const STIGN_KEY = "egide-st-ignores";
+const stIgn = () => new Set(LS33.get(STIGN_KEY, []));
+const _sdisc34 = stDiscover;
+stDiscover = function(){ const D = _sdisc34(); const ig = stIgn(); return {...D, missing:D.missing.filter(g=>!ig.has(norm2(g.nom)))}; };
+S.disc34 = S.disc34 || {};
+const discChoice = g => S.disc34[norm2(g.nom)] || (stGeneric(g.nom) ? "non" : "relier");
+const DISC_OPTS = [["relier","Ajouter et relier"],["ajout","Ajouter seulement"],["non","Ce n'est pas un prestataire"]];
+stDiscoverPanel = function(){
+  const D = stDiscover(); if (!D.missing.length && !D.unlinked.length) return "";
+  const n = D.missing.length;
+  return `<section class="panel stdisc stdisc34" id="stdisc"><div class="panel-h"><h2>${n?`${n} prestataire${n>1?"s":""} trouvé${n>1?"s":""} dans vos fiches`:"Sous-traitants à relier à vos fiches"}</h2>${n>1&&W()?`<button type="button" class="lnk" data-action="disc-none">Tout ignorer</button>`:""}</div><div class="panel-b">
+    ${n?`<p class="muted" style="margin:0 0 10px">Choisissez pour chacun. Rien n'est ajouté tant que vous n'avez pas validé.</p><div class="disc34-l">${D.missing.map(g=>{ const k = norm2(g.nom), c = discChoice(g), gen = stGeneric(g.nom);
+      return `<div class="disc34-r"><span class="disc34-av" aria-hidden="true">${esc(g.nom.replace(/[^A-Za-zÀ-ÿ0-9]/g,"").slice(0,2).toUpperCase())}</span><div class="disc34-x"><b>${esc(g.nom)}</b><small>${gen?"Description générique : indiquez plutôt le nom du prestataire dans la fiche · ":""}Cité dans ${g.fiches.map(t=>`<span class="mono">${esc(t.ref||t.nom)}</span>`).join(", ")}</small></div>
+        <div class="disc34-seg" role="radiogroup" aria-label="Que faire de ${esc(g.nom)} ?">${DISC_OPTS.map(([v,l])=>`<button type="button" role="radio" aria-checked="${c===v}" data-action="disc-set" data-k="${esc(k)}" data-v="${v}" ${W()?"":"disabled"}>${l}</button>`).join("")}</div></div>`; }).join("")}</div>
+      <p class="muted disc34-h">« Ajouter seulement » crée la fiche du sous-traitant sans la relier aux traitements. Un nom marqué « Ce n'est pas un prestataire » ne sera plus proposé.</p>`:""}
+    ${D.unlinked.length?`<p class="muted" style="margin:10px 0 0">${D.unlinked.length} sous-traitant${D.unlinked.length>1?"s":""} déjà présent${D.unlinked.length>1?"s":""} ser${D.unlinked.length>1?"ont":"a"} relié${D.unlinked.length>1?"s":""} aux fiches qui le${D.unlinked.length>1?"s":""} citent.</p>`:""}
+    <div class="actions" style="margin-top:12px;justify-content:flex-end"><button class="btn primary" data-action="st-discover" ${W()?"":"disabled"}>${I.check}${n?`Valider ${n>1?`mes ${n} choix`:"mon choix"}`:"Relier"}</button></div>
+  </div></section>`;
+};
+stDiscoverApply = async function(){
+  const D = stDiscover(); let n = 0, a = 0, l = 0; const ig = stIgn();
+  try{
+    for (const g of D.missing){
+      const c = discChoice(g); if (c==="non"){ ig.add(norm2(g.nom)); continue; }
+      const row = g.fiches.flatMap(t=>arr(t.stL)).find(r=>norm2(r.nom)===norm2(g.nom)) || {};
+      const id = S.db.collection("soustraitants").doc().id;
+      await persist("soustraitants", id, {nom:g.nom, prestation:row.role||"", pays:hebToPays(row), horsUE:row.heb==="hors_ue", contrat:ctrToModule(row.contrat), statut:"actif", traitementIds:c==="relier"?g.fiches.map(t=>t._id):[], ref:nextRef("soustraitants"), dateCreation:new Date().toISOString(), source:"Repris des fiches de traitement"}, "Repris des fiches de traitement");
+      if (c==="relier") n++; else a++;
+    }
+    for (const g of D.unlinked){ const st = S.data.soustraitants.get(g.st._id); await persist("soustraitants", st._id, {...st, traitementIds:[...new Set([...arr(st.traitementIds), ...g.fiches.map(t=>t._id)])]}, "Relié aux fiches qui le citent"); l++; }
+  }catch(e){ writeError(e); return; }
+  LS33.set(STIGN_KEY, [...ig]); S.disc34 = {};
+  const parts = []; if (n) parts.push(`${n} ajouté${n>1?"s":""} et relié${n>1?"s":""}`); if (a) parts.push(`${a} ajouté${a>1?"s":""} sans lien`); if (l) parts.push(`${l} relié${l>1?"s":""}`);
+  const ign = D.missing.filter(g=>discChoice(g)==="non").length; if (ign) parts.push(`${ign} ignoré${ign>1?"s":""}`);
+  toast(parts.length ? "Sous-traitants : " + parts.join(", ") : "Aucun changement"); render();
+};
+
+/* ---------- À faire : par échéance, et prestataires à trier ---------- */
+const AFV_KEY = "egide-af-vue";
+function echeancier(){
+  const T = today(); const L = [];
+  items("violations").filter(v=>v.statut!=="close" && v.notifCnil!=="faite" && v.notifCnil!=="non_requise" && v.risque!=="aucun" && v.dateDecouverte).forEach(v=>{ const d = deadline72(v); if (d) L.push({due:isoLocal(d), t:`Notifier la CNIL : ${v.titre||"violation"}`, sub:`${v.ref||""} · fin des 72 h le ${fmtDT(d.toISOString())}`, cta:"Ouvrir", mod:"violations", id:v._id, tone:"crit"}); });
+  items("demandes").filter(d=>!["cloturee","refusee"].includes(d.statut) && d.dateReception).forEach(d=>{ const e = echeanceDDR(d); if (e) L.push({due:e, t:`Répondre à ${d.demandeur||"la demande"} (${optL(MODS.demandes.opts.type,d.type)||"demande"})`, sub:`${d.ref||""} · réponse due le ${fmtD(e)}`, cta:"Préparer la réponse", mod:"demandes", id:d._id, tone:"warn"}); });
+  items("actions").filter(a=>a.statut!=="fait" && a.echeance).forEach(a=>L.push({due:a.echeance, t:a.titre||"Action", sub:`${a.responsable?a.responsable+" · ":""}échéance le ${fmtD(a.echeance)}`, cta:"Ouvrir", mod:"actions", id:a._id, tone:"info"}));
+  items("conservation").filter(c=>c.echeance && !["realisee","effectuee","suspendue"].includes(c.statut)).forEach(c=>L.push({due:c.echeance, t:`${optL(MODS.conservation.opts.action,c.action)||"Suppression"} : ${titleOf("conservation",c)||"échéance"}`, sub:`prévue le ${fmtD(c.echeance)}`, cta:"Ouvrir", mod:"conservation", id:c._id, tone:"info"}));
+  items("traitements").filter(t=>t.statut==="actif" && t.prochaineRevue).forEach(t=>{ if (t.prochaineRevue <= addDays(60)) L.push({due:t.prochaineRevue, t:`Revoir la fiche « ${t.nom||t.ref} »`, sub:`${t.ref||""} · revue prévue le ${fmtD(t.prochaineRevue)}`, cta:"Ouvrir", mod:"traitements", id:t._id, tone:"info"}); });
+  const dated = new Set(L.map(x=>x.mod+":"+x.id));
+  const asap = (typeof nextActions==="function" ? nextActions() : []).filter(a=>{ const [k,m,id] = String(a.act||"").split("|"); return !(k==="open" && dated.has(m+":"+id)); }).map(a=>({t:a.t, sub:a.sub||"", cta:a.cta, act:a.act, tone:a.tone}));
+  const wk = addDays(7), mo = addDays(31);
+  const B = [["late","En retard", x=>x.due<T],["today","Aujourd'hui", x=>x.due===T],["week","Cette semaine", x=>x.due>T && x.due<=wk],["month","Ce mois-ci", x=>x.due>wk && x.due<=mo],["later","Plus tard", x=>x.due>mo]];
+  const G = B.map(([k,l,f])=>[k,l,L.filter(f).sort((a,b)=>a.due.localeCompare(b.due))]);
+  G.splice(2, 0, ["asap","Dès que possible", asap]);
+  return G.filter(g=>g[2].length);
+}
+function echHTML(){
+  const G = echeancier(); if (!G.length) return `<div class="allgood">${I.check}<span>Aucune échéance : tout est à jour.</span></div>`;
+  return `<div class="ech34">${G.map(([k,l,R])=>`<section class="ech34-g ${k}"><div class="ech34-l"><b>${esc(l)}</b><span>${R.length} action${R.length>1?"s":""}</span></div><div class="ech34-c">${R.slice(0,6).map(x=>`<button type="button" class="ech34-i" ${x.act?`data-action="nxt-go" data-a="${esc(x.act)}"`:`data-action="open" data-mod="${x.mod}" data-id="${esc(x.id)}"`}><span class="ech34-x"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="ech34-go">${esc(x.cta||"Ouvrir")} →</span></button>`).join("")}${R.length>6?`<span class="ech34-more">et ${R.length-6} autre${R.length-6>1?"s":""}</span>`:""}</div></section>`).join("")}</div>`;
+}
+const _val34 = vAlertes;
+vAlertes = function(){
+  let h = _val34(); const v = LS33.get(AFV_KEY, "ech");
+  const seg = `<div class="seg31" role="group" aria-label="Présentation"><button type="button" data-action="af-vue" data-v="ech" aria-pressed="${v==="ech"}">Par échéance</button><button type="button" data-action="af-vue" data-v="top" aria-pressed="${v==="top"}">Les 5 prochaines</button></div>`;
+  h = h.replace(/(<div class="af33-h"><div><h1>À faire<\/h1>)<p>[^<]*<\/p>/, `$1<p>${v==="ech"?"Toutes vos échéances, de la plus urgente à la plus lointaine.":"Commencez par ces actions, de la plus urgente à la moins urgente."}</p>`);
+  h = h.replace(`<button type="button" class="btn sm ghost" data-action="ag-open">`, `<span class="af34-r">${seg}<button type="button" class="btn sm ghost" data-action="ag-open">`).replace(/(Ajouter les échéances à Outlook<\/button>)/, "$1</span>");
+  if (v==="ech"){ if (/<div class="af33-l">/.test(h)) h = h.replace(/<div class="af33-l">[\s\S]*?<\/div>/, echHTML()); else h = h.replace(/(<\/div><\/div>|<\/span><\/div>)/, `$1${echHTML()}`); }
+  let nd = 0; try { nd = stDiscover().missing.length; } catch {}
+  if (nd){ const row = `<button type="button" class="af33-r" data-action="disc-go"><span class="af33-i">${I.org||""}</span><span>Prestataires cités dans vos fiches, absents de la liste</span><b>${nd}</b></button>`;
+    if (h.includes(`<div class="af33-s">`)) h = h.replace(`<div class="af33-s">`, `<div class="af33-s">${row}`);
+    else { const k = h.indexOf(`<details class="af33-all"`); const blk = `<h2 class="af33-t">À regarder aussi</h2><div class="af33-s">${row}</div>`; h = k>0 ? h.slice(0,k)+blk+h.slice(k) : h.replace(/<\/div>$/, blk+"</div>"); } }
+  return h;
+};
+
+/* ---------- AIPD : un parcours par analyse ---------- */
+const AIPD_NEXT = ["Décrire le contexte","Compléter les principes fondamentaux","Évaluer les risques","Valider l'analyse"];
+const RLV = [null,["Négligeable","t-ok"],["Limité","t-warn"],["Important","t-crit"],["Maximal","t-crit"]];
+function aipdRisk(t){ let m = 0; RISKS.forEach(([r])=>{ const g = +t[r+"_gr"] || +t[r+"_g"]; if (g > m) m = g; }); return m; }
+aipdBand = function(){
+  const L = items("aipd").filter(t=>matches("aipd",t)); if (!items("aipd").length) return "";
+  const S2 = L.filter(t=>t.statut!=="validee").concat(L.filter(t=>t.statut==="validee")).slice(0,6);
+  return `<section class="sig32 aipd34 rise31"><div class="sig-h"><h2>Avancement des analyses</h2><span class="muted">Les 4 étapes de la méthode CNIL</span></div><div class="ai34-g">${S2.map(t=>{
+    const done = AIPD_STEPS.map(([,f])=>Math.min(1, Math.max(0, f(t)))>=1); const cur = done.indexOf(false); const r = aipdRisk(t);
+    return `<button type="button" class="ai34-c" data-action="open" data-mod="aipd" data-id="${esc(t._id)}"><span class="ai34-h"><b>${esc(t.titre||"AIPD")}</b>${pill(MODS.aipd.opts.statut,t.statut)}</span>
+      <span class="ai34-m"><ol class="vs32 vs34">${AIPD_STEPS.map(([l],i)=>`<li class="${done[i]?"ok":i===cur?"cur":""}"><span class="vs-d">${done[i]?I.check:i+1}</span><b>${esc(l.replace("Principes fondamentaux","Principes"))}</b></li>`).join("")}</ol>
+      <span class="ai34-r"><small>Risque résiduel</small>${r?`<span class="pill ${RLV[r][1]}">${RLV[r][0]}</span>`:`<span class="pill t-neutral">À évaluer</span>`}</span></span>
+      <span class="ai34-f"><span>${cur<0?`<b>Analyse complète</b>`:`Prochaine étape : <b>${AIPD_NEXT[cur]}</b>`}</span><span class="lnk">${cur<0?"Ouvrir":"Continuer"} →</span></span></button>`; }).join("")}</div></section>`;
+};
+
+/* ---------- Violations : pleine largeur ---------- */
+function vioNext(t){
+  const dl = deadline72(t); const late = dl && dl < new Date();
+  if (needsCnil(t) && t.notifCnil!=="faite") return [late?"Notifier la CNIL et justifier le retard":"Notifier la CNIL", "Préparer la notification", late?"cr":"primary"];
+  if (!t.risque) return ["Évaluer le risque pour les personnes", "Évaluer", "primary"];
+  if (t.risque==="eleve" && t.infoPersonnes!=="faite" && t.infoPersonnes!=="non_requise") return ["Informer les personnes concernées", "Rédiger l'information", "primary"];
+  return ["Clôturer la violation", "Clôturer", ""];
+}
+vioBand = function(){
+  const O = items("violations").filter(t=>t.statut!=="close").sort((a,b)=>String(a.dateDecouverte||"").localeCompare(String(b.dateDecouverte||"")));
+  if (!O.length) return `<section class="sig32 vio-ok rise31"><span class="sig-ic ok">${I.check}</span><div><b>Aucune violation en cours</b><span>Consignez ici toute violation, même sans conséquence, dès sa découverte : le compte à rebours de 72 heures démarrera automatiquement.</span></div></section>`;
+  return `<section class="sig32 rise31"><div class="sig-h"><h2>Violations en cours</h2><span class="muted">${O.length} à traiter · le délai de 72 h court depuis la prise de connaissance</span></div>
+    <div class="vio34">${O.map(t=>{ const [txt, cta, cls] = vioNext(t); const dl = deadline72(t); const late = dl && dl < new Date() && needsCnil(t) && t.notifCnil!=="faite";
+      return `<article class="vio34-c ${late?"late":""}">${vioRing(t, true)}<div class="vio34-x"><span class="vio34-t"><span class="mono muted">${esc(t.ref||"")}</span>${late?`<span class="pill t-crit">Délai de 72 h dépassé</span>`:""}</span><button type="button" class="vio34-n" data-action="open" data-mod="violations" data-id="${esc(t._id)}">${esc(t.titre||"Violation")}</button>${vioSteps(t)}</div>
+        <div class="vio34-a"><span class="vio34-k">À faire maintenant</span><b>${esc(txt)}</b><button type="button" class="btn ${cls==="cr"?"danger solid":cls}" data-action="open" data-mod="violations" data-id="${esc(t._id)}">${esc(cta)}</button></div></article>`; }).join("")}</div></section>`;
+};
+
+/* ---------- Registre : tableau clair, une ligne par fiche ---------- */
+S.sort34 = LS33.get("egide-reg-sort", {k:"nom", d:1});
+const finFirst = t => { const F = finL(t).filter(x=>x.b); const B = [...new Set(F.map(x=>baseOf(x.b)?.l).filter(Boolean))]; return B.length ? B[0] + (B.length>1 ? ` +${B.length-1}` : "") : ""; };
+const alN = t => MODS.traitements.alerts(t).filter(a=>a.sev!=="info").length;
+const SORT34 = {ref:t=>t.ref||"", nom:t=>t.nom||"", dir:t=>t.service||"~", base:t=>finFirst(t)||"~", comp:t=>completeness(t), al:t=>alN(t), st:t=>t.statut||""};
+trtRow = function(t){
+  const c = completeness(t), n = alN(t), r = roleOf(t);
+  return `<button type="button" class="row-i rt34" data-action="open34" data-mod="traitements" data-id="${esc(t._id)}"><span class="mono rt34-ref">${esc(t.ref||"")}</span>
+    <span class="rt34-nm"><b>${esc(t.nom||"Sans nom")}</b>${r && r!=="responsable" ? roleBadge(t, true) : ""}</span>
+    <span class="rt34-dir">${t.service?esc(t.service):'<span class="muted">À rattacher</span>'}</span>
+    <span class="rt34-base">${esc(finFirst(t)) || '<span class="muted">À préciser</span>'}</span>
+    <span class="rt34-c"><span class="rt34-bar"><i style="width:${c}%;background:${c===100?"var(--ok)":c>=60?"var(--primary)":"var(--warn)"}"></i></span><small>${c} %</small></span>
+    <span class="rt34-al">${n?`<span class="rt34-n ${n>2?"c":"w"}" title="${n} point${n>1?"s":""} à revoir">${n}</span>`:`<span class="rt34-ok" title="Aucun point à revoir">${I.check}</span>`}</span>
+    <span class="rt34-st">${pill(STATUTS, t.statut)}</span></button>`;
+};
+const _rr34 = renderRows;
+renderRows = function(){
+  _rr34(); if (S.mod!=="traitements" || S.view!=="list") return; const el = $("#rows"); if (!el || !S.loaded.traitements) return;
+  const rows = items("traitements").filter(t=>matches("traitements",t)); if (!rows.length) return;
+  const {k, d} = S.sort34; const f = SORT34[k] || SORT34.nom;
+  rows.sort((a,b)=>{ const x = f(a), y = f(b); return (typeof x==="number" ? x-y : ALPHA(String(x),String(y))) * d || ALPHA(a.nom,b.nom); });
+  el.innerHTML = rows.map(trtRow).join("");
+};
+const _vtl34 = vTrtList;
+vTrtList = function(){
+  let h = _vtl34(); S.pv = null;
+  h = h.replace(/<aside class="pv" id="pv"[\s\S]*?<\/aside>/, "").replace(/<div class="pvlay[^"]*">/, `<div class="reg34">`).replace(/<div class="rb-r"><div class="seg31"[\s\S]*?<\/div><\/div>/, "");
+  const {k, d} = S.sort34; const H = [["ref","Réf."],["nom","Traitement"],["dir","Direction"],["base","Base légale"],["comp","Complétude"],["al","À revoir"],["st","Statut"]];
+  const head = `<div class="list-h rt34 rt34-h">${H.map(([kk,l])=>`<button type="button" class="rt34-s ${kk===k?"on":""}" data-action="sort34" data-k="${kk}" aria-sort="${kk===k?(d>0?"ascending":"descending"):"none"}">${l}<i aria-hidden="true">${kk===k?(d>0?"▲":"▼"):"↕"}</i></button>`).join("")}</div>`;
+  return h.replace(/<div class="list-h has-md"[^>]*>[\s\S]*?<\/div>(<div class="list" id="rows">)/, head + "$1");
+};
+
+/* ---------- Projets : étapes en haut, liste en dessous ---------- */
+VW_DEF.projets = "list";
+try { if (!localStorage.getItem("egide-vw34-projets")){ localStorage.setItem("egide-vw-projets","list"); localStorage.setItem("egide-vw34-projets","1"); } } catch {}
+const _vl34 = vList;
+vList = function(){
+  let h = _vl34(); if (S.mod!=="projets") return h;
+  h = h.replace(/<div class="vw32">[\s\S]*?<\/div><\/div>/, "");
+  const PK = Object.keys(MODS.projets.opts.statut).filter(k=>k!=="abandonne").join("|");
+  h = h.replace(new RegExp(`<button[^>]*data-action="fstat" data-v="(${PK})"[^>]*>[\\s\\S]*?<\\/button>`, "g"), "");
+  const all = items("projets"); const cur = S.filters?.statut || "";
+  const ph = Object.entries(MODS.projets.opts.statut).filter(([k])=>k!=="abandonne");
+  const chev = `<div class="ph34" role="group" aria-label="Phases du projet">${ph.map(([k,o],i)=>{ const n = all.filter(t=>(t.statut||"idee")===k).length; return `<button type="button" class="ph34-b ${cur===k?"on":""} ${i===0?"first":""}" data-action="ph34" data-v="${k}" aria-pressed="${cur===k}"><small>${esc(o.l)}</small><b>${n}</b></button>`; }).join("")}</div>`;
+  const k = h.indexOf(`<div class="fbar">`); return k>0 ? h.slice(0,k) + chev + h.slice(k) : chev + h;
+};
+
+/* ---------- Pilotage : onglets critiques / à corriger / à surveiller ---------- */
+const _vp34 = vPilotage;
+vPilotage = function(){
+  let h = _vp34(); if ((S.pilTab||"dirs")!=="controle") return h;
+  const C = coherence(); const n = s => C.filter(r=>!s || r.sev===s).reduce((a,r)=>a+r.list.length,0); const f = S.ctl34 || "";
+  const T = [["","Tous",n(""),"var(--heading)"],["crit","Critiques",n("crit"),"var(--crit)"],["warn","À corriger",n("warn"),"var(--warn)"],["info","À surveiller",n("info"),"var(--muted)"]];
+  const tabs = `<div class="ctl34" role="tablist" aria-label="Filtrer les incohérences">${T.map(([k,l,c,col])=>`<button type="button" role="tab" class="ctl34-t ${f===k?"on":""}" style="--tc:${col}" data-action="ctl34" data-s="${k}" aria-selected="${f===k}">${l} <b>${c}</b></button>`).join("")}</div>`;
+  h = h.replace(/<div class="pctl-sum">[\s\S]*?(<span style="flex:1"><\/span>)/, `<div class="pctl-sum">${tabs}$1`);
+  if (f){ h = h.replace(/<details class="pctl (crit|warn|info)"\s*(open)?\s*>/g, (m, s) => s===f ? `<details class="pctl ${s}" open>` : `<details class="pctl ${s}" hidden>`);
+    if (!n(f)) h = h.replace(/(<div class="pctl-sum">[\s\S]*?<\/div>)/, `$1<div class="allgood">${I.check}<span>Aucun point dans cette catégorie.</span></div>`); }
+  return h;
+};
+
+/* ---------- Histoire des données personnelles : du texte à la place des films ---------- */
+(()=>{
+  const strip = (y, c) => y && c.startsWith(y+" : ") ? c.charAt(y.length+3).toUpperCase() + c.slice(y.length+4) : c;
+  const toRead = sl => ({k:"lecture", t:sl.t, lead:String(sl.lead||"").replace(/^Une minute pour comprendre/,"Pour comprendre"), n:sl.scenes.map(s=>[s.year||"", strip(s.year, s.cap)])});
+  COURSE_HIST.chapters.forEach(ch=>{ ch.slides = ch.slides.map(sl => sl && sl.k==="film" ? toRead(sl) : sl); });
+  COURSE_HIST.pitch = "Des cartes perforées à l'IA : les grandes affaires qui ont fait naître nos droits, racontées en récits, frises et cas réels.";
+})();
+const _sh34 = slideHTML;
+slideHTML = function(sl){
+  if (sl && sl.k==="lecture"){
+    let y0 = ""; const rows = sl.n.map(([y, txt], i) => { const show = y && y!==y0; if (y) y0 = y; return `<li class="rd34-i ai" style="--i:${Math.min(i+2,12)}"><span class="rd34-y">${show?esc(y):""}</span><span class="rd34-d" aria-hidden="true"></span><p>${esc(txt)}</p></li>`; }).join("");
+    return `<div class="slide rd34"><span class="k ai" style="--i:0">À lire · ${Math.max(1, Math.round(sl.n.reduce((a,[,x])=>a+x.split(/\s+/).length,0)/180))} min</span><h2 class="ai" style="--i:1">${esc(sl.t)}</h2>${sl.lead?`<p class="lead ai" style="--i:1">${esc(sl.lead)}</p>`:""}<ol class="rd34-l">${rows}</ol></div>`;
+  }
+  return _sh34(sl);
+};
+
+Object.assign(lot30Actions, {
+  "disc-set"(el){ S.disc34[el.dataset.k] = el.dataset.v; const g = el.closest(".disc34-seg"); g?.querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked", b===el)); },
+  "disc-none"(){ const D = stDiscover(); D.missing.forEach(g=>{ S.disc34[norm2(g.nom)] = "non"; }); render(); setTimeout(()=>document.getElementById("stdisc")?.scrollIntoView({block:"center"}), 60); },
+  "disc-go"(){ go("list","soustraitants"); setTimeout(()=>{ const p = document.getElementById("stdisc"); if (p){ p.scrollIntoView({behavior:"smooth", block:"center"}); p.classList.add("flash34"); setTimeout(()=>p.classList.remove("flash34"), 1600); } }, 120); },
+  "af-vue"(el){ LS33.set(AFV_KEY, el.dataset.v); render(); },
+  "open34"(el){ actions.open({dataset:{mod:el.dataset.mod, id:el.dataset.id}}); },
+  "sort34"(el){ const k = el.dataset.k; S.sort34 = {k, d: S.sort34.k===k ? -S.sort34.d : (["comp"].includes(k) ? 1 : (k==="al" ? -1 : 1))}; LS33.set("egide-reg-sort", S.sort34); render(); },
+  "ph34"(el){ const v = el.dataset.v; S.filters = {...S.filters, statut: (S.filters?.statut===v ? "" : v)}; render(); },
+  "ctl34"(el){ S.ctl34 = el.dataset.s || ""; render(); },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
