@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.22-s
+  Égide · version 2026.12.22-v
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4030,6 +4030,42 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .lic44-p header>div{min-width:0}.lic44-p header p{overflow-wrap:anywhere}.lic44-p header,.lic44-p footer{flex:none}
 .lic44-p header a{color:var(--primary)}
 
+/* ===== Lot 45 : référentiel, export et import ===== */
+.rf45-e{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rf45-x{position:relative}
+.rf45-m{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:290px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 14px 40px rgba(0,40,80,.18);padding:6px}
+.rf45-mh{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px 4px}
+.rf45-mi{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:7px 10px;border-radius:9px;cursor:pointer}
+.rf45-mi:hover,.rf45-mi:focus-visible{background:var(--sunk)}
+.rf45-mi b{display:block;font-size:.88rem;color:var(--heading)}.rf45-mi small{display:block;font-size:.76rem;color:var(--muted)}
+.rf45-ft{flex:none;width:40px;text-align:center;font:800 .62rem/20px system-ui,sans-serif;color:#fff;border-radius:5px}
+.rf45-imp{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;padding:14px 18px;margin:0 0 14px;border-radius:14px;border:2px solid var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--surface))}
+.rf45-imp b{display:block;color:var(--heading)}.rf45-imp small{display:block;color:var(--muted);font-size:.84rem}
+.rf45-imp ul{margin:6px 0 0;padding-left:18px;font-size:.86rem}
+.rf45-ia{display:flex;gap:8px}
+.rf45-own{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:0 0 14px;border-radius:12px;background:var(--sunk);font-size:.86rem}
+.rf45-own .lnk.danger{color:var(--crit)}
+.rf45-del{margin:0 0 14px}
+
+/* ===== Lot 46 : volume exact, source en liste ===== */
+.vol46{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+.vol46-or{font-size:.8rem;color:var(--muted)}
+.vol46-n{display:flex;align-items:center;margin:0!important;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.vol46-n:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.vol46-n input{width:110px;border:0!important;box-shadow:none!important;outline:0!important;background:transparent!important;text-align:right;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.vol46-n input::-webkit-outer-spin-button,.vol46-n input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.vol46-n span{padding:0 10px 0 2px;font-size:.8rem;color:var(--muted)}
+@media (max-width:520px){.vol46{grid-template-columns:1fr}.vol46-or{display:none}.vol46-n input{width:100%;text-align:left}}
+.tag46-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 6px 6px 8px!important;min-height:44px}
+.tag46-c{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 11px;border-radius:99px;background:var(--primary-soft);color:var(--primary);font-size:.82rem;font-weight:600;line-height:1.2}
+.tag46-c button{all:unset;cursor:pointer;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;font-size:.95rem;line-height:1;color:inherit;opacity:.65}
+.tag46-c button:hover{opacity:1;background:color-mix(in srgb,var(--primary) 15%,transparent)}.tag46-c button:focus-visible{outline:2px solid var(--primary)}
+.tag46-in{flex:1;min-width:200px;display:flex;align-items:center}
+.tag46-in .tag-in{flex:1;min-width:0}
+.tag46-in input::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
+.tag46-open{all:unset;cursor:pointer;flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.tag46-open:hover{background:var(--sunk);color:var(--heading)}.tag46-open:focus-visible{outline:2px solid var(--primary)}
+
 </style>
 
 <div class="app">
@@ -4465,7 +4501,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-s";
+const EGIDE_VERSION = "2026.12.22-v";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18506,6 +18542,188 @@ function verHide(){ const av = document.getElementById("appver"); if (av && av.t
 const _rn44c = render;
 render = function(){ _rn44c.apply(this, arguments); try { verHide(); } catch {} };
 setTimeout(()=>{ try { verHide(); } catch {} }, 0);
+
+/* ================= Lot 45 : référentiel des durées — export en 7 formats, import, retrait de vos durées ================= */
+const RF45_HEAD = ["Domaine","Données ou document","Base active","Archivage intermédiaire","Point de départ","Ensuite","Nature de la durée","Texte ou source","Lien","Précision","Origine"];
+const rf45Row = e => [e.dom||"", e.n||"", e.act||"", e.arch||"Aucun", e.dep||"", rfFin(e.fin)||"Suppression", (RF_NAT[e.nat]||RF_NAT.bp).l, e.src||"", e.url||"", e.note||"", e.custom==="adapte"?"Adaptée par l'organisme":e.custom?"Ajoutée par l'organisme":"Référentiel Égide"];
+const rf45Name = ext => `${slugOrg()}-referentiel-durees-conservation-${today()}.${ext}`;
+const RF45 = {menu:false, imp:null, delAll:false};
+const RF45_FMT = [
+  ["xlsx","XLSX","#1d7a46","Excel","Une ligne par durée, avec filtres"],
+  ["docx","DOCX","#2b5797","Word","Document mis en page par domaine"],
+  ["pdf","PDF","#c8243d","PDF","Pour diffusion ou impression"],
+  ["csv","CSV","#5c6b7a","CSV","Pour l'import dans un autre outil"],
+  ["ods","ODS","#1A8A80","OpenDocument","LibreOffice"],
+  ["md","MD","#6b4fbb","Markdown","Pour Copilot, un wiki ou SharePoint"],
+  ["html","HTML","#b45309","Page web","S'ouvre dans tout navigateur"],
+  ["json","JSON","#003865","JSON","Sauvegarde de vos durées, réimportable"],
+];
+const csv45 = v => { const s = String(v==null?"":v); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+const md45 = v => String(v==null?"":v).replace(/\|/g,"\\|").replace(/\r?\n/g," ");
+function rf45Groups(L){ const G = []; L.forEach(e=>{ let g = G.find(x=>x.d===e.dom); if (!g){ g = {d:e.dom, it:[]}; G.push(g); } g.it.push(e); }); return G; }
+async function rf45Export(fmt){
+  if (!S.dl) return toast("Téléchargement indisponible dans cette vue.");
+  const L = rfFiltered(); if (!L.length) return toast("Aucune durée à exporter.");
+  const titre = `Référentiel des durées de conservation · ${S.org.rs||S.org.nom||""}`.replace(/ · $/,"");
+  try {
+    if (fmt==="xlsx") return rfXlsx(L);
+    if (fmt==="pdf") return rfPdf(L);
+    if (fmt==="docx") return await save(rf45Name("docx"), rfDocx(L));
+    if (fmt==="csv"){ const t = "\ufeff" + [RF45_HEAD, ...L.map(rf45Row)].map(r=>r.map(csv45).join(";")).join("\r\n"); return await save(rf45Name("csv"), new Blob([t], {type:"text/csv;charset=utf-8"})); }
+    if (fmt==="ods"){ const X = await loadXLSX(); const wb = X.utils.book_new(); const ws = X.utils.aoa_to_sheet([RF45_HEAD, ...L.map(rf45Row)]); ws["!cols"] = [18,34,30,30,26,16,22,40,30,30,20].map(w=>({wch:w})); X.utils.book_append_sheet(wb, ws, "Durées"); const buf = X.write(wb, {bookType:"ods", type:"array"}); return await save(rf45Name("ods"), new Blob([buf], {type:"application/vnd.oasis.opendocument.spreadsheet"})); }
+    if (fmt==="md"){ let t = `# ${titre}\n\nExport du ${fmtD(today())} · ${L.length} durées. Ce référentiel n'est pas exhaustif et ne remplace pas la lecture du texte cité.\n`;
+      rf45Groups(L).forEach(g=>{ t += `\n## ${md45(g.d)}\n\n| Données | Base active | Archivage | Point de départ | Ensuite | Nature | Source |\n|---|---|---|---|---|---|---|\n`; g.it.forEach(e=>{ const r = rf45Row(e); t += `| ${md45(r[1])} | ${md45(r[2])} | ${md45(r[3])} | ${md45(r[4])} | ${md45(r[5])} | ${md45(r[6])} | ${md45(r[7])}${r[8]?` ([lien](${r[8]}))`:""} |\n`; }); });
+      return await save(rf45Name("md"), new Blob([t], {type:"text/markdown;charset=utf-8"})); }
+    if (fmt==="html"){ const tb = rf45Groups(L).map(g=>`<h2>${esc(g.d)}</h2><table><thead><tr>${["Données","Base active","Archivage","Point de départ","Ensuite","Nature","Source"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${g.it.map(e=>{ const r = rf45Row(e); return `<tr><td><b>${esc(r[1])}</b>${r[9]?`<br><small>${esc(r[9])}</small>`:""}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td>${esc(r[7])}${/^https?:\/\//.test(r[8])?` · <a href="${esc(r[8])}">lien</a>`:""}</td></tr>`; }).join("")}</tbody></table>`).join("");
+      const t = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(titre)}</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#222;max-width:1100px;margin:32px auto;padding:0 16px}h1{color:#003865}h2{color:#1A8A80;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f6f9}small{color:#666}</style></head><body><h1>${esc(titre)}</h1><p>Export du ${esc(fmtD(today()))} · ${L.length} durées. Ce référentiel n'est pas exhaustif et ne remplace pas la lecture du texte cité.</p>${tb}</body></html>`;
+      return await save(rf45Name("html"), new Blob([t], {type:"text/html;charset=utf-8"})); }
+    if (fmt==="json"){ const own = [...S.refCustom.values()].map(c=>{ const {_id, ...x} = c; return {...x, _ref:_id}; });
+      const J = {format:"egide-referentiel-durees", version:1, exportLe:new Date().toISOString(), organisme:S.org.rs||S.org.nom||"", vosDurees:own, affichees:L.map(e=>({id:e.id, dom:e.dom, n:e.n, act:e.act, arch:e.arch, dep:e.dep, fin:e.fin, nat:e.nat, src:e.src, url:e.url, note:e.note, origine:rf45Row(e)[10]}))};
+      return await save(rf45Name("json"), new Blob([JSON.stringify(J, null, 2)], {type:"application/json"})); }
+  } catch(e){ console.error(e); toast("Export impossible : " + (e.message||e)); }
+}
+/* ---------- Import d'un fichier JSON exporté par Égide ---------- */
+function rf45Parse(txt){
+  let J; try { J = JSON.parse(txt); } catch { throw new Error("Ce fichier n'est pas un JSON valide."); }
+  if (J?.format!=="egide-referentiel-durees" || !Array.isArray(J.vosDurees)) throw new Error("Ce fichier n'est pas un export du référentiel Égide (format JSON).");
+  const S1 = s => String(s==null?"":s).slice(0, 600);
+  const have = new Set(rfAll().filter(e=>e.custom==="ajout").map(e=>norm(e.dom+"|"+e.n)));
+  const L = J.vosDurees.slice(0, 500).filter(x=>x && typeof x==="object" && S1(x.n).trim() && S1(x.act).trim()).map(x=>{
+    const d = {dom:S1(x.dom)||"Autres", n:S1(x.n), act:S1(x.act), arch:S1(x.arch), dep:S1(x.dep), fin:["suppr","anon","archives","dossier",""].includes(x.fin)?x.fin:"", nat:["obl","reco","bp"].includes(x.nat)?x.nat:"bp", src:S1(x.src), url:/^https?:\/\/\S+$/.test(x.url||"")?S1(x.url):"", note:S1(x.note)};
+    const base = x.baseId && RF_BASE.find(b=>b.id===x.baseId);
+    if (base) return {...d, baseId:base.id, kind:"adapte", dup:false};
+    return {...d, kind:"ajout", dup:have.has(norm(d.dom+"|"+d.n))};
+  });
+  return {src:J.organisme||"", date:J.exportLe||"", L};
+}
+async function rf45Import(){
+  const P = RF45.imp; if (!P || !W()) return; const lot = "imp-" + Date.now(); let n = 0;
+  try {
+    for (const x of P.L.filter(x=>!x.dup)){
+      const {kind, dup, ...d} = x; const meta = {modifieLe:new Date().toISOString(), modifiePar:S.meName||"", importLot:lot};
+      if (kind==="adapte"){ const b = RF_BASE.find(b=>b.id===x.baseId); const ex = [...S.refCustom.values()].find(c=>c.baseId===x.baseId); const did = ex?._id || "base-"+x.baseId; const doc = {...d, ...meta, chk:b.chk||[], max:b.max||0, kw:b.kw||"", du:b.du||null}; await S.db.collection("referentiel").doc(did).set(doc); S.refCustom.set(did, {...doc, _id:did}); }
+      else { const did = S.db.collection("referentiel").doc().id; const doc = {...d, ...meta, kw:d.n}; await S.db.collection("referentiel").doc(did).set(doc); S.refCustom.set(did, {...doc, _id:did}); }
+      n++;
+    }
+  } catch(e){ writeError(e); }
+  RF45.imp = null; rfSyncLegacy(); render();
+  toastUndo(`${n} durée${n>1?"s":""} importée${n>1?"s":""}`, async()=>{ const ids = [...S.refCustom.values()].filter(c=>c.importLot===lot).map(c=>c._id); for (const id of ids){ try { await S.db.collection("referentiel").doc(id).delete(); S.refCustom.delete(id); } catch(e){ writeError(e); } } rfSyncLegacy(); render(); toast("Import annulé"); });
+}
+/* ---------- Retirer toutes vos durées (ajouts à la corbeille, adaptations rétablies) ---------- */
+async function rf45DelAll(){
+  const L = rfAll().filter(e=>e.custom && e._id); let a = 0, b = 0;
+  for (const e of L){ try { const c = S.refCustom.get(e._id); if (e.custom==="ajout"){ await trPut("reference", "referentiel", e._id, c, e.n, ""); a++; } else b++; await S.db.collection("referentiel").doc(e._id).delete(); S.refCustom.delete(e._id); } catch(err){ writeError(err); } }
+  RF45.delAll = false; RF.nat = ""; rfSyncLegacy(); render();
+  toast(`${a} durée${a>1?"s":""} placée${a>1?"s":""} dans la corbeille${b?`, ${b} adaptation${b>1?"s":""} annulée${b>1?"s":""}`:""}`);
+}
+/* ---------- Page ---------- */
+const _vr45 = vReferentiel;
+vReferentiel = function(){
+  let h = _vr45(); const all = rfAll(), L = rfFiltered(); const own = all.filter(e=>e.custom).length;
+  const menu = `<div class="rf45-x"><button type="button" class="btn ${RF45.menu?"on":""}" data-action="rf45-menu" aria-expanded="${RF45.menu}" ${S.dl&&L.length?"":"disabled"}>${I.dl}Exporter${L.length<all.length?` (${L.length})`:""} ▾</button>
+    ${RF45.menu?`<div class="rf45-m" role="menu"><div class="rf45-mh">${L.length<all.length?`Les ${L.length} durées affichées`:"Tout le référentiel"}</div>${RF45_FMT.map(([k,tag,c,l,s])=>`<button type="button" role="menuitem" class="rf45-mi" data-action="rf45-exp" data-f="${k}"><span class="rf45-ft" style="background:${c}">${tag}</span><span><b>${l}</b><small>${s}</small></span></button>`).join("")}</div>`:""}</div>
+    ${W()?`<label class="btn" title="Importer un fichier JSON exporté par Égide">${I.upload||I.dl}Importer<input type="file" accept=".json,application/json" data-rf45-imp hidden></label>`:""}`;
+  h = h.replace(/<div class="rf-exp" role="group" aria-label="Exporter">[\s\S]*?<\/div>/, `<div class="rf-exp rf45-e" role="group" aria-label="Exporter et importer">${menu}</div>`);
+  let extra = "";
+  if (RF45.imp){ const P = RF45.imp; const nNew = P.L.filter(x=>!x.dup).length, nDup = P.L.length - nNew;
+    extra += `<section class="rf45-imp"><div><b>Importer ${nNew} durée${nNew>1?"s":""}${P.src?` de « ${esc(P.src)} »`:""}</b><small>${P.L.filter(x=>x.kind==="ajout"&&!x.dup).length} ajout(s), ${P.L.filter(x=>x.kind==="adapte").length} adaptation(s) de durées CNIL${nDup?` · ${nDup} déjà présente(s), ignorée(s)`:""}${P.date?` · export du ${fmtD(P.date.slice(0,10))}`:""}. Vous pourrez annuler juste après.</small><ul>${P.L.slice(0,6).map(x=>`<li>${esc(x.n)} <span class="muted">· ${esc(x.dom)}${x.dup?" · déjà présente":""}</span></li>`).join("")}${P.L.length>6?`<li class="muted">… et ${P.L.length-6} autre(s)</li>`:""}</ul></div><div class="rf45-ia"><button type="button" class="btn" data-action="rf45-imp-x">Annuler</button><button type="button" class="btn primary" data-action="rf45-imp-ok" ${nNew?"":"disabled"}>Importer</button></div></section>`; }
+  if (own && W()){
+    extra += RF45.delAll ? `<div class="confirm rf45-del"><span>Retirer vos ${own} durée${own>1?"s":""} ? Les ajouts vont dans la corbeille (restaurables), les durées CNIL adaptées reviennent à leur version d'origine.</span><button type="button" class="btn sm" data-action="rf45-del-x">Annuler</button><button type="button" class="btn sm danger solid" data-action="rf45-del-ok">Tout retirer</button></div>`
+      : (RF.nat==="org" ? `<div class="rf45-own"><span>${own} durée${own>1?"s":""} ajoutée${own>1?"s":""} ou adaptée${own>1?"s":""} par votre organisme. Chacune se modifie ou se supprime depuis sa carte.</span><button type="button" class="lnk danger" data-action="rf45-del">Retirer toutes vos durées</button></div>` : "");
+  }
+  if (extra){ const k = h.indexOf(`<div class="rf-bar">`); h = k>0 ? h.slice(0,k) + extra + h.slice(k) : h; }
+  return h;
+};
+document.addEventListener("click", e => { if (RF45.menu && !e.target.closest(".rf45-x")){ RF45.menu = false; if (S.view==="referentiel") render(); } }, true);
+document.addEventListener("keydown", e => { if (e.key==="Escape" && RF45.menu){ RF45.menu = false; render(); } });
+document.addEventListener("change", e => { if (!e.target.matches?.("[data-rf45-imp]")) return; const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; if (f.size > 3e6) return toast("Fichier trop volumineux.");
+  f.text().then(t=>{ try { RF45.imp = rf45Parse(t); if (!RF45.imp.L.length) { RF45.imp = null; toast("Aucune durée à importer dans ce fichier."); } render(); } catch(x){ RF45.imp = null; toast(x.message); } }); });
+Object.assign(lot30Actions, {
+  "rf45-menu"(){ RF45.menu = !RF45.menu; render(); },
+  "rf45-exp"(el){ RF45.menu = false; render(); rf45Export(el.dataset.f); },
+  "rf45-imp-x"(){ RF45.imp = null; render(); },
+  "rf45-imp-ok"(){ rf45Import(); },
+  "rf45-del"(){ RF45.delAll = true; render(); },
+  "rf45-del-x"(){ RF45.delAll = false; render(); },
+  "rf45-del-ok"(){ rf45DelAll(); },
+});
+CMDS.push(["Référentiel des durées", "Durées de conservation CNIL et les vôtres : ajouter, exporter (Excel, Word, PDF, CSV, ODS, Markdown, HTML, JSON)", "rf-open", {}, norm("referentiel durees conservation duree export excel word pdf csv json import ajouter")]);
+
+/* ================= Lot 46 : données sensibles fiables, nombre exact de personnes, source de collecte en liste ================= */
+
+/* ---------- 1. Données sensibles : une case vide ne compte plus ---------- */
+const sens46 = t => arr(t?.sensibles).map(x=>String(x||"").trim()).filter(Boolean);
+const _ta46 = MODS.traitements.alerts;
+MODS.traitements.alerts = t => _ta46(t).flatMap(a => {
+  if (a.t!=="Données sensibles sans exception justifiée") return [a];
+  const L = sens46(t); if (!L.length) return [];
+  return [{...a, s:`Cochée${L.length>1?"s":""} dans la fiche : ${L.join(", ")}. Indiquez l'exception de l'article 9.2 qui autorise ce traitement, ou décochez ${L.length>1?"ces cases":"cette case"} s'il n'en contient pas.`}];
+});
+/* Les valeurs vides enregistrées par d'anciens imports sont retirées à l'enregistrement et lors de la passe automatique */
+const _ps46 = persist;
+persist = async function(mod, id, data, action){
+  if (mod==="traitements" && data && Array.isArray(data.sensibles)){ const c = data.sensibles.map(x=>String(x||"").trim()).filter(Boolean); if (c.length!==data.sensibles.length) data = {...data, sensibles:c}; }
+  return _ps46(mod, id, data, action);
+};
+const _sw46 = sweep39;
+sweep39 = async function(){
+  let n = 0;
+  for (const t of items("traitements")){ const raw = arr(t.sensibles); if (raw.length && sens46(t).length!==raw.length) n += await put39("traitements", t, {sensibles:sens46(t)}, `case vide retirée des données sensibles (${t.ref||t.nom})`); }
+  return n + await _sw46();
+};
+
+/* ---------- 2. Nombre de personnes : tranche ou nombre exact ---------- */
+const volBucket46 = n => n<100 ? "moins100" : n<=1000 ? "100_1000" : n<=10000 ? "1000_10000" : "plus10000";
+const fmtN46 = n => Number(n).toLocaleString("fr-FR");
+const _t28_46 = trt28Block;
+trt28Block = function(d){
+  let h = _t28_46(d);
+  const a = h.indexOf(`<select id="e-volume"`); if (a>=0){ const b = h.indexOf(`</select>`, a); if (b>0){ const nb = d.volumeNb!=null && d.volumeNb!=="" ? esc(String(d.volumeNb)) : "";
+    h = h.slice(0, a) + `<div class="vol46">` + h.slice(a, b+9) + `<span class="vol46-or">ou</span><label class="vol46-n"><input type="number" inputmode="numeric" min="0" step="1" id="e-volumeNb" data-field="volumeNb" value="${nb}" placeholder="Nombre exact" aria-label="Nombre exact de personnes"><span>pers.</span></label></div>` + h.slice(b+9);
+    h = h.replace(`<span class="hint">Utile pour l'AIPD et pour évaluer une violation.</span>`, `<span class="hint">Une tranche, ou le nombre exact si vous le connaissez.</span>`); } }
+  h = h.replace(`<select id="e-collecte" data-field="collecte"`, `<select id="e-collecte" data-field="collecte" data-nocards`);
+  return h;
+};
+document.addEventListener("input", e => {
+  if (e.target.id!=="e-volumeNb" || !S.draft) return; const v = String(e.target.value||"").trim(); const n = Number(v);
+  if (v==="" || !Number.isFinite(n) || n<0){ S.draft.volumeNb = ""; return; }
+  S.draft.volumeNb = Math.round(n); S.draft.volume = volBucket46(n); S.dirty = true;
+  const s = document.getElementById("e-volume"); if (s && s.value!==S.draft.volume) s.value = S.draft.volume;
+});
+document.addEventListener("change", e => { if (e.target.id==="e-volume" && S.draft && S.draft.volumeNb!=="" && S.draft.volumeNb!=null && volBucket46(+S.draft.volumeNb)!==e.target.value){ S.draft.volumeNb = ""; const i = document.getElementById("e-volumeNb"); if (i) i.value = ""; } });
+const _vt46 = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vt46.apply(this, arguments); const t = S.data.traitements.get(S.selId); if (!t || t.volumeNb==null || t.volumeNb==="") return h;
+  return h.replace(/(Nombre de personnes(?: concernées)?<\/dt><dd>)([^<]*)(<\/dd>)/, (m, a, b, c) => `${a}${fmtN46(t.volumeNb)} personne${+t.volumeNb>1?"s":""}${b?` <span class="muted">(${b})</span>`:""}${c}`);
+};
+
+/* ---------- 3. Source des données : liste déroulante + saisie libre, sous le mode de collecte ---------- */
+const SRC46 = [
+  "Collecte directe auprès de la personne","Formulaire en ligne","Formulaire papier","Entretien ou rendez-vous","Échanges par e-mail ou téléphone","Candidature par e-mail","Espace client ou compte en ligne","Application mobile","Questionnaire ou enquête","Badge ou carte d'accès",
+  "Caméra de vidéoprotection","Drone (prise de vue)","Capteurs ou objets connectés","Géolocalisation de véhicules ou d'appareils","Journaux informatiques (logs)","Cookies et traceurs du site","Enregistrement des appels",
+  "Saisie par les services internes","Manager ou service RH","Cabinet de recrutement","Job boards et LinkedIn","Cooptation par un salarié","Client ou donneur d'ordre","Partenaire ou sous-traitant","Fichier acheté ou loué (courtier)","Organismes publics ou sociaux (URSSAF, CPAM, France Travail…)","Administration ou autorité (DGAC, préfecture…)","Mutuelle ou prévoyance","Banque ou organisme de paiement","Données publiques (registres, annuaires, sites web)","Réseaux sociaux","Autre traitement de l'entreprise (réutilisation)"
+];
+TAG_CFG.source.sugg = () => [...new Set([...SRC46, ...items("traitements").flatMap(t=>TAG_CFG.source.split(t.source))])];
+const _te46 = tagEditor;
+tagEditor = function(d, k){
+  if (k!=="source") return _te46(d, k);
+  const C = TAG_CFG.source, L = C.split(d.source); const sug = C.sugg().filter(x=>!L.some(y=>norm2(y)===norm2(x)));
+  return `<div class="f full tagf tag46" id="tag-source"><label for="tag-in-source">Source des données</label>
+    <div class="tagbox tag46-box">${L.map((x,i)=>`<span class="tag46-c">${esc(x)}<button type="button" data-action="tag-del" data-k="source" data-i="${i}" aria-label="Retirer ${esc(x)}">×</button></span>`).join("")}<span class="tag46-in"><input type="text" id="tag-in-source" class="tag-in" data-tag="source" list="dl-src46" placeholder="${L.length?"Ajouter une source":"Choisir ou saisir une source"}" autocomplete="off"><button type="button" class="tag46-open" data-action="tag46-open" aria-label="Afficher la liste des sources" title="Afficher la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span></div>
+    <datalist id="dl-src46">${sug.map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
+    <span class="hint">Choisissez dans la liste ou tapez la vôtre, puis Entrée.</span></div>`;
+};
+/* Un choix dans la liste s'ajoute aussitôt */
+document.addEventListener("input", e => { const el = e.target; if (el.id!=="tag-in-source" || !S.draft) return; const v = el.value.trim(); if ((!e.inputType || e.inputType==="insertReplacementText") && v && TAG_CFG.source.sugg().some(x=>x===v)) setTimeout(()=>tagAdd("source", v, true), 0); });
+Object.assign(lot30Actions, { "tag46-open"(){ const i = document.getElementById("tag-in-source"); if (!i) return; if (i.value.trim()) return tagAdd("source", i.value, true); i.focus(); try { i.showPicker?.(); } catch {} } });
+/* La source se place juste sous « Les données sont collectées » */
+function src46Move(){
+  if (S.view!=="edit" || S.mod!=="traitements") return;
+  const box = document.getElementById("tag-source"), col = document.getElementById("e-collecte")?.closest(".f"); if (!box || !col || col.nextElementSibling===box) return;
+  col.after(box);
+}
+const _rn46 = render;
+render = function(){ _rn46.apply(this, arguments); try { src46Move(); } catch {} };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
