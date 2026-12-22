@@ -3914,6 +3914,43 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 @media (max-width:600px){.dr39{grid-template-columns:minmax(0,1fr);gap:10px}.dr39-a{flex-direction:row;justify-content:flex-start;gap:10px}.dr39-top{grid-template-columns:auto minmax(0,1fr)}.dr39-top em{grid-column:2}}
 .dr39-so button{white-space:nowrap}
 
+/* ===== Lot 40 : anneau des violations ===== */
+.vr40 .vr-t{padding:0 10px;text-align:center;gap:1px}
+.vr40 .vr-t b{white-space:nowrap;letter-spacing:-.01em}
+.vr40.done .vr-t b{font-size:.66rem}
+.vr40.big.done .vr-t b{font-size:.8rem}
+.vr40 .vr-t i{display:block;width:16px;height:16px;line-height:0}.vr40.big .vr-t i{width:22px;height:22px;margin-bottom:2px}
+.vr40 .vr-t i svg{width:100%;height:100%}
+.vr40 .vr-a{transition:none}
+.vr40.big .vr-t small{font-size:.64rem;white-space:nowrap}
+
+/* ===== Lot 41 : sélecteurs de vue, tableau d'évolution ===== */
+.seg31{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,56,101,.05)}
+.seg31 button{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:9px;font-size:.84rem;font-weight:600;color:var(--muted);background:transparent;box-shadow:none;transition:background .15s,color .15s;white-space:nowrap}
+.seg31 button:hover{background:var(--sunk);color:var(--heading)}
+.seg31 button[aria-pressed="true"],.seg31 button.on{background:var(--primary-soft);color:var(--primary);box-shadow:none;font-weight:700}
+.seg31 button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.seg31 .sg41{width:16px;height:16px;flex:none;opacity:.85}
+.seg31 button[aria-pressed="true"] .sg41{opacity:1}
+@media (max-width:520px){.seg31 button{padding:7px 10px}}
+
+.h41-w{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:14px}
+.h41{width:100%;border-collapse:collapse;font-size:.88rem;min-width:760px}
+.h41 thead th{position:sticky;top:0;background:var(--surface-2,var(--sunk));text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.h41 td,.h41 tbody th{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.h41 tbody tr:last-child td,.h41 tbody tr:last-child th{border-bottom:0}
+.h41 tbody th{text-align:left;font-weight:700;color:var(--heading)}
+.h41 tbody th small{display:block;font-weight:500;font-size:.72rem;color:var(--primary)}
+.h41 tr.cur{background:color-mix(in srgb,var(--primary) 5%,transparent)}
+.h41 .n{text-align:right;font-variant-numeric:tabular-nums}
+.h41 td.c{color:var(--crit);font-weight:700}
+.h41-s{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 8px;border-radius:99px;font-weight:800;color:#fff;background:var(--c)}
+.h41-b{display:inline-block;width:70px;height:6px;border-radius:99px;background:var(--gauge-track,rgba(0,56,101,.1));overflow:hidden;vertical-align:middle;margin-right:8px}
+.h41-b i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.h41-v{font-variant-numeric:tabular-nums}
+.h41-d{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:700}
+.h41-d.g{color:var(--ok)}.h41-d.b{color:var(--crit)}
+
 </style>
 
 <div class="app">
@@ -4349,7 +4386,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-f";
+const EGIDE_VERSION = "2026.12.22-h";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -17973,6 +18010,85 @@ HELP_AT.push([".pil39-m span", ()=>"direction"], [".au39 .panel-h h2", el=>/Ce q
 /* ---------- Démarrage : première passe une fois les données chargées ---------- */
 const _rn39 = render;
 render = function(){ _rn39.apply(this, arguments); if (!A39.first && !noAuto39()){ A39.first = true; sched39(2500); } };
+
+/* ================= Lot 40 : violations, compte à rebours cohérent ================= */
+/* Une seule règle partout : la notification CNIL est due si le risque l'exige (needsCnil). Le choix « non requise »
+   ne l'emporte que si le risque évalué le permet ; sinon Égide signale la contradiction au lieu d'afficher deux états. */
+const vioConflict = t => t.statut!=="close" && needsCnil(t) && t.notifCnil==="non_requise";
+const vioSettled = t => t.statut==="close" || t.notifCnil==="faite" || (!needsCnil(t) && (t.notifCnil==="non_requise" || t.risque==="aucun"));
+vioRing = function(t, big){
+  const dl = deadline72(t); const R = big?44:30, C = 2*Math.PI*R, sz = (R+8)*2, sw = big?9:7;
+  const done = vioSettled(t); let frac = 1, col = "var(--ok)", main = "", sub = "", icon = "";
+  if (done){ icon = I.check; main = t.notifCnil==="faite" ? "Notifiée" : "Non requise"; sub = t.notifCnil==="faite" ? "CNIL" : "notification"; }
+  else if (!dl){ frac = 0; col = "var(--muted)"; main = "—"; sub = "heure à saisir"; }
+  else { const h = (dl - Date.now())/36e5; frac = h<0 ? 1 : Math.max(0, Math.min(1, h/72)); col = h<24 ? "var(--crit)" : h<48 ? "var(--warn)" : "var(--primary)";
+    main = h<0 ? `+${Math.floor(-h)} h` : `${Math.floor(h)} h`; sub = h<0 ? "délai dépassé" : "restantes"; }
+  return `<span class="vr32 vr40 ${big?"big":""} ${done?"done":""}" ${!done&&dl?`data-dl72="${dl.getTime()}"`:""} role="img" aria-label="${esc(main+" "+sub)}"><svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${R}" fill="none" stroke="var(--gauge-track)" stroke-width="${sw}"/><circle class="vr-a" cx="${sz/2}" cy="${sz/2}" r="${R}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg><span class="vr-t">${icon?`<i style="color:${col}">${icon}</i>`:""}<b style="color:${col}">${esc(main)}</b><small>${esc(sub)}</small></span></span>`;
+};
+vioSteps = function(t){
+  const cf = vioConflict(t);
+  const notifOk = t.notifCnil==="faite" || (!needsCnil(t) && (t.notifCnil==="non_requise" || t.risque==="aucun"));
+  const infoOk = t.infoPersonnes==="faite" || t.infoPersonnes==="non_requise" || (t.risque && t.risque!=="eleve");
+  const S5 = [
+    ["Découverte", !!t.dateDecouverte, t.dateDecouverte?fmtDs(t.dateDecouverte):""],
+    ["Évaluation du risque", !!t.risque, t.risque?optL(MODS.violations.opts.risque,t.risque):""],
+    ["Notification CNIL", notifOk, t.notifCnil==="faite"?(t.dateNotifCnil?fmtDs(t.dateNotifCnil):"Faite"):notifOk?"Non requise":cf?"À confirmer":""],
+    ["Information des personnes", infoOk, t.infoPersonnes==="faite"?"Faite":infoOk?"Non requise":""],
+    ["Clôture", t.statut==="close", t.statut==="close"?"Close":""],
+  ];
+  const cur = S5.findIndex(s=>!s[1]);
+  return `<ol class="vs32">${S5.map(([l,ok,s],i)=>`<li class="${ok?"ok":i===cur?"cur":""}"><span class="vs-d">${ok?I.check:i+1}</span><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:i===cur?"<small>À faire</small>":""}</li>`).join("")}</ol>`;
+};
+const _vn40 = vioNext;
+vioNext = function(t){
+  if (vioConflict(t)) return ["Risque évalué mais notification marquée « non requise » : confirmez l'un ou l'autre", "Vérifier", "cr"];
+  return _vn40(t);
+};
+const _va40 = MODS.violations.alerts;
+MODS.violations.alerts = t => { const a = _va40(t); if (vioConflict(t)) a.unshift({sev:"crit", t:"Notification « non requise » alors qu'un risque est évalué", s:"Un risque pour les personnes impose de notifier la CNIL sous 72 h (art. 33). Si le risque est en réalité improbable, choisissez « Pas de risque » et justifiez-le ; sinon, notifiez."}); return a; };
+
+/* ================= Lot 41 : sélecteurs de vue et tableau d'évolution ================= */
+/* ---------- Sélecteurs de vue : une icône par choix ---------- */
+const SEG41 = {
+  "Par échéance":'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg>',
+  "Les 5 prochaines":'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>',
+  "Tableau":'<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="16.5" y="4" width="4" height="7" rx="1.5"/></svg>',
+  "Calendrier":'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>',
+  "Liste":'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  "Feuille de route":'<svg viewBox="0 0 24 24"><path d="M4 7h9M7 12h10M10 17h10"/><circle cx="15.5" cy="7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="4" cy="17" r="1.6"/></svg>',
+  "Cartes":'<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="7.5" height="7.5" rx="2"/><rect x="13" y="4" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></svg>',
+};
+function seg41(root){
+  root.querySelectorAll(".seg31 button").forEach(b=>{ if (b.dataset.s41) return; b.dataset.s41 = "1"; const k = b.textContent.trim(); const ic = SEG41[k]; if (ic) b.insertAdjacentHTML("afterbegin", ic.replace("<svg ", '<svg class="sg41" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ')); });
+}
+const _rn41 = render;
+render = function(){ _rn41.apply(this, arguments); try { const v = $("#main") ; if (v) seg41(v); } catch(e){ console.error(e); } };
+
+/* ---------- Évolution : mois lisibles et tableau mis en forme ---------- */
+const MOIS41 = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const _hc41 = histChart;
+histChart = function(rows){ return _hc41(rows).replace(/>(\S{3,4})\. (\d\d)<\/text>/g, (m, a, y) => { const i = NEWS_MOIS.findIndex(x=>x.slice(0,4)===a); return i<0 ? m : `>${MOIS41[i]} ${y}</text>`; }); };
+function histTable41(rows){
+  const R = rows.slice().reverse(); const moisL = m => { const [a,b] = m.split("-"); const s = NEWS_MOIS[+b-1]; return s.charAt(0).toUpperCase()+s.slice(1)+" "+a; };
+  const dlt = (v, p, inv) => { if (p==null || v==null || v===p) return ""; const up = v>p; const good = inv ? !up : up; return `<span class="h41-d ${good?"g":"b"}">${up?"▲":"▼"} ${Math.abs(v-p)}</span>`; };
+  const col = v => v>=80 ? "var(--ok)" : v>=55 ? "var(--primary)" : "var(--warn)";
+  return `<div class="h41-w"><table class="h41"><thead><tr><th>Mois</th><th>Score</th><th>Complétude</th><th class="n">Traitements</th><th class="n">Alertes critiques</th><th class="n">Actions faites</th><th class="n">Actions ouvertes</th><th class="n">Formés</th></tr></thead><tbody>${R.map((r,i)=>{ const p = R[i+1];
+    return `<tr${i===0?' class="cur"':""}><th scope="row">${esc(moisL(r.mois))}${i===0?'<small>en cours</small>':""}</th>
+      <td><span class="h41-s" style="--c:${col(r.score)}">${r.score}</span>${dlt(r.score, p?.score)}</td>
+      <td><span class="h41-b"><i style="width:${Math.max(0,Math.min(100,r.completude))}%"></i></span><span class="h41-v">${r.completude} %</span>${dlt(r.completude, p?.completude)}</td>
+      <td class="n">${r.traitements}${dlt(r.traitements, p?.traitements)}</td>
+      <td class="n ${r.alertesCrit?"c":""}">${r.alertesCrit}${dlt(r.alertesCrit, p?.alertesCrit, true)}</td>
+      <td class="n">${r.actionsFaites}${dlt(r.actionsFaites, p?.actionsFaites)}</td>
+      <td class="n">${r.actionsOuvertes}</td>
+      <td class="n">${r.formes}${dlt(r.formes, p?.formes)}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+const _vp41 = vPilotage;
+vPilotage = function(){
+  let h = _vp41(); if ((S.pilTab||"dirs")!=="evol") return h;
+  const rows = [...(S.hist||new Map()).values()].sort((a,b)=>a.mois.localeCompare(b.mois)).slice(-12);
+  const cur = histNow(); const k = rows.findIndex(r=>r.mois===cur.mois); if (k<0) rows.push(cur); else rows[k] = cur;
+  return h.replace(/<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mois<\/th>[\s\S]*?<\/table><\/div>/, histTable41(rows));
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
