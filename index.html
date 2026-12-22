@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.22-w
+  Égide · version 2026.12.22-y
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4070,6 +4070,22 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 
 /* Lot 47 : pas de style propre */
 
+/* ===== Lot 48 : courbe du score ===== */
+.hs-spark.sc48{flex:0 1 236px;gap:4px}
+.sc48-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.sc48-h>span{font-weight:600;color:var(--hero-muted)}
+.sc48-h b{font-size:.86rem;font-weight:800}.sc48-h b.up{color:var(--ok)}.sc48-h b.down{color:var(--crit)}
+.sc48-h small{color:var(--hero-muted);font-size:.76rem}
+.sc48 svg{max-width:100%;height:auto;overflow:visible}
+.sc48-g{stroke:var(--hero-muted);stroke-opacity:.22;stroke-dasharray:3 4}
+.sc48-t{font-size:10px;fill:var(--hero-muted)}
+.sc48-l{fill:none;stroke:var(--primary);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sc48-d{fill:var(--surface);stroke:var(--primary);stroke-width:2}
+.sc48-dl{fill:var(--primary);stroke:var(--surface);stroke-width:2.5}
+.sc48-b rect{fill:var(--primary)}.sc48-b text{font-size:11px;font-weight:800;fill:#fff}
+.sc48 .hs-note{font-size:.74rem}
+@media (max-width:640px){.hs-spark.sc48{flex:1 1 100%}}
+
 </style>
 
 <div class="app">
@@ -4505,7 +4521,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-w";
+const EGIDE_VERSION = "2026.12.22-y";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18656,23 +18672,33 @@ CMDS.push(["Référentiel des durées", "Durées de conservation CNIL et les vô
 /* ================= Lot 46 : données sensibles fiables, nombre exact de personnes, source de collecte en liste ================= */
 
 /* ---------- 1. Données sensibles : une case vide ne compte plus ---------- */
-const sens46 = t => arr(t?.sensibles).map(x=>String(x||"").trim()).filter(Boolean);
+const NONE46 = /^(aucune?s?|aucune donn[ée]es? sensibles?|pas de donn[ée]es? sensibles?|n[ée]ant|non|sans objet|-|—|–)$/i;
+const sens46 = t => arr(t?.sensibles).map(x=>String(x||"").trim()).filter(x=>x && !NONE46.test(x));
 const _ta46 = MODS.traitements.alerts;
 MODS.traitements.alerts = t => _ta46(t).flatMap(a => {
   if (a.t!=="Données sensibles sans exception justifiée") return [a];
   const L = sens46(t); if (!L.length) return [];
   return [{...a, s:`Cochée${L.length>1?"s":""} dans la fiche : ${L.join(", ")}. Indiquez l'exception de l'article 9.2 qui autorise ce traitement, ou décochez ${L.length>1?"ces cases":"cette case"} s'il n'en contient pas.`}];
 });
+/* Déclarer « aucune donnée sensible » sans quitter la fiche */
+const _ap46 = alertPlan;
+alertPlan = function(t, a){ const r = _ap46(t, a); if (a?.t==="Données sensibles sans exception justifiée" && W()) r.acts = [{l:"Il n'y a pas de données sensibles", action:"sens46-none", attrs:{id:t._id}, primary:true}, ...arr(r.acts)]; return r; };
+Object.assign(lot30Actions, { async "sens46-none"(el){
+  const id = el.dataset.id || S.selId; const t = S.data.traitements.get(id); if (!t || !W()) return; const prev = structuredClone(t);
+  try { await persist("traitements", id, {...structuredClone(t), sensibles:[]}, "Aucune donnée sensible (déclaré depuis la fiche)"); } catch(e){ writeError(e); return; }
+  AUTO_CACHE = null; S.lastWrite = Date.now(); render();
+  toastUndo("Noté : ce traitement ne contient pas de données sensibles", async()=>{ try { await _ps46("traitements", id, prev, "Annulation"); render(); } catch(e){ writeError(e); } });
+} });
 /* Les valeurs vides enregistrées par d'anciens imports sont retirées à l'enregistrement et lors de la passe automatique */
 const _ps46 = persist;
 persist = async function(mod, id, data, action){
-  if (mod==="traitements" && data && Array.isArray(data.sensibles)){ const c = data.sensibles.map(x=>String(x||"").trim()).filter(Boolean); if (c.length!==data.sensibles.length) data = {...data, sensibles:c}; }
+  if (mod==="traitements" && data && Array.isArray(data.sensibles)){ const c = sens46(data); if (c.length!==data.sensibles.length) data = {...data, sensibles:c}; }
   return _ps46(mod, id, data, action);
 };
 const _sw46 = sweep39;
 sweep39 = async function(){
   let n = 0;
-  for (const t of items("traitements")){ const raw = arr(t.sensibles); if (raw.length && sens46(t).length!==raw.length) n += await put39("traitements", t, {sensibles:sens46(t)}, `case vide retirée des données sensibles (${t.ref||t.nom})`); }
+  for (const t of items("traitements")){ const raw = arr(t.sensibles); if (raw.length && sens46(t).length!==raw.length) n += await put39("traitements", t, {sensibles:sens46(t)}, `valeur « aucune » ou vide retirée des données sensibles (${t.ref||t.nom})`); }
   return n + await _sw46();
 };
 
@@ -18790,6 +18816,69 @@ vDetail = function(){ const h = _vd47.apply(this, arguments); if (S.mod!=="actio
   const L = [g, ...R].filter(Boolean).map(r=>`${r.ref?r.ref+" · ":""}${r.nom||"traitement"}`).join(", ");
   const note = `<div class="notice">${I.info}<div>Traitement${(g?1:0)+R.length>1?"s":""} supprimé${(g?1:0)+R.length>1?"s":""} : <b>${esc(L)}</b>. ${a.statut==="fait"?"L'action a été close automatiquement.":"L'action n'est plus rattachée."} Si vous ${(g?1:0)+R.length>1?"les":"le"} restaurez depuis la corbeille, le lien revient.</div></div>`;
   const k = h.indexOf(`<div class="notice">`); return k>=0 ? h.slice(0,k) + note + h.slice(k) : note + h; };
+
+/* ================= Lot 48 : score de conformité — libellé exact et vraie courbe d'évolution ================= */
+/* Relevé quotidien du score (en plus du relevé mensuel), conservé un an dans ce navigateur */
+const SCJ_KEY = "egide-score-jours";
+function scoreDay48(){
+  if (!S.data.traitements.size || MOD_KEYS.some(m=>!S.loaded?.[m])) return;
+  const sc = scoreInfo().score; if (typeof sc!=="number") return;
+  const J = LS33.get(SCJ_KEY, {}); const d = today(); if (J[d]===sc) return; J[d] = sc;
+  const keys = Object.keys(J).sort(); keys.slice(0, Math.max(0, keys.length-400)).forEach(k=>delete J[k]); LS33.set(SCJ_KEY, J);
+}
+function scoreSeries48(){
+  const J = LS33.get(SCJ_KEY, {}); const cur = today().slice(0,7);
+  const daysByMonth = new Set(Object.keys(J).map(k=>k.slice(0,7)));
+  const P = [];
+  [...(S.hist||new Map()).values()].filter(r=>typeof r.score==="number" && r.mois<cur && !daysByMonth.has(r.mois)).forEach(r=>{ const [y,m] = r.mois.split("-").map(Number); const last = new Date(Date.UTC(y, m, 0)).toISOString().slice(0,10); P.push({d:last, s:r.score, kind:"mois"}); });
+  Object.entries(J).forEach(([d,s])=>P.push({d, s, kind:"jour"}));
+  const sc = scoreInfo().score; if (typeof sc==="number"){ const t = today(); const i = P.findIndex(p=>p.d===t); if (i>=0) P[i].s = sc; else P.push({d:t, s:sc, kind:"jour"}); }
+  const lim = addDays(-365);
+  let Q = P.filter(p=>p.d>=lim).sort((a,b)=>a.d.localeCompare(b.d));
+  /* sur une longue période, un point par semaine suffit (le dernier relevé de la semaine) */
+  if (Q.length>2 && Date.parse(Q.at(-1).d)-Date.parse(Q[0].d) > 60*864e5){ const wk = d => Math.floor((Date.parse(d)/864e5+3)/7); const last = Q.at(-1); const M = new Map(); Q.forEach(p=>{ M.set(p.kind==="mois" ? "m"+p.d : "w"+wk(p.d), p); }); Q = [...M.values()].sort((a,b)=>a.d.localeCompare(b.d)); if (Q.at(-1)!==last) Q.push(last); }
+  return Q;
+}
+/* Courbe lissée (Catmull-Rom → Bézier), sans dépasser les valeurs */
+function smooth48(xy){
+  if (xy.length<3) return xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  let d = `M${xy[0][0].toFixed(1)} ${xy[0][1].toFixed(1)}`;
+  for (let i=0;i<xy.length-1;i++){ const p0 = xy[i-1]||xy[i], p1 = xy[i], p2 = xy[i+1], p3 = xy[i+2]||p2; const t = .18;
+    let c1y = p1[1]+(p2[1]-p0[1])*t, c2y = p2[1]-(p3[1]-p1[1])*t; const lo = Math.min(p1[1],p2[1]), hi = Math.max(p1[1],p2[1]); c1y = Math.min(hi, Math.max(lo, c1y)); c2y = Math.min(hi, Math.max(lo, c2y));
+    d += ` C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)} ${c1y.toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+  return d;
+}
+function chart48(){
+  const P = scoreSeries48(); if (P.length<2) return "";
+  const W = 236, H = 112, L = 24, R = 10, T = 14, B = 22;
+  const t0 = Date.parse(P[0].d), t1 = Date.parse(P.at(-1).d) || t0+1, span = Math.max(1, t1-t0);
+  let mn = Math.min(...P.map(p=>p.s)), mx = Math.max(...P.map(p=>p.s)); const pad = Math.max(5, Math.round((mx-mn)*.25));
+  mn = Math.max(0, Math.floor((mn-pad)/5)*5); mx = Math.min(100, Math.ceil((mx+pad)/5)*5); if (mx-mn<10){ mx = Math.min(100, mn+10); mn = Math.max(0, mx-10); }
+  const X = d => L + (Date.parse(d)-t0)/span*(W-L-R), Y = s => T + (1-(s-mn)/(mx-mn))*(H-T-B);
+  const xy = P.map(p=>[X(p.d), Y(p.s)]);
+  const line = smooth48(xy); const area = `${line} L${xy.at(-1)[0].toFixed(1)} ${H-B} L${xy[0][0].toFixed(1)} ${H-B} Z`;
+  const grid = [mn, Math.round((mn+mx)/2), mx].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="sc48-g"/><text x="${L-6}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" class="sc48-t">${v}</text>`).join("");
+  const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("fr-FR", span>200*864e5 ? {month:"short", year:"2-digit"} : {day:"numeric", month:"short"});
+  const months = P.filter(p=>p.kind==="mois");
+  const dots = P.map((p,i)=>{ const last = i===P.length-1; const show = last || p.kind==="mois" || P.length<=12;
+    return show ? `<circle cx="${xy[i][0].toFixed(1)}" cy="${xy[i][1].toFixed(1)}" r="${last?5:3.2}" class="${last?"sc48-dl":"sc48-d"}"><title>${fmt(p.d)} : ${p.s} sur 100</title></circle>` : ""; }).join("");
+  const lp = xy.at(-1), v = P.at(-1).s; const bx = Math.min(W-R-30, Math.max(L, lp[0]-15)), by = Math.max(0, lp[1]-26);
+  const first = P[0], d30 = P.filter(p=>p.d<=addDays(-30)).at(-1) || first; const dlt = v - d30.s;
+  const gid = "sc48g" + (++SELC_N);
+  return `<div class="hs-spark sc48"><div class="sc48-h"><span>Évolution</span>${dlt?`<b class="${dlt>0?"up":"down"}">${dlt>0?"▲ +":"▼ "}${dlt} pt${Math.abs(dlt)>1?"s":""}</b><small>sur ${d30===first && (Date.parse(today())-t0)<30*864e5 ? `${Math.max(1, Math.round((Date.parse(today())-t0)/864e5))} jours` : "30 jours"}</small>`:`<small>stable</small>`}</div>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Score de conformité : de ${first.s} le ${fmt(first.d)} à ${v} aujourd'hui"><defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--primary)" stop-opacity=".28"/><stop offset="1" stop-color="var(--primary)" stop-opacity="0"/></linearGradient></defs>
+      ${grid}<path d="${area}" fill="url(#${gid})"/><path d="${line}" class="sc48-l"/>${dots}
+      <g class="sc48-b"><rect x="${bx}" y="${by}" width="30" height="18" rx="9"/><text x="${bx+15}" y="${by+12.5}" text-anchor="middle">${v}</text></g>
+      <text x="${L}" y="${H-6}" class="sc48-t">${fmt(first.d)}</text><text x="${W-R}" y="${H-6}" text-anchor="end" class="sc48-t">Aujourd'hui</text></svg>
+    ${months.length || P.length<6 ? `<span class="hs-note">${P.length<6?"Le score est relevé chaque jour : la courbe s'affine au fil des semaines.":"Survolez un point pour le détail."}</span>`:""}</div>`;
+}
+const _hs48 = heroScore;
+heroScore = function(){
+  try { scoreDay48(); } catch {}
+  let h = _hs48().replace(/Votre registre a gagné (\d+) point/, "Votre score de conformité a gagné $1 point").replace(/Votre score a reculé/, "Votre score de conformité a reculé").replace(/Votre score est stable/, "Votre score de conformité est stable");
+  const c = chart48(); if (!c) return h;
+  const a = h.indexOf(`<div class="hs-spark">`); if (a<0) return h; const e = divEnd(h, a); return e>0 ? h.slice(0,a) + c + h.slice(e) : h;
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
