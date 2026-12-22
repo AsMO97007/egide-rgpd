@@ -1,0 +1,41 @@
+LICENCE D'UTILISATION DU LOGICIEL ÉGIDE
+Logiciel propriétaire · Tous droits réservés
+Version 1.1 du 22 décembre 2026
+
+Copyright © 2026 Assaré MONY. Tous droits réservés.
+
+1. Titulaire des droits
+Le logiciel Égide, y compris son code source, son interface, ses textes, ses référentiels, sa documentation, son nom et ses éléments graphiques (ensemble, « le Logiciel »), est une œuvre protégée par le Code de la propriété intellectuelle. Assaré MONY en est l'auteur et le titulaire de l'ensemble des droits.
+
+2. Droit d'utilisation
+Seules les personnes et organisations autorisées par écrit par le titulaire peuvent utiliser le Logiciel. Cette autorisation est personnelle, non exclusive, non cessible et révocable. Elle est limitée à l'usage interne du Logiciel pour les besoins de conformité à la protection des données de l'organisation autorisée, dans les conditions et pour la durée qu'elle précise. Elle est gratuite, sauf stipulation contraire.
+
+3. Ce qui est interdit
+Sauf autorisation écrite préalable du titulaire, et sous réserve des exceptions prévues par l'article L. 122-6-1 du Code de la propriété intellectuelle, il est interdit :
+- de reproduire, copier ou héberger le Logiciel en dehors de l'usage autorisé ;
+- de le modifier, l'adapter, le traduire ou d'en créer des œuvres dérivées ;
+- de le distribuer, le vendre, le louer, le prêter, le sous-licencier ou le mettre à la disposition de tiers, y compris en ligne ;
+- de le décompiler ou de le désassembler ;
+- de supprimer ou de modifier les mentions de propriété et la présente licence ;
+- d'utiliser le nom « Égide » ou ses éléments graphiques pour un autre produit ou service.
+
+4. Données saisies
+Les données saisies dans le Logiciel appartiennent à l'organisation qui les saisit, qui en reste responsable au sens du règlement (UE) 2016/679. La présente licence ne confère au titulaire aucun droit sur ces données.
+
+5. Composants tiers
+Le Logiciel utilise des composants libres, qui restent soumis à leur propre licence : PDF.js (Apache 2.0), Mammoth (BSD 2-Clause), SheetJS Community Edition (Apache 2.0), jsPDF (MIT), polices Sora et Public Sans (SIL Open Font License 1.1). La présente licence ne s'applique pas à ces composants.
+
+6. Absence de garantie
+Le Logiciel est fourni « en l'état ». C'est un outil d'aide : il ne constitue pas un conseil juridique et ne remplace pas l'analyse du délégué à la protection des données ni les décisions du responsable du traitement. Les scores, référentiels, durées de conservation et informations issues de recherches sur internet sont donnés à titre indicatif et doivent être vérifiés.
+
+7. Responsabilité
+Dans toute la mesure permise par la loi, le titulaire ne peut être tenu responsable d'aucun dommage, direct ou indirect, résultant de l'utilisation ou de l'impossibilité d'utiliser le Logiciel, notamment d'une perte de données, d'une erreur dans les informations produites ou d'une décision prise sur leur fondement. Il appartient à l'utilisateur de vérifier les résultats et de sauvegarder régulièrement ses données.
+
+8. Fin de l'autorisation
+Tout manquement à la présente licence met fin de plein droit à l'autorisation d'utilisation. Le titulaire peut également la révoquer par écrit. À la fin de l'autorisation, l'utilisateur cesse d'utiliser le Logiciel et en supprime les copies, après avoir exporté ses données.
+
+9. Droit applicable
+La présente licence est soumise au droit français. À défaut d'accord amiable, tout litige relève des tribunaux français compétents.
+
+10. Contact
+Les demandes d'autorisation et toute question relative à cette licence sont à adresser à Assaré MONY : monyassarejoseph@gmail.com

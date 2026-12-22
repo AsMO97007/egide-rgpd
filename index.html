@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  Égide · version 2026.12.22-s
+  Copyright © 2026 Assaré MONY. Tous droits réservés.
+  Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
+  Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
+-->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -4008,6 +4014,22 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 
 /* Lot 43 : pas de style propre */
 
+/* ===== Lot 44 : licence ===== */
+.lic44-l{all:unset;cursor:pointer;font-size:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.lic44-l:hover{color:var(--primary)}.lic44-l:focus-visible{outline:2px solid var(--primary)}
+.lic44{position:fixed;inset:0;z-index:2100}.lic44[hidden]{display:none}
+.lic44-back{position:absolute;inset:0;background:rgba(0,20,40,.4)}
+.lic44-p{position:absolute;top:max(12px,4vh);bottom:max(12px,4vh);left:max(12px,calc(50% - 390px));right:max(12px,calc(50% - 390px));display:flex;flex-direction:column;background:var(--surface);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+.lic44-p header{display:flex;justify-content:space-between;gap:12px;padding:20px 24px 12px;border-bottom:1px solid var(--line)}
+.lic44-p header h2{margin:2px 0;font-size:1.25rem;color:var(--heading)}.lic44-p header p{margin:0;font-size:.84rem}
+.lic44-b{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 24px;font-size:.9rem;line-height:1.55}
+.lic44-b h3{font-size:.95rem;color:var(--heading);margin:16px 0 4px}.lic44-b p{margin:0 0 8px}.lic44-b ul{margin:0 0 8px;padding-left:20px}
+.lic44-p footer{display:flex;justify-content:flex-end;gap:10px;padding:12px 24px;border-top:1px solid var(--line)}
+.lic44-pf{display:none;margin:32px 0 8px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:.76rem;color:var(--muted)}
+@media (max-width:780px){.lic44-pf{display:block}}
+.lic44-p header>div{min-width:0}.lic44-p header p{overflow-wrap:anywhere}.lic44-p header,.lic44-p footer{flex:none}
+.lic44-p header a{color:var(--primary)}
+
 </style>
 
 <div class="app">
@@ -4443,7 +4465,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-n";
+const EGIDE_VERSION = "2026.12.22-s";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18443,6 +18465,47 @@ deleteBlock = function(t){
   const add = ` ${bits.join(", ").replace(/^./, c=>c.toUpperCase())}${auto39("sync")?" ; tout sera rétabli si vous la restaurez depuis la corbeille.":"."}`;
   return h.replace(/Vous pourrez la restaurer\./, m => m + add);
 };
+
+/* ================= Lot 44 : licence propriétaire ================= */
+const EGIDE_LICENCE = {titulaire:"Assaré MONY", annee:"2026", version:"1.1 du 22 décembre 2026", email:"monyassarejoseph@gmail.com", texte:"LICENCE D'UTILISATION DU LOGICIEL ÉGIDE\nLogiciel propriétaire · Tous droits réservés\nVersion 1.1 du 22 décembre 2026\n\nCopyright © 2026 Assaré MONY. Tous droits réservés.\n\n1. Titulaire des droits\nLe logiciel Égide, y compris son code source, son interface, ses textes, ses référentiels, sa documentation, son nom et ses éléments graphiques (ensemble, « le Logiciel »), est une œuvre protégée par le Code de la propriété intellectuelle. Assaré MONY en est l'auteur et le titulaire de l'ensemble des droits.\n\n2. Droit d'utilisation\nSeules les personnes et organisations autorisées par écrit par le titulaire peuvent utiliser le Logiciel. Cette autorisation est personnelle, non exclusive, non cessible et révocable. Elle est limitée à l'usage interne du Logiciel pour les besoins de conformité à la protection des données de l'organisation autorisée, dans les conditions et pour la durée qu'elle précise. Elle est gratuite, sauf stipulation contraire.\n\n3. Ce qui est interdit\nSauf autorisation écrite préalable du titulaire, et sous réserve des exceptions prévues par l'article L. 122-6-1 du Code de la propriété intellectuelle, il est interdit :\n- de reproduire, copier ou héberger le Logiciel en dehors de l'usage autorisé ;\n- de le modifier, l'adapter, le traduire ou d'en créer des œuvres dérivées ;\n- de le distribuer, le vendre, le louer, le prêter, le sous-licencier ou le mettre à la disposition de tiers, y compris en ligne ;\n- de le décompiler ou de le désassembler ;\n- de supprimer ou de modifier les mentions de propriété et la présente licence ;\n- d'utiliser le nom « Égide » ou ses éléments graphiques pour un autre produit ou service.\n\n4. Données saisies\nLes données saisies dans le Logiciel appartiennent à l'organisation qui les saisit, qui en reste responsable au sens du règlement (UE) 2016/679. La présente licence ne confère au titulaire aucun droit sur ces données.\n\n5. Composants tiers\nLe Logiciel utilise des composants libres, qui restent soumis à leur propre licence : PDF.js (Apache 2.0), Mammoth (BSD 2-Clause), SheetJS Community Edition (Apache 2.0), jsPDF (MIT), polices Sora et Public Sans (SIL Open Font License 1.1). La présente licence ne s'applique pas à ces composants.\n\n6. Absence de garantie\nLe Logiciel est fourni « en l'état ». C'est un outil d'aide : il ne constitue pas un conseil juridique et ne remplace pas l'analyse du délégué à la protection des données ni les décisions du responsable du traitement. Les scores, référentiels, durées de conservation et informations issues de recherches sur internet sont donnés à titre indicatif et doivent être vérifiés.\n\n7. Responsabilité\nDans toute la mesure permise par la loi, le titulaire ne peut être tenu responsable d'aucun dommage, direct ou indirect, résultant de l'utilisation ou de l'impossibilité d'utiliser le Logiciel, notamment d'une perte de données, d'une erreur dans les informations produites ou d'une décision prise sur leur fondement. Il appartient à l'utilisateur de vérifier les résultats et de sauvegarder régulièrement ses données.\n\n8. Fin de l'autorisation\nTout manquement à la présente licence met fin de plein droit à l'autorisation d'utilisation. Le titulaire peut également la révoquer par écrit. À la fin de l'autorisation, l'utilisateur cesse d'utiliser le Logiciel et en supprime les copies, après avoir exporté ses données.\n\n9. Droit applicable\nLa présente licence est soumise au droit français. À défaut d'accord amiable, tout litige relève des tribunaux français compétents.\n\n10. Contact\nLes demandes d'autorisation et toute question relative à cette licence sont à adresser à Assaré MONY : monyassarejoseph@gmail.com\n"};
+function licOpen(){
+  let el = document.querySelector(".lic44"); if (!el){ el = document.createElement("div"); el.className = "lic44"; document.body.appendChild(el); }
+  const T = EGIDE_LICENCE.texte.split("\n"); let html = "", list = false;
+  T.forEach((l, i)=>{ if (i===0) return; const s = l.trim(); if (!s){ if (list){ html += "</ul>"; list = false; } return; }
+    if (s.startsWith("- ")){ if (!list){ html += "<ul>"; list = true; } html += `<li>${esc(s.slice(2))}</li>`; return; } if (list){ html += "</ul>"; list = false; }
+    html += /^\d+\. /.test(s) ? `<h3>${esc(s)}</h3>` : `<p>${esc(s)}</p>`; });
+  if (list) html += "</ul>";
+  el.hidden = false;
+  el.innerHTML = `<div class="lic44-back" data-lic="x"></div><aside class="lic44-p" role="dialog" aria-modal="true" aria-label="Licence d'utilisation d'Égide"><header><div><span class="wb-e">À propos</span><h2>Licence d'utilisation d'Égide</h2><p class="muted">© ${EGIDE_LICENCE.annee} ${esc(EGIDE_LICENCE.titulaire)} · <a href="mailto:${esc(EGIDE_LICENCE.email)}">${esc(EGIDE_LICENCE.email)}</a></p></div><button type="button" class="hp37-x" data-lic="x" aria-label="Fermer">${I.close}</button></header><div class="lic44-b">${html}</div><footer><button type="button" class="btn" data-lic="dl">${I.dl||""}Télécharger le texte</button><button type="button" class="btn primary" data-lic="x">Fermer</button></footer></aside>`;
+  el.querySelector(".hp37-x")?.focus();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-lic]"); if (!b) return; e.preventDefault();
+  if (b.dataset.lic==="x"){ const el = document.querySelector(".lic44"); if (el) el.hidden = true; }
+  if (b.dataset.lic==="dl"){ try { save("Egide-licence.txt", new Blob([EGIDE_LICENCE.texte], {type:"text/plain;charset=utf-8"})); } catch(x){ toast("Téléchargement impossible ici"); } } });
+document.addEventListener("keydown", e => { if (e.key==="Escape"){ const el = document.querySelector(".lic44:not([hidden])"); if (el){ el.hidden = true; e.preventDefault(); } } });
+function licFooter(){
+  const av = document.getElementById("appver"); if (!av || document.getElementById("lic44-f")) return;
+  const host = av.parentElement; host.insertAdjacentHTML("afterend", `<div id="lic44-f"><button type="button" class="lic44-l" data-action="lic44" title="Voir la licence d'utilisation">© ${EGIDE_LICENCE.annee} ${esc(EGIDE_LICENCE.titulaire)} · Licence</button></div>`);
+}
+const _rn44 = render;
+render = function(){ _rn44.apply(this, arguments); try { licFooter(); } catch {} };
+Object.assign(lot30Actions, { "lic44"(){ licOpen(); } });
+CMDS.push(["Licence et à propos", `© ${EGIDE_LICENCE.annee} ${EGIDE_LICENCE.titulaire} · conditions d'utilisation d'Égide`, "lic44", {}, norm("licence licence propriétaire a propos copyright droits auteur conditions utilisation")]);
+try { console.info(`Égide ${EGIDE_VERSION} · © ${EGIDE_LICENCE.annee} ${EGIDE_LICENCE.titulaire} · Logiciel propriétaire, tous droits réservés.`); } catch {}
+/* Écrans étroits (téléphone, panneau à côté du chat) : le pied du menu est masqué, la mention passe en bas de page */
+function licPageFoot(){
+  const m = $("#main"); if (!m || m.querySelector(".lic44-pf")) return;
+  m.insertAdjacentHTML("beforeend", `<footer class="lic44-pf"><button type="button" class="lic44-l" data-action="lic44">© ${EGIDE_LICENCE.annee} ${esc(EGIDE_LICENCE.titulaire)} · Licence</button></footer>`);
+}
+const _rn44b = render;
+render = function(){ _rn44b.apply(this, arguments); try { licPageFoot(); } catch {} };
+
+/* La version n'est plus affichée à l'écran ; elle reste au survol du lien de licence et dans le code */
+function verHide(){ const av = document.getElementById("appver"); if (av && av.textContent){ av.textContent = ""; const p = av.parentElement; if (p && /·\s*$/.test(p.firstChild?.textContent||"")) p.firstChild.textContent = p.firstChild.textContent.replace(/\s*·\s*$/, ""); }
+  document.querySelectorAll(".lic44-l").forEach(b=>{ b.title = `Licence d'utilisation · version ${EGIDE_VERSION}`; }); }
+const _rn44c = render;
+render = function(){ _rn44c.apply(this, arguments); try { verHide(); } catch {} };
+setTimeout(()=>{ try { verHide(); } catch {} }, 0);
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
