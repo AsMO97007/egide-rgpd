@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.22-v
+  Égide · version 2026.12.22-w
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4065,6 +4065,10 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .tag46-in input::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
 .tag46-open{all:unset;cursor:pointer;flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
 .tag46-open:hover{background:var(--sunk);color:var(--heading)}.tag46-open:focus-visible{outline:2px solid var(--primary)}
+.col46{display:block}.col46 .lnk{font-size:inherit}
+.col46-m{margin-top:6px}
+
+/* Lot 47 : pas de style propre */
 
 </style>
 
@@ -4501,7 +4505,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-v";
+const EGIDE_VERSION = "2026.12.22-w";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18679,7 +18683,7 @@ const _t28_46 = trt28Block;
 trt28Block = function(d){
   let h = _t28_46(d);
   const a = h.indexOf(`<select id="e-volume"`); if (a>=0){ const b = h.indexOf(`</select>`, a); if (b>0){ const nb = d.volumeNb!=null && d.volumeNb!=="" ? esc(String(d.volumeNb)) : "";
-    h = h.slice(0, a) + `<div class="vol46">` + h.slice(a, b+9) + `<span class="vol46-or">ou</span><label class="vol46-n"><input type="number" inputmode="numeric" min="0" step="1" id="e-volumeNb" data-field="volumeNb" value="${nb}" placeholder="Nombre exact" aria-label="Nombre exact de personnes"><span>pers.</span></label></div>` + h.slice(b+9);
+    h = h.slice(0, a) + `<div class="vol46">` + h.slice(a, b+9) + `<span class="vol46-or">ou</span><label class="vol46-n"><input type="number" inputmode="numeric" min="0" step="1" id="e-volumeNb" data-field="volumeNb" value="${nb}" placeholder="Ex. 245" aria-label="Nombre exact de personnes"><span>pers.</span></label></div>` + h.slice(b+9);
     h = h.replace(`<span class="hint">Utile pour l'AIPD et pour évaluer une violation.</span>`, `<span class="hint">Une tranche, ou le nombre exact si vous le connaissez.</span>`); } }
   h = h.replace(`<select id="e-collecte" data-field="collecte"`, `<select id="e-collecte" data-field="collecte" data-nocards`);
   return h;
@@ -18697,33 +18701,95 @@ vTrtDetail = function(){
   return h.replace(/(Nombre de personnes(?: concernées)?<\/dt><dd>)([^<]*)(<\/dd>)/, (m, a, b, c) => `${a}${fmtN46(t.volumeNb)} personne${+t.volumeNb>1?"s":""}${b?` <span class="muted">(${b})</span>`:""}${c}`);
 };
 
-/* ---------- 3. Source des données : liste déroulante + saisie libre, sous le mode de collecte ---------- */
-const SRC46 = [
-  "Collecte directe auprès de la personne","Formulaire en ligne","Formulaire papier","Entretien ou rendez-vous","Échanges par e-mail ou téléphone","Candidature par e-mail","Espace client ou compte en ligne","Application mobile","Questionnaire ou enquête","Badge ou carte d'accès",
-  "Caméra de vidéoprotection","Drone (prise de vue)","Capteurs ou objets connectés","Géolocalisation de véhicules ou d'appareils","Journaux informatiques (logs)","Cookies et traceurs du site","Enregistrement des appels",
-  "Saisie par les services internes","Manager ou service RH","Cabinet de recrutement","Job boards et LinkedIn","Cooptation par un salarié","Client ou donneur d'ordre","Partenaire ou sous-traitant","Fichier acheté ou loué (courtier)","Organismes publics ou sociaux (URSSAF, CPAM, France Travail…)","Administration ou autorité (DGAC, préfecture…)","Mutuelle ou prévoyance","Banque ou organisme de paiement","Données publiques (registres, annuaires, sites web)","Réseaux sociaux","Autre traitement de l'entreprise (réutilisation)"
+/* ---------- 3. « Les données sont collectées » : un seul champ (sources), le mode art. 13 / 14 en est déduit ---------- */
+const SRC46_G = [
+  ["directe", ["Collecte directe auprès de la personne","Formulaire en ligne","Formulaire papier","Entretien ou rendez-vous","Échanges par e-mail ou téléphone","Candidature par e-mail","Espace client ou compte en ligne","Application mobile","Questionnaire ou enquête","Badge ou carte d'accès"]],
+  ["captation", ["Caméra de vidéoprotection","Drone (prise de vue)","Capteurs ou objets connectés","Géolocalisation de véhicules ou d'appareils","Journaux informatiques (logs)","Cookies et traceurs du site","Enregistrement des appels"]],
+  ["indirecte", ["Saisie par les services internes","Manager ou service RH","Cabinet de recrutement","Job boards et LinkedIn","Cooptation par un salarié","Client ou donneur d'ordre","Partenaire ou sous-traitant","Fichier acheté ou loué (courtier)","Organismes publics ou sociaux (URSSAF, CPAM, France Travail…)","Administration ou autorité (DGAC, préfecture…)","Mutuelle ou prévoyance","Banque ou organisme de paiement","Données publiques (registres, annuaires, sites web)","Réseaux sociaux","Autre traitement de l'entreprise (réutilisation)"]],
 ];
+const SRC46 = SRC46_G.flatMap(g=>g[1]);
+const SRC46_MODE = new Map(SRC46_G.flatMap(([m,L])=>L.map(x=>[norm2(x), m])));
+/* anciennes suggestions de la saisie libre */
+[["Échanges avec la personne (e-mail, téléphone, rendez-vous)","directe"],["Collecte automatique (cookies, journaux)","captation"],["Fichier transmis par un partenaire","indirecte"],["Organismes publics ou sociaux","indirecte"],["Données publiques","indirecte"]].forEach(([l,m])=>SRC46_MODE.set(norm2(l), m));
+function colMode46(src){ const M = new Set(TAG_CFG.source.split(src).map(x=>SRC46_MODE.get(norm2(x))).filter(Boolean)); return M.size===0 ? "" : M.size===1 ? [...M][0] : "mixte"; }
+const COL46_ART = {directe:"Article 13 : informer les personnes au moment de la collecte.", captation:"Article 13 : informer avant la captation (affichage, site, sur place).", indirecte:"Article 14 : informer les personnes dans le mois, ou au premier contact.", mixte:"Articles 13 et 14 : selon l'origine de chaque donnée."};
 TAG_CFG.source.sugg = () => [...new Set([...SRC46, ...items("traitements").flatMap(t=>TAG_CFG.source.split(t.source))])];
+TAG_CFG.source.lab = "Les données sont collectées";
 const _te46 = tagEditor;
 tagEditor = function(d, k){
   if (k!=="source") return _te46(d, k);
   const C = TAG_CFG.source, L = C.split(d.source); const sug = C.sugg().filter(x=>!L.some(y=>norm2(y)===norm2(x)));
-  return `<div class="f full tagf tag46" id="tag-source"><label for="tag-in-source">Source des données</label>
-    <div class="tagbox tag46-box">${L.map((x,i)=>`<span class="tag46-c">${esc(x)}<button type="button" data-action="tag-del" data-k="source" data-i="${i}" aria-label="Retirer ${esc(x)}">×</button></span>`).join("")}<span class="tag46-in"><input type="text" id="tag-in-source" class="tag-in" data-tag="source" list="dl-src46" placeholder="${L.length?"Ajouter une source":"Choisir ou saisir une source"}" autocomplete="off"><button type="button" class="tag46-open" data-action="tag46-open" aria-label="Afficher la liste des sources" title="Afficher la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span></div>
+  const m = d.collecte || colMode46(d.source);
+  return `<div class="f tagf tag46" id="tag-source"><label for="tag-in-source">Les données sont collectées<button type="button" class="why" data-action="why" data-k="collecte" aria-label="Pourquoi cette question ?" title="Pourquoi cette question ?">?</button></label><span class="why-t" id="why-collecte" hidden>${esc(WHY.collecte||"")}</span>
+    <div class="tagbox tag46-box">${L.map((x,i)=>`<span class="tag46-c">${esc(x)}<button type="button" data-action="tag-del" data-k="source" data-i="${i}" aria-label="Retirer ${esc(x)}">×</button></span>`).join("")}<span class="tag46-in"><input type="text" id="tag-in-source" class="tag-in" data-tag="source" list="dl-src46" placeholder="${L.length?"Ajouter":"Auprès de qui, ou par quel moyen ?"}" autocomplete="off"><button type="button" class="tag46-open" data-action="tag46-open" aria-label="Afficher la liste" title="Afficher la liste"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span></div>
     <datalist id="dl-src46">${sug.map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
-    <span class="hint">Choisissez dans la liste ou tapez la vôtre, puis Entrée.</span></div>`;
+    <span class="hint col46" id="col46">${m ? esc(COL46_ART[m]||"") : "Choisissez dans la liste ou tapez la vôtre, puis Entrée."}${m||L.length ? ` <button type="button" class="lnk" data-action="col46-edit">${m?"Modifier":"Préciser le mode"}</button>` : ""}</span>
+    <div class="col46-m" id="col46-m" hidden><select id="e-col46" aria-label="Mode de collecte"><option value="">Déduit des sources</option>${Object.entries(COLLECTE).map(([k,l])=>`<option value="${k}" ${d.collecte===k?"selected":""}>${esc(l)}</option>`).join("")}</select></div></div>`;
 };
-/* Un choix dans la liste s'ajoute aussitôt */
+/* Le mode suit les sources choisies (sauf s'il a été fixé à la main) */
+const _ts46 = tagSet;
+tagSet = function(k, list, focus){
+  const d = S.draft;
+  if (k==="source" && d && !d.collecteManuel){ const nm = colMode46(list.join(" ; ")); if (nm) d.collecte = nm; const s = document.getElementById("e-collecte"); if (s && nm) s.value = nm; }
+  return _ts46(k, list, focus);
+};
 document.addEventListener("input", e => { const el = e.target; if (el.id!=="tag-in-source" || !S.draft) return; const v = el.value.trim(); if ((!e.inputType || e.inputType==="insertReplacementText") && v && TAG_CFG.source.sugg().some(x=>x===v)) setTimeout(()=>tagAdd("source", v, true), 0); });
-Object.assign(lot30Actions, { "tag46-open"(){ const i = document.getElementById("tag-in-source"); if (!i) return; if (i.value.trim()) return tagAdd("source", i.value, true); i.focus(); try { i.showPicker?.(); } catch {} } });
-/* La source se place juste sous « Les données sont collectées » */
+document.addEventListener("change", e => { if (e.target.id!=="e-col46" || !S.draft) return; const v = e.target.value;
+  if (v){ S.draft.collecte = v; S.draft.collecteManuel = true; } else { S.draft.collecteManuel = false; S.draft.collecte = colMode46(S.draft.source); }
+  const s = document.getElementById("e-collecte"); if (s) s.value = S.draft.collecte || ""; S.dirty = true;
+  const h = document.getElementById("col46"); if (h) h.firstChild && (h.firstChild.textContent = (COL46_ART[S.draft.collecte]||"Mode déduit des sources.") + " "); });
+Object.assign(lot30Actions, {
+  "tag46-open"(){ const i = document.getElementById("tag-in-source"); if (!i) return; if (i.value.trim()) return tagAdd("source", i.value, true); i.focus(); try { i.showPicker?.(); } catch {} },
+  "col46-edit"(){ const m = document.getElementById("col46-m"); if (m){ m.hidden = !m.hidden; if (!m.hidden) document.getElementById("e-col46")?.focus(); } },
+});
+/* Un seul champ visible : il prend la place de l'ancienne liste « Les données sont collectées » */
 function src46Move(){
   if (S.view!=="edit" || S.mod!=="traitements") return;
-  const box = document.getElementById("tag-source"), col = document.getElementById("e-collecte")?.closest(".f"); if (!box || !col || col.nextElementSibling===box) return;
-  col.after(box);
+  const box = document.getElementById("tag-source"), col = document.getElementById("e-collecte")?.closest(".f"); if (!box || !col) return;
+  if (col.previousElementSibling!==box) col.before(box);
+  col.hidden = true; col.classList.add("col46-old");
 }
 const _rn46 = render;
 render = function(){ _rn46.apply(this, arguments); try { src46Move(); } catch {} };
+/* Fiche : une seule ligne « Collecte » qui reprend les sources */
+const _vt46b = vTrtDetail;
+vTrtDetail = function(){
+  let h = _vt46b.apply(this, arguments); const t = S.data.traitements.get(S.selId); if (!t) return h; const L = TAG_CFG.source.split(t.source); if (!L.length) return h;
+  return h.replace(/(<dt>Collecte<\/dt><dd>)([^<]*)(<\/dd>)/, (m, a, b, c) => `${a}${esc(L.join(", "))}${b?` <span class="muted">· ${b}</span>`:""}${c}`);
+};
+
+/* ================= Lot 47 : un traitement supprimé est détaché partout (et rattaché à nouveau s'il est restauré) ================= */
+const trtGone47 = id => !S.data.traitements.has(id);
+const trtInfo47 = id => { const x = [...(S.trash?.values?.()||[])].find(v=>v.origId===id && (v.col==="traitements" || v.mod==="traitements")); return {id, ref:x?.ref||x?.data?.ref||"", nom:x?.titre||x?.data?.nom||""}; };
+async function links47(){
+  let n = 0; const MODS_L = MOD_KEYS.filter(m=>m!=="traitements" && S.data[m]);
+  for (const m of MODS_L) for (const t of items(m)){
+    const ids = arr(t.traitementIds), gone = ids.filter(trtGone47), back = arr(t.trtRetires47).filter(r=>!trtGone47(r.id));
+    const upd = {};
+    if (gone.length){ upd.traitementIds = ids.filter(id=>!gone.includes(id)); upd.trtRetires47 = [...arr(t.trtRetires47).filter(r=>!gone.includes(r.id)), ...gone.map(trtInfo47)]; }
+    if (back.length){ upd.traitementIds = [...new Set([...(upd.traitementIds||ids), ...back.map(r=>r.id)])]; upd.trtRetires47 = (upd.trtRetires47||arr(t.trtRetires47)).filter(r=>!back.some(b=>b.id===r.id)); }
+    if (m==="actions" && t.lienMod==="traitements" && t.lienId){ if (trtGone47(t.lienId) && !t.lienSupprime47) upd.lienSupprime47 = trtInfo47(t.lienId); else if (!trtGone47(t.lienId) && t.lienSupprime47) upd.lienSupprime47 = null; }
+    if (Object.keys(upd).length){ const why = gone.length ? `détaché de ${gone.length} traitement${gone.length>1?"s":""} supprimé${gone.length>1?"s":""}` : back.length ? "rattaché au traitement restauré" : "lien mis à jour";
+      try { n += await put39(m, t, upd, `${MODS[m]?.single||m} ${t.ref||""} ${why}`.trim()); } catch(e){ console.error(e); } }
+  }
+  return n;
+}
+/* Tout de suite après une suppression ou une restauration, quels que soient les réglages des automatismes */
+async function integrity47(){ if (!W()) return; let n = 0; try { n += await orphan43(); n += await links47(); n += await orphan43(); } catch(e){ console.error(e); } if (n){ AUTO_CACHE = null; S.lastWrite = Date.now(); render(); toast(`${n} fiche${n>1?"s":""} liée${n>1?"s":""} mise${n>1?"s":""} à jour (plans d'actions, purges, AIPD…)`); } }
+const _dm47 = deleteMany;
+deleteMany = async function(pairs){ await _dm47(pairs); if (pairs.some(([m])=>m==="traitements")) setTimeout(integrity47, 50); };
+const _tr47 = trRestore;
+trRestore = async function(x){ const r = await _tr47(x); setTimeout(integrity47, 100); return r; };
+/* …et à chaque passe automatique */
+const _sw47 = sweep39;
+sweep39 = async function(){ const n = await _sw47(); return n + await links47(); };
+/* Fiche d'une action : l'origine supprimée reste lisible */
+const _vd47 = vDetail;
+vDetail = function(){ const h = _vd47.apply(this, arguments); if (S.mod!=="actions") return h; const a = S.data.actions.get(S.selId); const g = a?.lienSupprime47 || (a && a.lienMod==="traitements" && a.lienId && trtGone47(a.lienId) ? trtInfo47(a.lienId) : null); const R = arr(a?.trtRetires47).filter(r=>!g || r.id!==g.id);
+  if (!g && !R.length) return h;
+  const L = [g, ...R].filter(Boolean).map(r=>`${r.ref?r.ref+" · ":""}${r.nom||"traitement"}`).join(", ");
+  const note = `<div class="notice">${I.info}<div>Traitement${(g?1:0)+R.length>1?"s":""} supprimé${(g?1:0)+R.length>1?"s":""} : <b>${esc(L)}</b>. ${a.statut==="fait"?"L'action a été close automatiquement.":"L'action n'est plus rattachée."} Si vous ${(g?1:0)+R.length>1?"les":"le"} restaurez depuis la corbeille, le lien revient.</div></div>`;
+  const k = h.indexOf(`<div class="notice">`); return k>=0 ? h.slice(0,k) + note + h.slice(k) : note + h; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
