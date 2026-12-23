@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.22-y
+  Égide · version 2026.12.22-za
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4086,6 +4086,67 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .sc48 .hs-note{font-size:.74rem}
 @media (max-width:640px){.hs-spark.sc48{flex:1 1 100%}}
 
+/* ===== Lot 49 : animations d'ouverture ===== */
+.an49{position:relative;z-index:1;width:min(560px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.an49-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+.an49-n{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.an49-top b{font-size:1rem;color:var(--heading)}
+.an49-dots{display:flex;gap:6px}.an49-dots i{width:26px;height:4px;border-radius:99px;background:var(--line-2)}.an49-dots i.on{background:var(--primary)}.an49-dots i.ok{background:var(--ok)}
+.an49-stage{min-height:300px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 22px;border-radius:24px;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,40,80,.10)}
+.an49-t{margin:4px 0 0;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--heading);line-height:1.15}
+.an49-s{margin:0;color:var(--muted);font-size:1rem}
+.an49-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.an49-fu{animation:an49fu .55s ease-out both}
+@keyframes an49fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.an49-draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:an49dr var(--d,.9s) ease-out forwards}
+@keyframes an49dr{to{stroke-dashoffset:0}}
+.an49-pop{animation:an49pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes an49pop{from{transform:scale(0)}to{transform:scale(1)}}
+.an49-ring{position:relative;width:132px;height:132px}
+.an49-arc{animation:an49arc 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes an49arc{from{stroke-dashoffset:var(--c0)}to{stroke-dashoffset:var(--c1)}}
+.an49-rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.an49-rv b{font-size:2.2rem;font-weight:800;color:var(--heading);line-height:1}.an49-rv small{font-size:.8rem;color:var(--muted)}
+.an49-dl{position:absolute;right:-16px;top:0;font-size:.85rem;font-weight:800;padding:3px 10px;border-radius:99px}
+.an49-dl.up{background:var(--ok-soft);color:var(--ok)}.an49-dl.down{background:var(--crit-soft);color:var(--crit)}
+.an49-rows{display:flex;flex-direction:column;gap:8px;width:min(420px,100%);margin-top:6px}
+.an49-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--sunk);color:var(--ink);font-size:.95rem;text-align:left}
+.an49-row i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.an49-row.up i,.an49-row.ok i{background:var(--ok)}.an49-row.info i{background:var(--primary)}
+.an49-row.crit{background:var(--crit-soft);color:var(--crit);font-weight:700}.an49-row.crit i{background:var(--crit)}
+.an49-sl{animation:an49sl .45s ease-out both}
+@keyframes an49sl{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.an49-sky{position:relative;width:100%;height:110px}
+.an49-astre{position:absolute;left:50%;top:22px;margin-left:-32px;animation:an49rise 1.4s ease-out both}
+@keyframes an49rise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+.an49-star{position:absolute;border-radius:50%;background:#85B7EB;animation:an49tw 2.4s ease-in-out infinite}
+@keyframes an49tw{0%,100%{opacity:.2}50%{opacity:1}}
+.an49-wave{display:inline-block;transform-origin:70% 80%;animation:an49wv 1.2s ease-in-out 1s 2}
+@keyframes an49wv{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.an49 *{animation:none!important}}
+
+/* ===== Lot 50 : demandes — tri et références ===== */
+.ds50{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.ds50 label{font-size:.82rem;font-weight:600;color:var(--muted)}
+.ds50 select{width:auto;min-width:260px}
+.ds50-w{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:5px 12px;border-radius:99px}
+.ds50-w i{width:7px;height:7px;border-radius:50%;background:var(--warn)}.ds50-w:focus-visible{outline:2px solid var(--primary)}
+.ds50-ok{font-size:.82rem;color:var(--ok);font-weight:600}
+.lh50{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap}
+.lh50:hover{color:var(--heading)}.lh50.on{color:var(--primary)}.lh50:focus-visible{outline:2px solid var(--primary)}
+.dy50{display:flex;align-items:baseline;gap:10px;padding:14px 18px 6px;background:var(--surface-2,var(--sunk));border-bottom:1px solid var(--line)}
+.dy50 b{font-size:.95rem;color:var(--heading)}.dy50 span{font-size:.78rem;color:var(--muted)}
+.rf50{border:1px solid color-mix(in srgb,var(--primary) 30%,var(--line));background:var(--surface);border-radius:14px;padding:14px 18px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.rf50 header{display:flex;justify-content:space-between;gap:12px}.rf50 header b{display:block;color:var(--heading)}.rf50 header small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:2px}
+.rf50-i{margin:0;padding-left:18px;font-size:.88rem;color:var(--ink)}
+.rf50-p{margin:0;font-size:.86rem;color:var(--muted)}
+.rf50-t{display:flex;flex-direction:column;gap:4px;max-height:280px;overflow:auto;padding:8px 10px;border-radius:10px;background:var(--sunk);font-size:.86rem}
+.rf50-t>div{display:grid;grid-template-columns:110px 18px 110px minmax(0,1fr);gap:8px;align-items:baseline}
+.rf50-t .old{color:var(--muted);text-decoration:line-through}.rf50-t .nv{color:var(--primary);font-weight:700}.rf50-t .ar{color:var(--muted)}
+.rf50-a{display:flex;justify-content:flex-end;gap:8px}
+@media (max-width:640px){.rf50-t>div{grid-template-columns:1fr 18px 1fr}.rf50-t>div .muted{grid-column:1/-1}.ds50 select{min-width:0;flex:1}}
+.rf50-m{align-self:flex-start}
+
 </style>
 
 <div class="app">
@@ -4521,7 +4582,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-y";
+const EGIDE_VERSION = "2026.12.22-za";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18879,6 +18940,196 @@ heroScore = function(){
   const c = chart48(); if (!c) return h;
   const a = h.indexOf(`<div class="hs-spark">`); if (a<0) return h; const e = divEnd(h, a); return e>0 ? h.slice(0,a) + c + h.slice(e) : h;
 };
+
+/* ================= Lot 49 : animations d'ouverture — démonstration des 4 propositions, puis celle retenue ================= */
+const AN49_KEY = "egide-wel-anim", AN49_DAY = "egide-wel-anim-jour";
+const AN49 = {i:-1, t:null, done:false, list:[]};
+const AN49_DEF = [
+  {k:"a", l:"A · Le bouclier se dessine", dur:2600},
+  {k:"b", l:"B · L'anneau du score se remplit", dur:2800},
+  {k:"c", l:"C · Le résumé en cascade", dur:3400},
+  {k:"d", l:"D · L'ambiance du moment", dur:3200},
+];
+const an49Reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function an49Data(){
+  let sc = 0; try { sc = scoreInfo().score ?? 0; } catch {}
+  const H = [...(S.hist||new Map()).values()].filter(r=>typeof r.score==="number" && r.mois<today().slice(0,7)).sort((a,b)=>a.mois.localeCompare(b.mois));
+  const dlt = H.length ? sc - H.at(-1).score : null;
+  const since = WEL.since || addDays(-7);
+  let urg = 0; try { urg = allAlerts().filter(a=>a.sev==="crit").length; } catch {}
+  let autos = 0; try { autos = jrn39Get().filter(j=>j.at>since).length; } catch {}
+  const purges = items("conservation").filter(c=>MODS.conservation.closed.includes(c.statut) && c.statut!=="suspendue" && String(c.dateRealisation||c.modifieLe||"")>=since.slice(0,10)).length;
+  const acts = items("actions").filter(a=>a.statut==="fait" && String(a.dateRealisation||"")>=since.slice(0,10)).length;
+  return {sc, dlt, urg, autos, purges, acts};
+}
+const AN49_SHIELD = (cls="") => `<svg class="an49-sh ${cls}" width="92" height="104" viewBox="0 0 76 86" aria-hidden="true"><path class="an49-draw" style="--l:240;--d:1s" d="M38 4 L70 16 V40 C70 62 56 76 38 82 C20 76 6 62 6 40 V16 Z" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linejoin="round"/><path class="an49-draw" style="--l:60;--d:.5s;animation-delay:.9s" d="M24 43 L34 53 L53 32" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle class="an49-pop" style="animation-delay:1.35s;transform-origin:64px 14px" cx="64" cy="14" r="7" fill="var(--plum,#800064)"/></svg>`;
+function an49Scene(k){
+  const D = an49Data(); const g = esc(greeting());
+  if (k==="a") return `${AN49_SHIELD()}<h1 class="an49-t an49-fu" style="animation-delay:1.15s">${g}</h1><p class="an49-s an49-fu" style="animation-delay:1.35s">Ravi de vous revoir</p>`;
+  if (k==="b"){ const C = 2*Math.PI*52, off = C*(1-D.sc/100); const col = D.sc>=80?"var(--ok)":D.sc>=50?"var(--primary)":"var(--warn)";
+    return `<div class="an49-ring"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="52" fill="none" stroke="var(--gauge-track)" stroke-width="12"/><circle class="an49-arc" cx="66" cy="66" r="52" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" style="--c0:${C.toFixed(1)};--c1:${off.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 66 66)"/></svg><div class="an49-rv"><b data-an49-count="${D.sc}">${D.sc}</b><small>sur 100</small></div>${D.dlt?`<span class="an49-dl ${D.dlt>0?"up":"down"} an49-pop" style="animation-delay:1.25s">${D.dlt>0?"+":""}${D.dlt}</span>`:""}</div>
+      <h1 class="an49-t an49-fu" style="animation-delay:.3s">${g}</h1><p class="an49-s an49-fu" style="animation-delay:.5s">${D.dlt>0?`Votre score de conformité a gagné ${D.dlt} point${D.dlt>1?"s":""} ce mois-ci`:D.dlt<0?`Votre score de conformité a reculé de ${-D.dlt} point${D.dlt<-1?"s":""}`:`Votre score de conformité : ${D.sc} sur 100`}</p>`; }
+  if (k==="c"){ const R = [];
+    if (D.dlt) R.push(["up", D.dlt>0?`Score : +${D.dlt} point${D.dlt>1?"s":""} ce mois-ci`:`Score : ${D.dlt} point${D.dlt<-1?"s":""} ce mois-ci`]);
+    if (D.purges) R.push(["ok", `${D.purges} purge${D.purges>1?"s":""} effectuée${D.purges>1?"s":""}`]);
+    if (D.acts) R.push(["ok", `${D.acts} action${D.acts>1?"s":""} terminée${D.acts>1?"s":""}`]);
+    if (D.autos) R.push(["info", `${D.autos} mise${D.autos>1?"s":""} à jour automatique${D.autos>1?"s":""}`]);
+    if (!R.length) R.push(["info", "Aucun changement depuis votre dernière visite"]);
+    R.push(D.urg ? ["crit", `${D.urg} point${D.urg>1?"s":""} urgent${D.urg>1?"s":""} à traiter`] : ["ok", "Rien d'urgent : tout est en ordre"]);
+    return `<h1 class="an49-t an49-fu">Depuis votre dernière visite</h1><div class="an49-rows">${R.slice(0,5).map(([c,l],i)=>`<div class="an49-row ${c} an49-sl" style="animation-delay:${.3+i*.22}s"><i></i>${esc(l)}</div>`).join("")}</div>`; }
+  if (k==="d"){ const h = new Date().getHours(); const night = h>=19 || h<7; const morning = h>=7 && h<12;
+    const sky = night ? `<svg class="an49-astre" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8a24 24 0 1 0 12 40A20 20 0 0 1 44 8z" fill="#7F77DD"/></svg>${[[22,18,4],[70,10,3],[82,46,4],[12,60,3],[60,64,3]].map(([x,y,r],i)=>`<span class="an49-star" style="left:${x}%;top:${y}px;width:${r}px;height:${r}px;animation-delay:${i*.45}s"></span>`).join("")}`
+      : `<svg class="an49-astre" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="#EF9F27"/><g stroke="#EF9F27" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{ const r = a*Math.PI/180; return `<line x1="${(32+20*Math.cos(r)).toFixed(1)}" y1="${(32+20*Math.sin(r)).toFixed(1)}" x2="${(32+27*Math.cos(r)).toFixed(1)}" y2="${(32+27*Math.sin(r)).toFixed(1)}"/>`; }).join("")}</g></svg>`;
+    return `<div class="an49-sky">${sky}</div><h1 class="an49-t an49-fu" style="animation-delay:.8s">${g} <span class="an49-wave" aria-hidden="true">👋</span></h1><p class="an49-s an49-fu" style="animation-delay:1s">${night?"Bonne soirée":morning?"Belle journée qui commence":"Bon après-midi"}</p>`; }
+  return "";
+}
+function an49Count(root){
+  root.querySelectorAll("[data-an49-count]").forEach(b=>{ const n = +b.dataset.an49Count; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t-t0)/1200); b.textContent = String(Math.round(n*(1-Math.pow(1-k,3)))); if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+}
+function an49Show(){
+  const el = $("#welcome"); if (!el) return; const demo = AN49.list.length>1; const sc = AN49.list[AN49.i]; if (!sc) return an49End();
+  el.hidden = false; document.body.style.overflow = "hidden";
+  el.innerHTML = `<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="an49" role="group" aria-label="Animation d'ouverture">
+      ${demo?`<div class="an49-top"><span class="an49-n">Proposition ${AN49.i+1} sur ${AN49.list.length}</span><b>${esc(sc.l)}</b><div class="an49-dots">${AN49.list.map((x,i)=>`<i class="${i<AN49.i?"ok":i===AN49.i?"on":""}"></i>`).join("")}</div></div>`:""}
+      <div class="an49-stage" data-k="${sc.k}">${an49Scene(sc.k)}</div>
+      <div class="an49-bar">${demo?`<button type="button" class="btn primary" data-an49="keep">Garder celle-ci</button><button type="button" class="btn" data-an49="next">${AN49.i<AN49.list.length-1?"Suivante →":"Voir mon accueil →"}</button><button type="button" class="lnk" data-an49="none">Garder l'accueil actuel</button>`:`<button type="button" class="lnk" data-an49="skip">Passer</button>`}</div>
+    </div>`;
+  an49Count(el);
+  clearTimeout(AN49.t); AN49.t = setTimeout(()=>an49Next(), sc.dur + (demo?1400:500));
+  setTimeout(()=>{ try { el.querySelector(demo?'[data-an49="keep"]':'[data-an49="skip"]')?.focus({preventScroll:true}); } catch {} }, 60);
+}
+function an49Next(){ clearTimeout(AN49.t); if (AN49.i < AN49.list.length-1){ AN49.i++; an49Show(); } else an49End(); }
+function an49End(){ clearTimeout(AN49.t); AN49.done = true; AN49.i = -1; _rw49(); }
+const _rw49 = renderWelcome;
+renderWelcome = function(){
+  if (!WEL.open || !WEL.ready || AN49.done || an49Reduce() || TRAIN) return _rw49();
+  if (AN49.i>=0) return; /* une animation est en cours */
+  const pick = LS33.get(AN49_KEY, "");
+  if (pick==="none"){ AN49.done = true; return _rw49(); }
+  if (pick && AN49_DEF.some(x=>x.k===pick)){ if (LS33.get(AN49_DAY, "")===today()){ AN49.done = true; return _rw49(); } LS33.set(AN49_DAY, today()); AN49.list = AN49_DEF.filter(x=>x.k===pick); }
+  else AN49.list = AN49_DEF;
+  AN49.i = 0; an49Show();
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-an49]"); if (!b) { if (AN49.i>=0 && AN49.list.length===1 && e.target.closest(".an49")) an49End(); return; }
+  e.preventDefault(); const a = b.dataset.an49; const cur = AN49.list[AN49.i];
+  if (a==="keep" && cur){ LS33.set(AN49_KEY, cur.k); LS33.set(AN49_DAY, today()); toast(`Animation « ${cur.l} » retenue`); an49End(); }
+  if (a==="next") an49Next();
+  if (a==="none"){ LS33.set(AN49_KEY, "none"); toast("Vous gardez l'accueil actuel"); an49End(); }
+  if (a==="skip") an49End();
+});
+document.addEventListener("keydown", e => { if (AN49.i<0) return; if (e.key==="Escape" || (e.key==="Enter" && AN49.list.length===1)){ e.preventDefault(); an49End(); } });
+Object.assign(lot30Actions, { "an49-demo"(){ LS33.set(AN49_KEY, ""); AN49.done = false; AN49.i = -1; WEL.open = true; WEL.mode = "open"; renderWelcome(); } });
+CMDS.push(["Revoir les animations d'ouverture", "Rejouer les 4 propositions et en choisir une", "an49-demo", {}, norm("animation accueil ouverture bienvenue demo propositions")]);
+
+/* ================= Lot 50 : demandes d'exercice de droits — tri, regroupement par année, références cohérentes ================= */
+const DS50_KEY = "egide-dem-tri";
+const DS50 = [
+  ["recu-desc", "Reçues : les plus récentes d'abord"],
+  ["recu-asc", "Reçues : les plus anciennes d'abord"],
+  ["due", "Échéance la plus proche"],
+  ["statut", "En cours d'abord"],
+  ["ref", "Référence"],
+  ["nom", "Demandeur (A → Z)"],
+];
+const ds50 = () => LS33.get(DS50_KEY, "recu-desc");
+const dYear = t => String(t.dateReception||"").slice(0,4);
+function ds50Sort(L){
+  const k = ds50(); const R = (a,b)=>String(a.dateReception||"").localeCompare(String(b.dateReception||"")) || String(a.ref||"").localeCompare(String(b.ref||""));
+  const open = t => MODS.demandes.closed.includes(t.statut) ? 1 : 0;
+  const f = {"recu-desc":(a,b)=>R(b,a), "recu-asc":R, due:(a,b)=>open(a)-open(b) || String(echeanceDDR(a)||"9").localeCompare(String(echeanceDDR(b)||"9")), statut:(a,b)=>open(a)-open(b) || R(b,a), ref:(a,b)=>String(a.ref||"").localeCompare(String(b.ref||""), "fr", {numeric:true}), nom:(a,b)=>String(a.demandeur||"").localeCompare(String(b.demandeur||""), "fr") || R(b,a)}[k] || ((a,b)=>R(b,a));
+  return L.slice().sort(f);
+}
+/* ---------- Références : DR-AAAA-NN, AAAA = année de réception, NN = ordre de réception dans l'année ---------- */
+const REF50_RE = /^([A-Z]+)-(\d{4})-(\d+)$/;
+function ref50Prefix(){ const P = items("demandes").map(t=>String(t.ref||"").match(REF50_RE)?.[1]).filter(Boolean); if (!P.length) return MODS.demandes.prefix || "DR"; const c = {}; P.forEach(x=>c[x]=(c[x]||0)+1); return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }
+function ref50Width(){ const W = items("demandes").map(t=>String(t.ref||"").match(REF50_RE)?.[3]?.length).filter(Boolean); if (!W.length) return 3; const c = {}; W.forEach(w=>c[w]=(c[w]||0)+1); return +Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]; }
+function ref50Plan(){
+  const P = ref50Prefix(); const w = ref50Width();
+  const L = items("demandes").filter(t=>t.dateReception);
+  const by = {}; L.slice().sort((a,b)=>String(a.dateReception).localeCompare(String(b.dateReception)) || String(a.ref||"").localeCompare(String(b.ref||""), "fr", {numeric:true})).forEach(t=>{ (by[dYear(t)] = by[dYear(t)] || []).push(t); });
+  const plan = []; Object.entries(by).forEach(([y, T])=>T.forEach((t,i)=>{ const nv = `${P}-${y}-${String(i+1).padStart(w,"0")}`; if (nv!==t.ref) plan.push({t, old:t.ref||"", nv}); }));
+  return plan;
+}
+function ref50PlanMin(){
+  const P = ref50Prefix(), w = ref50Width(); const iss = ref50Issues(); const bad = new Set([...iss.yr, ...iss.fmt]); const seenDup = new Set();
+  iss.dup.slice().sort((a,b)=>String(a.dateReception||"").localeCompare(String(b.dateReception||""))).forEach(t=>{ if (seenDup.has(t.ref)) bad.add(t); else seenDup.add(t.ref); });
+  const max = {}; items("demandes").filter(t=>!bad.has(t)).forEach(t=>{ const m = String(t.ref||"").match(REF50_RE); if (m) max[m[2]] = Math.max(max[m[2]]||0, +m[3]); });
+  return [...bad].filter(t=>t.dateReception).sort((a,b)=>String(a.dateReception).localeCompare(String(b.dateReception))).map(t=>{ const y = dYear(t); max[y] = (max[y]||0)+1; return {t, old:t.ref||"", nv:`${P}-${y}-${String(max[y]).padStart(w,"0")}`}; });
+}
+function ref50Issues(){
+  const T = items("demandes"); const seen = {}; T.forEach(t=>{ if (t.ref) seen[t.ref] = (seen[t.ref]||0)+1; });
+  const yr = T.filter(t=>{ const m = String(t.ref||"").match(REF50_RE); return m && t.dateReception && m[2]!==dYear(t); });
+  const dup = T.filter(t=>t.ref && seen[t.ref]>1);
+  const fmt = T.filter(t=>!REF50_RE.test(String(t.ref||"")));
+  return {yr, dup, fmt, n:new Set([...yr, ...dup, ...fmt]).size};
+}
+const R50 = {open:false};
+/* Nouvelle demande : la référence suit l'année de réception, au numéro suivant */
+const _ps50 = persist;
+persist = async function(mod, id, data, action){
+  if (mod==="demandes" && data && data.dateReception && !S.data.demandes.has(id)){
+    const m = String(data.ref||"").match(REF50_RE); const y = String(data.dateReception).slice(0,4);
+    const auto = data.ref===nextRef("demandes") || (m && m[2]===String(new Date().getFullYear()) && m[2]!==y);
+    if (!data.ref || auto){ const P = ref50Prefix(); const w = ref50Width(); const n = Math.max(0, ...items("demandes").map(t=>{ const x = String(t.ref||"").match(REF50_RE); return x && x[2]===y ? +x[3] : 0; })); data = {...data, ref:`${P}-${y}-${String(n+1).padStart(w,"0")}`}; }
+  }
+  return _ps50(mod, id, data, action);
+};
+async function ref50Apply(min){
+  const plan = min ? ref50PlanMin() : ref50Plan(); if (!plan.length || !W()) return; const undo = plan.map(p=>({id:p.t._id, ref:p.old, anc:p.t.refAncienne}));
+  /* deux passes pour éviter tout doublon transitoire */
+  try {
+    for (const p of plan){ const t = S.data.demandes.get(p.t._id); await _ps50("demandes", t._id, {...structuredClone(t), ref:"~"+p.nv, refAncienne:t.refAncienne || p.old}, "Renumérotation (étape 1)"); }
+    for (const p of plan){ const t = S.data.demandes.get(p.t._id); await _ps50("demandes", t._id, {...structuredClone(t), ref:p.nv}, `Référence ${p.old||"(aucune)"} → ${p.nv} (ordre de réception)`); }
+  } catch(e){ writeError(e); }
+  R50.open = false; render();
+  toastUndo(`${plan.length} référence${plan.length>1?"s":""} renumérotée${plan.length>1?"s":""}`, async()=>{ for (const u of undo){ const t = S.data.demandes.get(u.id); if (t) try { await _ps50("demandes", u.id, {...structuredClone(t), ref:u.ref, refAncienne:u.anc||""}, "Renumérotation annulée"); } catch(e){ writeError(e); } } render(); });
+}
+/* ---------- Liste ---------- */
+const _rr50 = renderRows;
+renderRows = function(){
+  _rr50.apply(this, arguments);
+  if (S.mod!=="demandes" || S.view!=="list") return; const el = $("#rows"); if (!el || !S.loaded.demandes) return;
+  const M = MODS.demandes; const rows = ds50Sort(items("demandes").filter(t=>matches("demandes", t))); if (!rows.length) return;
+  const byYear = ["recu-desc","recu-asc"].includes(ds50()); let last = null; const out = [];
+  rows.forEach(t=>{ if (byYear){ const y = dYear(t) || "Sans date"; if (y!==last){ const n = rows.filter(x=>(dYear(x)||"Sans date")===y).length; out.push(`<div class="dy50" role="presentation"><b>${esc(y)}</b><span>${n} demande${n>1?"s":""}</span></div>`); last = y; } }
+    out.push(`<button class="row-i has-md" style="${colsStyle(M.columns)}" data-action="open" data-mod="demandes" data-id="${esc(t._id)}">${M.columns.map(c=>`<span class="${c.cls||""}">${c.v(t)}</span>`).join("")}</button>`); });
+  el.innerHTML = out.join("");
+};
+const _vl50 = vList;
+vList = function(){
+  let h = _vl50.apply(this, arguments); if (S.mod!=="demandes") return h;
+  const k = ds50(); const iss = ref50Issues(); const plan = R50.open ? (R50.all ? ref50Plan() : ref50PlanMin()) : []; const planAll = R50.open ? ref50Plan() : [];
+  /* en-têtes cliquables */
+  const hdr = {"Réf.":"ref", "Demande":k==="recu-desc"?"recu-asc":"recu-desc", "Réponse due le":"due", "Statut":"statut"};
+  h = h.replace(/(<div class="list-h[^"]*"[^>]*>)([\s\S]*?)(<\/div>)/, (m, a, inner, c) => a + inner.replace(/<span class="([^"]*)">([^<]+)<\/span>/g, (s, cls, l) => { const v = hdr[l]; if (!v) return s; const on = (l==="Demande" && k.startsWith("recu")) || hdr[l]===k; const arw = l==="Demande" && on ? (k==="recu-desc"?" ↓":" ↑") : on ? " ↓" : "";
+    return `<span class="${cls}"><button type="button" class="lh50 ${on?"on":""}" data-action="dem50-sort" data-k="${v}" title="Trier">${esc(l==="Demande"?"Demande · reçue le":l)}${arw}</button></span>`; }) + c);
+  const bar = `<div class="ds50">
+      <label for="ds50-s">Trier</label><select id="ds50-s" aria-label="Trier les demandes">${DS50.map(([v,l])=>`<option value="${v}" ${k===v?"selected":""}>${l}</option>`).join("")}</select>
+      ${iss.n?`<button type="button" class="ds50-w" data-action="ref50-open"><i></i>${iss.n} référence${iss.n>1?"s":""} à vérifier</button>`:`<span class="ds50-ok">Références cohérentes</span>`}
+      ${W()&&!iss.n?`<button type="button" class="lnk" data-action="ref50-open">Règle de numérotation</button>`:""}
+    </div>
+    ${R50.open?`<section class="rf50"><header><div><b>Références des demandes</b><small>Règle : <span class="mono">${esc(ref50Prefix())}-AAAA-${"N".repeat(ref50Width())}</span>, où AAAA est l'année de réception et le numéro suit l'ordre de réception dans l'année. Les nouvelles demandes la suivent automatiquement.</small></div><button type="button" class="hp37-x" data-action="ref50-x" aria-label="Fermer">${I.close}</button></header>
+      ${iss.n?`<ul class="rf50-i">${iss.yr.length?`<li><b>${iss.yr.length}</b> avec une année différente de la date de réception (ex. ${esc(iss.yr[0].ref)} reçue le ${fmtD(iss.yr[0].dateReception)})</li>`:""}${iss.dup.length?`<li><b>${iss.dup.length}</b> en doublon (ex. ${esc(iss.dup[0].ref)})</li>`:""}${iss.fmt.length?`<li><b>${iss.fmt.length}</b> sans référence ou au mauvais format</li>`:""}</ul>`:""}
+      ${plan.length?`<div class="seg31 rf50-m" role="group" aria-label="Portée"><button type="button" class="${R50.all?"":"on"}" aria-pressed="${!R50.all}" data-action="ref50-mode" data-v="min">Corriger seulement les incohérentes</button><button type="button" class="${R50.all?"on":""}" aria-pressed="${!!R50.all}" data-action="ref50-mode" data-v="all">Tout renuméroter (${planAll.length})</button></div>
+        <p class="rf50-p">${R50.all?"Toutes les références sont recalculées dans l'ordre de réception. À éviter si des références ont déjà été communiquées aux demandeurs.":"Seules les références en anomalie changent : elles prennent le numéro libre suivant de leur année. Les autres, éventuellement déjà communiquées aux demandeurs, ne bougent pas."} L'ancienne référence reste notée dans la fiche et son historique.</p><div class="rf50-t">${plan.slice(0,40).map(p=>`<div><span class="mono old">${esc(p.old||"—")}</span><span class="ar">→</span><span class="mono nv">${esc(p.nv)}</span><span class="muted">${esc(p.t.demandeur||"")} · reçue le ${fmtD(p.t.dateReception)}</span></div>`).join("")}${plan.length>40?`<div class="muted">… et ${plan.length-40} autre(s)</div>`:""}</div>
+        <div class="rf50-a"><button type="button" class="btn" data-action="ref50-x">Annuler</button><button type="button" class="btn primary" data-action="ref50-go" ${W()?"":"disabled"}>${R50.all?"Renuméroter":"Corriger"} ${plan.length} référence${plan.length>1?"s":""}</button></div>`:(planAll.length?`<p class="rf50-p">Aucune référence en anomalie. <button type="button" class="lnk" data-action="ref50-mode" data-v="all">Voir la renumérotation complète (${planAll.length})</button></p>`:`<p class="rf50-p">Toutes les références suivent déjà la règle.</p>`)}
+    </section>`:""}`;
+  const a = h.indexOf(`<div class="panel"><div class="list-h`); return a>=0 ? h.slice(0,a) + bar + h.slice(a) : h;
+};
+/* Ancienne référence visible dans la fiche */
+const _vd50 = vDetail;
+vDetail = function(){ const h = _vd50.apply(this, arguments); if (S.mod!=="demandes") return h; const t = S.data.demandes.get(S.selId); if (!t?.refAncienne || t.refAncienne===t.ref) return h;
+  return h.replace(`<span class="mono">${esc(t.ref)}</span>`, `<span class="mono">${esc(t.ref)}</span> <small class="muted" title="Référence avant renumérotation">(anc. ${esc(t.refAncienne)})</small>`); };
+document.addEventListener("change", e => { if (e.target.id==="ds50-s"){ LS33.set(DS50_KEY, e.target.value); render(); } });
+Object.assign(lot30Actions, {
+  "dem50-sort"(el){ LS33.set(DS50_KEY, el.dataset.k); render(); },
+  "ref50-open"(){ R50.open = !R50.open; render(); },
+  "ref50-x"(){ R50.open = false; R50.all = false; render(); },
+  "ref50-go"(){ ref50Apply(!R50.all); },
+  "ref50-mode"(el){ R50.all = el.dataset.v==="all"; render(); },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
