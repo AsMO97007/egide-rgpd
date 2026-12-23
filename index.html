@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.23-b
+  Égide · version 2026.12.23-c
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -3937,6 +3937,7 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .vr40.big.done .vr-t i{width:26px;height:26px;margin-bottom:3px}
 .vio40-cl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);font-size:.88rem}
 .vio40-cl span{color:var(--heading)}
+.vs32 li.todo small{color:var(--crit);font-weight:700}.vs32 li.todo .vs-d{background:var(--crit);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--crit) 20%,transparent)}
 
 /* ===== Lot 41 : sélecteurs de vue, tableau d'évolution ===== */
 .seg31{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,56,101,.05)}
@@ -4624,7 +4625,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.23-b";
+const EGIDE_VERSION = "2026.12.23-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -18257,7 +18258,7 @@ const vioSettled = t => t.statut==="close" || t.notifCnil==="faite" || (!needsCn
 vioRing = function(t, big){
   const dl = deadline72(t); const R = big?44:30, C = 2*Math.PI*R, sz = (R+8)*2, sw = big?9:7;
   const done = vioSettled(t); let frac = 1, col = "var(--ok)", main = "", sub = "", icon = "";
-  if (done){ icon = I.check; main = t.notifCnil==="faite" ? "CNIL" : "Notification"; sub = t.notifCnil==="faite" ? "notifiée" : "non requise"; }
+  if (done){ icon = I.check; main = t.statut==="close" ? "Violation" : t.notifCnil==="faite" ? "CNIL" : "Notification"; sub = t.statut==="close" ? "close" : t.notifCnil==="faite" ? "notifiée" : "non requise"; }
   else if (!dl){ frac = 0; col = "var(--muted)"; main = "—"; sub = "heure à saisir"; }
   else { const h = (dl - Date.now())/36e5; frac = h<0 ? 1 : Math.max(0, Math.min(1, h/72)); col = h<24 ? "var(--crit)" : h<48 ? "var(--warn)" : "var(--primary)";
     main = h<0 ? `+${Math.floor(-h)} h` : `${Math.floor(h)} h`; sub = h<0 ? "délai dépassé" : "restantes"; }
@@ -18266,21 +18267,23 @@ vioRing = function(t, big){
 vioSteps = function(t){
   const cf = vioConflict(t);
   const notifOk = t.notifCnil==="faite" || (!needsCnil(t) && (t.notifCnil==="non_requise" || t.risque==="aucun"));
-  const infoOk = t.infoPersonnes==="faite" || t.infoPersonnes==="non_requise" || (t.risque && t.risque!=="eleve");
+  const infoOk = t.infoPersonnes==="faite" || (t.infoPersonnes==="non_requise" && t.risque!=="eleve") || (!t.infoPersonnes && t.risque && t.risque!=="eleve");
   const S5 = [
     ["Découverte", !!t.dateDecouverte, t.dateDecouverte?fmtDs(t.dateDecouverte):""],
     ["Évaluation du risque", !!t.risque, t.risque?optL(MODS.violations.opts.risque,t.risque):""],
     ["Notification CNIL", notifOk, t.notifCnil==="faite"?(t.dateNotifCnil?fmtDs(t.dateNotifCnil):"Faite"):notifOk?"Non requise":cf?"À confirmer":""],
-    ["Information des personnes", infoOk, t.infoPersonnes==="faite"?"Faite":infoOk?"Non requise":""],
+    ["Information des personnes", infoOk, t.infoPersonnes==="faite"?(t.dateInfoPersonnes?fmtDs(t.dateInfoPersonnes):"Faite"):infoOk?"Non requise":t.infoPersonnes==="a_faire"||t.risque==="eleve"?"À faire":""],
     ["Clôture", t.statut==="close", t.statut==="close"?"Close":""],
   ];
   const cur = S5.findIndex(s=>!s[1]);
-  return `<ol class="vs32">${S5.map(([l,ok,s],i)=>`<li class="${ok?"ok":i===cur?"cur":""}"><span class="vs-d">${ok?I.check:i+1}</span><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:i===cur?"<small>À faire</small>":""}</li>`).join("")}</ol>`;
+  return `<ol class="vs32">${S5.map(([l,ok,s],i)=>`<li class="${ok?"ok":i===cur?"cur":s==="À faire"?"todo":""}"><span class="vs-d">${ok?I.check:i+1}</span><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:i===cur?"<small>À faire</small>":""}</li>`).join("")}</ol>`;
 };
 const _vn40 = vioNext;
 vioNext = function(t){
   if (vioConflict(t)) return ["Risque évalué mais notification marquée « non requise » : confirmez l'un ou l'autre", "Vérifier", "cr"];
-  return _vn40(t);
+  const r = _vn40(t);
+  if (t.statut!=="close" && t.infoPersonnes==="a_faire" && r[1]==="Clôturer") return ["Informer les personnes concernées", "Préparer le message", ""];
+  return r;
 };
 const _va40 = MODS.violations.alerts;
 MODS.violations.alerts = t => { const a = _va40(t); if (vioConflict(t)) a.unshift({sev:"crit", t:"Notification « non requise » alors qu'un risque est évalué", s:"Un risque pour les personnes impose de notifier la CNIL sous 72 h (art. 33). Si le risque est en réalité improbable, choisissez « Pas de risque » et justifiez-le ; sinon, notifiez."}); return a; };
