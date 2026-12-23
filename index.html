@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.23-d
+  Égide · version 2026.12.23-f
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4193,6 +4193,103 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .vio53-w{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--crit) 9%,transparent);border:1px solid color-mix(in srgb,var(--crit) 35%,transparent);color:var(--text);font-size:13px}
 .vio53-w>span{display:flex;gap:8px;align-items:flex-start;flex:1 1 320px}.vio53-w svg{color:var(--crit);flex:none;width:16px;height:16px;margin-top:2px}
 
+/* ===== Lot 54 : exercices de droits en cartes ===== */
+.ds54-l{font-size:.82rem;color:var(--muted);font-weight:600}
+.ds54{display:inline-flex;flex-wrap:wrap;gap:6px}
+.ds54-o{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.84rem;font-weight:600;color:var(--ink)}
+.ds54-o:hover{border-color:var(--line-2,var(--muted))}.ds54-o:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ds54-o.on{background:var(--heading);border-color:var(--heading);color:var(--surface)}
+.panel.dl54{background:transparent;border:0;box-shadow:none;overflow:visible}
+.dl54 .list{display:flex;flex-direction:column;gap:8px}
+.dy54{display:flex;align-items:baseline;gap:10px;padding:14px 4px 2px}
+.dy54:first-child{padding-top:2px}
+.dy54 b{font-size:1rem;color:var(--heading);font-family:var(--f-display)}.dy54 span{font-size:.8rem;color:var(--muted)}
+.dc54{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.dc54:hover{border-color:color-mix(in srgb,var(--primary) 45%,var(--line));box-shadow:0 6px 18px rgba(10,30,60,.07)}
+.dc54:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.dc54-m{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dc54-n{font-weight:700;color:var(--heading);font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dc54-s{font-size:.82rem;color:var(--muted)}.dc54-s .mono{font-size:.78rem}
+.dc54-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
+.dc54-d{font-size:.8rem;font-weight:600;color:var(--muted)}.dc54-d.soon{color:var(--warn)}.dc54-d.late{color:var(--crit);font-weight:700}
+@media (max-width:560px){.dc54{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}.dc54-r{flex-direction:row;justify-content:space-between;align-items:center}}
+
+/* ===== Lot 55 : corbeille en coin, Copilot dans l'Assistant ===== */
+#tr55{position:fixed;--fabw:136px;--fabh:48px;right:calc(max(20px,env(safe-area-inset-right,0px)) + var(--fabw) + 10px);bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + (var(--fabh) - 46px)/2);z-index:89}
+body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + (var(--fabh) - 46px)/2)}
+@media (max-width:560px){ body:has(#edit-form) #tr55{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px))} }
+@media print{ #tr55{display:none!important} }
+#tr55[hidden]{display:none}
+.tr55-b{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(10,30,60,.12);color:var(--muted);transition:transform .15s,color .15s,border-color .15s}
+.tr55-b svg{width:21px;height:21px}
+.tr55-b:hover,.tr55-b.on{color:var(--heading);border-color:var(--line-2,var(--muted));transform:translateY(-1px)}
+.tr55-b:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.tr55-b em{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--crit);color:#fff;font-style:normal;font-size:.68rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
+.tr55-p{position:absolute;right:0;bottom:58px;width:min(320px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(10,30,60,.18);padding:12px;animation:tr55in .16s ease-out}
+@keyframes tr55in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tr55-p{animation:none}}
+.tr55-h{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}.tr55-h b{color:var(--heading)}.tr55-h span{font-size:.8rem;color:var(--muted)}
+.tr55-x{all:unset;cursor:pointer;margin-left:auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}.tr55-x:hover{background:var(--sunk)}.tr55-x svg{width:16px;height:16px}
+.tr55-p ul{list-style:none;margin:0;padding:0}
+.tr55-p li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid var(--line)}
+.tr55-t{flex:1;min-width:0}.tr55-t b{display:block;font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr55-t small{font-size:.75rem;color:var(--muted)}
+.tr55-p li .lnk{font-weight:700;font-size:.82rem;flex:none}
+.tr55-e{font-size:.85rem;color:var(--muted);margin:4px 4px 8px}
+.tr55-all{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;margin-top:6px;padding:9px;border-radius:10px;background:var(--sunk);font-weight:700;font-size:.85rem;color:var(--primary)}
+.tr55-all:hover{background:var(--primary-soft)}
+.cht55{display:flex;gap:4px;margin:0 14px 6px;padding:3px;border-radius:10px;background:var(--sunk)}
+.cht55 button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;padding:7px;border-radius:8px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.cht55 button.on{background:var(--surface);color:var(--heading);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cht55 button:focus-visible{outline:2px solid var(--primary)}
+.cop55{display:flex;flex-direction:column;gap:8px}
+.cop55-i{font-size:.82rem;color:var(--muted);margin:0 0 2px}
+.cop55-c{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cop55-c:hover:not([disabled]){border-color:var(--primary);background:var(--primary-soft)}
+.cop55-c[disabled]{opacity:.5;cursor:not-allowed}
+.cop55-c .e{font-size:1.2rem;line-height:1.2}.cop55-c b{display:block;color:var(--heading);font-size:.9rem}.cop55-c small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.cop55-c:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.cop55-all{align-self:flex-start;margin-top:4px;font-weight:700;font-size:.84rem}
+.toast{z-index:95!important}
+
+/* ===== Lot 56 : champs du registre, style « fiche » ===== */
+#main.fx56 .fields{grid-template-columns:minmax(0,1fr);gap:0;container-type:inline-size}
+#main.fx56 .fields>.f{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:24px;row-gap:0;align-items:start;padding:13px 0;border-bottom:1px dashed var(--line)}
+#main.fx56 .fields>.f:last-child,#main.fx56 .fields>.f:has(+.fhead){border-bottom:0}
+#main.fx56 .fields>.f>*{grid-column:2;min-width:0}
+#main.fx56 .fields>.f>*+*{margin-top:6px}
+#main.fx56 .fields>.f>:first-child:is(label,.lbl){grid-column:1;grid-row:1/span 40;margin:0;padding-top:10px;font-size:.86rem;font-weight:600;color:color-mix(in srgb,var(--heading) 72%,var(--muted));line-height:1.35}
+#main.fx56 .fields>.f>:first-child:is(label,.lbl)+*{margin-top:0}
+#main.fx56 .fields>.fhead{padding-top:18px;margin-top:6px}
+#main.fx56 .fields>.fhead+.f{border-top:0}
+/* les contrôles se lisent comme du texte, et se révèlent au survol et à la saisie */
+#main.fx56 :is(input[type=text],input[type=date],input[type=number],input[type=email],input[type=url],input[type=search]:not(.tag-in),input:not([type]),textarea,select):not(.pl52-hid):not(.sel-hid){background-color:transparent;border:1px solid transparent;border-radius:9px;min-height:40px;padding:8px 11px;font-size:.93rem;color:var(--ink);box-shadow:none}
+#main.fx56 select:not(.pl52-hid):not(.sel-hid){padding-right:34px;background-position:right 10px center}
+#main.fx56 :is(input,textarea,select):not([type=checkbox]):not([type=radio]):not(.pl52-hid):not(.sel-hid):placeholder-shown{background-color:color-mix(in srgb,var(--heading) 3.5%,var(--surface))}
+#main.fx56 :is(input,textarea,select):not([type=checkbox]):not([type=radio]):not(.pl52-hid):not(.sel-hid):hover{border-color:var(--line-2,var(--line));background-color:var(--surface)}
+#main.fx56 :is(input,textarea,select):not([type=checkbox]):not([type=radio]):focus{border-color:var(--primary)!important;background-color:var(--surface)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent)!important;outline:0}
+#main.fx56 ::placeholder{color:color-mix(in srgb,var(--muted) 85%,transparent);font-style:italic}
+#main.fx56 :is(.tagbox,.tag46-box,.vol46-n){background:transparent;border:1px solid transparent!important;border-radius:9px;padding-left:4px}
+#main.fx56 :is(.tagbox,.tag46-box,.vol46-n):hover{border-color:var(--line-2,var(--line))!important}
+#main.fx56 :is(.tagbox,.tag46-box,.vol46-n):focus-within{border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent)}
+#main.fx56 .f>.hint{font-size:.76rem;color:var(--muted);padding-left:11px}
+#main.fx56 .why-t{margin-left:11px}
+/* choix courts : pastilles discrètes */
+#main.fx56 :is(.selc-o,.pl52-o){padding:6px 13px;border-radius:99px;border:1px solid transparent;background:color-mix(in srgb,var(--heading) 6%,var(--surface));font-size:.85rem;font-weight:600;color:color-mix(in srgb,var(--ink) 80%,var(--muted))}
+#main.fx56 :is(.selc-o,.pl52-o):hover{background:color-mix(in srgb,var(--heading) 10%,var(--surface))}
+#main.fx56 :is(.selc-o,.pl52-o).on{background:var(--primary-soft);color:var(--primary);border-color:color-mix(in srgb,var(--primary) 40%,transparent);font-weight:700}
+#main.fx56 :is(.selc-o,.pl52-o).on::before{content:none}
+#main.fx56 .selc,#main.fx56 .pl52{padding-top:4px}
+/* choix illustrés (support, etc.) plus compacts */
+#main.fx56 .radios{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+#main.fx56 .radios label{padding:9px 11px;border-color:var(--line);border-radius:10px;font-size:.84rem}
+#main.fx56 .radios label small{font-size:.75rem}
+/* sur une colonne étroite : libellé au-dessus */
+@container (max-width:600px){
+  #main.fx56 .fields>.f{display:flex;flex-direction:column;gap:4px;padding:12px 0}
+  #main.fx56 .fields>.f>*+*{margin-top:0}
+  #main.fx56 .fields>.f>:first-child:is(label,.lbl){padding-top:0}
+}
+
 </style>
 
 <div class="app">
@@ -4628,7 +4725,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.23-d";
+const EGIDE_VERSION = "2026.12.23-f";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -4893,7 +4990,7 @@ const MODS = {
   traitements:{label:"Traitements", long:"Registre des traitements", single:"traitement", newL:"Nouveau traitement", icon:"list", cls:"m-trt", prefix:"TRT", closed:["archive"], navc:"#0088CE"},
   aipd:{label:"AIPD", long:"Analyses d'impact (AIPD)", single:"AIPD", newL:"Nouvelle AIPD", icon:"shield", cls:"m-aipd", prefix:"AIPD", closed:[], navc:"#800064"},
   soustraitants:{label:"Sous-traitants", long:"Sous-traitants", single:"sous-traitant", newL:"Nouveau sous-traitant", icon:"truck", cls:"m-st", prefix:"ST", closed:["termine"], navc:"#2A6496"},
-  demandes:{label:"Demandes de droits", long:"Demandes d'exercice des droits", single:"demande", newL:"Nouvelle demande", icon:"user", cls:"m-ddr", prefix:"DDR", closed:["cloturee","refusee"], navc:"#BA6AA7"},
+  demandes:{label:"Exercices de droits", long:"Exercices de droits", single:"demande", newL:"Nouvelle demande", icon:"user", cls:"m-ddr", prefix:"DDR", closed:["cloturee","refusee"], navc:"#BA6AA7"},
   violations:{label:"Violations", long:"Violations de données", single:"violation", newL:"Nouvelle violation", icon:"bolt", cls:"m-vio", prefix:"VIO", closed:["close"], navc:"#C8243D"},
   conservation:{label:"Conservation", long:"Durées de conservation", single:"échéance", newL:"Nouvelle échéance", icon:"hourglass", cls:"m-cons", prefix:"CONS", closed:["realisee","suspendue"], navc:"#1A8A80"},
   actions:{label:"Plan d'actions", long:"Plan d'actions", single:"action", newL:"Nouvelle action", icon:"todo", cls:"m-act", prefix:"ACT", closed:["fait"], navc:"#5C554E"},
@@ -10516,7 +10613,7 @@ const TOUR = [
   {sel:'#nav [data-mod="soustraitants"]', t:"Sous-traitants", d:"Les prestataires, leur hébergement et leur contrat. Déposez un contrat en PDF pour vérifier les clauses de l'article 28."},
   {sel:'#nav [data-mod="projets"]', t:"Projets", d:"Les projets de l'entreprise (outils, innovation, IA) : qualification RGPD, privacy by design, accompagnement des équipes et questionnaire pour les opérationnels."},
   {sel:'#nav [data-mod="conservation"]', t:"Conservation", d:"Les purges et archivages programmés, avec alerte des directions à l'échéance."},
-  {sel:'#nav [data-mod="demandes"]', t:"Demandes de droits", d:"Chaque demande avec son délai d'un mois. Les courriers de réponse sont dans Modèles de documents."},
+  {sel:'#nav [data-mod="demandes"]', t:"Exercices de droits", d:"Chaque demande avec son délai d'un mois. Les courriers de réponse sont dans Modèles de documents."},
   {sel:'#nav [data-mod="violations"]', t:"Violations", d:"Le registre des violations et le compte à rebours de 72 heures pour la notification à la CNIL."},
   {sel:'#nav [data-view="pilotage"]', t:"Pilotage", d:"La situation par direction, les relances prêtes à envoyer, le contrôle de cohérence, l'évolution mois par mois et la préparation d'un contrôle CNIL."},
   {sel:'#nav [data-view="revue"]', t:"Revue annuelle", d:"Une campagne par an : chaque correspondant de direction confirme ou corrige ses fiches."},
@@ -12519,7 +12616,7 @@ const SR_PAGES = [
   ["corbeille",null,"Corbeille","trash","corbeille suppression supprime restaurer poubelle"],
   ["list","aipd","AIPD","shield","aipd analyse impact pia dpia"],
   ["list","soustraitants","Sous-traitants","truck","sous traitants prestataires contrats article 28"],
-  ["list","demandes","Demandes de droits","user","demandes droits acces effacement opposition rectification portabilite"],
+  ["list","demandes","Exercices de droits","user","exercices exercice demandes droits acces effacement opposition rectification portabilite"],
   ["list","violations","Violations","bolt","violations incident fuite notification cnil 72 heures"],
   ["list","actions","Plan d'actions","todo","plan actions taches"],
   ["list","conservation","Durées de conservation","hourglass","conservation durees purge suppression archivage"],
@@ -17889,7 +17986,7 @@ const HELP38 = {
   pilotage:["Le pilotage","La vue d'ensemble par direction : qui a des fiches à compléter, des purges en retard, des relances à envoyer. Utile pour le comité RGPD ou un contrôle.",""],
 };
 const HELP_AT = [
-  [".phead h1", el=>({"Registre des traitements":"registre","Analyses d'impact (AIPD)":"aipd","Sous-traitants":"soustraitant","Durées de conservation":"conservation","Demandes d'exercice des droits":"demandes","Violations de données":"violations","Plan d'actions":"actions","Projets":"projets","Pièces justificatives":"pieces","Pilotage":"pilotage"})[el.textContent.trim()]],
+  [".phead h1", el=>({"Registre des traitements":"registre","Analyses d'impact (AIPD)":"aipd","Sous-traitants":"soustraitant","Durées de conservation":"conservation","Exercices de droits":"demandes","Demandes d'exercice des droits":"demandes","Violations de données":"violations","Plan d'actions":"actions","Projets":"projets","Pièces justificatives":"pieces","Pilotage":"pilotage"})[el.textContent.trim()]],
   [".hs-eye, .hs h1, .hs .hs-t", el=>/score/i.test(el.textContent) ? "score" : null],
   [".lh36 b", ()=>"registre"],
   [".list-h span, .list-h button", el=>({"Les 4 étapes de la méthode CNIL":"etapes","Risque résiduel":"risque","Base légale":"base","Complétude":"completude"})[el.textContent.replace(/[▲▼↕]/g,"").trim()]],
@@ -19310,6 +19407,110 @@ persist = async function(mod, id, data, action){
   }
   return _ps53(mod, id, data, action);
 };
+
+/* ================= Lot 54 : exercices de droits — liste en cartes, tri en puces ================= */
+const DS54 = [["recu-desc","Plus récentes"],["recu-asc","Plus anciennes"],["due","Échéance"],["statut","En cours d'abord"],["nom","Demandeur"],["ref","Référence"]];
+function dueTxt54(t){
+  const e = echeanceDDR(t); const M = MODS.demandes;
+  if (M.closed.includes(t.statut)) return `<span class="dc54-d">${t.dateReponse?`Répondue le ${fmtD(t.dateReponse)}`:e?`Échéance ${fmtD(e)}`:""}</span>`;
+  if (!e) return `<span class="dc54-d">Échéance à calculer</span>`;
+  const n = daysBetween(today(), e);
+  return `<span class="dc54-d ${n<0?"late":n<=7?"soon":""}">${n<0?`${-n} j de retard`:`Réponse le ${fmtD(e)}`}${n>=0?` · J-${n}`:""}</span>`;
+}
+const _rr54 = renderRows;
+renderRows = function(){
+  _rr54.apply(this, arguments);
+  if (S.mod!=="demandes" || S.view!=="list") return; const el = $("#rows"); if (!el || !S.loaded.demandes) return;
+  const rows = ds50Sort(items("demandes").filter(t=>matches("demandes", t))); if (!rows.length) return;
+  const byYear = ["recu-desc","recu-asc"].includes(ds50()); let last = null; const out = [];
+  rows.forEach(t=>{
+    if (byYear){ const y = dYear(t) || "Sans date"; if (y!==last){ const n = rows.filter(x=>(dYear(x)||"Sans date")===y).length; out.push(`<div class="dy54" role="presentation"><b>${esc(y)}</b><span>${n} demande${n>1?"s":""}</span></div>`); last = y; } }
+    out.push(`<button class="dc54" data-action="open" data-mod="demandes" data-id="${esc(t._id)}">
+      <span class="dc54-m"><span class="dc54-n">${esc(t.demandeur||"Demandeur inconnu")}${exTag(t)}${flags("demandes",t)}</span>
+        <span class="dc54-s"><span class="mono">${esc(t.ref||"—")}</span> · ${esc(optL(TYPES_DROIT,t.type))} · reçue le ${t.dateReception?fmtD(t.dateReception):"—"}</span></span>
+      <span class="dc54-r">${pill(MODS.demandes.opts.statut,t.statut)}${dueTxt54(t)}</span></button>`);
+  });
+  el.innerHTML = out.join("");
+};
+const _vl54 = vList;
+vList = function(){
+  let h = _vl54.apply(this, arguments); if (S.mod!=="demandes") return h;
+  /* plus d'en-tête de colonnes */
+  h = h.replace(/<div class="panel"><div class="list-h[^"]*"[^>]*>[\s\S]*?<\/div><div class="list" id="rows">/, `<div class="panel dl54"><div class="list" id="rows">`);
+  /* tri en puces à la place du menu déroulant */
+  const k = ds50();
+  const chips = `<span class="ds54-l">Trier</span><span class="ds54" role="group" aria-label="Trier les demandes">${DS54.map(([v,l])=>`<button type="button" class="ds54-o ${k===v?"on":""}" aria-pressed="${k===v}" data-action="dem50-sort" data-k="${v}">${l}</button>`).join("")}</span>`;
+  h = h.replace(/<label for="ds50-s">Trier<\/label><select id="ds50-s"[\s\S]*?<\/select>/, chips);
+  return h;
+};
+
+/* ================= Lot 55 : corbeille en bas à droite, Copilot dans l'Assistant ================= */
+/* --- le menu de gauche perd la corbeille et Copilot --- */
+(()=>{ (NAV33||[]).forEach(g=>{ if (Array.isArray(g.items)) g.items = g.items.filter(k=>k!=="copilot" && k!=="corbeille"); }); })();
+const _rnav55 = renderNav;
+renderNav = function(){ _rnav55.apply(this, arguments); const nav = document.getElementById("nav"); if (nav) nav.querySelectorAll('[data-view="corbeille"],[data-view="copilot"]').forEach(b=>b.remove()); try { trDock55(); } catch(e){} };
+
+/* --- corbeille --- */
+const TR55 = {open:false};
+const trAgo55 = d => { const n = Math.floor((Date.now() - new Date(d).getTime())/864e5); return n<=0 ? "aujourd'hui" : n===1 ? "hier" : `il y a ${n} j`; };
+function trDock55(){
+  let el = document.getElementById("tr55");
+  if (!el){ el = document.createElement("div"); el.id = "tr55"; document.body.appendChild(el); }
+  const fab = document.getElementById("chatfab");
+  const hide = (typeof CORR==="function" && CORR()) || (typeof WEL!=="undefined" && WEL.open) || S.view==="corbeille" || (typeof CHAT!=="undefined" && CHAT.open) || (typeof P!=="undefined" && P.open) || (typeof PJV!=="undefined" && PJV.id) || (typeof ARV!=="undefined" && ARV.open) || document.body.classList.contains("train");
+  el.hidden = !!hide; if (hide){ TR55.open = false; return; }
+  /* largeur du bouton Assistant mesurée une fois pour se placer juste à sa gauche */
+  const fw = fab && fab.offsetWidth; if (fw) el.style.setProperty("--fabw", fw+"px"); if (fab && fab.offsetHeight) el.style.setProperty("--fabh", fab.offsetHeight+"px");
+  const all = [...S.trash.values()].sort((a,b)=>String(b.supprimeLe).localeCompare(String(a.supprimeLe)));
+  const n = all.length;
+  el.innerHTML = `${TR55.open?`<div class="tr55-p" role="dialog" aria-label="Corbeille">
+      <div class="tr55-h"><b>Corbeille</b><span>${n?`${n} élément${n>1?"s":""}`:"vide"}</span><button type="button" class="tr55-x" data-action="tr55-toggle" aria-label="Fermer">${I.close}</button></div>
+      ${n?`<ul>${all.slice(0,5).map(x=>`<li><span class="tr55-t"><b>${esc(x.titre||trSrc(x).l)}</b><small>${esc(trSrc(x).l)} · supprimé ${trAgo55(x.supprimeLe)}</small></span>${W()?`<button type="button" class="lnk" data-action="tr-restore" data-id="${esc(x._id)}">Restaurer</button>`:""}</li>`).join("")}</ul>`
+        :`<p class="tr55-e">Rien à restaurer. Ce que vous supprimez arrive ici et y reste ${TR_DAYS} jours.</p>`}
+      <button type="button" class="tr55-all" data-action="tr55-all">${n>5?`Voir les ${n} éléments`:"Ouvrir la corbeille"} →</button></div>`:""}
+    <button type="button" class="tr55-b ${TR55.open?"on":""}" data-action="tr55-toggle" aria-expanded="${TR55.open}" aria-label="Corbeille${n?`, ${n} élément${n>1?"s":""}`:""}" title="Corbeille">${I.trash}${n?`<em>${n>99?"99+":n}</em>`:""}</button>`;
+}
+Object.assign(lot30Actions, {
+  "tr55-toggle"(){ TR55.open = !TR55.open; trDock55(); },
+  "tr55-all"(){ TR55.open = false; go("corbeille"); },
+});
+document.addEventListener("click", e => { if (!TR55.open) return; const d = document.getElementById("tr55"); if (d && !d.contains(e.target)){ TR55.open = false; trDock55(); } }, true);
+document.addEventListener("keydown", e => { if (e.key==="Escape" && TR55.open){ TR55.open = false; trDock55(); document.querySelector(".tr55-b")?.focus(); } });
+window.addEventListener("resize", () => { try { trDock55(); } catch(e){} });
+const _rn55 = render;
+render = function(){ const r = _rn55.apply(this, arguments); try { trDock55(); } catch(e){} return r; };
+const _cr55 = chatRender;
+
+/* --- Copilot dans l'Assistant (édition Microsoft 365 uniquement) --- */
+CHAT.tab = CHAT.tab || "chat";
+const COP55 = () => [
+  ["📰","Mettre à jour les actualités","Copilot cherche les nouveautés CNIL, CEPD, jurisprudence et cybersécurité.","cop-news", W()],
+  ["✨","Plan d'action depuis l'actualité","Des actions datées et attribuées, à ajouter en un clic.","cop-plan", typeof newsItems==="function" ? newsItems().length>0 : true],
+  ["🤖","Agent « Assistant RGPD »","Exporter la base de connaissances (Word) pour l'agent Copilot.","cop-kb", !!S.dl],
+  ["📅","Échéances dans Outlook","Choisir et exporter les échéances vers votre agenda.","ag-open", true],
+];
+chatRender = function(){
+  _cr55.apply(this, arguments);
+  try { trDock55(); } catch(e){}
+  if (!LOCAL || !CHAT.open) return; const el = $("#chat"); if (!el || el.hidden) return;
+  const h = el.querySelector(".chat-h"); if (!h) return;
+  h.insertAdjacentHTML("afterend", `<div class="cht55" role="tablist" aria-label="Assistant"><button type="button" role="tab" aria-selected="${CHAT.tab!=="cop"}" class="${CHAT.tab!=="cop"?"on":""}" data-action="cht55" data-v="chat">Discussion</button><button type="button" role="tab" aria-selected="${CHAT.tab==="cop"}" class="${CHAT.tab==="cop"?"on":""}" data-action="cht55" data-v="cop">✦ Copilot</button></div>`);
+  if (CHAT.tab!=="cop") return;
+  el.querySelectorAll(".chat-b,.chat-f").forEach(x=>x.remove());
+  el.insertAdjacentHTML("beforeend", `<div class="chat-b cop55">
+    <p class="cop55-i">Égide prépare la demande, Copilot y répond, et vous collez sa réponse ici. Vos données restent dans Égide.</p>
+    ${COP55().map(([e,t,s,a,ok])=>`<button type="button" class="cop55-c" data-action="${a}" ${ok?"":"disabled"}><span class="e">${e}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join("")}
+    <button type="button" class="cop55-c side" data-action="copilot-side"><span class="e">↗</span><span><b>Ouvrir Copilot à côté d'Égide</b><small>Copilot s'ouvre dans une fenêtre à droite.</small></span></button>
+    <button type="button" class="lnk cop55-all" data-action="cht55-page">Connexion de l'agent et réglages Copilot →</button></div>`);
+};
+Object.assign(lot30Actions, {
+  "cht55"(el){ CHAT.tab = el.dataset.v; chatRender(); },
+  "cht55-page"(){ CHAT.open = false; chatRender(); go("copilot"); },
+});
+
+/* ================= Lot 56 : champs du registre présentés comme la fiche (libellé à gauche) ================= */
+const _rn56 = render;
+render = function(){ const r = _rn56.apply(this, arguments); try { const m = $("#main"); if (m) m.classList.toggle("fx56", S.view==="edit" && S.mod==="traitements"); } catch(e){} return r; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
