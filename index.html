@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.22-za
+  Égide · version 2026.12.23-b
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4147,6 +4147,48 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 @media (max-width:640px){.rf50-t>div{grid-template-columns:1fr 18px 1fr}.rf50-t>div .muted{grid-column:1/-1}.ds50 select{min-width:0;flex:1}}
 .rf50-m{align-self:flex-start}
 
+/* Lot 51 : pas de style propre */
+
+/* ===== Lot 52 : champs doux du registre ===== */
+.fx52{--f52:color-mix(in srgb,var(--heading) 5%,var(--surface));--f52h:color-mix(in srgb,var(--heading) 8%,var(--surface));--ring52:color-mix(in srgb,var(--primary) 16%,transparent)}
+.fx52 .f>label,.fx52 .tag46>label{font-size:.8rem;font-weight:700;color:var(--heading);letter-spacing:0}
+.fx52 .rlf>span{font-size:.76rem;font-weight:700;color:var(--heading)}
+.fx52 .req{display:inline-block;font-size:0;width:6px;height:6px;border-radius:50%;background:var(--plum,#800064);margin:0 3px 2px 2px;vertical-align:middle}
+.fx52 :is(input[type=text],input[type=date],input[type=number],input[type=email],input[type=url],input[type=search]:not(.tag-in),input:not([type]),textarea,select):not(.pl52-hid):not(.sel-hid){background-color:var(--f52);border:1.5px solid transparent;border-radius:12px;min-height:44px;box-shadow:none;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.fx52 :is(input,textarea,select):not(.pl52-hid):not(.sel-hid):not([type=checkbox]):not([type=radio]):hover{background-color:var(--f52h)}
+.fx52 :is(input,textarea,select):not([type=checkbox]):not([type=radio]):focus{background-color:var(--surface)!important;border-color:var(--primary)!important;box-shadow:0 0 0 4px var(--ring52)!important;outline:0}
+.fx52 textarea{padding-top:11px;padding-bottom:11px}
+.fx52 select:not(.pl52-hid):not(.sel-hid){appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8f96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.fx52 ::placeholder{color:color-mix(in srgb,var(--muted) 80%,transparent)}
+.fx52 .tagbox,.fx52 .tag46-box,.fx52 .vol46-n{background:var(--f52);border:1.5px solid transparent!important;border-radius:12px}
+.fx52 .tagbox:focus-within,.fx52 .vol46-n:focus-within{background:var(--surface);border-color:var(--primary)!important;box-shadow:0 0 0 4px var(--ring52)}
+.fx52 .tagbox input,.fx52 .vol46-n input{background:transparent!important;border:0!important;box-shadow:none!important;min-height:0}
+/* listes courtes : pastilles */
+.fx52 .selc{gap:6px}
+.fx52 .selc-o{flex:0 0 auto;min-height:0;padding:8px 14px;border-radius:99px;border:1.5px solid transparent;background:var(--f52);font-weight:600;font-size:.86rem}
+.fx52 .selc-o i{display:none}
+.fx52 .selc-o:hover{background:var(--f52h);border-color:transparent}
+.fx52 .selc-o.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.fx52 .selc-o.on::before{content:"✓";font-weight:800}
+.fx52 .selc-l{flex-direction:row}.fx52 .selc-l .selc-o{width:auto}
+.pl52-hid{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important}
+.pl52{display:flex;flex-wrap:wrap;gap:6px}
+.pl52-o{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 13px;border-radius:99px;border:1.5px solid transparent;background:var(--f52,var(--sunk));font-size:.84rem;font-weight:600;color:var(--ink);line-height:1.25}
+.pl52-o:hover{background:var(--f52h,var(--sunk))}.pl52-o:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.pl52-o.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.pl52-o.on::before{content:"✓ ";font-weight:800}
+/* sous-traitants en cartes */
+.fx52 .rl-row{background:color-mix(in srgb,var(--heading) 2%,var(--surface));border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;gap:12px 14px}
+.fx52 .rl-row>.rl-x{top:10px;right:10px}
+.fx52 .rl-stL.st52>.rl-x{display:none}
+.st52-h{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0}
+.st52-av{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--primary-soft);color:var(--primary)}
+.st52-t{min-width:0}.st52-t b{display:block;color:var(--heading);font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st52-t small{display:block;color:var(--muted);font-size:.8rem}
+.st52-x{all:unset;cursor:pointer;margin-left:auto;font-size:.82rem;font-weight:700;color:var(--crit);padding:6px 10px;border-radius:8px}
+.st52-x:hover{background:var(--crit-soft)}.st52-x:focus-visible{outline:2px solid var(--crit)}
+.fx52 [data-action="rl-add"]{box-sizing:border-box;display:flex;width:100%;justify-content:center;align-items:center;padding:12px;margin-top:4px;border:1.5px dashed var(--line-2);border-radius:14px;font-weight:700;text-decoration:none}
+.fx52 [data-action="rl-add"]:hover{border-color:var(--primary);background:var(--primary-soft)}
+
 </style>
 
 <div class="app">
@@ -4582,7 +4624,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.22-za";
+const EGIDE_VERSION = "2026.12.23-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -19130,6 +19172,65 @@ Object.assign(lot30Actions, {
   "ref50-go"(){ ref50Apply(!R50.all); },
   "ref50-mode"(el){ R50.all = el.dataset.v==="all"; render(); },
 });
+
+/* ================= Lot 51 : lignes de sous-traitants (et autres listes) vraiment supprimables ================= */
+/* 1. La croix est active même s'il ne reste qu'une ligne : elle la vide. */
+const _rlr51 = rlRow;
+rlRow = function(key, r, i, n){ let h = _rlr51(key, r, i, n); if (n<=1){ const filled = Object.entries(r||{}).some(([k,v])=>k!=="stId" && String(v||"").trim()); h = h.replace(/(data-action="rl-del"[^>]*?)\sdisabled>/, filled ? "$1>" : "$1 disabled>"); if (filled) h = h.replace(/aria-label="Supprimer la ligne 1"/, 'aria-label="Vider cette ligne" title="Vider cette ligne"'); } return h; };
+/* 2. Quand on change ou efface le nom, le lien vers l'ancienne fiche sous-traitant est coupé (il ne revient plus) */
+document.addEventListener("input", e => { const el = e.target; if (el.dataset?.rl!=="stL" || el.dataset.rk!=="nom" || !S.draft) return; const r = arr(S.draft.stL)[+el.dataset.ri]; if (!r || !r.stId) return; const st = S.data.soustraitants.get(r.stId); if (!st || norm2(st.nom)!==norm2(el.value)) delete r.stId; }, true);
+/* 3. À l'enregistrement, une ligne sans prestataire disparaît (ainsi que son lien) */
+const _ps51 = persist;
+persist = async function(mod, id, data, action){
+  if (mod==="traitements" && data && Array.isArray(data.stL)){
+    const L = data.stL.filter(r=>String(r?.nom||"").trim()).map(r=>{ if (r.stId){ const st = S.data.soustraitants.get(r.stId); if (!st || norm2(st.nom)!==norm2(r.nom)){ const {stId, ...x} = r; return x; } } return r; });
+    if (L.length!==data.stL.length || L.some((r,i)=>r!==data.stL[i])){ data = {...data, stL:L}; try { RL.stL.sync(data); } catch {} }
+  }
+  if (mod==="traitements" && data && Array.isArray(data.dexL)){ const L = data.dexL.filter(r=>String(r?.nom||"").trim()); if (L.length!==data.dexL.length){ data = {...data, dexL:L}; try { RL.dexL.sync(data); } catch {} } }
+  return _ps51(mod, id, data, action);
+};
+
+/* ================= Lot 52 : registre — champs « doux », choix en pastilles, sous-traitants en cartes ================= */
+const fx52On = () => S.view==="edit" && S.mod==="traitements";
+/* Pastilles pour les listes courtes des lignes (hébergement, contrat, type…) */
+function pills52(root){
+  root.querySelectorAll(".rl-row select:not([data-pl52])").forEach(s=>{
+    const O = [...s.options].filter(o=>o.value!==""); if (!O.length || O.length>5 || O.some(o=>o.text.length>30)) { s.dataset.pl52 = "0"; return; }
+    s.dataset.pl52 = "1"; s.classList.add("pl52-hid"); s.tabIndex = -1; s.setAttribute("aria-hidden","true");
+    const g = document.createElement("div"); g.className = "pl52"; g.setAttribute("role","radiogroup"); g.setAttribute("aria-label", s.closest("label")?.querySelector("span")?.textContent || "Choix");
+    g.innerHTML = O.map(o=>`<button type="button" role="radio" class="pl52-o ${s.value===o.value?"on":""}" aria-checked="${s.value===o.value}" data-v="${esc(o.value)}">${esc(o.text)}</button>`).join("");
+    s.after(g);
+  });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".pl52-o"); if (!b) return; e.preventDefault();
+  const g = b.closest(".pl52"), s = g.previousElementSibling; if (!s || s.tagName!=="SELECT") return;
+  const v = b.classList.contains("on") ? "" : b.dataset.v; s.value = v;
+  g.querySelectorAll(".pl52-o").forEach(x=>{ const on = x.dataset.v===v; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+  s.dispatchEvent(new Event("input", {bubbles:true})); s.dispatchEvent(new Event("change", {bubbles:true}));
+});
+/* Sous-traitant : une carte avec son nom en titre et « Retirer » bien visible */
+const st52Init = n => { const s = String(n||"").trim(); return s ? s[0].toUpperCase() : "+"; };
+const _rlr52 = rlRow;
+rlRow = function(key, r, i, n){
+  let h = _rlr52(key, r, i, n); if (key!=="stL") return h;
+  const filled = Object.entries(r||{}).some(([k,v])=>k!=="stId" && String(v||"").trim()); const can = n>1 || filled;
+  const head = `<div class="st52-h"><span class="st52-av">${esc(st52Init(r.nom))}</span><div class="st52-t"><b>${esc(r.nom||"Nouveau sous-traitant")}</b><small>${esc(r.role||"Prestation à préciser")}</small></div>${can?`<button type="button" class="st52-x" data-action="rl-del" data-k="stL" data-i="${i}" aria-label="Retirer ${esc(r.nom||"ce sous-traitant")}">✕ Retirer</button>`:""}</div>`;
+  return h.replace(/^<div class="rl-row rl-stL">/, `<div class="rl-row rl-stL st52">${head}`);
+};
+document.addEventListener("input", e => { const el = e.target; if (el.dataset?.rl!=="stL" || !["nom","role"].includes(el.dataset.rk)) return; const c = el.closest(".st52"); if (!c) return;
+  if (el.dataset.rk==="nom"){ c.querySelector(".st52-t b").textContent = el.value.trim() || "Nouveau sous-traitant"; c.querySelector(".st52-av").textContent = st52Init(el.value); }
+  else c.querySelector(".st52-t small").textContent = el.value.trim() || "Prestation à préciser"; });
+/* Application à la page */
+let mo52 = null;
+function fx52Apply(){
+  const m = $("#main"); if (!m) return; const on = fx52On(); m.classList.toggle("fx52", on);
+  if (!on){ if (mo52){ mo52.disconnect(); mo52 = null; } return; }
+  pills52(m);
+  if (!mo52){ let q = 0; mo52 = new MutationObserver(()=>{ if (q) return; q = requestAnimationFrame(()=>{ q = 0; if (fx52On()) pills52(m); }); }); mo52.observe(m, {childList:true, subtree:true}); }
+}
+const _rn52 = render;
+render = function(){ _rn52.apply(this, arguments); try { fx52Apply(); } catch(e){ console.error(e); } };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
