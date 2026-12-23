@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.23-g
+  Égide · version 2026.12.23-h
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4309,6 +4309,23 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
 .dr57-o:hover,.dr57-o.act{background:var(--primary-soft)}.dr57-o:hover b,.dr57-o.act b{color:var(--primary)}
 .dr57-e{margin:10px;font-size:.85rem;color:var(--muted)}
 
+/* ===== Lot 58 : automatismes ===== */
+.ddr58{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--primary) 25%,var(--line));background:color-mix(in srgb,var(--primary) 5%,var(--surface))}
+.ddr58-ic{font-size:1.4rem}.ddr58>div:nth-child(2){flex:1 1 220px;min-width:0}.ddr58 b{display:block;color:var(--heading)}.ddr58 small{color:var(--muted);font-size:.8rem}
+.ddr58-a{display:flex;gap:8px;flex-wrap:wrap}
+.rel58{margin-bottom:16px}
+.rel58-h{padding:16px 18px 8px}.rel58-h h2{margin:0;font-size:1.05rem;color:var(--heading)}.rel58-h p{margin:3px 0 0;font-size:.84rem;color:var(--muted)}
+.rel58 ul{list-style:none;margin:0;padding:4px 10px 10px}
+.rel58 li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-top:1px solid var(--line)}
+.rel58 li:first-child{border-top:0}
+.rel58-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--primary-soft);color:var(--primary)}
+.rel58-t{flex:1;min-width:0}.rel58-t b{display:block;color:var(--ink);font-size:.92rem}.rel58-t small{font-size:.79rem;color:var(--muted)}.rel58-t .late{color:var(--crit);font-weight:700}
+.rel58 li.sent{opacity:.7}.rel58-ok{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--ok)}.rel58-ok svg{width:14px;height:14px}
+.rel58 .btn svg{width:15px;height:15px}
+.au58-u{margin-left:auto;flex:none;font-size:.8rem;font-weight:700}.au58-u.done{color:var(--muted);font-weight:600;font-style:italic}
+.au39-j li:has(.au58-u){display:flex;align-items:baseline;gap:6px 14px}.au39-j li:has(.au58-u)>span{flex:1 1 auto;min-width:0}.au39-j li .au58-u{margin-left:0;order:9}
+.au39-j li:has(.au58-u)>time{flex:0 0 110px}
+
 </style>
 
 <div class="app">
@@ -4744,7 +4761,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.23-g";
+const EGIDE_VERSION = "2026.12.23-h";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -19577,6 +19594,280 @@ document.addEventListener("keydown", e => {
   else if (e.key==="Tab"){ DR57.open = false; dr57Draw(); }
 }, true);
 window.addEventListener("resize", () => { if (DR57.open) dr57Draw(); });
+
+/* ================= Lot 58 : plus d'automatismes (registre, contrats, violations, droits, purges, relances) ================= */
+AUTO39.push(
+  {k:"safe",    l:"Appliquer les suggestions sûres", h:"Mesures de sécurité recommandées, données courantes des catégories cochées, durées du référentiel qui correspondent à la fiche, transfert hors UE déduit des prestataires. Une suggestion annulée n'est plus réappliquée."},
+  {k:"men",     l:"Tenir la mention d'information à jour", h:"Quand une fiche change, la mention enregistrée est régénérée (même périmètre) dix minutes après la dernière modification. L'ancienne version part dans la corbeille."},
+  {k:"revue",   l:"Revue annuelle échue : action au pilote", h:"Une action « Revue annuelle » au pilote (au correspondant de la direction à défaut). Quand elle passe en « Fait », la prochaine revue est fixée un an plus tard."},
+  {k:"ctr",     l:"Suivre les contrats des sous-traitants", h:"Contrat échu, à renouveler ou en négociation : une action au correspondant, clôturée quand le contrat est à jour."},
+  {k:"vio",     l:"Déduire les étapes d'une violation du risque", h:"Pas de risque : notification et information non requises. Risque : notification CNIL à faire. Risque élevé : notification et information à faire. Ce que vous choisissez vous-même est respecté."},
+  {k:"ddr",     l:"Suivre les exercices de droits", h:"« En cours » dès l'instruction commencée, « Clôturée » quand la date de réponse est saisie, action de réponse à J-7 (passée en retard si besoin), courrier de réponse proposé sur la fiche."},
+  {k:"purge",   l:"Confier les purges échues à la direction", h:"Au moment du rappel, une action à la direction (supprimer, puis confirmer dans Égide avec l'attestation) ; la purge passe en « Service alerté ». La confirmation programme l'échéance suivante et clôt l'action."},
+  {k:"relance", l:"Préparer la relance hebdomadaire des actions", h:"Chaque semaine, un e-mail prêt par responsable avec ses actions en retard ou dues dans les 7 jours, dans le Plan d'actions."},
+);
+
+/* ---------- Annulation : chaque écriture automatique est réversible ---------- */
+const UNDO58_KEY = "egide-auto-undo", IGN58_KEY = "egide-auto-ignore";
+const ign58 = () => new Set(LS33.get(IGN58_KEY, []));
+const ignAdd58 = k => { const L = LS33.get(IGN58_KEY, []); if (!L.includes(k)){ L.push(k); LS33.set(IGN58_KEY, L.slice(-400)); } };
+const undoGet58 = () => LS33.get(UNDO58_KEY, []);
+const uid58 = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+A39.batch = [];
+let FX58 = null, QUIET58 = 0;
+function undoRec58(r){
+  A39.batch.push(r);
+  try { let L = undoGet58(); L.unshift(r); L = L.slice(0, 40); LS33.set(UNDO58_KEY, L); } catch(e){ try { LS33.set(UNDO58_KEY, [r]); } catch {} }
+  const J = jrn39Get(); if (J[0]){ J[0].u = r.u; LS33.set(JRN39_KEY, J); }
+}
+/* une écriture automatique n'est pas une revue de la fiche : les dates de revue restent celles d'avant */
+const REVK58 = ["derniereRevue","prochaineRevue","revueAuto","prochaineAuto"];
+async function keepRev58(mod, id, prev, ch){
+  if (mod!=="traitements" || !prev) return; const cur = S.data.traitements.get(id); if (!cur) return;
+  const fix = {}; REVK58.forEach(k=>{ if (!(ch && k in ch) && JSON.stringify(cur[k])!==JSON.stringify(prev[k])) fix[k] = prev[k]; });
+  if (!Object.keys(fix).length) return; const {_id, ...body} = {...cur, ...fix}; REVK58.forEach(k=>{ if (body[k]===undefined) delete body[k]; });
+  await S.db.collection("traitements").doc(id).set(body); S.data.traitements.set(id, {...body, _id:id});
+}
+put39 = async function(mod, t, ch, why){
+  const k = `${mod}|${t._id}|${why}`; if (ign58().has(k)) return 0;
+  const prev = structuredClone(t); const d = {...structuredClone(t), ...ch};
+  if (mod==="traitements" && ch.stL){ try { RL.stL?.sync?.(d); } catch {} }
+  await _ps39(mod, t._id, d, "Automatique : " + why); await keepRev58(mod, t._id, prev, ch); jrn39(why, mod, t._id);
+  undoRec58({u:uid58(), mod, id:t._id, prev, k, fx:FX58 || null, why});
+  return 1;
+};
+add39 = async function(mod, d, why){
+  const k = `${mod}|add|${d.auto39 || d.titre}|${d.lienId || ""}`; if (ign58().has(k)) return 0;
+  /* pas de doublon avec les actions de suivi de ce lot */
+  if (mod==="actions" && d.lienMod==="demandes" && d.lienId){ const mine = items("actions").find(a=>a.statut!=="fait" && a.auto39===`ddr:${d.lienId}`); if (mine) return 0; }
+  if (mod==="actions" && d.lienMod==="conservation" && d.lienId){ const mine = items("actions").find(a=>a.statut!=="fait" && String(a.auto39||"").startsWith(`purge:${d.lienId}:`)); if (mine) return 0; }
+  const id = S.db.collection(mod).doc().id; d.ref = d.ref || nextRef(mod); d.dateCreation = new Date().toISOString();
+  await _ps39(mod, id, d, "Automatique : " + why); jrn39(why, mod, id);
+  undoRec58({u:uid58(), mod, id, prev:null, k, why});
+  return 1;
+};
+async function undo58(r){
+  if (!r) return;
+  if (r.prev){ const cur = S.data[r.mod]?.get(r.id); const h = arr(cur?.history); const lastA = h.length ? String(h[h.length-1].action||h[h.length-1].a||"") : "";
+    if (cur && lastA && lastA!=="Automatique : " + r.why){ r.stale = true; return false; }
+    const p = structuredClone(r.prev); if (r.fx) p.sugIgnore = [...new Set([...arr(p.sugIgnore), ...r.fx])]; else ignAdd58(r.k);
+    await _ps39(r.mod, r.id, p, "Automatisme annulé : " + (r.why||"")); await keepRev58(r.mod, r.id, r.prev, null); }
+  else { ignAdd58(r.k); const cur = S.data[r.mod]?.get(r.id); if (cur){ try { await trPut("fiche", r.mod, r.id, cur, titleOf(r.mod, cur) || "", cur.ref || ""); } catch {} await S.db.collection(r.mod).doc(r.id).delete(); S.data[r.mod].delete(r.id); } }
+  LS33.set(UNDO58_KEY, undoGet58().filter(x=>x.u!==r.u));
+  const J = jrn39Get(); J.forEach(j=>{ if (j.u===r.u){ j.undone = true; } }); LS33.set(JRN39_KEY, J);
+  return true;
+}
+async function undoBatch58(B){
+  A39.busy = true; let n = 0;
+  let skip = 0; try { for (const r of B.slice().reverse()){ if (await undo58(r)) n++; else skip++; } } catch(e){ writeError(e); }
+  A39.busy = false; AUTO_CACHE = null; S.lastWrite = Date.now(); render(); toast(`${n} modification${n>1?"s":""} automatique${n>1?"s":""} annulée${n>1?"s":""}${skip?` ; ${skip} fiche${skip>1?"s":""} modifiée${skip>1?"s":""} depuis, laissée${skip>1?"s":""} telle${skip>1?"s":""} quelle${skip>1?"s":""}`:""}`);
+}
+/* le message de fin de passe devient annulable */
+const _toast58 = toast;
+toast = function(msg){
+  if (QUIET58) return;
+  if (/^Automatismes : /.test(String(msg)) && A39.batch.length && typeof toastUndo==="function"){ const B = A39.batch; A39.batch = []; return toastUndo(String(msg), ()=>undoBatch58(B)); }
+  return _toast58.apply(this, arguments);
+};
+const _run58 = run39;
+run39 = async function(){ if (!A39.chain && !S.auto39Toast && !A39.busy) A39.batch = []; return _run58.apply(this, arguments); };
+
+/* ---------- Mention d'information : l'historique de la mention elle-même ne la rend pas périmée ---------- */
+menStale = function(t){
+  const P = piecesOf("traitements", t._id).filter(p=>p.categorie==="information" && p.ajouteLe); if (!P.length) return null;
+  const last = P.sort((a,b)=>String(b.ajouteLe).localeCompare(String(a.ajouteLe)))[0];
+  const h = arr(t.history).filter(x=>x.at && x.at > last.ajouteLe && !/revue|lien|sous-traitant|correction automatique|aipd|mention|automatisme annul/i.test(x.action||x.a||""));
+  return h.length ? last : null;
+};
+
+/* ---------- La passe supplémentaire ---------- */
+const SAFE58 = ["dd","sec","trhue","durp38"];
+const openAct58 = key => items("actions").find(a=>a.statut!=="fait" && a.auto39===key);
+const lastEdit58 = t => arr(t.history).reduce((m,x)=>x.at && x.at>m ? x.at : m, "");
+function actD58(o){ const d = blankOf("actions"); return Object.assign(d, {statut:"a_faire", priorite:"moyenne", echeance:addDays(30), responsable:S.org.dpoNom||""}, o); }
+async function sweep58(){
+  let n = 0; const T = items("traitements").filter(x=>!x.exemple);
+  const editing = id => S.view==="edit" && S.draft && S.draft._id===id;
+
+  /* 1. Suggestions sûres */
+  if (auto39("safe")) for (const t of T.filter(x=>x.statut!=="archive" && !editing(x._id))){
+    let d = structuredClone(t); const used = [];
+    for (const f of FIX.filter(f=>SAFE58.includes(f.k) && f.ap && f.m==="traitements")){
+      if (arr(t.sugIgnore).includes(f.k)) continue; let ok = false; try { ok = f.ok(d); } catch {} if (!ok) continue;
+      try { d = f.ap(d) || d; used.push(f); } catch {}
+    }
+    if (!used.length) continue;
+    const ch = {}; Object.keys(d).forEach(k=>{ if (JSON.stringify(d[k])!==JSON.stringify(t[k])) ch[k] = d[k]; });
+    if (!Object.keys(ch).length) continue;
+    FX58 = used.map(f=>f.k); try { n += await put39("traitements", t, ch, `${used.map(f=>f.l.charAt(0).toLowerCase()+f.l.slice(1)).join(", ")} (${t.ref||t.nom})`); } finally { FX58 = null; }
+  }
+
+  /* 2. Mention d'information régénérée */
+  if (auto39("men") && pjCanUp() && S.dl && S.piecesLoaded !== false) for (const t of T.filter(x=>x.statut!=="archive" && !editing(x._id))){
+    const last = menStale(t); if (!last) continue;
+    const le = lastEdit58(t); if (le && Date.now() - new Date(le).getTime() < 10*60000) continue;
+    const scope = Object.keys(MEN_TITLE).find(k=>MEN_TITLE[k]===last.description) || "fiche";
+    const keep = S.men; S.men = {scope, id: scope==="fiche" ? t._id : "", format:"complete"}; QUIET58++;
+    const snap = new Map(items("traitements").map(x=>[x._id, structuredClone(x)]));
+    try { await menSave(); } catch(e){ console.error(e); continue; } finally { S.men = keep; QUIET58--; }
+    for (const [id, pv] of snap) await keepRev58("traitements", id, pv, null);
+    try { await trPut("piece", "pieces", last._id, last, last.nom, "", {asset:last.asset||""}); await S.db.collection("pieces").doc(last._id).delete(); S.pieces.delete(last._id); } catch {}
+    jrn39(`mention d'information régénérée${scope!=="fiche"?` (${MEN_TITLE[scope].toLowerCase()})`:""} après modification de ${t.ref||t.nom} ; l'ancienne version est dans la corbeille`, "traitements", t._id); n++;
+  }
+
+  /* 3. Revue annuelle échue */
+  if (auto39("revue")){
+    for (const t of T.filter(x=>x.statut==="actif" && x.prochaineRevue && x.prochaineRevue < today())){
+      const key = `rev58:${t._id}`; if (openAct58(key)) continue;
+      const done = items("actions").filter(a=>a.auto39===key && a.statut==="fait" && !a.autoClosed && (a.dateRealisation||"") >= t.prochaineRevue).sort((a,b)=>String(b.dateRealisation).localeCompare(String(a.dateRealisation)))[0];
+      if (done){ const dr = done.dateRealisation || today(); n += await put39("traitements", t, {derniereRevue:dr, prochaineRevue:addYear(dr)}, `revue de ${t.ref||t.nom} faite le ${fmtD(dr)} : prochaine dans un an`); continue; }
+      n += await add39("actions", actD58({titre:`Revue annuelle : ${t.ref ? t.ref+" · " : ""}${t.nom||"fiche"}`, description:`La date de revue (${fmtD(t.prochaineRevue)}) est passée. Relisez la fiche avec le pilote : finalités, données, destinataires, durées, sécurité. Passez cette action en « Fait » une fois la fiche confirmée ou corrigée : Égide fixera la prochaine revue dans un an.`, responsable:t.pilote||who39(t), lienMod:"traitements", lienId:t._id, auto39:key, traitementIds:[t._id]}), `action de revue annuelle pour ${t.ref||t.nom}`);
+    }
+    for (const a of items("actions").filter(a=>a.statut!=="fait" && String(a.auto39||"").startsWith("rev58:"))){
+      const t = S.data.traitements.get(a.lienId); if (!t || t.statut==="archive" || (t.prochaineRevue && t.prochaineRevue >= today())) n += await put39("actions", a, {statut:"fait", dateRealisation:today(), autoClosed:true}, `action clôturée : revue de ${t ? (t.ref||t.nom) : "la fiche"} à jour`);
+    }
+  }
+
+  /* 4. Contrats des sous-traitants */
+  if (auto39("ctr")){
+    const open = new Set(items("actions").filter(a=>a.statut!=="fait").map(actKey39));
+    for (const st of items("soustraitants").filter(s=>s.statut!=="termine" && !s.exemple)){
+      for (const al of MODS.soustraitants.alerts(st).filter(a=>a.sev!=="crit" && /^(Contrat échu|Contrat à renouveler|Contrat art\. 28 en négociation)/.test(a.t))){
+        const k = `al:soustraitants:${st._id}:${al.t}`; if (open.has(k)) continue;
+        n += await add39("actions", actD58({titre:al.t, description:`${nameOf39("soustraitants", st)} — ${al.s}${al.t==="Contrat art. 28 en négociation"?"":" Vérifiez que les clauses de protection des données (art. 28) suivent le renouvellement."}`, priorite:al.t==="Contrat échu"?"haute":"moyenne", echeance: st.echeance && st.echeance > today() ? st.echeance : addDays(al.t==="Contrat échu"?15:30), responsable:st.responsable||who39(st), lienMod:"soustraitants", lienId:st._id, auto39:k, traitementIds:arr(st.traitementIds)}), `action créée : ${al.t.toLowerCase()} (${st.nom})`);
+        open.add(k);
+      }
+    }
+  }
+
+  /* 5. Violations : conflit risque / notification */
+  if (auto39("vio")) for (const v of items("violations").filter(v=>v.statut!=="close" && !v.exemple && !editing(v._id))){
+    const ch = {};
+    if ((v.risque==="risque"||v.risque==="eleve") && v.notifCnil==="non_requise") ch.notifCnil = "a_faire";
+    if (v.risque==="eleve" && !["faite","a_faire"].includes(v.infoPersonnes)) ch.infoPersonnes = "a_faire";
+    if (Object.keys(ch).length) n += await put39("violations", v, ch, `${v.ref||"violation"} : étapes remises en cohérence avec le risque évalué`);
+  }
+
+  /* 6. Exercices de droits */
+  if (auto39("ddr")){
+    for (const t of items("demandes").filter(x=>!x.exemple && !editing(x._id))){
+      const closed = MODS.demandes.closed.includes(t.statut);
+      if (!closed && t.dateReponse && t.dateReponse <= today()){ n += await put39("demandes", t, {statut:"cloturee"}, `${t.ref||"demande"} clôturée : réponse envoyée le ${fmtD(t.dateReponse)}`); continue; }
+      if (t.statut==="recue" && (t.identiteVerifiee || t.prolongee || String(t.reponse||"").trim() || String(t.notes||"").trim())){ n += await put39("demandes", t, {statut:"en_cours"}, `${t.ref||"demande"} passée « En cours » : instruction commencée`); continue; }
+      if (closed) continue;
+      const e = echeanceDDR(t); if (!e) continue; const dn = daysBetween(today(), e); const key = `ddr:${t._id}`; const mine = openAct58(key);
+      if (!mine && dn <= 7) n += await add39("actions", actD58({titre:`${dn<0?"En retard : ":""}Répondre à ${t.ref||"la demande"} (${t.demandeur||"demandeur"}) avant le ${fmtD(e)}`, description:`${optL(TYPES_DROIT, t.type)} reçue le ${fmtD(t.dateReception)}. Le courrier de réponse pré-rempli est proposé sur la fiche de la demande.`, priorite:"haute", echeance:e, lienMod:"demandes", lienId:t._id, auto39:key}), `action de réponse pour ${t.ref||"une demande"} (échéance ${fmtD(e)})`);
+      else if (mine && dn < 0 && !/^En retard/.test(mine.titre)) n += await put39("actions", mine, {titre:"En retard : " + mine.titre, priorite:"haute"}, `${t.ref||"demande"} : réponse en retard`);
+    }
+    for (const a of items("actions").filter(a=>a.statut!=="fait" && String(a.auto39||"").startsWith("ddr:"))){
+      const t = S.data.demandes.get(a.lienId); if (!t || MODS.demandes.closed.includes(t.statut)) n += await put39("actions", a, {statut:"fait", dateRealisation:today(), autoClosed:true}, `action clôturée : ${t ? (t.ref||"demande")+" clôturée" : "demande supprimée"}`);
+    }
+  }
+
+  /* 7. Purges échues → direction */
+  if (auto39("purge")){
+    for (const c of items("conservation").filter(c=>!MODS.conservation.closed.includes(c.statut) && c.statut!=="suspendue" && !c.exemple && c.echeance && !editing(c._id))){
+      const dn = daysBetween(today(), c.echeance); if (dn > consPre(c)) continue;
+      const key = `purge:${c._id}:${c.echeance}`; if (items("actions").some(a=>a.auto39===key)) continue;
+      const r = refOf39(c);
+      n += await add39("actions", actD58({titre:`${consVerb(c)} : ${c.titre||"données"} avant le ${fmtD(c.echeance)}`, description:[c.donnees?`Données : ${c.donnees}.`:"", c.support?`Où : ${c.support}.`:"", `Une fois fait, confirmez la suppression sur la fiche de conservation (date, volume, attestation) : l'échéance suivante sera programmée et cette action se clôturera.`].filter(Boolean).join(" "), priorite:dn<0?"haute":"moyenne", echeance:c.echeance, responsable:r.nom||c.contact||who39(c), lienMod:"conservation", lienId:c._id, auto39:key, traitementIds:arr(c.traitementIds)}), `${consVerb(c).toLowerCase()} confiée à ${r.nom||c.contact||c.service||"la direction"} : ${c.titre||c.ref}`);
+      if (c.statut==="planifiee") n += await put39("conservation", c, {statut:"alertee", dateAlerte:today()}, `${c.ref||"purge"} : direction alertée par une action du plan`);
+    }
+    for (const a of items("actions").filter(a=>a.statut!=="fait" && String(a.auto39||"").startsWith("purge:"))){
+      const [, id, ech] = String(a.auto39).split(":"); const c = S.data.conservation.get(id);
+      if (!c || c.echeance!==ech || MODS.conservation.closed.includes(c.statut)) n += await put39("actions", a, {statut:"fait", dateRealisation:today(), autoClosed:true}, `action clôturée : ${c ? "suppression confirmée" : "règle supprimée"}${c?.echeance && c.echeance!==ech ? `, prochaine le ${fmtD(c.echeance)}` : ""}`);
+    }
+  }
+
+  /* 8. Relance hebdomadaire : préparée, à envoyer */
+  if (auto39("relance")){ const g = rel58(); const w = week58(); const st = LS33.get(REL58_KEY, {});
+    if (g.length && st.week!==w){ LS33.set(REL58_KEY, {week:w, sent:{}}); jrn39(`relances de la semaine prêtes : ${g.length} responsable${g.length>1?"s":""}, ${g.reduce((s,x)=>s+x.L.length,0)} action${g.reduce((s,x)=>s+x.L.length,0)>1?"s":""} (Plan d'actions)`); } }
+  return n;
+}
+const _sw58 = sweep39;
+sweep39 = async function(){ let n = await _sw58.apply(this, arguments); try { n += await sweep58(); } catch(e){ console.error(e); } return n; };
+
+/* ---------- Violations : à la saisie du risque, les étapes suivent ---------- */
+function vioDeduce58(d, prev){
+  if (!d.risque || (prev && prev.risque===d.risque)) return null;
+  const out = {...d}; const uN = prev && prev.notifCnil!==d.notifCnil, uI = prev && prev.infoPersonnes!==d.infoPersonnes;
+  if (!uN && out.notifCnil!=="faite") out.notifCnil = out.risque==="aucun" ? "non_requise" : "a_faire";
+  if (!uI && out.infoPersonnes!=="faite") out.infoPersonnes = out.risque==="eleve" ? "a_faire" : (out.risque==="aucun" || prev?.risque==="eleve") ? "non_requise" : (out.infoPersonnes || "non_requise");
+  return (out.notifCnil!==d.notifCnil || out.infoPersonnes!==d.infoPersonnes) ? out : null;
+}
+const _ps58 = persist;
+persist = async function(mod, id, data, action){
+  if (mod==="violations" && data && auto39("vio") && !A39.busy){ const prev = S.data.violations.get(id); const o = vioDeduce58(data, prev ? {...prev} : {risque:"", notifCnil:data.notifCnil, infoPersonnes:data.infoPersonnes}); if (o) data = o; }
+  return _ps58(mod, id, data, action);
+};
+/* dans le formulaire, l'effet est visible tout de suite */
+let vioForm58 = null;
+document.addEventListener("change", e => {
+  if (S.view!=="edit" || S.mod!=="violations" || !S.draft || !auto39("vio")) return;
+  const f = e.target.dataset?.field; if (!f) return;
+  if (f==="notifCnil" || f==="infoPersonnes"){ (vioForm58 ||= {})[f] = true; return; }
+  if (f!=="risque") return;
+  setTimeout(()=>{ const d = S.draft; if (!d) return; const base = {risque:"__", notifCnil:d.notifCnil, infoPersonnes:d.infoPersonnes};
+    const o = vioDeduce58(d, base); if (!o) return; let ch = 0;
+    if (!vioForm58?.notifCnil && o.notifCnil!==d.notifCnil){ d.notifCnil = o.notifCnil; ch++; }
+    if (!vioForm58?.infoPersonnes && o.infoPersonnes!==d.infoPersonnes){ d.infoPersonnes = o.infoPersonnes; ch++; }
+    if (ch){ const y = window.scrollY; render(); window.scrollTo(0, y); toast("Notification et information des personnes ajustées au risque"); } }, 0);
+});
+const _se58 = startEdit;
+startEdit = function(){ vioForm58 = null; return _se58.apply(this, arguments); };
+
+/* ---------- Exercices de droits : le courrier de réponse proposé sur la fiche ---------- */
+const DDR_DOC58 = t => { const L = [];
+  if (!t.identiteVerifiee) L.push(["rep_precision","Demander un justificatif ou une précision"]);
+  if (t.prolongee) L.push(["rep_prolong","Annoncer la prolongation du délai"]);
+  L.push(["acces","portabilite"].includes(t.type) ? ["rep_acces","Réponse à la demande d'accès"] : ["rep_effacement","Réponse (acceptation ou refus motivé)"]);
+  return L; };
+const _db58 = MODS.demandes.banner;
+MODS.demandes.banner = t => { const h = _db58(t) || ""; if (!auto39("ddr") || MODS.demandes.closed.includes(t.statut)) return h;
+  return h + `<div class="ddr58"><span class="ddr58-ic">📬</span><div><b>Courrier prêt</b><small>Pré-rempli avec cette demande, vos coordonnées et celles du DPO.</small></div><div class="ddr58-a">${DDR_DOC58(t).map(([k,l],i)=>`<button type="button" class="btn sm ${i===DDR_DOC58(t).length-1?"primary":""}" data-action="doc-open" data-doc="${k}" data-id="${esc(t._id)}">${esc(l)}</button>`).join("")}</div></div>`; };
+
+/* ---------- Relance hebdomadaire ---------- */
+const REL58_KEY = "egide-relances";
+const week58 = () => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 3 - (d.getDay()+6)%7); const w1 = new Date(d.getFullYear(),0,4); return d.getFullYear() + "-S" + (1 + Math.round(((d - w1)/864e5 - 3 + (w1.getDay()+6)%7)/7)); };
+function mailOf58(name){
+  const n = norm(name||""); if (!n) return "";
+  if (S.org.dpoNom && norm(S.org.dpoNom)===n) return S.org.dpoEmail || "";
+  const r = Object.values(S.org.referents||{}).find(x=>x && norm(x.nom||"")===n); return r?.email || "";
+}
+function rel58(){
+  const lim = addDays(7); const by = new Map();
+  items("actions").filter(a=>a.statut!=="fait" && !a.exemple && a.echeance && a.echeance <= lim).forEach(a=>{ const k = (a.responsable||"").trim() || "Sans responsable"; if (!by.has(k)) by.set(k, []); by.get(k).push(a); });
+  return [...by.entries()].map(([nom, L])=>({nom, L:L.sort((a,b)=>String(a.echeance).localeCompare(String(b.echeance))), late:L.filter(a=>a.echeance < today()).length, mail:mailOf58(nom)})).sort((a,b)=>b.late-a.late || b.L.length-a.L.length);
+}
+function relMail58(g){
+  const first = g.nom.split(/\s+/)[0]; const late = g.L.filter(a=>a.echeance < today()), soon = g.L.filter(a=>a.echeance >= today());
+  const line = a => `• ${a.titre}${a.echeance ? ` (échéance ${fmtD(a.echeance)})` : ""}`;
+  const subject = `[RGPD] Vos actions${late.length ? ` : ${late.length} en retard` : ""}${soon.length ? `${late.length?", ":" : "}${soon.length} cette semaine` : ""}`;
+  const body = `Bonjour ${g.nom!=="Sans responsable" ? first : ""},\n\nVoici le point hebdomadaire sur les actions de conformité RGPD qui vous sont confiées.\n\n${late.length ? `En retard :\n${late.map(line).join("\n")}\n\n` : ""}${soon.length ? `À faire cette semaine :\n${soon.map(line).join("\n")}\n\n` : ""}Si une action est terminée ou n'a plus lieu d'être, dites-le-moi simplement par retour de mail : je mettrai le plan à jour.\n\nMerci,\n${S.org.dpoNom || ""}${S.org.dpoNom ? "\nDélégué à la protection des données" : ""}`;
+  return `mailto:${encodeURIComponent(g.mail||"").replace(/%40/g,"@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+function relCard58(){
+  if (!auto39("relance")) return ""; const G = rel58(); if (!G.length) return "";
+  const st = LS33.get(REL58_KEY, {}); const sent = st.week===week58() ? (st.sent||{}) : {};
+  const left = G.filter(g=>!sent[g.nom]).length;
+  return `<section class="rel58 panel"><div class="rel58-h"><div><h2>Relances de la semaine</h2><p>${left ? `${left} e-mail${left>1?"s":""} prêt${left>1?"s":""} à envoyer` : "Toutes les relances de la semaine sont parties"} · actions en retard ou dues dans les 7 jours</p></div></div>
+    <ul>${G.map(g=>`<li class="${sent[g.nom]?"sent":""}"><span class="rel58-av">${esc((g.nom.match(/\b\p{L}/gu)||["?"]).slice(0,2).join("").toUpperCase())}</span><span class="rel58-t"><b>${esc(g.nom)}</b><small>${g.late?`<span class="late">${g.late} en retard</span> · `:""}${g.L.length - g.late} cette semaine${g.mail?"":" · adresse à renseigner dans Organisation"}</small></span>${sent[g.nom]?`<span class="rel58-ok">${I.check} Envoyée le ${fmtD(sent[g.nom])}</span>`:`<a class="btn sm primary" href="${esc(relMail58(g))}" data-rel58="${esc(g.nom)}">${I.send||""}Préparer l'e-mail</a>`}</li>`).join("")}</ul></section>`;
+}
+document.addEventListener("click", e => { const a = e.target.closest?.("[data-rel58]"); if (!a) return; const st = LS33.get(REL58_KEY, {}); const w = week58(); const o = st.week===w ? st : {week:w, sent:{}}; o.sent[a.dataset.rel58] = today(); LS33.set(REL58_KEY, o); jrn39(`relance envoyée à ${a.dataset.rel58}`); setTimeout(render, 400); });
+const _vl58 = vList;
+vList = function(){ const h = _vl58.apply(this, arguments); if (S.mod!=="actions") return h; const c = relCard58(); if (!c) return h; const k = h.indexOf(`<div class="fbar`); const j = k>=0 ? k : h.indexOf(`<div class="panel`); return j>=0 ? h.slice(0,j) + c + h.slice(j) : h + c; };
+
+/* ---------- Journal : annuler une ligne ---------- */
+const _rn58 = render;
+render = function(){ const r = _rn58.apply(this, arguments);
+  try { const ol = document.querySelector(".au39-j"); if (ol){ const J = jrn39Get().slice(0, 60); const U = new Set(undoGet58().map(x=>x.u));
+    [...ol.children].forEach((li, i)=>{ const j = J[i]; if (!j || li.querySelector(".au58-u")) return;
+      if (j.undone) li.insertAdjacentHTML("beforeend", `<span class="au58-u done">annulé</span>`);
+      else if (j.u && U.has(j.u) && W()) li.insertAdjacentHTML("beforeend", `<button type="button" class="lnk au58-u" data-action="au58-undo" data-u="${esc(j.u)}">Annuler</button>`); }); } } catch(e){}
+  return r; };
+Object.assign(lot30Actions, {
+  async "au58-undo"(el){ const r = undoGet58().find(x=>x.u===el.dataset.u); if (!r || !W()) return; A39.busy = true; let ok = false; try { ok = await undo58(r); } catch(e){ writeError(e); } A39.busy = false; AUTO_CACHE = null; S.lastWrite = Date.now(); render(); toast(ok ? "Modification annulée : elle ne sera plus refaite automatiquement" : "La fiche a été modifiée depuis : corrigez-la directement"); },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
