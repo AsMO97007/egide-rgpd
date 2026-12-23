@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.23-f
+  Égide · version 2026.12.23-g
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4289,6 +4289,25 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
   #main.fx56 .fields>.f>*+*{margin-top:0}
   #main.fx56 .fields>.f>:first-child:is(label,.lbl){padding-top:0}
 }
+#main.fx56 .fields>.f:not(:has(>:first-child:is(label,.lbl)))>*{grid-column:1/-1}
+#main.fx56 .fields>.f.rf-sug{padding:12px 16px;margin:10px 0;border-bottom-style:dashed}#main.fx56 .fields>.f.trinfo{padding:12px 14px;margin:10px 0}
+#main.fx56 .fields>.f.durref{padding:14px 16px;border-radius:12px;margin:6px 0;border-bottom:0}
+
+/* ===== Lot 57 : sélecteur de durées de référence ===== */
+.dr57{position:relative;display:flex;align-items:center;min-width:0;max-width:100%}
+.dr57 input{flex:1;min-width:0;width:100%;padding-left:36px!important;padding-right:34px!important}
+.dr57-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none;display:grid}
+.dr57-ic svg{width:16px;height:16px}
+.dr57-ch{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);cursor:pointer;font-size:.8rem;transition:transform .15s}
+.dr57.on .dr57-ch{transform:translateY(-50%) rotate(180deg)}
+.dr57-l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,30,60,.18);padding:6px;box-sizing:border-box}
+.dr57.up .dr57-l{top:auto;bottom:calc(100% + 6px)}
+.dr57-g{position:sticky;top:-6px;z-index:1;background:var(--surface);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);padding:10px 10px 5px}
+.dr57-o{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:8px 10px;border-radius:9px;white-space:normal;overflow-wrap:anywhere}
+.dr57-o b{display:block;font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.3}
+.dr57-o small{display:block;font-size:.77rem;color:var(--muted);line-height:1.35;margin-top:2px}
+.dr57-o:hover,.dr57-o.act{background:var(--primary-soft)}.dr57-o:hover b,.dr57-o.act b{color:var(--primary)}
+.dr57-e{margin:10px;font-size:.85rem;color:var(--muted)}
 
 </style>
 
@@ -4725,7 +4744,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.23-f";
+const EGIDE_VERSION = "2026.12.23-g";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -19511,6 +19530,53 @@ Object.assign(lot30Actions, {
 /* ================= Lot 56 : champs du registre présentés comme la fiche (libellé à gauche) ================= */
 const _rn56 = render;
 render = function(){ const r = _rn56.apply(this, arguments); try { const m = $("#main"); if (m) m.classList.toggle("fx56", S.view==="edit" && S.mod==="traitements"); } catch(e){} return r; };
+
+/* ================= Lot 57 : « Ajouter une durée de référence » — liste qui ne déborde plus, avec recherche ================= */
+const DR57 = {open:false, q:"", act:-1};
+durRefPicker = function(){
+  const n = DUREES_REF.reduce((s,g)=>s+g[1].length,0);
+  return `<div class="f full durref"><label for="e-durref57">Ajouter une durée de référence</label>
+    <div class="dr57" id="dr57"><span class="dr57-ic" aria-hidden="true">${I.search||""}</span><input id="e-durref57" type="text" autocomplete="off" spellcheck="false" placeholder="Rechercher un type de données (${n} références)…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dr57-l"><span class="dr57-ch" aria-hidden="true">▾</span><div class="dr57-l" id="dr57-l" role="listbox" aria-label="Durées de référence" hidden></div></div>
+    <span class="hint">Ajoute une ligne (ou plusieurs pour un parcours complet) dans le tableau ci-dessous. Adaptez-la ensuite à votre usage.</span><div id="durref-src" class="durref-src"></div></div>`;
+};
+function dr57Items(){
+  const q = norm(DR57.q||""); const hit = s => !q || norm(s).includes(q); const G = [];
+  const sets = DUREES_SETS.map(([l,v],i)=>({v:"set."+i, n:l, d:(v[1]||[]).join(", ")})).filter(o=>hit(o.n+" "+o.d));
+  if (sets.length) G.push(["Parcours complets", sets]);
+  DUREES_REF.forEach(([g,L],gi)=>{ const o = L.map(([n,a,ar],i)=>({v:gi+"."+i, n, d:[a, ar && !/^aucun/i.test(ar) ? "puis "+ar : ""].filter(Boolean).join(" · ")})).filter(o=>hit(g+" "+o.n+" "+o.d)); if (o.length) G.push([g,o]); });
+  return G;
+}
+function dr57Draw(){
+  const box = $("#dr57"), L = $("#dr57-l"), inp = $("#e-durref57"); if (!box || !L || !inp) return;
+  L.hidden = !DR57.open; inp.setAttribute("aria-expanded", DR57.open); box.classList.toggle("on", DR57.open);
+  if (!DR57.open) return;
+  const G = dr57Items(); let k = -1; const flat = G.reduce((s,g)=>s+g[1].length,0);
+  if (DR57.act >= flat) DR57.act = flat-1;
+  L.innerHTML = flat ? G.map(([g,o])=>`<div class="dr57-g" role="presentation">${esc(g)}</div>${o.map(x=>{ k++; return `<button type="button" role="option" class="dr57-o ${k===DR57.act?"act":""}" id="dr57-o${k}" data-v="${esc(x.v)}" aria-selected="${k===DR57.act}"><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`; }).join("")}`).join("")
+    : `<p class="dr57-e">Aucune durée ne correspond à « ${esc(DR57.q)} ».</p>`;
+  if (DR57.act>=0){ inp.setAttribute("aria-activedescendant", "dr57-o"+DR57.act); $("#dr57-o"+DR57.act)?.scrollIntoView({block:"nearest"}); } else inp.removeAttribute("aria-activedescendant");
+  /* ouvrir vers le haut s'il manque de place en bas */
+  const r = box.getBoundingClientRect(), below = window.innerHeight - r.bottom - 90, above = r.top - 70;
+  box.classList.toggle("up", below < 260 && above > below);
+  L.style.maxHeight = Math.max(180, Math.min(380, box.classList.contains("up") ? above : below)) + "px";
+}
+function dr57Pick(v){ DR57.open = false; DR57.q = ""; DR57.act = -1; const inp = $("#e-durref57"); if (inp) inp.value = ""; dr57Draw(); durRefApply(v); }
+document.addEventListener("focusin", e => { if (e.target.id==="e-durref57"){ DR57.open = true; DR57.q = e.target.value; dr57Draw(); } });
+document.addEventListener("input", e => { if (e.target.id==="e-durref57"){ DR57.open = true; DR57.q = e.target.value; DR57.act = -1; dr57Draw(); } });
+document.addEventListener("mousedown", e => {
+  const o = e.target.closest?.(".dr57-o"); if (o){ e.preventDefault(); dr57Pick(o.dataset.v); return; }
+  if (DR57.open && !e.target.closest?.("#dr57")){ DR57.open = false; dr57Draw(); }
+});
+document.addEventListener("click", e => { if (e.target.closest?.(".dr57-ch")){ const i = $("#e-durref57"); if (DR57.open){ DR57.open = false; dr57Draw(); } else i?.focus(); } });
+document.addEventListener("keydown", e => {
+  if (e.target.id!=="e-durref57") return; const n = $("#dr57-l")?.querySelectorAll(".dr57-o").length || 0;
+  if (e.key==="ArrowDown"){ e.preventDefault(); DR57.open = true; DR57.act = Math.min(n-1, DR57.act+1); dr57Draw(); }
+  else if (e.key==="ArrowUp"){ e.preventDefault(); DR57.act = Math.max(0, DR57.act-1); dr57Draw(); }
+  else if (e.key==="Enter"){ e.preventDefault(); const o = $("#dr57-o"+DR57.act) || (n===1 ? $("#dr57-l .dr57-o") : null); if (o) dr57Pick(o.dataset.v); }
+  else if (e.key==="Escape"){ if (DR57.open){ e.preventDefault(); e.stopPropagation(); DR57.open = false; dr57Draw(); } }
+  else if (e.key==="Tab"){ DR57.open = false; dr57Draw(); }
+}, true);
+window.addEventListener("resize", () => { if (DR57.open) dr57Draw(); });
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
