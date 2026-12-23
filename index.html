@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.23-c
+  Égide · version 2026.12.23-d
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4190,6 +4190,9 @@ h1 .hp37{width:24px;height:24px;font-size:.82rem;vertical-align:4px}
 .fx52 [data-action="rl-add"]{box-sizing:border-box;display:flex;width:100%;justify-content:center;align-items:center;padding:12px;margin-top:4px;border:1.5px dashed var(--line-2);border-radius:14px;font-weight:700;text-decoration:none}
 .fx52 [data-action="rl-add"]:hover{border-color:var(--primary);background:var(--primary-soft)}
 
+.vio53-w{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--crit) 9%,transparent);border:1px solid color-mix(in srgb,var(--crit) 35%,transparent);color:var(--text);font-size:13px}
+.vio53-w>span{display:flex;gap:8px;align-items:flex-start;flex:1 1 320px}.vio53-w svg{color:var(--crit);flex:none;width:16px;height:16px;margin-top:2px}
+
 </style>
 
 <div class="app">
@@ -4625,7 +4628,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.23-c";
+const EGIDE_VERSION = "2026.12.23-d";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -19234,6 +19237,79 @@ function fx52Apply(){
 }
 const _rn52 = render;
 render = function(){ _rn52.apply(this, arguments); try { fx52Apply(); } catch(e){ console.error(e); } };
+
+/* ================= Lot 53 : violations — le bandeau suit la saisie, pas de clôture prématurée ================= */
+const vioPending53 = t => { const p = []; if (!t) return p;
+  if (!t.risque) p.push("évaluer le risque");
+  if (needsCnil(t)) p.push(t.notifCnil==="non_requise" ? "trancher la notification CNIL (marquée « non requise » alors qu'un risque est évalué)" : "notifier la CNIL");
+  else if (t.risque && t.risque!=="aucun" && t.notifCnil==="a_faire") p.push("notifier la CNIL");
+  if (t.infoPersonnes==="a_faire") p.push("informer les personnes concernées");
+  else if (t.risque==="eleve" && t.infoPersonnes!=="faite") p.push(t.infoPersonnes==="non_requise" ? "trancher l'information des personnes (marquée « non requise » alors que le risque est élevé)" : "informer les personnes concernées");
+  return p; };
+const vioEarly53 = t => t && t.statut==="close" && vioPending53(t).length>0;
+
+vioSteps = function(t){
+  const nc = needsCnil(t), chk = " · à vérifier";
+  const notifOk = t.notifCnil==="faite" || (!nc && t.notifCnil!=="a_faire") || t.risque==="aucun";
+  const notifS = t.notifCnil==="faite" ? (t.dateNotifCnil?fmtDs(t.dateNotifCnil):"Faite") : notifOk ? "Non requise" : t.notifCnil==="non_requise" ? "Non requise"+chk : t.risque ? "À faire" : "";
+  const infoOk = t.infoPersonnes==="faite" || (t.infoPersonnes==="non_requise" && t.risque!=="eleve") || (!t.infoPersonnes && t.risque && t.risque!=="eleve");
+  const infoS = t.infoPersonnes==="faite" ? (t.dateInfoPersonnes?fmtDs(t.dateInfoPersonnes):"Faite") : infoOk ? "Non requise" : t.infoPersonnes==="non_requise" ? "Non requise"+chk : (t.infoPersonnes==="a_faire"||t.risque==="eleve") ? "À faire" : "";
+  const early = vioEarly53(t);
+  const S5 = [
+    ["Découverte", !!t.dateDecouverte, t.dateDecouverte?fmtDs(t.dateDecouverte):""],
+    ["Évaluation du risque", !!t.risque, t.risque?optL(MODS.violations.opts.risque,t.risque):""],
+    ["Notification CNIL", notifOk, notifS],
+    ["Information des personnes", infoOk, infoS],
+    ["Clôture", t.statut==="close" && !early, early ? "Close trop tôt" : t.statut==="close" ? "Close" : ""],
+  ];
+  const cur = S5.findIndex(s=>!s[1]);
+  const red = s => /À faire|à vérifier|trop tôt/.test(s);
+  return `<ol class="vs32">${S5.map(([l,ok,s],i)=>`<li class="${ok?"ok":i===cur?"cur":red(s)?"todo":""}"><span class="vs-d">${ok?I.check:i+1}</span><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:i===cur?"<small>À faire</small>":""}</li>`).join("")}</ol>`;
+};
+
+/* Le rond : une violation close trop tôt est suivie comme une violation ouverte */
+const _ring53 = vioRing;
+vioRing = function(t, big){ return _ring53(vioEarly53(t) ? {...t, statut:"ouverte"} : t, big); };
+
+/* Prochaine étape : jamais « Clôturer » tant qu'il reste quelque chose */
+const _vn53 = vioNext;
+vioNext = function(t){
+  const r = _vn53(t); if (r[1]!=="Clôturer") return r;
+  const p = vioPending53(t); if (!p.length) return r;
+  if (t.infoPersonnes==="a_faire" || (t.risque==="eleve" && t.infoPersonnes!=="non_requise")) return ["Informer les personnes concernées", "Préparer le message", "primary"];
+  const s = p[0]; return [s.charAt(0).toUpperCase()+s.slice(1), "Compléter", "cr"];
+};
+
+/* Alerte et bandeau pour une violation déjà close alors que des étapes restent ouvertes */
+const _va53 = MODS.violations.alerts;
+MODS.violations.alerts = t => { const a = _va53(t); if (vioEarly53(t)) a.unshift({sev:"crit", t:"Violation close alors que des étapes restent à faire", s:"Reste à faire : " + vioPending53(t).join(" ; ") + ". Rouvrez la violation, complétez ces étapes, puis clôturez-la."}); return a; };
+const _vb53 = MODS.violations.banner;
+MODS.violations.banner = t => { let h = _vb53(t); if (!vioEarly53(t)) return h;
+  h = h.replace("<b>Violation close</b>", "<b>Violation close trop tôt : des étapes restent à faire</b>");
+  const box = `<div class="vio53-w"><span>${I.alert||""}<span>Reste à faire : <b>${esc(vioPending53(t).join(" ; "))}</b>. Une violation ne peut être close qu'une fois la notification CNIL et l'information des personnes réglées.</span></span>${W()?`<button type="button" class="btn danger solid" data-action="vio53-open" data-id="${esc(t._id)}">Rouvrir la violation</button>`:""}</div>`;
+  const k = h.lastIndexOf("</section>"); const j = k>0 ? h.lastIndexOf("</div>", k) : -1; return j>0 ? h.slice(0,j) + box + h.slice(j) : h + box; };
+
+async function vioReopen53(id){
+  const t = S.data.violations.get(id); if (!t || !W()) return; const prev = structuredClone(t);
+  try { await persist("violations", id, {...structuredClone(t), statut:"ouverte", dateCloture:""}, "Violation rouverte"); } catch(e){ writeError(e); return; }
+  AUTO_CACHE = null; S.lastWrite = Date.now(); render();
+  toastUndo(`${t.ref||"Violation"} rouverte`, async()=>{ try { await persist("violations", id, prev, "Réouverture annulée"); render(); } catch(e){ writeError(e); } });
+}
+Object.assign(lot30Actions, { "vio53-open"(el){ vioReopen53(el.dataset.id); } });
+
+/* Enregistrement : passer une violation à « Close » est refusé tant qu'une étape reste à faire */
+const _ps53 = persist;
+persist = async function(mod, id, data, action){
+  if (mod==="violations" && data && data.statut==="close"){
+    const prev = S.data.violations && S.data.violations.get(id);
+    const p = vioPending53(data);
+    if (p.length && (!prev || prev.statut!=="close")){
+      data = {...data, statut:(prev && prev.statut) || "ouverte", dateCloture:""};
+      setTimeout(()=>toast("Clôture refusée, la violation reste ouverte. Reste à faire : " + p.join(" ; ") + "."), 50);
+    }
+  }
+  return _ps53(mod, id, data, action);
+};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
