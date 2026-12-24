@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-b
+  Égide · version 2026.12.24-e
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4424,6 +4424,17 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
 .sn61{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--crit) 30%,var(--line));background:color-mix(in srgb,var(--crit) 5%,var(--surface));font-size:.88rem}
 .sn61.ok{border-color:color-mix(in srgb,var(--ok) 35%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--surface))}
 .sn61>b{display:block;color:var(--heading);margin-bottom:3px}.sn61 p{margin:0 0 8px;color:var(--ink)}.sn61-b{display:flex;flex-wrap:wrap;gap:8px}
+.au61-sh{position:relative}
+.au61-hide{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;color:var(--muted);font-size:.8rem;font-weight:700}
+.au61-hide:hover{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--heading)}.au61-hide:focus-visible{outline:2px solid var(--primary)}
+.au61-hide svg{width:15px;height:15px}
+.au61-x2{font-style:normal;font-weight:700;color:var(--muted);font-size:.78rem;margin-left:4px}
+.au61-mini{margin:0 0 12px}.au61-mini .lnk{font-size:.82rem;font-weight:700;color:var(--muted)}
+.view>.au61-mini{margin:0 0 14px}
+
+
+
+.adv63{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}.adv63 .btn svg{width:14px;height:14px}.adv63 .hint{font-size:.78rem;color:var(--muted)}
 
 </style>
 
@@ -4860,7 +4871,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-b";
+const EGIDE_VERSION = "2026.12.24-e";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -20303,16 +20314,29 @@ const _tp61 = trPut;
 trPut = async function(kind, mod, id, data){ try { if (mod==="actions" && data && data.auto39 !== undefined && !A39.busy) ignAdd58(`actions|add|${data.auto39 || data.titre}|${data.lienId || ""}`); } catch {} return _tp61.apply(this, arguments); };
 
 /* ---------- 4. Sur la fiche : ce qu'Égide y a changé ---------- */
+const HIDE61_KEY = "egide-au61-hide";
 function strip61(mod, id){
   const U = new Set(undoGet58().map(x=>x.u));
-  const J = jrn39Get().filter(j=>j.mod===mod && j.id===id && j.u && U.has(j.u) && !j.undone && !j.overridden && (Date.now() - new Date(j.at||0).getTime()) < 30*864e5).slice(0, 4);
-  if (!J.length) return "";
+  const all = jrn39Get().filter(j=>j.mod===mod && j.id===id && j.u && U.has(j.u) && !j.undone && !j.overridden && (Date.now() - new Date(j.at||0).getTime()) < 30*864e5);
+  if (!all.length) return "";
+  const line = j => (j.d||[]).map(x=>x.add||x.rem ? `${esc(x.l)} : ${x.add.length?`+ ${x.add.length} ajout${x.add.length>1?"s":""}`:""}${x.rem.length?` − ${x.rem.length} retrait${x.rem.length>1?"s":""}`:""}` : `${esc(x.l)} : ${x.a?`« ${esc(cut60(x.a,60))} » → `:""}« ${esc(cut60(x.b||"vide",60))} »`).join(" · ") || esc(cap60(j.t||""));
+  /* les lignes identiques sont regroupées */
+  const G = []; all.forEach(j=>{ const k = kind61(j) + "|" + line(j); const g = G.find(x=>x.k===k); g ? g.L.push(j) : G.push({k, j, L:[j]}); });
+  const key = mod + "|" + id; const hidden = new Set(LS33.get(HIDE61_KEY, {})[key] || []);
+  const n = all.length;
+  if (all.every(j=>hidden.has(j.u))) return `<div class="au61-mini"><button type="button" class="lnk" data-action="au61-show" data-key="${esc(key)}">${I.bolt?"":""}Modifications automatiques (${n}) · afficher</button></div>`;
   const edit = S.view==="edit";
-  return `<aside class="au61-s" role="note"><div class="au61-sh"><span class="au61-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Égide a modifié automatiquement ${mod==="actions"?"cette action":"cette fiche"}</b><small>${edit ? "Vous pouvez changer ces valeurs : votre choix sera respecté et Égide ne les remettra pas." : "Vous pouvez modifier ces valeurs ou annuler la modification."}</small></div></div>
-    <ul>${J.map(j=>{ const K = KIND61[kind61(j)]; const d = (j.d||[]).map(x=>x.add||x.rem ? `${esc(x.l)} : ${x.add.length?`+ ${x.add.length} ajout${x.add.length>1?"s":""}`:""}${x.rem.length?` − ${x.rem.length} retrait${x.rem.length>1?"s":""}`:""}` : `${esc(x.l)} : ${x.a?`« ${esc(cut60(x.a,60))} » → `:""}« ${esc(cut60(x.b||"vide",60))} »`).join(" · ");
-      return `<li><span class="au61-sk">${esc(K.t)}</span><span class="au61-sd">${d || esc(cap60(j.t||""))}</span><span class="au61-sa"><button type="button" class="lnk" data-action="au61-one" data-u="${esc(j.u)}">Pourquoi ?</button>${W()?`<button type="button" class="lnk" data-action="au58-undo" data-u="${esc(j.u)}">Annuler</button>`:""}</span></li>`; }).join("")}</ul>
+  return `<aside class="au61-s" role="note"><div class="au61-sh"><span class="au61-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Égide a modifié automatiquement ${mod==="actions"?"cette action":"cette fiche"}</b><small>${edit ? "Vous pouvez changer ces valeurs : votre choix sera respecté et Égide ne les remettra pas." : "Vous pouvez modifier ces valeurs ou annuler la modification."}</small></div>
+    <button type="button" class="au61-hide" data-action="au61-hide" data-key="${esc(key)}" data-us="${esc(all.map(j=>j.u).join(","))}" aria-label="Masquer cet encadré" title="Masquer (il réapparaîtra si Égide modifie de nouveau cette fiche)">${I.close}<span>Masquer</span></button></div>
+    <ul>${G.slice(0,4).map(({j, L})=>{ const K = KIND61[kind61(j)];
+      return `<li><span class="au61-sk">${esc(K.t)}</span><span class="au61-sd">${line(j)}${L.length>1?` <em class="au61-x2">× ${L.length}</em>`:""}</span><span class="au61-sa"><button type="button" class="lnk" data-action="au61-one" data-u="${esc(j.u)}">Pourquoi ?</button>${W()?`<button type="button" class="lnk" data-action="au61-undo-g" data-us="${esc(L.map(x=>x.u).join(","))}">Annuler</button>`:""}</span></li>`; }).join("")}</ul>
     ${!edit && W() ? `<button type="button" class="btn sm" data-action="edit">${I.edit||""}Modifier</button>` : ""}</aside>`;
 }
+Object.assign(lot30Actions, {
+  "au61-hide"(el){ const H = LS33.get(HIDE61_KEY, {}); H[el.dataset.key] = [...new Set([...(H[el.dataset.key]||[]), ...el.dataset.us.split(",")])]; LS33.set(HIDE61_KEY, H); render(); },
+  "au61-show"(el){ const H = LS33.get(HIDE61_KEY, {}); delete H[el.dataset.key]; LS33.set(HIDE61_KEY, H); render(); },
+  async "au61-undo-g"(el){ const R = undoGet58().filter(x=>el.dataset.us.split(",").includes(x.u)); if (!R.length || !W()) return; await undoBatch58(R); },
+});
 Object.assign(lot30Actions, { "au61-one"(el){ const r = undoGet58().find(x=>x.u===el.dataset.u); if (r) au60Open([r]); } });
 const _rn61 = render;
 render = function(){ const r = _rn61.apply(this, arguments);
@@ -20376,6 +20400,174 @@ MODS.actions.banner = a => { const h = _abn61 ? (_abn61(a) || "") : "";
   if (!L.length) return h + `<div class="sn61 ok"><b>Le point est réglé</b><p>La fiche ${esc(t.ref||t.nom||"")} ne contient plus de données sensibles. ${a.statut!=="fait"?"L'action sera clôturée à la prochaine passe des automatismes, ou vous pouvez la marquer « Fait ».":""}</p></div>`;
   return h + `<div class="sn61"><b>Pourquoi cette action ?</b><p>La fiche <b>${esc(t.ref||"")} · ${esc(t.nom||"")}</b> indique comme données sensibles : <b>${esc(L.join(", "))}</b>, sans exception de l'article 9.2.</p>
     <div class="sn61-b">${W()?`<button type="button" class="btn sm primary" data-action="sens46-none" data-id="${esc(t._id)}">Il n'y a pas de données sensibles</button><button type="button" class="btn sm" data-action="au61-edit" data-mod="traitements" data-id="${esc(t._id)}">Indiquer l'exception dans la fiche</button>`:""}</div></div>`; };
+
+/* ================= Lot 62 : supprimer un élément supprime aussi ce qui lui est rattaché (et le restaure avec lui) ================= */
+let MERGE62 = 0;
+const nameOf62 = (m, t) => { try { return titleOf(m, t) || t?.nom || t?.titre || ""; } catch { return t?.nom || t?.titre || ""; } };
+const with62 = (t, tag) => `${t||""} (avec ${((x=>/^[A-Z]{2,}/.test(x)?x:x.toLowerCase())(MODS[tag.mod]?.single||"l'élément"))} ${tag.ref||tag.nom||""})`.replace(/\s+\)/,")");
+const attachOf62 = p => [{mod:p.mod, id:p.recId}, ...arr(p.liens)].filter(x=>x && x.mod && x.id);
+
+/* Ce qui part avec un élément supprimé */
+async function cascade62(m, id, gone){
+  const C = {act:0, done:0, pj:0, links:0};
+  if (m==="actions" || !W()) return C;
+  const tag = {mod:m, id, ref:gone?.ref||"", nom:nameOf62(m, gone)};
+  /* 1. Actions du plan rattachées */
+  for (const a of items("actions").filter(a=>a.lienMod===m && a.lienId===id)){
+    if (a.statut==="fait" && !a.closedWhy43 && !a.autoClosed){ /* une action réellement réalisée reste au plan, comme trace */
+      try { await persist("actions", a._id, {...structuredClone(a), lienSupprime62:tag}, `Origine supprimée : ${tag.ref||tag.nom}`); C.done++; } catch(e){ console.error(e); } continue; }
+    try { await trPut("fiche", "actions", a._id, a, with62(nameOf62("actions", a), tag), a.ref, {avec62:tag}); await S.db.collection("actions").doc(a._id).delete(); S.data.actions.delete(a._id); C.act++; } catch(e){ console.error(e); }
+  }
+  /* 2. Documents : ceux qui ne servaient qu'à cet élément vont à la corbeille ; les autres sont seulement détachés */
+  for (const p of [...(S.pieces?.values?.()||[])].filter(p=>attachOf62(p).some(x=>x.mod===m && x.id===id))){
+    const rest = attachOf62(p).filter(x=>!(x.mod===m && x.id===id));
+    try {
+      if (!rest.length){ await trPut("piece", "pieces", p._id, p, with62(p.nom, tag), "", {asset:p.asset||"", avec62:tag}); await S.db.collection("pieces").doc(p._id).delete(); S.pieces.delete(p._id); C.pj++; }
+      else { const {_id, ...body} = p; body.mod = rest[0].mod; body.recId = rest[0].id; body.liens = rest.slice(1); body.liensRetires62 = [...arr(p.liensRetires62), {...tag}]; await S.db.collection("pieces").doc(_id).set(body); S.pieces.set(_id, {...body, _id}); C.links++; }
+    } catch(e){ console.error(e); }
+  }
+  /* 3. Références dans les autres fiches (projets, AIPD, sous-traitants, violations…) ; les traitements ont leur propre logique */
+  if (m!=="traitements") for (const m2 of MOD_KEYS.filter(k=>S.data[k] && k!=="actions")) for (const r of items(m2)){
+    const upd = {}, ret = [];
+    for (const [k, v] of Object.entries(r)){
+      if (k==="_id" || k==="history" || k.startsWith("liensRetires") || k==="trtRetires47") continue;
+      if (typeof v==="string" && v===id){ upd[k] = ""; ret.push({...tag, k, t:"s"}); }
+      else if (Array.isArray(v) && v.includes(id)){ upd[k] = v.filter(x=>x!==id); ret.push({...tag, k, t:"a"}); }
+    }
+    if (ret.length){ try { await persist(m2, r._id, {...structuredClone(r), ...upd, liensRetires62:[...arr(r.liensRetires62), ...ret]}, `Lien retiré : ${MODS[m]?.single||m} ${tag.ref||tag.nom} supprimé`); C.links++; } catch(e){ console.error(e); } }
+  }
+  return C;
+}
+/* …et revient avec lui */
+async function uncascade62(col, oldId, newId){
+  const C = {act:0, pj:0, links:0};
+  const T = [...(S.trash?.values?.()||[])].filter(x=>x.avec62 && x.avec62.mod===col && x.avec62.id===oldId);
+  for (const x of T){
+    try {
+      if (x.kind==="fiche" && x.col==="actions"){ const d = {...x.data, lienId:newId}; let aid = x.origId; if (S.data.actions.has(aid)) aid = S.db.collection("actions").doc().id; await persist("actions", aid, d, "Restaurée avec son origine"); C.act++; }
+      else if (x.kind==="piece"){ const d = {...x.data}; if (d.mod===col && d.recId===oldId) d.recId = newId; await S.db.collection("pieces").doc(x.origId).set(d); S.pieces.set(x.origId, {...d, _id:x.origId}); C.pj++; }
+      await S.db.collection("corbeille").doc(x._id).delete(); S.trash.delete(x._id);
+    } catch(e){ console.error(e); }
+  }
+  for (const p of [...(S.pieces?.values?.()||[])].filter(p=>arr(p.liensRetires62).some(l=>l.mod===col && l.id===oldId))){
+    try { const {_id, ...body} = p; body.liens = [...arr(body.liens), {mod:col, id:newId}]; body.liensRetires62 = arr(body.liensRetires62).filter(l=>!(l.mod===col && l.id===oldId)); await S.db.collection("pieces").doc(_id).set(body); S.pieces.set(_id, {...body, _id}); C.links++; } catch(e){ console.error(e); }
+  }
+  for (const m2 of MOD_KEYS.filter(k=>S.data[k])) for (const r of items(m2)){
+    const back = arr(r.liensRetires62).filter(l=>l.mod===col && l.id===oldId);
+    const done = m2==="actions" && r.lienSupprime62 && r.lienSupprime62.mod===col && r.lienSupprime62.id===oldId;
+    if (!back.length && !done) continue;
+    const d = structuredClone(r);
+    back.forEach(l=>{ if (l.t==="a") d[l.k] = [...new Set([...arr(d[l.k]), newId])]; else if (!d[l.k]) d[l.k] = newId; });
+    d.liensRetires62 = arr(d.liensRetires62).filter(l=>!(l.mod===col && l.id===oldId));
+    if (done){ d.lienSupprime62 = null; d.lienId = newId; }
+    try { await persist(m2, r._id, d, "Lien rétabli : origine restaurée"); C.links++; } catch(e){ console.error(e); }
+  }
+  /* l'élément restauré retrouve lui-même les liens vers ce qui existe de nouveau */
+  const me = S.data[col]?.get(newId);
+  if (me){ const back = arr(me.liensRetires62).filter(l=>S.data[l.mod]?.has(l.id));
+    if (back.length){ const d = structuredClone(me); back.forEach(l=>{ if (l.t==="a") d[l.k] = [...new Set([...arr(d[l.k]), l.id])]; else if (!d[l.k]) d[l.k] = l.id; }); d.liensRetires62 = arr(d.liensRetires62).filter(l=>!back.includes(l)); try { await persist(col, newId, d, "Liens rétablis"); C.links++; } catch(e){ console.error(e); } } }
+  return C;
+}
+const sum62 = C => [C.act && `${C.act} action${C.act>1?"s":""} du plan`, C.pj && `${C.pj} document${C.pj>1?"s":""}`].filter(Boolean).join(" et ");
+
+const _dm62 = deleteMany;
+deleteMany = async function(pairs){
+  const snap = pairs.map(([m, id])=>[m, id, S.data[m]?.get(id) ? structuredClone(S.data[m].get(id)) : null]);
+  await _dm62(pairs);
+  if (MERGE62) return;
+  const T = {act:0, done:0, pj:0, links:0};
+  for (const [m, id, t] of snap){ if (t?.exemple && m!=="traitements") continue; const c = await cascade62(m, id, t); Object.keys(T).forEach(k=>T[k]+=c[k]); }
+  if (T.act || T.pj || T.links || T.done){ AUTO_CACHE = null; S.lastWrite = Date.now(); render();
+    const s = sum62(T); setTimeout(()=>toast(`${s ? s.charAt(0).toUpperCase()+s.slice(1)+" rattaché"+((T.act+T.pj)>1?"s":"")+" à la corbeille avec l'élément" : "Liens retirés des autres fiches"}${T.done?` ; ${T.done} action${T.done>1?"s":""} déjà réalisée${T.done>1?"s":""} conservée${T.done>1?"s":""} comme trace`:""}. Une restauration remet tout en place.`), 400); }
+};
+const _tr62 = trRestore;
+trRestore = async function(x){
+  const isOrigin = x && x.kind==="fiche" && x.col!=="actions";
+  const r = await _tr62(x);
+  if (isOrigin){ const newId = S.data[x.col]?.has(x.origId) ? x.origId : (S.mod===x.col ? S.selId : x.origId);
+    const C = await uncascade62(x.col, x.origId, newId); const s = sum62(C);
+    if (s || C.links){ AUTO_CACHE = null; S.lastWrite = Date.now(); render(); setTimeout(()=>toast(`Restauré avec ${s || "ses liens"}`), 500); } }
+  return r;
+};
+/* Une fusion de sous-traitants n'est pas une suppression : les actions suivent la fiche conservée */
+const _mi62 = stMergeInto;
+stMergeInto = async function(nom){ MERGE62++; try { return await _mi62.apply(this, arguments); } finally { MERGE62--;
+  const target = items("soustraitants").find(s=>norm2(s.nom)===norm2(nom));
+  if (target) for (const a of items("actions").filter(a=>a.lienMod==="soustraitants" && a.lienId && !S.data.soustraitants.has(a.lienId))){ try { await persist("actions", a._id, {...structuredClone(a), lienId:target._id}, `Rattachée à ${target.nom} après fusion`); } catch {} } } };
+
+/* Rattrapage : les actions orphelines laissées par d'anciennes suppressions */
+async function orphans62(){
+  if (!W() || !S.loaded?.actions) return 0; let n = 0;
+  const trashOf = (m, id) => [...(S.trash?.values?.()||[])].find(x=>x.kind==="fiche" && x.col===m && x.origId===id);
+  for (const a of items("actions").filter(a=>a.lienMod && a.lienId && MODS[a.lienMod] && S.loaded?.[a.lienMod] && !S.data[a.lienMod]?.has(a.lienId))){
+    if (a.statut==="fait" && !a.closedWhy43 && !a.autoClosed) continue;
+    const src = trashOf(a.lienMod, a.lienId);
+    const tag = {mod:a.lienMod, id:a.lienId, ref:src?.ref||a.lienSupprime47?.ref||"", nom:src?.titre||a.lienSupprime47?.nom||""};
+    try { await trPut("fiche", "actions", a._id, a, with62(nameOf62("actions", a), tag), a.ref, {avec62:tag}); await S.db.collection("actions").doc(a._id).delete(); S.data.actions.delete(a._id); jrn39(`action ${a.ref||""} rattachée à un élément supprimé : mise à la corbeille avec lui`, "actions", a._id); n++; } catch(e){ console.error(e); }
+  }
+  return n;
+}
+const _sw62 = sweep39;
+sweep39 = async function(){ let n = await _sw62.apply(this, arguments); try { n += await orphans62(); } catch(e){ console.error(e); } return n; };
+setTimeout(async()=>{ try { if (typeof noAuto39==="function" && noAuto39()) return; const n = await orphans62(); if (n){ AUTO_CACHE = null; S.lastWrite = Date.now(); render(); toast(`${n} action${n>1?"s":""} rattachée${n>1?"s":""} à des éléments supprimés : mise${n>1?"s":""} à la corbeille (restaurables)`); } } catch(e){ console.error(e); } }, 6000);
+
+
+/* ================= Lot 63 : conseils aux personnes concernées rédigés à partir de la violation ================= */
+/* Chaque règle : ce qui la déclenche dans la fiche (données touchées, faits, conséquences), puis le conseil, en mots simples. */
+const ADV63 = [
+  {k:"mdp", re:/mot(s)? de passe|identifiant|login|compte (utilisateur|client|en ligne)|authentification|credential|session/i,
+   a:"Changez dès maintenant votre mot de passe sur notre service et sur tout autre site où vous utilisiez le même ; activez la double authentification lorsqu'elle est proposée."},
+  {k:"bank", re:/iban|rib\b|bancaire|banque|carte (bancaire|de paiement|de cr[ée]dit)|moyen de paiement|pr[ée]l[èe]vement/i,
+   a:"Surveillez vos relevés bancaires dans les prochaines semaines et signalez sans attendre à votre banque toute opération que vous ne reconnaissez pas. Méfiez-vous des appels d'un prétendu conseiller bancaire vous demandant de valider une opération."},
+  {k:"card", re:/num[ée]ro de carte|cryptogramme|carte (bancaire|de paiement|de cr[ée]dit)/i,
+   a:"Si le numéro complet de votre carte est concerné, faites-la opposer auprès de votre banque."},
+  {k:"id", re:/pi[èe]ce d'identit[ée]|carte (nationale )?d'identit[ée]|\bcni\b|passeport|titre de s[ée]jour|permis de conduire|s[ée]curit[ée] sociale|\bnir\b|num[ée]ro fiscal/i,
+   a:"Soyez attentif à toute tentative d'usurpation de votre identité (ouverture de compte, crédit ou abonnement à votre nom). En cas de doute, déposez plainte et consultez les conseils de cybermalveillance.gouv.fr."},
+  {k:"contact", re:/e-?mail|courriel|adresse (é|e)lectronique|t[ée]l[ée]phone|portable|coordonn[ée]es|nom.{0,12}pr[ée]nom|annuaire|liste de diffusion|hame[çc]onnage|phishing/i,
+   a:"Méfiez-vous des messages, SMS ou appels qui sembleraient venir de nous ou d'un organisme connu et qui reprendraient vos informations : nous ne vous demanderons jamais votre mot de passe ni vos coordonnées bancaires. Ne cliquez pas sur les liens d'un message inattendu ; vous pouvez signaler un SMS frauduleux au 33700."},
+  {k:"addr", re:/adresse postale|domicile|adresse personnelle/i,
+   a:"Soyez vigilant face aux courriers ou démarchages inhabituels qui feraient état de cet incident."},
+  {k:"health", re:/sant[ée]|m[ée]dical|arr[êe]t (de travail|maladie)|handicap|mutuelle|pathologie/i,
+   a:"Ces informations étant particulièrement sensibles, n'hésitez pas à nous contacter pour savoir précisément lesquelles vous concernent ; elles ne vous seront jamais redemandées par messagerie."},
+  {k:"geo", re:/g[ée]oloc|localisation|gps|trajet|plan de vol|position/i,
+   a:"Si vous pensez que la connaissance de vos déplacements peut vous exposer, signalez-le-nous : nous étudierons avec vous les mesures utiles."},
+  {k:"ransom", re:/ran[çc]ongiciel|ransomware|cyberattaque|piratage|intrusion|logiciel malveillant|exfiltr/i,
+   a:"Les auteurs de ce type d'attaque réutilisent parfois les données volées pour des escroqueries : restez attentif aux sollicitations inhabituelles dans les prochains mois."},
+];
+function vioAdvice(t){
+  const txt = [t.titre, t.description, t.categoriesDonnees, t.categoriesPersonnes, t.consequences, arr(t.nature).join(" "), t.origine].filter(Boolean).join(" \n ");
+  const out = []; const seen = new Set();
+  ADV63.forEach(r=>{ if (r.re.test(txt) && !seen.has(r.k)){ seen.add(r.k); out.push(r.a); } });
+  if (seen.has("card") && seen.has("bank")) { /* conseil carte déjà couvert par la banque, on garde les deux : ils se complètent */ }
+  const lost = /perte|perdu|vol[ée]? (d'|du|de la|d'un)|ordinateur|cl[ée] usb|t[ée]l[ée]phone (perdu|vol[ée])/i.test(txt), crypt = /chiffr|crypt/i.test(txt);
+  const misdirect = /mauvais destinataire|envoi erron|erreur d'envoi|destinataire erron/i.test(txt);
+  if (!out.length){
+    if (misdirect) out.push("Aucune démarche particulière n'est nécessaire de votre part : le destinataire a été invité à supprimer le message. Restez simplement attentif aux sollicitations inhabituelles.");
+    else if (lost && crypt) out.push("Les données étaient chiffrées : le risque d'utilisation est très faible. Aucune démarche n'est nécessaire, mais restez attentif aux sollicitations inhabituelles.");
+    else out.push("Restez attentif à tout message, appel ou courrier inhabituel qui ferait référence à cet incident ou à vos informations, et ne communiquez jamais vos identifiants ou vos coordonnées bancaires en réponse.");
+  }
+  out.push("En cas de doute sur un message reçu, contactez-nous en utilisant nos coordonnées habituelles, et non celles indiquées dans le message.");
+  return out;
+}
+const vioAdviceText = t => String(t.conseils||"").trim() || vioAdvice(t).map(x=>"- "+x).join("\n");
+
+const PH63 = "Ce que nous vous conseillons : [par exemple : changer votre mot de passe, être vigilant face aux messages frauduleux qui pourraient utiliser ces informations].";
+const _vl63 = vioLetter;
+vioLetter = function(t){ const h = _vl63.apply(this, arguments); return h.replace(PH63, "Ce que nous vous conseillons :\n" + vioAdviceText(t)); };
+
+/* Champ « Conseils aux personnes » : laissé vide, Égide les rédige ; un bouton les propose pour les ajuster */
+(()=>{ const sec = MODS.violations.sections.find(s=>s.id==="rem") || MODS.violations.sections[MODS.violations.sections.length-1];
+  sec.fields.splice(1, 0, {k:"conseils", l:"Conseils aux personnes concernées", t:"textarea", full:true,
+    ph:"Laissé vide, Égide rédige les conseils à partir des données touchées et des faits décrits. Utilisez « Proposer des conseils » pour les voir et les ajuster.",
+    hint:"Repris dans le message d'information des personnes (art. 34 : « mesures recommandées pour atténuer les effets négatifs »)."}); })();
+const _rn63 = render;
+render = function(){ const r = _rn63.apply(this, arguments);
+  try { if (S.view==="edit" && S.mod==="violations"){ const ta = document.querySelector('[data-field="conseils"]'); if (ta && !ta.parentElement.querySelector(".adv63")) ta.insertAdjacentHTML("afterend", `<div class="adv63"><button type="button" class="btn sm" data-action="adv63">${I.spark||""}Proposer des conseils</button><span class="hint">D'après les données touchées, la description et les conséquences.</span></div>`); } } catch(e){}
+  return r; };
+Object.assign(lot30Actions, { "adv63"(){ if (!S.draft) return; const ta = document.querySelector('[data-field="conseils"]'); const v = vioAdvice(S.draft).map(x=>"- "+x).join("\n");
+  if (ta && ta.value.trim() && !confirm2Adv63()) return; S.draft.conseils = v; S.dirty = true; if (ta){ ta.value = v; ta.dispatchEvent(new Event("input", {bubbles:true})); ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; ta.focus(); } toast("Conseils proposés : relisez-les et ajustez-les si besoin."); } });
+let ADV63_ASK = 0;
+function confirm2Adv63(){ if (Date.now() - ADV63_ASK < 4000) return true; ADV63_ASK = Date.now(); toast("Le champ contient déjà des conseils : cliquez de nouveau pour les remplacer."); return false; }
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
