@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-g
+  Égide · version 2026.12.24-h
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4494,6 +4494,17 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
 /* la proposition de rattachement ne passe plus sous la corbeille et l'Assistant */
 #sh-offer{bottom:calc(var(--fabh,52px) + 34px) !important}
 
+/* ext66 */
+.ct66{width:min(560px,calc(100vw - 32px))}
+.ct66 .ct66-q{font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);color:var(--ink)}
+.ct66-l{display:flex;flex-direction:column;gap:.35rem;max-height:min(46vh,380px);overflow:auto;padding:2px}
+.ct66-r{display:flex;gap:.65rem;align-items:flex-start;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400!important;margin:0!important}
+.ct66-r:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.ct66-r input{margin-top:.2rem} .ct66-r b{display:block;font-size:.9rem} .ct66-r small{color:var(--muted);font-size:.78rem}
+.ct66 .ask65-a{flex-wrap:wrap}
+.pt66{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--muted);padding:.2rem .55rem;border-radius:999px;background:var(--bg-2,rgba(0,0,0,.04));white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pt66 b{color:var(--ink);font-weight:650} .pt66 .lnk{font-size:.76rem}
+
 </style>
 
 <div class="app">
@@ -4929,7 +4940,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-g";
+const EGIDE_VERSION = "2026.12.24-h";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -20986,6 +20997,134 @@ Object.assign(lot30Actions, {
     await setTrt65(t=>({rfIgn65:[...new Set([...arr(t.rfIgn65), id])]}), "Durée de référence écartée"); toast("Cette durée ne sera plus proposée pour ce traitement."); },
 });
 document.addEventListener("keydown", e => { const t = e.target; if ((e.key==="Enter"||e.key===" ") && t.classList?.contains("np65-l")){ e.preventDefault(); e.stopPropagation(); skipPurge65(t.dataset.id); } }, true);
+
+/* ===== ext66 : un contrat, rattaché partout (sous-traitant, registre, plan d'actions, projets) ===== */
+const CTR66 = ["contrat","dpa"];
+const CTR_RE66 = /contrat|\bdpa\b|accord de (sous-traitance|traitement)|sous[- ]traitance|clauses?|\bcct\b|\bscc\b|avenant|\bart(icle)?\.? ?28\b|data processing/i;
+const isCtrCat66 = p => CTR66.includes(p?.categorie);
+const stLive66 = () => items("soustraitants").filter(s=>!s.exemple);
+/* traitements qui utilisent un sous-traitant */
+function stTrts66(st){
+  const k = norm2(st.nom||"");
+  return items("traitements").filter(t=>t.statut!=="archive" && (arr(st.traitementIds).includes(t._id) || arr(t.stL).some(r=>r.stId===st._id || (k && norm2(r.nom||"")===k))));
+}
+/* actions concernées : liées au sous-traitant, ou à l'un de ses traitements et parlant de contrat */
+function stActs66(st, T){
+  const ids = new Set(T.map(t=>t._id)); const k = norm2(st.nom||"").split(" ")[0] || "#";
+  return items("actions").filter(a=>a.statut!=="fait" && ((a.lienMod==="soustraitants" && a.lienId===st._id)
+    || ((ids.has(a.lienId) || arr(a.traitementIds).some(i=>ids.has(i))) && CTR_RE66.test(`${a.titre} ${a.description||""}`) && norm2(`${a.titre} ${a.description||""}`).includes(k))));
+}
+const stPrj66 = st => (MODS.projets ? items("projets") : []).filter(p=>!["abandonne"].includes(p.statut) && (arr(p.stIds).includes(st._id) || arr(p.soustraitantIds).includes(st._id)));
+/* parties du contrat : déclarées, ou déduites */
+function guess66(p){
+  if (arr(p.parties66).length) return {ids:arr(p.parties66).filter(id=>S.data.soustraitants.has(id)), sure:true};
+  if (p.mod==="soustraitants" && S.data.soustraitants.has(p.recId)) return {ids:[p.recId], sure:true};
+  const txt = norm2(`${p.nom||""} ${p.description||""}`).replace(/\b(pdf|docx?|signe|contrat|accord|dpa|clauses|annexe|avenant|rgpd|v\d+)\b/g," ");
+  const byName = stLive66().filter(s=>{ const w = norm2(s.nom||"").split(" ").filter(x=>x.length>2); return w.length && w.some(x=>txt.split(" ").includes(x)); }).map(s=>s._id);
+  const rec = p.mod && MODS[p.mod] ? S.data[p.mod]?.get(p.recId) : null; let ctx = [];
+  if (rec && p.mod==="actions"){ if (rec.lienMod==="soustraitants") ctx = [rec.lienId]; else { const t = S.data.traitements.get(rec.lienId) || S.data.traitements.get(arr(rec.traitementIds)[0]); if (t) ctx = trtSts66(t); } }
+  if (rec && p.mod==="traitements") ctx = trtSts66(rec);
+  if (rec && p.mod==="projets") ctx = [...arr(rec.stIds), ...arr(rec.soustraitantIds)];
+  const both = byName.filter(id=>!ctx.length || ctx.includes(id));
+  if (both.length===1) return {ids:both, sure:true, ctx};
+  if (ctx.length===1 && (p.mod==="actions")) return {ids:ctx, sure:true, ctx};
+  return {ids:both.length ? both : byName.length ? byName : ctx, sure:false, ctx};
+}
+const trtSts66 = t => [...new Set(arr(t.stL).map(r=>(r.stId && S.data.soustraitants.has(r.stId)) ? r.stId : stOfName(r.nom||"")?._id).filter(Boolean))];
+const partiesOf66 = p => isCtrCat66(p) ? guess66(p).sure ? guess66(p).ids : [] : [];
+
+/* répercuter : ajoute les liens manquants, sans jamais dupliquer */
+function targets66(ids){
+  const out = []; const seen = new Set(); const add = (mod, id) => { const k = mod+"/"+id; if (!seen.has(k)){ seen.add(k); out.push({mod, id}); } };
+  for (const id of ids){ const st = S.data.soustraitants.get(id); if (!st) continue; add("soustraitants", id);
+    const T = stTrts66(st); T.forEach(t=>add("traitements", t._id)); stActs66(st, T).forEach(a=>add("actions", a._id)); stPrj66(st).forEach(x=>add("projets", x._id)); }
+  return out;
+}
+async function spread66(p, ids, quiet){
+  const cur = S.pieces.get(p._id) || p; const have = new Set(pjAttach(cur).map(x=>x.mod+"/"+x.id)); const off = new Set(arr(cur.unl66));
+  const add = targets66(ids).filter(x=>!have.has(x.mod+"/"+x.id) && !off.has(x.mod+"/"+x.id));
+  const prev = {liens:arr(cur.liens), parties66:cur.parties66, categorie:cur.categorie};
+  const body = {...cur, parties66:ids, categorie:isCtrCat66(cur) ? cur.categorie : "contrat", liens:[...arr(cur.liens), ...add]}; delete body._id;
+  if (!add.length && JSON.stringify(prev.parties66||[])===JSON.stringify(ids) && prev.categorie===body.categorie) return {add, prev};
+  await S.db.collection("pieces").doc(p._id).set(body); S.pieces.set(p._id, {...body, _id:p._id});
+  return {add, prev};
+}
+const sum66 = add => { const c = m => add.filter(x=>x.mod===m).length; const parts = [];
+  const n = c("traitements"); if (n) parts.push(`${n} traitement${n>1?"s":""}`); const a = c("actions"); if (a) parts.push(`${a} action${a>1?"s":""}`);
+  const s = c("soustraitants"); if (s) parts.push(`${s} fiche${s>1?"s":""} sous-traitant`); const j = c("projets"); if (j) parts.push(`${j} projet${j>1?"s":""}`);
+  return parts.join(", "); };
+async function apply66(pid, ids){
+  const p = S.pieces.get(pid); if (!p || !W() || !ids.length) return;
+  try {
+    const {add, prev} = await spread66(p, ids);
+    const names = ids.map(id=>S.data.soustraitants.get(id)?.nom).filter(Boolean).join(", ");
+    toastUndo(add.length ? `Contrat « ${p.nom} » (${names}) rattaché à : ${sum66(add)}.` : `Contrat « ${p.nom} » : déjà présent partout pour ${names}.`, async()=>{ const q = S.pieces.get(pid); if (!q) return; const b = {...q, ...prev}; delete b._id; if (!prev.parties66) delete b.parties66; await S.db.collection("pieces").doc(pid).set(b); S.pieces.set(pid, {...b, _id:pid}); });
+    const uns = ids.map(id=>S.data.soustraitants.get(id)).filter(s=>s && s.contrat!=="signe");
+    if (uns.length && typeof addBtn64==="function") addBtn64(uns.length>1 ? "Marquer ces contrats signés" : `Marquer le contrat ${uns[0].nom} signé`, async()=>{ for (const s of uns){ const x = S.data.soustraitants.get(s._id); if (x) await persist("soustraitants", x._id, {...x, contrat:"signe"}, "Contrat marqué signé (pièce ajoutée)"); } toast("Contrat marqué signé : les fiches de traitement suivent."); if (typeof sched39==="function") sched39(600); });
+  } catch(e){ writeError(e); }
+  render();
+}
+
+/* fenêtre « Ce contrat concerne… » */
+function pick66(pid){
+  const p = S.pieces.get(pid); if (!p) return; const g = guess66(p);
+  let d = document.getElementById("ct66"); if (!d){ d = document.createElement("dialog"); d.id = "ct66"; d.className = "ask65 ct66"; document.body.appendChild(d);
+    d.addEventListener("click", e=>{ if (e.target===d) d.close(); }); }
+  const pre = new Set(g.ids); const ctx = new Set(g.ctx||[]);
+  const L = stLive66().filter(s=>s.statut!=="termine" || pre.has(s._id)).sort((a,b)=>(pre.has(b._id)-pre.has(a._id)) || (ctx.has(b._id)-ctx.has(a._id)) || ALPHA(a.nom,b.nom));
+  const row = s => { const T = stTrts66(s); return `<label class="ct66-r" data-n="${esc(norm2(s.nom||""))}"><input type="checkbox" value="${esc(s._id)}" ${pre.has(s._id)?"checked":""}><span><b>${esc(s.nom||"Sans nom")}</b><small>${T.length} traitement${T.length>1?"s":""}${ctx.has(s._id)?" · cité par cette fiche":""}${s.contrat?` · contrat ${esc(optL(MODS.soustraitants.opts.contrat, s.contrat).toLowerCase())}`:""}</small></span></label>`; };
+  d.innerHTML = `<form method="dialog"><h2>Ce contrat concerne quel sous-traitant ?</h2><p>« ${esc(p.nom)} » sera rattaché à la fiche du sous-traitant, à <b>tous les traitements</b> qui l'utilisent, aux <b>actions</b> sur son contrat et aux projets liés. Vous ne l'ajoutez qu'une fois.</p>
+    ${L.length>6?`<input type="search" class="ct66-q" placeholder="Chercher un sous-traitant…" aria-label="Chercher un sous-traitant">`:""}
+    <div class="ct66-l">${L.length ? L.map(row).join("") : `<p class="muted">Aucun sous-traitant enregistré. Créez d'abord sa fiche dans Sous-traitants.</p>`}</div>
+    <p class="ask65-e" hidden>Cochez au moins un sous-traitant.</p>
+    <div class="ask65-a"><button type="button" class="btn" value="no">Pas un contrat de sous-traitance</button><button type="submit" class="btn primary">Rattacher partout</button></div></form>`;
+  d.querySelector(".ct66-q")?.addEventListener("input", e=>{ const q = norm2(e.target.value); d.querySelectorAll(".ct66-r").forEach(r=>r.hidden = q && !r.dataset.n.includes(q)); });
+  d.querySelector('[value=no]').onclick = () => d.close();
+  d.querySelector("form").onsubmit = e => { e.preventDefault(); const ids = [...d.querySelectorAll(".ct66-r input:checked")].map(i=>i.value); if (!ids.length){ d.querySelector(".ask65-e").hidden = false; return; } d.close(); apply66(pid, ids); };
+  d.showModal();
+}
+
+/* à chaque ajout (fichier ou lien) : un contrat part partout, le reste suit le circuit habituel */
+const _sho66 = shOffer;
+shOffer = function(ids){
+  const rest = [];
+  for (const id of ids){ const p = S.pieces.get(id); if (!p){ continue; }
+    const looks = isCtrCat66(p) || (CTR_RE66.test(`${p.nom} ${p.description||""}`) && ["traitements","actions","projets","soustraitants",""].includes(p.mod||""));
+    if (!looks){ rest.push(id); continue; }
+    const g = guess66(p);
+    if (g.sure && g.ids.length) apply66(id, g.ids); else if (W()) pick66(id); }
+  if (rest.length) return _sho66(rest);
+};
+/* changement de nature d'une pièce en « contrat » : même chose */
+document.addEventListener("click", e => { const b = e.target.closest?.('[data-action="pj-edit-save"]'); if (!b) return; const id = b.dataset.id; const was = S.pieces.get(id)?.categorie;
+  setTimeout(()=>{ const p = S.pieces.get(id); if (p && isCtrCat66(p) && !CTR66.includes(was)) shOffer([id]); }, 600); }, true);
+
+/* carte de pièce : « Concerne : … » + modifier les parties */
+const _pjc66 = pjCard;
+pjCard = function(p, withLink){
+  let h = _pjc66.apply(this, arguments); if (!isCtrCat66(p)) return h;
+  const ids = arr(p.parties66).length ? arr(p.parties66) : (p.mod==="soustraitants" ? [p.recId] : []);
+  const names = ids.map(id=>S.data.soustraitants.get(id)?.nom).filter(Boolean);
+  const chip = `<span class="pt66">${names.length ? `Concerne : <b>${esc(names.join(", "))}</b>` : "Sous-traitant à préciser"}${W()?` <button type="button" class="lnk" data-action="ct66-pick" data-id="${esc(p._id)}">${names.length?"Modifier":"Préciser"}</button>`:""}</span>`;
+  return h.replace(`<span class="pjc-a">`, chip + `<span class="pjc-a">`);
+};
+
+/* passe des automatismes : chaque contrat rejoint les fiches arrivées depuis (nouveau traitement, nouvelle action…) */
+async function sweep66(){
+  if (!auto39("ctr") || !S.piecesLoaded) return 0; let n = 0;
+  for (const p of [...S.pieces.values()].filter(isCtrCat66)){
+    const ids = partiesOf66(p); if (!ids.length) continue;
+    const {add} = await spread66(p, ids, true);
+    if (add.length){ n += add.length; jrn39(`contrat « ${p.nom} » rattaché à ${sum66(add)}`, "soustraitants", ids[0]); }
+  }
+  return n;
+}
+const _sw66 = sweep39; sweep39 = async function(){ let n = await _sw66.apply(this, arguments); try { n += await sweep66(); } catch(e){ console.error(e); } return n; };
+Object.assign(lot30Actions, { "ct66-pick"(el){ pick66(el.dataset.id); } });
+
+/* explication dans le panneau des automatismes */
+const ctrA66 = AUTO39.find(a=>a.k==="ctr"); if (ctrA66) ctrA66.h += " Un contrat ajouté sur une fiche est aussi rattaché au sous-traitant, à tous ses traitements, à ses actions et projets.";
+if (typeof KIND61!=="undefined" && KIND61.ctr) KIND61.ctr.why = (KIND61.ctr.why||"") + " Le contrat déposé une fois est rattaché à toutes les fiches qui en dépendent.";
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
