@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-e
+  Égide · version 2026.12.24-f
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4436,6 +4436,38 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
 
 .adv63{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}.adv63 .btn svg{width:14px;height:14px}.adv63 .hint{font-size:.78rem;color:var(--muted)}
 
+/* ext64 : plan d'actions */
+.so64{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.so64 label[for=so64]{font-weight:600;color:var(--ink)}
+.so64 select{font:inherit;font-size:.84rem;padding:.32rem 1.9rem .32rem .6rem;border:1px solid var(--line);border-radius:9px;background-color:var(--surface,#fff);color:var(--ink)}
+.so64 .hd64{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;margin-left:.4rem}
+.go64{display:inline-flex;align-items:center;gap:.25rem;font:inherit;font-size:.78rem;font-weight:650;color:var(--primary);background:var(--primary-soft);border:0;border-radius:999px;padding:.22rem .6rem;cursor:pointer;white-space:nowrap}
+.go64:hover,.go64:focus-visible{background:var(--primary);color:#fff;outline:none}
+.nm .go64{margin-top:.35rem;align-self:flex-start;width:max-content}
+.kb-f64{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.45rem}
+.kb-f64 .kb-who{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.kb-src64{display:block;color:var(--muted);font-size:.76rem;margin-top:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-date.soon,.due64.soon{color:#B4610B;font-weight:700}
+.kb-date.late,.due64.late{color:var(--crit);font-weight:700}
+.kb-hid64{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center}
+.hid64{padding:.7rem 1rem;color:var(--muted);font-size:.84rem;border-top:1px dashed var(--line)}
+.wh64{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;padding:1rem 1.15rem;border-radius:14px;background:var(--primary-soft);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.wh64 b{display:block;font-size:.95rem;color:var(--ink)} .wh64 p{margin:.2rem 0 .15rem;color:var(--ink)} .wh64 small{color:var(--muted)}
+.wh64.ok{background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.wh64.warn{background:color-mix(in srgb,#E89B2B 12%,transparent);border-color:color-mix(in srgb,#E89B2B 35%,transparent)}
+.wh64 .btn{flex:none}
+.bk64{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;padding:.8rem 1rem;border-radius:14px;background:#2F2A26;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.bk64 b{display:block;font-size:.9rem} .bk64 p{margin:.15rem 0 0;font-size:.82rem;opacity:.85}
+.bk64-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.12)} .bk64-i svg{width:18px;height:18px}
+.bk64-a{margin-left:auto;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:flex-end}
+.bk64 .lnk{color:#fff;opacity:.85} .bk64 .btn{background:#fff;color:#2F2A26;border-color:#fff}
+@media (max-width:720px){.wh64,.bk64{flex-direction:column;align-items:flex-start}.bk64-a{margin-left:0;justify-content:flex-start}}
+.vw-t:has(.so64){display:flex;align-items:center;min-width:0}
+.so64{flex-wrap:nowrap}
+.bk64{position:sticky;top:10px;z-index:20}
+@media (max-width:1100px){.so64{flex-wrap:wrap}}
+.so64 label{white-space:nowrap}.so64 select{max-width:230px}
+
 </style>
 
 <div class="app">
@@ -4871,7 +4903,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-e";
+const EGIDE_VERSION = "2026.12.24-f";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -20568,6 +20600,239 @@ Object.assign(lot30Actions, { "adv63"(){ if (!S.draft) return; const ta = docume
   if (ta && ta.value.trim() && !confirm2Adv63()) return; S.draft.conseils = v; S.dirty = true; if (ta){ ta.value = v; ta.dispatchEvent(new Event("input", {bubbles:true})); ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; ta.focus(); } toast("Conseils proposés : relisez-les et ajustez-les si besoin."); } });
 let ADV63_ASK = 0;
 function confirm2Adv63(){ if (Date.now() - ADV63_ASK < 4000) return true; ADV63_ASK = Date.now(); toast("Le champ contient déjà des conseils : cliquez de nouveau pour les remplacer."); return false; }
+
+/* ===== ext64 : plan d'actions — « Aller corriger », clôture automatique, tri ===== */
+const SO64_KEY = "egide-act-sort", HD64_KEY = "egide-act-hide-done";
+const SO64 = [
+  ["urg",  "Urgence (recommandé)"],
+  ["ech",  "Échéance la plus proche"],
+  ["echD", "Échéance la plus lointaine"],
+  ["prio", "Priorité, de haute à basse"],
+  ["old",  "Les plus anciennes d'abord"],
+  ["maj",  "Dernière modification"],
+  ["resp", "Responsable (A → Z)"],
+  ["src",  "Fiche d'origine"],
+];
+const so64 = () => { const k = LS33.get(SO64_KEY, "urg"); return SO64.some(x=>x[0]===k) ? k : "urg"; };
+const hd64 = () => LS33.get(HD64_KEY, true) !== false;
+const PRW64 = {haute:3, moyenne:2, basse:1};
+const days64 = d => { if (!d) return null; const a = new Date(String(d).slice(0,10)+"T00:00:00"), b = new Date(today()+"T00:00:00"); return Math.round((a-b)/864e5); };
+/* score d'urgence : retard (fort), proximité de l'échéance, priorité */
+function urg64(a){
+  if (a.statut==="fait") return -1e9;
+  const d = days64(a.echeance), p = PRW64[a.priorite] || 1.5;
+  let s = p * 10;
+  if (d===null) s += 5; else if (d < 0) s += 100 + Math.min(-d, 120); else s += Math.max(0, 60 - d*2);
+  if (a.statut==="en_cours") s += 2;
+  return s;
+}
+const srcOf64 = a => a.lienMod && MODS[a.lienMod] ? S.data[a.lienMod]?.get(a.lienId) : null;
+const srcLbl64 = a => { const s = srcOf64(a); return s ? `${s.ref ? s.ref + " · " : ""}${titleOf(a.lienMod, s) || ""}` : ""; };
+function cmp64(k){
+  const E = (a, far) => a.echeance || (far ? "0000" : "9999");
+  const N = { ech:(a,b)=>E(a).localeCompare(E(b)) || (PRW64[b.priorite]||0)-(PRW64[a.priorite]||0),
+    echD:(a,b)=>E(b,1).localeCompare(E(a,1)) || (PRW64[b.priorite]||0)-(PRW64[a.priorite]||0),
+    prio:(a,b)=>(PRW64[b.priorite]||0)-(PRW64[a.priorite]||0) || E(a).localeCompare(E(b)),
+    old:(a,b)=>String(a.dateCreation||"9").localeCompare(String(b.dateCreation||"9")),
+    maj:(a,b)=>String(b.dateMaj||"").localeCompare(String(a.dateMaj||"")),
+    resp:(a,b)=>ALPHA(a.responsable||"~", b.responsable||"~") || E(a).localeCompare(E(b)),
+    src:(a,b)=>ALPHA(srcLbl64(a)||"~", srcLbl64(b)||"~") || urg64(b)-urg64(a),
+    urg:(a,b)=>urg64(b)-urg64(a) || E(a).localeCompare(E(b)) };
+  return N[k] || N.urg;
+}
+const sortActs64 = L => { const f = cmp64(so64()); return [...L].sort((a,b)=> (a.statut==="fait") - (b.statut==="fait") || f(a,b)); };
+
+/* ---------- Où agir pour une action ---------- */
+const baseT64 = (a, s) => { const T = String(a.titre||""); const r = s ? ` · ${s.ref||s.nom||""}` : ""; return r.length>3 && T.endsWith(r) ? T.slice(0, -r.length) : T; };
+const isAl64 = a => (a.auto39 && a.auto39.startsWith("al:")) || a.al64 || /point critique/i.test(String(arr(a.history)[0]?.action||""));
+function kind64(a){
+  const s = srcOf64(a); if (!s) return {k:"none"};
+  if (a.auto39 && a.auto39.startsWith("vio:")) return {k:"review", s};
+  const al = (MODS[a.lienMod].alerts?.(s) || []).find(x=>x.t===a.titre);
+  if (al || isAl64(a)) return {k:"alert", s, al};
+  if (a.lienMod==="traitements"){ const b = baseT64(a, s); if (a.sug64 || b!==a.titre){ const sg = (typeof sugList==="function" ? sugList(s) : []).find(x=>x.k===a.sug64 || x.title===b); return {k:"sug", s, sg}; } }
+  return {k:"free", s};
+}
+function target64(a){
+  const K = kind64(a); if (!K.s) return null;
+  const T = {mod:a.lienMod, id:a.lienId, s:K.s, k:K.k, sec:null, act:null, where:""};
+  const nm = `fiche ${K.s.ref || titleOf(a.lienMod, K.s) || ""}`.trim();
+  if (K.k==="alert" && K.al && a.lienMod==="traitements" && typeof alertPlan==="function"){
+    const P = alertPlan(K.s, K.al); const pr = P.acts.find(x=>x.primary);
+    if (pr && ["open","nav","mention-open","aipd-from-trt"].includes(pr.action)){ T.act = pr; T.where = `${pr.l} (${nm})`; }
+    else if (P.sec){ T.sec = P.sec; T.where = `rubrique « ${SEC_NAME?.[P.sec] || "à compléter"} » de la ${nm}`; }
+  }
+  if (!T.where) T.where = K.k==="review" ? `relecture de la ${nm}` : `la ${nm}`;
+  return T;
+}
+const howClose64 = k => ({alert:"Elle se clôture toute seule dès que le point est réglé dans la fiche.",
+  sug:"Elle se clôture toute seule dès que la suggestion est appliquée (ou écartée) dans la fiche.",
+  review:"Elle se clôture quand vous enregistrez la fiche relue, ou avec « Rien à modifier ».",
+  free:"Quand vous enregistrez la fiche, Égide vous propose de la marquer faite."}[k] || "");
+
+async function go64(aid){
+  const a = S.data.actions.get(aid); if (!a) return; const T = target64(a);
+  if (!T){ toast("La fiche d'origine n'existe plus : marquez l'action faite ou supprimez-la."); return; }
+  S.go64 = {aid, mod:T.mod, id:T.id, k:T.k};
+  S.mod = T.mod; S.selId = T.id; go("detail");
+  if (T.act){ const el = {dataset:{...T.act.attrs}}; try { await actions[T.act.action]?.(el); } catch(e){ console.error(e); } return; }
+  if (W()){ actions.edit(); if (T.sec) flashSec(T.sec); }
+}
+
+/* ---------- Est-ce réglé ? ---------- */
+function solved64(a, viaSave){
+  const K = kind64(a);
+  if (K.k==="none") return a.lienMod ? "fiche d'origine supprimée" : "";
+  if (!isLive(a.lienMod, K.s)) return "fiche d'origine archivée ou close";
+  if (K.k==="alert") return (MODS[a.lienMod].alerts(K.s) || []).some(x=>x.t===a.titre) ? "" : `point réglé sur ${srcLbl64(a)}`;
+  if (K.k==="sug") return K.sg ? "" : `suggestion traitée sur ${srcLbl64(a)}`;
+  if (K.k==="review" && viaSave) return `fiche ${srcLbl64(a)} relue et enregistrée`;
+  return "";
+}
+async function close64(a, why){
+  const prev = structuredClone(a);
+  await persist("actions", a._id, {...a, statut:"fait", dateRealisation:today(), autoClosed:true, closedWhy64:why}, "Action terminée : " + why);
+  return prev;
+}
+async function check64(mod, id, viaSave){
+  if (!auto39("close") || mod==="actions") return;
+  const L = items("actions").filter(a=>a.statut!=="fait" && a.lienMod===mod && a.lienId===id && !a.exemple);
+  const done = [], free = [];
+  for (const a of L){
+    const why = solved64(a, viaSave && S.go64?.aid===a._id);
+    if (why){ done.push(await close64(a, why)); continue; }
+    if (viaSave && S.go64?.aid===a._id && kind64(a).k==="free") free.push(a);
+  }
+  if (done.length){
+    const lbl = done.length===1 ? `Point réglé : l'action ${done[0].ref||""} est terminée et sort du plan d'actions.` : `Points réglés : ${done.length} actions terminées et sorties du plan d'actions.`;
+    toastUndo(lbl, async()=>{ for (const p of done){ const {_id, ...b} = p; await persist("actions", _id, b, "Clôture automatique annulée"); } });
+    addBtn64("Voir le plan", ()=>{ S.mod="actions"; go("list"); });
+    if (done.some(p=>p._id===S.go64?.aid)) S.go64 = null;
+  } else if (free.length){
+    const a = free[0];
+    toastUndo(`Fiche enregistrée. L'action ${a.ref||""} « ${a.titre} » est-elle terminée ?`, null);
+    addBtn64("Oui, la marquer faite", async()=>{ const x = S.data.actions.get(a._id); if (x){ await close64(x, "marquée faite après correction de la fiche"); toast(`Action ${a.ref||""} terminée.`); S.go64 = null; render(); } });
+  } else if (viaSave && S.go64 && L.some(a=>a._id===S.go64.aid)){
+    const a = S.data.actions.get(S.go64.aid); const K = kind64(a);
+    if (K.k==="alert" || K.k==="sug") toast(`Le point « ${baseT64(a, K.s)} » n'est pas encore réglé : l'action reste ouverte.`);
+  }
+}
+function addBtn64(label, fn){
+  const el = $("#toast-u"); if (!el) return; const x = el.querySelector(".tu-x");
+  x.insertAdjacentHTML("beforebegin", `<button type="button" class="tu-b tu64">${esc(label)}</button>`);
+  const b = [...el.querySelectorAll(".tu64")].pop(); b.onclick = async()=>{ x.click(); try { await fn(); } catch(e){ writeError(e); } };
+  clearTimeout(undoT); undoT = setTimeout(()=>x.click(), 12000);
+}
+
+/* après chaque enregistrement d'une fiche : on regarde ses actions */
+const _ps64 = persist;
+persist = async function(mod, id, data, action){
+  const wasEdit = S.view==="edit"; const r = await _ps64.apply(this, arguments);
+  if (mod!=="actions" && id && !S.chk64){ const user = wasEdit && !/^(Automatique|Automatisme)/.test(String(action||""));
+    S.chk64 = true; setTimeout(async()=>{ try { await check64(mod, id, user); } catch(e){ console.error(e); } finally { S.chk64 = false; } render(); }, 0); }
+  return r;
+};
+/* les suggestions envoyées au plan gardent leur clé */
+if (typeof sugToAction==="function"){ const _sta64 = sugToAction; sugToAction = async function(t, s){ const before = new Set(items("actions").map(a=>a._id)); const r = await _sta64.apply(this, arguments);
+  const n = items("actions").find(a=>!before.has(a._id)); if (n && s?.k) await persist("actions", n._id, {...n, sug64:s.k}, "Clé de suggestion"); return r; }; }
+/* passe générale (au démarrage puis à chaque passe des automatismes) */
+async function sweep64(){ if (!auto39("close")) return 0; let n = 0;
+  for (const a of items("actions").filter(a=>a.statut!=="fait" && a.lienMod && !a.exemple)){ const K = kind64(a); if (!["alert","sug","none"].includes(K.k)) continue; const why = solved64(a, false); if (why){ await put39("actions", a, {statut:"fait", dateRealisation:today(), autoClosed:true, closedWhy64:why}, `action clôturée : ${why}`); n++; } }
+  return n; }
+const _sw64 = sweep39; sweep39 = async function(){ let n = await _sw64.apply(this, arguments); try { n += await sweep64(); } catch(e){ console.error(e); } return n; };
+
+/* ---------- Affichage ---------- */
+function dueTxt64(a){
+  if (a.statut==="fait" || !a.echeance) return a.statut==="fait" && a.dateRealisation ? `Faite le ${fmtDs(a.dateRealisation)}` : "";
+  const d = days64(a.echeance);
+  return d < 0 ? `En retard de ${-d} j` : d===0 ? "Aujourd'hui" : d===1 ? "Demain" : d<=14 ? `Dans ${d} j` : fmtDs(a.echeance);
+}
+const dueCls64 = a => { const d = days64(a.echeance); return a.statut==="fait" || d===null ? "" : d<0 ? "late" : d<=7 ? "soon" : ""; };
+const goBtn64 = (a, tag="button") => { if (a.statut==="fait" || !srcOf64(a)) return ""; const T = target64(a);
+  return tag==="button" ? `<button type="button" class="go64" data-action="act64-go" data-id="${esc(a._id)}" title="${esc("Aller à : " + (T?.where||""))}">Aller corriger <span aria-hidden="true">→</span></button>`
+    : `<span class="go64" role="link" tabindex="0" data-action="act64-go" data-id="${esc(a._id)}" title="${esc("Aller à : " + (T?.where||""))}">Aller corriger <span aria-hidden="true">→</span></span>`; };
+
+KB.actions.card = t => { const pr = MODS.actions.opts.priorite[t.priorite]; const due = dueTxt64(t); const sl = srcLbl64(t);
+  return `<span class="kb-top">${pr?`<span class="kb-pr" style="--c:${toneC[pr.tone]}"><i></i>${esc(pr.l)}</span>`:`<span class="mono">${esc(t.ref||"")}</span>`}${due?`<span class="kb-date ${dueCls64(t)}">${I.cal||""}${esc(due)}</span>`:""}</span>
+    <b>${esc(t.titre||"Action")}</b>${sl?`<small class="kb-src64">${esc(sl)}</small>`:""}
+    ${t.responsable||goBtn64(t)?`<span class="kb-f64">${t.responsable?`<span class="kb-who"><span class="kb-av">${esc(ini32(t.responsable))}</span>${esc(t.responsable)}</span>`:"<span></span>"}${goBtn64(t)}</span>`:""}`; };
+
+const _kb64 = kbHTML;
+kbHTML = function(mod){
+  if (mod!=="actions") return _kb64.apply(this, arguments);
+  const K = KB[mod]; const L = items(mod).filter(t=>matches(mod,t)); const hide = hd64();
+  return K.cols.map(c=>{ let R = L.filter(c.f); const n = R.length;
+    if (c.done) R = hide ? [] : R.sort((a,b)=>String(b.dateRealisation||b.dateMaj||"").localeCompare(String(a.dateRealisation||a.dateMaj||""))).slice(0,8);
+    else R = sortActs64(R);
+    const body = R.map((t,i)=>`<div class="kb-c rise31" style="--d:${Math.min(i,8)*0.03}s" role="button" tabindex="0" draggable="${W()?"true":"false"}" data-action="open" data-mod="${mod}" data-id="${esc(t._id)}">${K.card(t)}</div>`).join("");
+    const empty = c.done && hide ? `<div class="kb-empty kb-hid64">${n ? `${n} action${n>1?"s":""} terminée${n>1?"s":""}, masquée${n>1?"s":""}<button type="button" class="lnk" data-action="act64-hd">Afficher</button>` : (W()?"Glissez une carte ici":"Aucun élément")}</div>` : `<div class="kb-empty">${W()?"Glissez une carte ici":"Aucun élément"}</div>`;
+    return `<section class="kb-col" data-kcol="${c.k}" style="--kc:${c.c}" aria-label="${esc(c.l)}"><header><i aria-hidden="true"></i><b>${esc(c.l)}</b><span>${n}</span></header>
+      <div class="kb-l">${body || empty}
+      ${c.done && !hide && n>R.length ? `<button type="button" class="lnk kb-more" data-action="vw32" data-m="${mod}" data-v="list">Voir les ${n} dans la liste</button>` : ""}</div></section>`; }).join("");
+};
+
+/* barre de tri (tableau et liste) */
+const sortBar64 = () => `<span class="so64"><label for="so64">Trier par</label><select id="so64">${SO64.map(([k,l])=>`<option value="${k}" ${k===so64()?"selected":""}>${esc(l)}</option>`).join("")}</select>
+  <label class="hd64"><input type="checkbox" id="hd64" ${hd64()?"checked":""}> Masquer les terminées</label></span>`;
+const _vl64 = vList;
+vList = function(){ let h = _vl64.apply(this, arguments); if (S.mod!=="actions" || vwGet("actions")==="cal") return h;
+  return h.replace(/(<div class="vw32"><span class="vw-t">)([^<]*)(<\/span>)/, (m, a, t, b) => `${a}${sortBar64()}${b}`); };
+
+/* colonne « Action » de la liste : lien + échéance lisible */
+const C64 = MODS.actions.columns;
+C64[0] = {...C64[0], v:t=>`<span class="nm">${esc(t.titre||"Sans titre")}${exTag(t)}${flags("actions",t)}<small>${esc(t.responsable||"Sans responsable")}${srcLbl64(t)?" · "+esc(srcLbl64(t)):""}</small>${goBtn64(t,"span")}</span>`};
+const ec = C64.find(c=>c.h==="Échéance"); if (ec) ec.v = t => t.echeance ? `<span class="num due64 ${dueCls64(t)}">${esc(dueTxt64(t) || fmtD(t.echeance))}</span>` : "—";
+const _rr64 = renderRows;
+renderRows = function(){ _rr64.apply(this, arguments);
+  if (S.mod!=="actions" || S.view!=="list" || vwGet("actions")!=="list") return;
+  const el = $("#rows"); if (!el) return; const rows = [...el.querySelectorAll(":scope > .row-i[data-id]")]; if (!rows.length) return;
+  const hide = hd64() && S.filters?.statut!=="fait";
+  const L = sortActs64(rows.map(r=>S.data.actions.get(r.dataset.id)).filter(Boolean)); const by = new Map(rows.map(r=>[r.dataset.id, r]));
+  let shown = 0, hid = 0; L.forEach(a=>{ const r = by.get(a._id); if (hide && a.statut==="fait"){ r.remove(); hid++; } else { el.appendChild(r); shown++; } });
+  if (hid) el.insertAdjacentHTML("beforeend", `<div class="hid64">${hid} action${hid>1?"s":""} terminée${hid>1?"s":""} masquée${hid>1?"s":""} · <button type="button" class="lnk" data-action="act64-hd">Afficher</button></div>`);
+  const rc = $("#rcount"); if (rc && hid) rc.textContent = `${shown} affichée${shown>1?"s":""} sur ${S.data.actions.size}`;
+};
+document.addEventListener("change", e => {
+  if (e.target.id==="so64"){ LS33.set(SO64_KEY, e.target.value); render(); }
+  if (e.target.id==="hd64"){ LS33.set(HD64_KEY, e.target.checked); render(); }
+});
+document.addEventListener("keydown", e => { if ((e.key==="Enter" || e.key===" ") && e.target.classList?.contains("go64") && e.target.tagName==="SPAN"){ e.preventDefault(); e.stopPropagation(); go64(e.target.dataset.id); } }, true);
+
+/* fiche de l'action : encadré « Où agir » ; fiche d'origine : bandeau de retour */
+function whereBox64(a){
+  if (a.statut==="fait"){ return a.closedWhy64 || a.autoClosed ? `<div class="wh64 ok"><div><b>Action terminée${a.autoClosed?" automatiquement":""}</b><p>${esc(cap60?.(a.closedWhy64 || a.closedWhy43 || "point réglé") || "")}${a.dateRealisation?` · le ${fmtD(a.dateRealisation)}`:""}.</p></div></div>` : ""; }
+  const T = target64(a);
+  if (!T) return a.lienMod ? `<div class="wh64 warn"><div><b>La fiche d'origine n'existe plus</b><p>Rien à corriger : marquez l'action faite ou supprimez-la.</p></div></div>` : "";
+  return `<div class="wh64"><div><b>Où agir</b><p>${esc(cap60?.(T.where) || T.where)}</p><small>${esc(howClose64(T.k))}</small></div><button type="button" class="btn mod" data-action="act64-go" data-id="${esc(a._id)}">Aller corriger <span aria-hidden="true">→</span></button></div>`;
+}
+function backBar64(){
+  const g = S.go64; if (!g) return ""; const a = S.data.actions.get(g.aid); if (!a || a.statut==="fait"){ S.go64 = null; return ""; }
+  const K = kind64(a); const rev = K.k==="review" || K.k==="free";
+  return `<div class="bk64" role="note"><span class="bk64-i" aria-hidden="true">${I.todo||""}</span><div><b>Action ${esc(a.ref||"")} : ${esc(baseT64(a, K.s))}</b><p>${S.view==="edit" ? "Corrigez ici puis enregistrez. " : ""}${esc(howClose64(K.k))}</p></div>
+    <span class="bk64-a">${rev && W() ? `<button type="button" class="btn sm" data-action="act64-done" data-id="${esc(a._id)}">${K.k==="review"?"Rien à modifier : action faite":"Marquer l'action faite"}</button>` : ""}<button type="button" class="lnk" data-action="act64-back">Retour au plan</button><button type="button" class="lnk" data-action="act64-x" aria-label="Masquer ce bandeau">Masquer</button></span></div>`;
+}
+const _rn64 = render;
+render = function(){ const r = _rn64.apply(this, arguments);
+  try {
+    const host = document.querySelector("#main .view"); if (!host) return r;
+    if (S.view==="detail" && S.mod==="actions" && !host.querySelector(".wh64")){ const a = S.data.actions.get(S.selId); const h = a && whereBox64(a);
+      if (h){ const hd = host.querySelector(":scope > .dhero"); hd ? hd.insertAdjacentHTML("afterend", h) : host.insertAdjacentHTML("afterbegin", h); } }
+    const g = S.go64; const cur = S.view==="edit" ? S.draft?._id : S.selId;
+    if (g && (S.view==="detail" || S.view==="edit") && S.mod===g.mod && cur===g.id && !host.querySelector(".bk64")){ const h = backBar64();
+      if (h){ const hd = host.querySelector(":scope > .edhero, :scope > .dhero, :scope > header") || host.firstElementChild; hd ? hd.insertAdjacentHTML("afterend", h) : host.insertAdjacentHTML("afterbegin", h); } }
+    else if (g && S.view==="list" && S.mod==="actions") S.go64 = null;
+  } catch(e){ console.error(e); }
+  return r; };
+
+Object.assign(lot30Actions, {
+  "act64-go"(el){ go64(el.dataset.id); },
+  "act64-hd"(){ LS33.set(HD64_KEY, false); render(); },
+  "act64-back"(){ const id = S.go64?.aid; S.go64 = null; if (S.view==="edit"){ S.draft = null; } S.mod = "actions"; if (id && S.data.actions.has(id)){ S.selId = id; go("detail"); } else go("list"); },
+  "act64-x"(){ S.go64 = null; render(); },
+  async "act64-done"(el){ const a = S.data.actions.get(el.dataset.id); if (!a || !W()) return; const prev = await close64(a, kind64(a).k==="review" ? `fiche ${srcLbl64(a)} relue, rien à modifier` : "marquée faite après correction de la fiche");
+    S.go64 = null; render(); toastUndo(`Action ${a.ref||""} terminée et sortie du plan d'actions.`, async()=>{ const {_id, ...b} = prev; await persist("actions", _id, b, "Clôture annulée"); }); },
+});
+setTimeout(async()=>{ try { if (!window.EGIDE_NOAUTO && S.loaded?.actions){ const n = await sweep64(); if (n) render(); } } catch(e){} }, 7000);
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
