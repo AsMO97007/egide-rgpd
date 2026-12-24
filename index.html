@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-h
+  Égide · version 2026.12.24-i
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4505,6 +4505,28 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
 .pt66{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--muted);padding:.2rem .55rem;border-radius:999px;background:var(--bg-2,rgba(0,0,0,.04));white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pt66 b{color:var(--ink);font-weight:650} .pt66 .lnk{font-size:.76rem}
 
+/* ext67 */
+.rv67{margin:0 0 1rem;padding:1rem 1.15rem;border-radius:14px;background:var(--surface,#fff);border:1px solid color-mix(in srgb,#E89B2B 45%,var(--line));box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.rv67 header{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+.rv67 h2{margin:0;font-size:1rem} .rv67 header span{color:var(--muted);font-size:.84rem}
+.rv67 ol,.rv67-p ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.rv67 li,.rv67-p li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;padding:.6rem .75rem;border-radius:10px;background:var(--bg-2,rgba(0,0,0,.025));border-left:4px solid #E89B2B}
+.rv67 li.crit,.rv67-p li.crit{border-left-color:var(--crit)}
+.rv67-s{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:#B4610B;min-width:66px}
+li.crit .rv67-s{color:var(--crit)}
+.rv67-t b{display:block;font-size:.9rem;color:var(--ink)} .rv67-t small{display:block;color:var(--muted);font-size:.8rem;margin-top:.1rem;line-height:1.35}
+.rv67 li .btn{white-space:nowrap}
+.rv67-more{margin:.6rem 0 0;font-size:.82rem;color:var(--muted)}
+.rv67-go{font:inherit;font-weight:650}
+.rv67-p{position:fixed;z-index:90;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 18px 44px rgba(0,30,60,.22);padding:.8rem;max-height:70vh;overflow:auto}
+.rv67-ph{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:0 0 .55rem;font-size:.86rem}
+.rv67-x{border:0;background:transparent;color:var(--muted);cursor:pointer;width:28px;height:28px;border-radius:8px;display:grid;place-items:center} .rv67-x svg{width:14px;height:14px}
+.rv67-p li{grid-template-columns:minmax(0,1fr) auto} .rv67-p .rv67-s{display:none}
+.rv67-p .btn.xs{font-size:.76rem;padding:.28rem .55rem;white-space:normal;max-width:170px;text-align:center}
+.rv67-pf{margin-top:.55rem;text-align:right;font-size:.84rem}
+.rt34-n,.rt36-al{cursor:pointer} .rt34-n:hover,.rt36-al:hover,.rt34-n:focus-visible,.rt36-al:focus-visible{filter:brightness(.93);outline:2px solid currentColor;outline-offset:1px}
+@media (max-width:720px){.rv67 li{grid-template-columns:minmax(0,1fr)}.rv67-s{min-width:0}}
+
 </style>
 
 <div class="app">
@@ -4940,7 +4962,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-h";
+const EGIDE_VERSION = "2026.12.24-i";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -21053,14 +21075,25 @@ const sum66 = add => { const c = m => add.filter(x=>x.mod===m).length; const par
   const n = c("traitements"); if (n) parts.push(`${n} traitement${n>1?"s":""}`); const a = c("actions"); if (a) parts.push(`${a} action${a>1?"s":""}`);
   const s = c("soustraitants"); if (s) parts.push(`${s} fiche${s>1?"s":""} sous-traitant`); const j = c("projets"); if (j) parts.push(`${j} projet${j>1?"s":""}`);
   return parts.join(", "); };
+/* actions qui attendaient ce contrat */
+const ctrAct66 = a => a && a.statut!=="fait" && CTR_RE66.test(`${a.titre||""} ${a.description||""}`);
 async function apply66(pid, ids){
   const p = S.pieces.get(pid); if (!p || !W() || !ids.length) return;
   try {
     const {add, prev} = await spread66(p, ids);
     const names = ids.map(id=>S.data.soustraitants.get(id)?.nom).filter(Boolean).join(", ");
-    toastUndo(add.length ? `Contrat « ${p.nom} » (${names}) rattaché à : ${sum66(add)}.` : `Contrat « ${p.nom} » : déjà présent partout pour ${names}.`, async()=>{ const q = S.pieces.get(pid); if (!q) return; const b = {...q, ...prev}; delete b._id; if (!prev.parties66) delete b.parties66; await S.db.collection("pieces").doc(pid).set(b); S.pieces.set(pid, {...b, _id:pid}); });
-    const uns = ids.map(id=>S.data.soustraitants.get(id)).filter(s=>s && s.contrat!=="signe");
-    if (uns.length && typeof addBtn64==="function") addBtn64(uns.length>1 ? "Marquer ces contrats signés" : `Marquer le contrat ${uns[0].nom} signé`, async()=>{ for (const s of uns){ const x = S.data.soustraitants.get(s._id); if (x) await persist("soustraitants", x._id, {...x, contrat:"signe"}, "Contrat marqué signé (pièce ajoutée)"); } toast("Contrat marqué signé : les fiches de traitement suivent."); if (typeof sched39==="function") sched39(600); });
+    /* le contrat attendu est fourni : le sous-traitant passe en « signé », les actions qui l'attendaient se ferment */
+    const stPrev = [], actPrev = [];
+    for (const id of ids){ const st = S.data.soustraitants.get(id); if (st && st.contrat!=="signe" && st.contrat67!=="keep"){ stPrev.push(structuredClone(st)); await persist("soustraitants", st._id, {...st, contrat:"signe"}, "Contrat marqué signé : pièce « "+p.nom+" » ajoutée"); } }
+    const T = new Set(); ids.forEach(id=>{ const st = S.data.soustraitants.get(id); if (st) targets66([id]).forEach(x=>T.add(x.mod+"/"+x.id)); });
+    for (const a of items("actions").filter(a=>ctrAct66(a) && (T.has("actions/"+a._id) || (a.lienMod==="soustraitants" && ids.includes(a.lienId))))){
+      actPrev.push(structuredClone(a)); await persist("actions", a._id, {...a, statut:"fait", dateRealisation:today(), autoClosed:true, closedWhy64:`contrat fourni (${p.nom})`}, "Action close : contrat fourni"); }
+    if (typeof sched39==="function") sched39(800);
+    const bits = [add.length ? `rattaché à ${sum66(add)}` : "déjà présent partout", stPrev.length ? `contrat marqué signé` : "", actPrev.length ? `${actPrev.length} action${actPrev.length>1?"s":""} close${actPrev.length>1?"s":""}` : ""].filter(Boolean);
+    toastUndo(`Contrat « ${p.nom} » (${names}) : ${bits.join(" · ")}.`, async()=>{
+      const q = S.pieces.get(pid); if (q){ const b = {...q, ...prev}; delete b._id; if (!prev.parties66) delete b.parties66; await S.db.collection("pieces").doc(pid).set(b); S.pieces.set(pid, {...b, _id:pid}); }
+      for (const s of stPrev){ const {_id, ...b} = s; await persist("soustraitants", _id, b, "Statut du contrat rétabli"); }
+      for (const a of actPrev){ const {_id, ...b} = a; await persist("actions", _id, b, "Action rouverte"); } });
   } catch(e){ writeError(e); }
   render();
 }
@@ -21125,6 +21158,120 @@ Object.assign(lot30Actions, { "ct66-pick"(el){ pick66(el.dataset.id); } });
 /* explication dans le panneau des automatismes */
 const ctrA66 = AUTO39.find(a=>a.k==="ctr"); if (ctrA66) ctrA66.h += " Un contrat ajouté sur une fiche est aussi rattaché au sous-traitant, à tous ses traitements, à ses actions et projets.";
 if (typeof KIND61!=="undefined" && KIND61.ctr) KIND61.ctr.why = (KIND61.ctr.why||"") + " Le contrat déposé une fois est rattaché à toutes les fiches qui en dépendent.";
+
+/* ===== ext67 : rattacher un sous-traitant depuis sa fiche, points « à revoir » détaillés, listes enrichies ===== */
+
+/* ---------- 1. Sous-traitant → traitements, sans passer par la fiche de traitement ---------- */
+{ const f = MODS.soustraitants.sections.flatMap(s=>s.fields).find(x=>x.k==="traitementIds");
+  if (f){ f.l = "Traitements qui utilisent ce sous-traitant"; f.hint = "Cochez les traitements : le sous-traitant est ajouté directement dans leur rubrique « Sous-traitants », sans ouvrir chaque fiche. Décocher l'en retire."; } }
+const stRow67 = st => ({nom:st.nom||"", role:String(st.prestation||"").split(/[\n.;]/)[0].slice(0,80), heb:st.horsUE?"hors_ue":"", lieu:"", contrat:ctrFromSt39(st.contrat)||"inconnu", gar:"", stId:st._id});
+const usesSt67 = (t, st) => arr(t.stL).some(r=>r.stId===st._id || (norm2(r.nom||"") && norm2(r.nom||"")===norm2(st.nom||"")));
+const _ps67 = persist;
+persist = async function(mod, id, data, action){
+  const auto = /^(Automatique|Automatisme|Clôture|Statut du contrat|Contrat marqué)/.test(String(action||""));
+  const before = mod==="soustraitants" && !auto ? S.data.soustraitants.get(id) : null;
+  const r = await _ps67.apply(this, arguments);
+  if (mod==="soustraitants" && !auto && data && !data.exemple){
+    try {
+      const st = {...data, _id:id}; const was = new Set(arr(before?.traitementIds)), now = new Set(arr(data.traitementIds));
+      const addT = [...now].map(x=>S.data.traitements.get(x)).filter(t=>t && !usesSt67(t, st));
+      const remT = [...was].filter(x=>!now.has(x)).map(x=>S.data.traitements.get(x)).filter(t=>t && usesSt67(t, st));
+      const snaps = [];
+      for (const t of addT){ snaps.push(structuredClone(t)); await _ps67("traitements", t._id, {...t, stL:[...arr(t.stL).filter(r=>r.nom||r.stId), stRow67(st)]}, `Sous-traitant ajouté depuis sa fiche : ${st.nom}`); }
+      for (const t of remT){ snaps.push(structuredClone(t)); await _ps67("traitements", t._id, {...t, stL:arr(t.stL).filter(r=>!(r.stId===st._id || norm2(r.nom||"")===norm2(st.nom||"")))}, `Sous-traitant retiré depuis sa fiche : ${st.nom}`); }
+      if (snaps.length) setTimeout(()=>toastUndo([addT.length ? `${st.nom} ajouté à ${addT.length} traitement${addT.length>1?"s":""} (${addT.map(t=>t.ref||t.nom).join(", ")})` : "", remT.length ? `retiré de ${remT.map(t=>t.ref||t.nom).join(", ")}` : ""].filter(Boolean).join(" · ") + ".",
+        async()=>{ for (const s of snaps){ const {_id, ...b} = s; await _ps67("traitements", _id, b, "Rattachement annulé"); } const x = S.data.soustraitants.get(id); if (x) await _ps67("soustraitants", id, {...x, traitementIds:[...was]}, "Rattachement annulé"); }), 50);
+    } catch(e){ console.error(e); }
+  }
+  return r;
+};
+
+/* ---------- 2. « 1, 2 ou 3 à revoir » : dire exactement quoi ---------- */
+const pts67 = t => MODS.traitements.alerts(t).filter(a=>a.sev!=="info");
+function fixBtn67(t, a, cls="btn sm"){
+  const P = typeof alertPlan==="function" ? alertPlan(t, a) : {sec:null, acts:[]}; const pr = P.acts.find(x=>x.primary);
+  if (!W()) return "";
+  if (pr) return `<button type="button" class="${cls} primary" data-action="rv67-do" data-id="${esc(t._id)}" data-act="${esc(pr.action)}" data-attrs="${esc(JSON.stringify(pr.attrs||{}))}">${esc(pr.l)}</button>`;
+  return `<button type="button" class="${cls} primary" data-action="rv67-fix" data-id="${esc(t._id)}" data-sec="${esc(P.sec||"")}">${P.sec ? `Corriger dans « ${esc(SEC_NAME[P.sec]||"la fiche")} »` : "Corriger la fiche"}</button>`;
+}
+const SEVL67 = {crit:"Urgent", warn:"Important"};
+function box67(t){
+  const L = pts67(t); const info = MODS.traitements.alerts(t).length - L.length;
+  if (!L.length) return "";
+  return `<section class="rv67" aria-labelledby="rv67-h"><header><h2 id="rv67-h">${L.length===1?"Le point à revoir":`Les ${L.length} points à revoir`}</h2><span>Ce qui empêche la fiche d'être à jour, et où le corriger.</span></header>
+    <ol>${L.map(a=>`<li class="${a.sev}"><span class="rv67-s">${SEVL67[a.sev]||""}</span><div class="rv67-t"><b>${esc(a.t)}</b>${a.s?`<small>${esc(a.s)}</small>`:""}</div>${fixBtn67(t, a)}</li>`).join("")}</ol>
+    ${info?`<p class="rv67-more">${info} suggestion${info>1?"s":""} d'amélioration facultative${info>1?"s":""} : <button type="button" class="lnk" data-action="rv67-all">les voir</button></p>`:""}</section>`;
+}
+function pop67(t, anchor){
+  document.getElementById("rv67-p")?.remove(); const L = pts67(t); if (!L.length) return;
+  const el = document.createElement("div"); el.id = "rv67-p"; el.className = "rv67-p"; el.setAttribute("role","dialog"); el.setAttribute("aria-label", `Points à revoir de ${t.ref||t.nom}`);
+  el.innerHTML = `<div class="rv67-ph"><b>${esc(t.ref||"")} · ${esc(t.nom||"")}</b><button type="button" class="rv67-x" aria-label="Fermer">${I.close}</button></div>
+    <ol>${L.map(a=>`<li class="${a.sev}"><span class="rv67-s">${SEVL67[a.sev]||""}</span><div class="rv67-t"><b>${esc(a.t)}</b>${a.s?`<small>${esc(a.s)}</small>`:""}</div>${fixBtn67(t, a, "btn xs")}</li>`).join("")}</ol>
+    <div class="rv67-pf"><button type="button" class="lnk" data-action="open34" data-mod="traitements" data-id="${esc(t._id)}">Ouvrir la fiche</button></div>`;
+  document.body.appendChild(el);
+  const r = anchor.getBoundingClientRect(); const w = Math.min(440, innerWidth-24);
+  el.style.width = w+"px"; el.style.left = Math.max(12, Math.min(r.right - w, innerWidth - w - 12)) + "px";
+  const h = el.offsetHeight; el.style.top = (r.bottom + 8 + h > innerHeight ? Math.max(12, r.top - h - 8) : r.bottom + 8) + "px";
+  el.querySelector(".rv67-x").onclick = () => el.remove();
+  el.querySelector("button.btn, .lnk")?.focus();
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest?.(".rt34-n, .rt36-al"); if (c){ const row = c.closest("[data-id]"); const t = row && S.data.traitements.get(row.dataset.id); if (t){ e.preventDefault(); e.stopPropagation(); pop67(t, c); return; } }
+  const p = document.getElementById("rv67-p"); if (p && !p.contains(e.target)) p.remove();
+}, true);
+document.addEventListener("keydown", e => { if (e.key==="Escape") document.getElementById("rv67-p")?.remove(); });
+async function fix67(id, sec){ document.getElementById("rv67-p")?.remove(); S.mod = "traitements"; S.selId = id; go("detail"); if (!W()) return; actions.edit(); if (sec) flashSec(sec); }
+Object.assign(lot30Actions, {
+  "rv67-fix"(el){ fix67(el.dataset.id, el.dataset.sec); },
+  async "rv67-do"(el){ document.getElementById("rv67-p")?.remove(); const id = el.dataset.id; if (S.view!=="detail" || S.selId!==id){ S.mod = "traitements"; S.selId = id; go("detail"); }
+    let at = {}; try { at = JSON.parse(el.dataset.attrs||"{}"); } catch {} try { await actions[el.dataset.act]?.({dataset:at}); } catch(err){ writeError(err); } render(); },
+  "rv67-all"(){ S.alrOpen = true; render(); setTimeout(()=>document.querySelector(".alr-p")?.scrollIntoView({block:"start", behavior:"smooth"}), 60); },
+});
+const _rn67 = render;
+render = function(){ const r = _rn67.apply(this, arguments);
+  try {
+    const host = document.querySelector("#main .view");
+    if (host && S.view==="detail" && S.mod==="traitements" && !host.querySelector(".rv67")){ const t = S.data.traitements.get(S.selId); const h = t && box67(t);
+      if (h){ const anchor = host.querySelector(":scope > .au61-s, :scope > .au61-mini") || host.querySelector(":scope > .edhero, :scope > .dhero, :scope > header"); anchor ? anchor.insertAdjacentHTML("afterend", h) : host.insertAdjacentHTML("afterbegin", h);
+        /* le compteur du haut devient un lien vers la liste */
+        const sp = host.querySelector(".edhero-rt span, .dhero-r .edhero-rt span"); if (sp && /à revoir/.test(sp.textContent) && !sp.querySelector("button")) sp.innerHTML = `<button type="button" class="lnk rv67-go">${esc(sp.textContent)} ›</button>`; } }
+    /* au survol des pastilles du registre : la liste en info-bulle */
+    if (S.view==="list" && S.mod==="traitements") document.querySelectorAll("#rows [data-id] .rt34-n, #rows [data-id] .rt36-al").forEach(c=>{ const t = S.data.traitements.get(c.closest("[data-id]").dataset.id); if (t){ c.title = pts67(t).map(a=>"• "+a.t).join("\n") + "\nCliquez pour le détail"; c.setAttribute("role","button"); c.tabIndex = 0; } });
+  } catch(e){ console.error(e); }
+  return r; };
+document.addEventListener("click", e => { if (e.target.closest?.(".rv67-go")) document.querySelector(".rv67")?.scrollIntoView({block:"center", behavior:"smooth"}); });
+document.addEventListener("keydown", e => { const c = e.target; if ((e.key==="Enter"||e.key===" ") && c.matches?.(".rt34-n, .rt36-al")){ e.preventDefault(); e.stopPropagation(); const t = S.data.traitements.get(c.closest("[data-id]")?.dataset.id); if (t) pop67(t, c); } }, true);
+
+/* ---------- 3. Destinataires externes : plus de choix ---------- */
+{ const addBefore = (L, key, items) => { const i = L.findIndex(x=>x[0]===key); items.filter(([k])=>!L.some(x=>x[0]===k)).forEach((it, j)=>L.splice((i<0?L.length:i)+j, 0, it)); };
+  addBefore(DEX_TYPES, "autre", [
+    ["admin","Administration fiscale ou sociale (URSSAF, impôts, Pôle emploi…)"],
+    ["protsoc","Organisme de protection sociale (mutuelle, prévoyance, retraite)"],
+    ["justice","Autorité judiciaire, police ou gendarmerie (sur réquisition)"],
+    ["regulateur","Autorité de contrôle ou régulateur (CNIL, EPSF, ART, ANSSI…)"],
+    ["sante","Service de santé au travail ou médecin"],
+    ["groupe","Société du groupe (maison mère, filiale)"],
+    ["client","Client ou donneur d'ordre"],
+    ["assureur","Assureur, courtier ou expert"],
+    ["banque","Banque ou établissement de paiement"],
+    ["conseil","Avocat, commissaire de justice ou conseil"],
+    ["auditeur","Commissaire aux comptes ou auditeur"],
+    ["irp","Représentants du personnel (CSE, syndicats)"],
+    ["formation","Organisme de formation ou école"],
+    ["public_large","Public (publication, site internet)"] ]);
+  const pol = DEX_CADRES.find(x=>x[0]==="politique"); if (pol) pol[1] = "Politique de confidentialité du destinataire (document transmis)";
+  addBefore(DEX_CADRES, "aucun", [
+    ["polweb","Politique de confidentialité disponible sur le site internet"],
+    ["cgu","Conditions générales ou contractuelles du destinataire"],
+    ["requisition","Réquisition judiciaire ou administrative"],
+    ["mission","Mission d'intérêt public ou autorité publique (art. 6.1.e)"],
+    ["consent","Consentement de la personne concernée"],
+    ["mandat","Demande ou mandat de la personne concernée"],
+    ["accordent","Accord d'entreprise, convention collective ou règlement intérieur"],
+    ["intragroupe","Convention de transfert intragroupe"],
+    ["cct","Clauses contractuelles types (destinataire hors UE)"],
+    ["code","Code de conduite ou certification du destinataire"] ]);
+}
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
