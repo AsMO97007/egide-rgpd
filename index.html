@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-i
+  Égide · version 2026.12.24-j
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4527,6 +4527,21 @@ li.crit .rv67-s{color:var(--crit)}
 .rt34-n,.rt36-al{cursor:pointer} .rt34-n:hover,.rt36-al:hover,.rt34-n:focus-visible,.rt36-al:focus-visible{filter:brightness(.93);outline:2px solid currentColor;outline-offset:1px}
 @media (max-width:720px){.rv67 li{grid-template-columns:minmax(0,1fr)}.rv67-s{min-width:0}}
 
+/* ext68 */
+.ct68{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2,rgba(0,0,0,.02))}
+.ct68-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem}
+.ct68-h b{font-size:.92rem} .ct68-h small{flex-basis:100%;color:var(--muted);font-size:.8rem}
+.ct68 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.ct68-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.55rem .7rem;border-radius:10px;background:var(--surface,#fff);border:1px solid var(--line)}
+.ct68-r.miss{border-left:4px solid #E89B2B} .ct68-r.ok{border-left:4px solid var(--ok)}
+.ct68-ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#E89B2B} .ct68-r.ok .ct68-ic{background:var(--ok)} .ct68-ic svg{width:13px;height:13px}
+.ct68-n b{display:block;font-size:.88rem} .ct68-n small{display:block;color:var(--muted);font-size:.78rem}
+.ct68-p{display:flex;flex-wrap:wrap;gap:.2rem .7rem;margin-top:.2rem;font-size:.8rem}
+.ct68-a{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+.ct68-a label.btn{cursor:pointer}
+.ct68-lk{grid-column:1/-1}
+@media (max-width:720px){.ct68-r{grid-template-columns:auto minmax(0,1fr)}.ct68-a{grid-column:1/-1;justify-content:flex-start}}
+
 </style>
 
 <div class="app">
@@ -4962,7 +4977,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-i";
+const EGIDE_VERSION = "2026.12.24-j";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -21036,7 +21051,7 @@ function stActs66(st, T){
   return items("actions").filter(a=>a.statut!=="fait" && ((a.lienMod==="soustraitants" && a.lienId===st._id)
     || ((ids.has(a.lienId) || arr(a.traitementIds).some(i=>ids.has(i))) && CTR_RE66.test(`${a.titre} ${a.description||""}`) && norm2(`${a.titre} ${a.description||""}`).includes(k))));
 }
-const stPrj66 = st => (MODS.projets ? items("projets") : []).filter(p=>!["abandonne"].includes(p.statut) && (arr(p.stIds).includes(st._id) || arr(p.soustraitantIds).includes(st._id)));
+let stPrj66 = st => (MODS.projets ? items("projets") : []).filter(p=>!["abandonne"].includes(p.statut) && (arr(p.stIds).includes(st._id) || arr(p.soustraitantIds).includes(st._id)));
 /* parties du contrat : déclarées, ou déduites */
 function guess66(p){
   if (arr(p.parties66).length) return {ids:arr(p.parties66).filter(id=>S.data.soustraitants.has(id)), sure:true};
@@ -21272,6 +21287,77 @@ document.addEventListener("keydown", e => { const c = e.target; if ((e.key==="En
     ["cct","Clauses contractuelles types (destinataire hors UE)"],
     ["code","Code de conduite ou certification du destinataire"] ]);
 }
+
+/* ===== ext68 : « Contrats des prestataires » dans les pièces de chaque fiche ===== */
+/* les projets aussi : fournisseur du projet, ou traitements du projet qui utilisent le sous-traitant */
+stPrj66 = st => (MODS.projets ? items("projets") : []).filter(p=>p.statut!=="abandonne" && !p.exemple && (
+  (p.fournisseur && stOfName(p.fournisseur)?._id===st._id) || arr(p.traitementIds).some(id=>{ const t = S.data.traitements.get(id); return t && usesSt67(t, st); })));
+
+/* prestataires d'une fiche, quel que soit le module */
+function prest68(mod, t){
+  const out = []; const seen = new Set();
+  const add = (st, nom, role) => { const k = st ? "id:"+st._id : "n:"+norm2(nom||""); if (!nom && !st) return; if (seen.has(k)) return; seen.add(k); out.push({st, nom:st?.nom || nom, role:role||st?.prestation||""}); };
+  const fromTrt = tr => { if (!tr) return; arr(tr.stL).filter(r=>r.nom?.trim() || r.stId).forEach(r=>add((r.stId && S.data.soustraitants.get(r.stId)) || stOfName(r.nom||""), r.nom, r.role));
+    if (!arr(tr.stL).length) splitNames(tr.sousTraitants).forEach(n=>add(stOfName(n), n)); };
+  if (mod==="soustraitants") add(t, t.nom);
+  else if (mod==="traitements") fromTrt(t);
+  else {
+    if (mod==="actions" && t.lienMod==="soustraitants") add(S.data.soustraitants.get(t.lienId), "");
+    if (mod==="actions" && t.lienMod==="traitements") fromTrt(S.data.traitements.get(t.lienId));
+    if (mod==="projets" && t.fournisseur) add(stOfName(t.fournisseur), t.fournisseur);
+    arr(t.traitementIds).forEach(id=>fromTrt(S.data.traitements.get(id)));
+  }
+  return out;
+}
+/* le contrat d'un prestataire, où qu'il ait été déposé */
+function ctrOf68(x){
+  const all = [...S.pieces.values()].filter(p=>CTR66.includes(p.categorie));
+  if (x.st) return all.filter(p=>(p.mod==="soustraitants" && p.recId===x.st._id) || arr(p.parties66).includes(x.st._id) || arr(p.liens).some(l=>l.mod==="soustraitants" && l.id===x.st._id));
+  const k = norm2(x.nom||"").split(" ")[0]; return k ? all.filter(p=>norm2(`${p.nom} ${p.description||""}`).includes(k)) : [];
+}
+const rid68 = x => x.st ? x.st._id : "new:" + (x.nom||"");
+function sect68(mod, t){
+  const L = prest68(mod, t); if (!L.length) return "";
+  const up = pjCanUp(); const ok = L.filter(x=>ctrOf68(x).length).length;
+  const line = x => { const P = ctrOf68(x); const rid = rid68(x); const busy = S.pjBusy && S.pjBusy.key==="soustraitants/"+rid;
+    const st = x.st; const sig = st ? optL(MODS.soustraitants.opts.contrat, st.contrat) : "";
+    const lk = S.linkForm && S.linkForm.c68 && S.linkForm.rid===rid && !(mod==="soustraitants" && rid===t._id);
+    return `<li class="ct68-r ${P.length?"ok":"miss"}"><span class="ct68-ic" aria-hidden="true">${P.length?I.check:I.alert}</span>
+      <span class="ct68-n"><b>${esc(x.nom||"Prestataire")}</b><small>${esc(String(x.role||"").slice(0,70))}${x.role&&(st||!st)?" · ":""}${st?`contrat ${esc((sig||"non renseigné").toLowerCase())}`:"pas encore de fiche sous-traitant"}</small>
+        ${P.length?`<span class="ct68-p">${P.slice(0,3).map(p=>`<button type="button" class="lnk" data-action="pj-open" data-id="${esc(p._id)}">${pjIsLink(p)?"🔗 ":""}${esc(p.nom)}</button>`).join("")}${P.length>3?`<small>+${P.length-3}</small>`:""}</span>`:""}</span>
+      <span class="ct68-a">${up?`<label class="btn sm ${P.length?"":"primary"} ${busy?"busy":""}">${busy?'<span class="spin"></span>':I.up}${P.length?"Autre document":"Ajouter le contrat"}<input type="file" multiple accept="${PJ_ACCEPT}" data-pjin data-mod="soustraitants" data-rid="${esc(rid)}" data-cat="dpa" data-desc="${esc("Contrat "+(x.nom||""))}" hidden ${busy?"disabled":""}></label><button type="button" class="btn sm" data-action="ct68-lk" data-rid="${esc(rid)}" data-n="${esc(x.nom||"")}">Lien</button>`:""}${st?`<button type="button" class="lnk" data-action="open" data-mod="soustraitants" data-id="${esc(st._id)}">Fiche</button>`:""}</span>
+      ${lk?`<div class="pjf-lk ct68-lk">${linkForm()}</div>`:""}</li>`; };
+  return `<div class="ct68"><div class="ct68-h"><b>Contrats des prestataires</b><span class="pill t-${ok===L.length?"ok":"warn"}">${ok} / ${L.length}</span><small>Un contrat ajouté ici est rattaché au sous-traitant, à tous ses traitements, à ses actions et à ses projets.</small></div><ul>${L.map(line).join("")}</ul></div>`;
+}
+/* les lignes « Contrat de sous-traitance » de la liste générique font doublon : on les retire de ce bloc */
+const _pjr68 = pjReqs; pjReqs = function(t){ const R = _pjr68.apply(this, arguments); return S.noSt68 ? R.filter(r=>!String(r.k).startsWith("st:")) : R; };
+const _pjb68 = pjBlock;
+pjBlock = function(mod, t){
+  S.noSt68 = true; let h; try { h = _pjb68.apply(this, arguments); } finally { S.noSt68 = false; }
+  if (!S.piecesLoaded || !t) return h; const s = sect68(mod, t); if (!s) return h;
+  const miss = prest68(mod, t).filter(x=>!ctrOf68(x).length).length;
+  if (miss){ if (/\d+ à fournir/.test(h)) h = h.replace(/(\d+) à fournir/, (m, n)=>`${+n + miss} à fournir`);
+    else h = h.replace(`<span class="pj-sum">`, `<span class="pj-sum"><span class="pill t-warn">${miss} contrat${miss>1?"s":""} à fournir</span>`).replace(/<span class="pill t-neutral">Aucune<\/span>/, ""); }
+  return h.replace(`<div class="panel-b">`, `<div class="panel-b">${s}`);
+};
+
+/* prestataire cité sans fiche : on crée sa fiche au moment d'ajouter le contrat */
+async function ensureSt68(rid){
+  if (!String(rid).startsWith("new:")) return rid; const nom = rid.slice(4).trim(); const ex = stOfName(nom); if (ex) return ex._id;
+  const id = S.db.collection("soustraitants").doc().id; const ts = items("traitements").filter(t=>t.statut!=="archive" && arr(t.stL).some(r=>!r.stId && norm2(r.nom||"")===norm2(nom)));
+  const row = ts.flatMap(t=>arr(t.stL)).find(r=>norm2(r.nom||"")===norm2(nom)) || {};
+  await persist("soustraitants", id, {...blankOf("soustraitants"), ref:nextRef("soustraitants"), nom, prestation:row.role||"", statut:"actif", horsUE:row.heb==="hors_ue", traitementIds:ts.map(t=>t._id)}, "Fiche créée pour y joindre le contrat");
+  for (const t of ts) await persist("traitements", t._id, {...t, stL:arr(t.stL).map(r=>!r.stId && norm2(r.nom||"")===norm2(nom) ? {...r, stId:id} : r)}, `Sous-traitant relié à sa fiche : ${nom}`);
+  toast(`Fiche sous-traitant « ${nom} » créée.`); return id;
+}
+const _pju68 = pjUpload;
+pjUpload = async function(files, mod, rid, cat, desc){ const keep = (S.view==="detail" && S.mod && S.selId) ? S.mod+"|"+S.selId : null; try { return await up68.call(this, files, mod, rid, cat, desc); } finally { if (keep && mod==="soustraitants" && keep!=="soustraitants|"+rid){ S.pjOpen = keep; render(); } } };
+async function up68(files, mod, rid, cat, desc){ if (mod==="soustraitants" && String(rid).startsWith("new:")){ try { rid = await ensureSt68(rid); } catch(e){ writeError(e); return; } } return _pju68.call(this, files, mod, rid, cat, desc); }
+const _lks68 = linkSave;
+linkSave = async function(){ const L = S.linkForm; if (L && L.mod==="soustraitants" && String(L.rid).startsWith("new:")){ try { const id = await ensureSt68(L.rid); S.linkForm = {...L, rid:id}; } catch(e){ writeError(e); return; } } return _lks68.apply(this, arguments); };
+Object.assign(lot30Actions, {
+  "ct68-lk"(el){ if (S.mod && S.selId) S.pjOpen = S.mod+"|"+S.selId; S.linkForm = {mod:"soustraitants", rid:el.dataset.rid, cat:"dpa", desc:"Contrat "+(el.dataset.n||""), c68:true}; render(); setTimeout(()=>{ $("#lk-url")?.focus(); const t = $("#lk-t"); if (t && !t.value) t.value = "Contrat " + (el.dataset.n||""); }, 30); },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
