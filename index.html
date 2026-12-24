@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-f
+  Égide · version 2026.12.24-g
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4468,6 +4468,32 @@ body:has(#edit-form) #tr55{bottom:calc(92px + env(safe-area-inset-bottom,0px) + 
 @media (max-width:1100px){.so64{flex-wrap:wrap}}
 .so64 label{white-space:nowrap}.so64 select{max-width:230px}
 
+/* ext65 */
+.ask65{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.25);background:var(--surface,#fff);color:var(--ink)}
+.ask65::backdrop{background:rgba(20,24,30,.45)}
+.ask65 form{padding:22px 24px;display:flex;flex-direction:column;gap:.6rem}
+.ask65 h2{margin:0;font-size:1.1rem} .ask65 p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.ask65 label{font-weight:650;font-size:.88rem;margin-top:.3rem} .ask65 .req{color:var(--crit)}
+.ask65 textarea{font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;background:var(--surface,#fff);color:var(--ink)}
+.ask65 .ask65-c{display:flex;gap:.5rem;align-items:center;font-weight:500}
+.ask65 .ask65-e{color:var(--crit)}
+.ask65-a{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.4rem}
+.np65{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:12px 20px 16px;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--bg-2,rgba(0,0,0,.02))}
+.np65 b{display:block;font-size:.88rem} .np65 small{color:var(--muted);font-size:.8rem}
+.np65.off{border-color:color-mix(in srgb,#E89B2B 40%,transparent);background:color-mix(in srgb,#E89B2B 9%,transparent)}
+.np65 .lnk,.np65 .btn{flex:none}
+.rf65-x{display:inline-grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;flex:none}
+.rf65-x:hover,.rf65-x:focus-visible{background:var(--line);color:var(--ink)} .rf65-x svg{width:14px;height:14px}
+.rf-sug-h .rf65-h{margin-left:.9rem;color:var(--muted)}
+.rf-sug-h{gap:.2rem}
+.rf65-mini{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:10px 20px 14px;font-size:.84rem;color:var(--muted)}
+.la65-a{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.35rem}
+.np65-l{display:inline-flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--muted);padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.np65-l:hover,.np65-l:focus-visible{color:var(--crit);border-color:var(--crit);outline:none}
+.wh64 .np65-b{flex:none}
+/* la proposition de rattachement ne passe plus sous la corbeille et l'Assistant */
+#sh-offer{bottom:calc(var(--fabh,52px) + 34px) !important}
+
 </style>
 
 <div class="app">
@@ -4903,7 +4929,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-f";
+const EGIDE_VERSION = "2026.12.24-g";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -6321,7 +6347,7 @@ function consDraftFrom(trt, date, preavis){
     echeance:date || firstOfNextMonth(), preavis:preavis || "30", service:trt.service||"", contact:trt.pilote||""});
   return d;
 }
-const consMissing = () => items("traitements").filter(t=>t.statut!=="archive" && !items("conservation").some(c=>arr(c.traitementIds).includes(t._id)));
+const consMissing = () => items("traitements").filter(t=>t.statut!=="archive" && !(t.noPurge65 && t.noPurge65.motif) && !items("conservation").some(c=>arr(c.traitementIds).includes(t._id)));
 function consListTop(){
   const all = items("conservation"); const T = today();
   const parts = [
@@ -20833,6 +20859,133 @@ Object.assign(lot30Actions, {
     S.go64 = null; render(); toastUndo(`Action ${a.ref||""} terminée et sortie du plan d'actions.`, async()=>{ const {_id, ...b} = prev; await persist("actions", _id, b, "Clôture annulée"); }); },
 });
 setTimeout(async()=>{ try { if (!window.EGIDE_NOAUTO && S.loaded?.actions){ const n = await sweep64(); if (n) render(); } } catch(e){} }, 7000);
+
+/* ===== ext65 : suppressions — pouvoir ne pas programmer, ne pas faire, masquer ===== */
+/* 1. Petite fenêtre de motif, réutilisable */
+function ask65({title, text, label="Motif", ph="", ok="Confirmer", extra="", need=true}){
+  return new Promise(res=>{
+    let d = document.getElementById("ask65"); if (!d){ d = document.createElement("dialog"); d.id = "ask65"; d.className = "ask65"; document.body.appendChild(d); }
+    d.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2>${text?`<p>${text}</p>`:""}<label for="ask65-m">${esc(label)}${need?' <span class="req">*</span>':""}</label>
+      <textarea id="ask65-m" rows="3" placeholder="${esc(ph)}"></textarea>${extra}<p class="ask65-e" hidden>Indiquez le motif : il sera gardé comme justification.</p>
+      <div class="ask65-a"><button type="button" class="btn" value="no">Annuler</button><button type="submit" class="btn primary" value="ok">${esc(ok)}</button></div></form>`;
+    const ta = d.querySelector("textarea"); let done = false;
+    const fin = v => { if (done) return; done = true; d.close(); res(v); };
+    d.querySelector('[value=no]').onclick = () => fin(null);
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); const m = ta.value.trim(); if (need && !m){ d.querySelector(".ask65-e").hidden = false; ta.focus(); return; }
+      const x = {}; d.querySelectorAll("[data-x65]").forEach(i=>x[i.dataset.x65] = i.type==="checkbox" ? i.checked : i.value); fin({motif:m, ...x}); };
+    d.addEventListener("cancel", ()=>fin(null), {once:true});
+    d.showModal(); setTimeout(()=>ta.focus(), 30);
+  });
+}
+
+/* 2. Fiche de traitement : « Ne pas programmer de suppression » */
+const np65 = t => !!(t && t.noPurge65 && t.noPurge65.motif);
+const fixC65 = FIX.find(f=>f.k==="cons"); if (fixC65){ const _ok = fixC65.ok; fixC65.ok = t => !np65(t) && _ok(t); }
+const consOpen65 = t => items("conservation").filter(c=>arr(c.traitementIds).includes(t._id) && !MODS.conservation.closed.includes(c.statut));
+async function noPurge65(tid){
+  const t = S.data.traitements.get(tid); if (!t || !W()) return;
+  const O = consOpen65(t);
+  const r = await ask65({title:"Ne pas programmer de suppression pour ce traitement", text:`Égide ne créera plus d'échéance de suppression ni d'action de purge pour <b>${esc(t.ref||"")} · ${esc(t.nom||"")}</b>. Vous pourrez revenir en arrière à tout moment.`,
+    ph:"Ex. : données supprimées automatiquement par l'outil ; durée gérée par le prestataire ; conservation imposée par un contentieux…", ok:"Ne pas programmer",
+    extra: O.length ? `<label class="ask65-c"><input type="checkbox" data-x65="susp" checked> Suspendre aussi ${O.length>1?`les ${O.length} suppressions déjà programmées`:"la suppression déjà programmée"}</label>` : ""});
+  if (!r) return;
+  try {
+    await persist("traitements", t._id, {...t, noPurge65:{motif:r.motif, le:today()}}, "Suppression non programmée : " + r.motif);
+    let k = 0; if (r.susp) for (const c of O){ await susp65(c, r.motif, true); k++; }
+    toast(`Aucune suppression ne sera programmée pour ${t.ref||"ce traitement"}${k?` · ${k} échéance${k>1?"s":""} suspendue${k>1?"s":""}`:""}.`);
+  } catch(e){ writeError(e); }
+  render();
+}
+async function purgeBack65(tid){
+  const t = S.data.traitements.get(tid); if (!t || !W()) return; const {noPurge65, ...b} = t;
+  await persist("traitements", t._id, b, "Suppressions à nouveau programmées"); toast("Égide programmera à nouveau les suppressions de ce traitement."); render();
+}
+
+/* 3. Une échéance précise : « Ne pas faire cette suppression » */
+async function susp65(c, motif, quiet){
+  const note = `Suppression non effectuée le ${fmtD(today())} : ${motif}`;
+  await persist("conservation", c._id, {...c, statut:"suspendue", motifSusp65:motif, dateSusp65:today(), notes:[String(c.notes||"").trim(), note].filter(Boolean).join("\n")}, "Suppression suspendue : " + motif);
+  for (const a of items("actions").filter(a=>a.statut!=="fait" && a.lienMod==="conservation" && a.lienId===c._id))
+    await persist("actions", a._id, {...a, statut:"fait", dateRealisation:today(), autoClosed:true, closedWhy64:`suppression non effectuée (${motif})`}, "Action close : suppression non effectuée");
+  if (!quiet) toast(`${c.ref||"Échéance"} suspendue : l'action de purge sort du plan.`);
+}
+async function skipPurge65(cid){
+  const c = S.data.conservation.get(cid); if (!c || !W()) return;
+  const r = await ask65({title:"Ne pas faire cette suppression", text:`L'échéance <b>${esc(c.ref||"")} · ${esc(c.titre||"")}</b> passera en « Suspendue » et l'action liée sortira du plan. Le motif est conservé comme justification (art. 5.2).`,
+    ph:"Ex. : contentieux en cours ; données déjà supprimées par l'outil ; demande d'une autorité…", ok:"Ne pas faire"});
+  if (!r) return; try { await susp65(c, r.motif); } catch(e){ writeError(e); } render();
+}
+async function unsusp65(cid){ const c = S.data.conservation.get(cid); if (!c || !W()) return; const {motifSusp65, dateSusp65, ...b} = c;
+  await persist("conservation", c._id, {...b, statut:"planifiee"}, "Suppression réactivée"); toast("Échéance réactivée."); render(); }
+const purgeOf65 = a => a && a.lienMod==="conservation" && S.data.conservation.get(a.lienId) && !MODS.conservation.closed.includes(S.data.conservation.get(a.lienId).statut) ? a.lienId : "";
+
+/* 4. Plan d'actions associé : actions ouvertes d'abord, terminées repliées */
+linkedActions = function(mod, t){
+  const all = items("actions").filter(a=>(a.lienMod===mod && a.lienId===t._id) || (mod==="traitements" && arr(a.traitementIds).includes(t._id)));
+  const open = sortActs64(all.filter(a=>a.statut!=="fait")), done = all.filter(a=>a.statut==="fait"); const k = mod+"|"+t._id; const sh = S.la65===k;
+  const row = a => { const pc = purgeOf65(a); const due = dueTxt64(a);
+    return `<button class="row-i la65-r" style="grid-template-columns:minmax(0,1fr) 130px 110px" data-action="open" data-mod="actions" data-id="${esc(a._id)}"><span class="nm">${esc(a.titre)}<small>${esc(a.responsable||"Sans responsable")}</small>${a.statut!=="fait"?`<span class="la65-a">${goBtn64(a,"span")}${pc&&W()?`<span class="np65-l" role="link" tabindex="0" data-action="purge65-skip" data-id="${esc(pc)}">Ne pas faire cette suppression</span>`:""}</span>`:""}</span><span class="hide-sm num due64 ${dueCls64(a)}">${esc(due || (a.echeance?fmtD(a.echeance):"—"))}</span><span class="c-st">${pill(MODS.actions.opts.statut,a.statut)}</span></button>`; };
+  return `<div class="panel m-act"><div class="panel-h"><h2>Plan d'actions associé</h2><button class="btn sm" data-action="new-action" ${W()?"":"disabled"}>${I.plus}Ajouter une action</button></div>
+    ${all.length ? `<div class="list">${open.map(row).join("")}${!open.length?`<p class="muted" style="padding:14px 20px">Aucune action en cours.</p>`:""}${done.length?(sh?done.map(row).join(""):"")+`<div class="hid64">${done.length} action${done.length>1?"s":""} terminée${done.length>1?"s":""} · <button type="button" class="lnk" data-action="la65" data-k="${esc(k)}">${sh?"Masquer":"Afficher"}</button></div>`:""}</div>` : `<p class="muted" style="padding:16px 20px">Aucune action pour l'instant.</p>`}</div>`;
+};
+
+/* 5. Encadré « Durées de référence » : masquable, éléments écartables, sans « Planifier » si non programmé */
+function rfDom65(){
+  const host = document.querySelector("#main .view"); if (!host) return;
+  if (S.view==="detail" && S.mod==="traitements"){
+    const t = S.data.traitements.get(S.selId); if (!t) return;
+    const box = host.querySelector(".rf-sug:not(.rf-sug-ed)"); const sec = host.querySelector("#d-s-cons");
+    if (box && !box.dataset.d65){ box.dataset.d65 = 1;
+      if (t.rfHide65){ box.outerHTML = `<div class="rf65-mini"><span>Durées de référence masquées pour ce traitement</span><button type="button" class="lnk" data-action="rf65-show">Afficher</button><button type="button" class="lnk" data-action="rf-open" data-q="${esc(t.nom||"")}">Ouvrir le référentiel</button></div>`; }
+      else {
+        const ign = new Set(arr(t.rfIgn65));
+        box.querySelectorAll(".rf-sug-it").forEach(it=>{ const id = it.querySelector("[data-action=rf-add-det]")?.dataset.id; if (!id) return;
+          if (ign.has(id)){ it.remove(); return; }
+          if (np65(t)) it.querySelector("[data-action=rf-rule]")?.remove();
+          if (W()) it.querySelector(".rf-sug-a")?.insertAdjacentHTML("beforeend", `<button type="button" class="rf65-x" data-action="rf65-ign" data-id="${esc(id)}" title="Ne plus proposer cette durée pour ce traitement" aria-label="Ne plus proposer cette durée">${I.close}</button>`); });
+        const hd = box.querySelector(".rf-sug-h"); if (hd && W()) hd.insertAdjacentHTML("beforeend", `<button type="button" class="lnk rf65-h" data-action="rf65-hide">Masquer</button>`);
+        if (!box.querySelector(".rf-sug-it") && hd) hd.querySelector("b").textContent = "Référentiel des durées";
+      }
+    }
+    if (sec && !sec.querySelector(".np65") && W()){
+      const body = sec.querySelector(".dcard-b, dl.kv") || sec;
+      const h = np65(t) ? `<div class="np65 off"><div><b>Aucune suppression programmée pour ce traitement</b><small>Motif : ${esc(t.noPurge65.motif)}${t.noPurge65.le?` · depuis le ${fmtD(t.noPurge65.le)}`:""}</small></div><button type="button" class="btn sm" data-action="purge65-back" data-id="${esc(t._id)}">Programmer à nouveau</button></div>`
+        : `<div class="np65"><div><b>Suppressions programmées par Égide</b><small>${consOpen65(t).length ? `${consOpen65(t).length} échéance${consOpen65(t).length>1?"s":""} en cours.` : "Une échéance sera créée à partir des durées de la fiche."}</small></div><button type="button" class="lnk" data-action="purge65-no" data-id="${esc(t._id)}">Ne pas programmer de suppression</button></div>`;
+      body.insertAdjacentHTML(body===sec ? "beforeend" : "afterend", h);
+    }
+  }
+  if (S.view==="edit" && S.mod==="traitements" && S.draft){
+    const box = host.querySelector(".rf-sug-ed"); if (box && !box.dataset.d65){ box.dataset.d65 = 1;
+      if (S.draft.rfHide65) box.remove();
+      else { const ign = new Set(arr(S.draft.rfIgn65));
+        box.querySelectorAll(".rf-sug-it").forEach(it=>{ const id = it.querySelector("[data-action=rf-add-trt]")?.dataset.id; if (!id) return; if (ign.has(id)){ it.remove(); return; }
+          it.querySelector(".rf-sug-a")?.insertAdjacentHTML("beforeend", `<button type="button" class="rf65-x" data-action="rf65-ign" data-id="${esc(id)}" title="Ne plus proposer" aria-label="Ne plus proposer cette durée">${I.close}</button>`); });
+        if (!box.querySelector(".rf-sug-it")) box.remove(); else box.querySelector(".rf-sug-h")?.insertAdjacentHTML("beforeend", `<button type="button" class="lnk rf65-h" data-action="rf65-hide">Masquer</button>`); }
+    }
+  }
+  /* fiche d'action liée à une purge, et échéance de conservation */
+  if (S.view==="detail" && S.mod==="actions"){ const a = S.data.actions.get(S.selId); const pc = purgeOf65(a); const w = host.querySelector(".wh64:not(.ok)");
+    if (pc && w && !w.querySelector("[data-action=purge65-skip]") && W()) (w.querySelector(".btn")||w).insertAdjacentHTML("beforebegin", `<button type="button" class="btn ghost np65-b" data-action="purge65-skip" data-id="${esc(pc)}">Ne pas faire cette suppression</button>`); }
+  if (S.view==="detail" && S.mod==="conservation"){ const c = S.data.conservation.get(S.selId); if (!c) return; const hero = host.querySelector(":scope > .dhero .actions");
+    if (hero && W() && !hero.querySelector(".np65-b")){ hero.insertAdjacentHTML("beforeend", c.statut==="suspendue" ? `<button type="button" class="btn np65-b" data-action="purge65-uns" data-id="${esc(c._id)}">Réactiver la suppression</button>` : !MODS.conservation.closed.includes(c.statut) ? `<button type="button" class="btn np65-b" data-action="purge65-skip" data-id="${esc(c._id)}">Ne pas faire cette suppression</button>` : ""); }
+    if (c.statut==="suspendue" && c.motifSusp65){ const cd = host.querySelector(".countdown.neutral p"); if (cd && !cd.dataset.d65){ cd.dataset.d65 = 1; cd.innerHTML = `<b>Suppression suspendue</b><br>Motif : ${esc(c.motifSusp65)}${c.dateSusp65?` (le ${fmtD(c.dateSusp65)})`:""}.`; } } }
+}
+const _rn65 = render;
+render = function(){ const r = _rn65.apply(this, arguments); try { rfDom65(); } catch(e){ console.error(e); } return r; };
+
+async function setTrt65(ch, msg){ const t = S.data.traitements.get(S.selId); if (!t || !W()) return; await persist("traitements", t._id, {...t, ...ch(t)}, msg); render(); }
+Object.assign(lot30Actions, {
+  "purge65-no"(el){ noPurge65(el.dataset.id); },
+  "purge65-back"(el){ purgeBack65(el.dataset.id); },
+  "purge65-skip"(el){ skipPurge65(el.dataset.id); },
+  "purge65-uns"(el){ unsusp65(el.dataset.id); },
+  "la65"(el){ S.la65 = S.la65===el.dataset.k ? null : el.dataset.k; render(); },
+  async "rf65-hide"(){ if (S.view==="edit" && S.draft){ S.draft.rfHide65 = true; render(); return; } await setTrt65(()=>({rfHide65:true}), "Durées de référence masquées"); toast("Durées de référence masquées pour ce traitement."); },
+  async "rf65-show"(){ await setTrt65(t=>{ const {rfHide65, ...x} = t; return {rfHide65:false}; }, "Durées de référence réaffichées"); },
+  async "rf65-ign"(el){ const id = el.dataset.id; if (S.view==="edit" && S.draft){ S.draft.rfIgn65 = [...new Set([...arr(S.draft.rfIgn65), id])]; render(); return; }
+    await setTrt65(t=>({rfIgn65:[...new Set([...arr(t.rfIgn65), id])]}), "Durée de référence écartée"); toast("Cette durée ne sera plus proposée pour ce traitement."); },
+});
+document.addEventListener("keydown", e => { const t = e.target; if ((e.key==="Enter"||e.key===" ") && t.classList?.contains("np65-l")){ e.preventDefault(); e.stopPropagation(); skipPurge65(t.dataset.id); } }, true);
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
