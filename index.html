@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.25-c
+  Égide · version 2026.12.25-d
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4582,6 +4582,21 @@ li.crit .rv67-s{color:var(--crit)}
 .fx71-none{font-size:.8rem;color:var(--muted)}
 .fx71-all{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1rem;padding:.7rem 1rem;border-radius:12px;background:linear-gradient(135deg,var(--primary-soft),transparent);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);font-size:.88rem}
 
+/* ext72 */
+.pv72{display:inline-flex;gap:.3rem;padding:.3rem;margin:.4rem 0 1rem;border-radius:12px;background:var(--bg-2,rgba(0,0,0,.04));border:1px solid var(--line)}
+.pv72 button{font:inherit;font-size:.88rem;font-weight:600;border:0;background:transparent;color:var(--muted);padding:.45rem .95rem;border-radius:9px;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center}
+.pv72 button b{font-size:.75rem;background:var(--line);color:var(--ink);border-radius:999px;padding:.05rem .45rem}
+.pv72 button.on{background:var(--surface,#fff);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pv72 button.on b{background:#6B4FBB;color:#fff}
+.pv72-d{width:8px;height:8px;border-radius:50%} .pv72-d.act{background:#1F8A4C} .pv72-d.arch{background:#9aa6b2}
+.pv72-h{margin:-.4rem 0 1rem;color:var(--muted);font-size:.85rem}
+.arch72{opacity:.62;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(0,0,0,.018) 10px 20px)}
+.arch72:hover,.arch72:focus-within{opacity:1}
+.arch72 .nm > :first-child,.arch72 b{text-decoration:none}
+.rs72{display:inline-flex;margin-top:.35rem;font-size:.78rem;font-weight:650;color:#6B4FBB;cursor:pointer;width:max-content}
+.rs72:hover,.rs72:focus-visible{text-decoration:underline;outline:none}
+.pv72-e{padding:18px 20px}
+
 </style>
 
 <div class="app">
@@ -5017,7 +5032,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.25-c";
+const EGIDE_VERSION = "2026.12.25-d";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -21714,6 +21729,83 @@ render = function(){ const r = _rn71b.apply(this, arguments);
       if (n) where.insertAdjacentHTML("afterend", `<div class="fx71-all"><span>✨ Égide peut compléter automatiquement <b>${n} fiche${n>1?"s":""}</b> (ce qui se déduit sans vous).</span><button type="button" class="btn sm primary" data-action="fx71-all">Corriger automatiquement</button></div>`);
     } } catch(e){ console.error(e); }
   return r; };
+
+/* ===== ext72 : vue Projets (actifs / archivés) · célébrations partout ===== */
+
+/* ---------- 1. Projets : actifs, archivés, tous ---------- */
+const PV72_KEY = "egide-prj-arch72";
+const pv72 = () => { const v = LS33.get(PV72_KEY, "act"); return ["act","arch","all"].includes(v) ? v : "act"; };
+const isArch72 = t => t?.statut==="archive";
+{ const _al = MODS.projets.alerts; if (typeof _al==="function") MODS.projets.alerts = function(t){ return isArch72(t) ? [] : _al.apply(this, arguments); }; }
+const _mt72 = matches;
+matches = function(mod, t){ if (mod==="projets" && S.filters?.statut!=="archive"){ const v = pv72(); if (v==="act" && isArch72(t)) return false; if (v==="arch" && !isArch72(t)) return false; } return _mt72.apply(this, arguments); };
+const _pt72 = pageTitle;
+pageTitle = function(mod, title){ let h = _pt72.apply(this, arguments); if (mod!=="projets") return h;
+  const all = items("projets"); const a = all.filter(t=>!isArch72(t)), ar = all.length - a.length; const ab = a.filter(t=>t.statut==="abandonne").length;
+  const al = a.filter(t=>MODS.projets.alerts(t).some(x=>x.sev!=="info")).length;
+  const parts = [`${a.length} projet${a.length>1?"s":""} actif${a.length>1?"s":""}`]; if (ab) parts.push(`${ab} abandonné${ab>1?"s":""}`); if (ar) parts.push(`${ar} archivé${ar>1?"s":""}`); if (al) parts.push(`<span class="psub-al">${al} à traiter</span>`);
+  return h.replace(/<p class="psub">[\s\S]*?<\/p>/, `<p class="psub">${parts.join(" · ")}</p>`); };
+const _vl72 = vList;
+vList = function(){ let h = _vl72.apply(this, arguments); if (S.mod!=="projets") return h;
+  const all = items("projets"); const v = pv72(); const ar = all.filter(isArch72).length, ac = all.length - ar;
+  h = h.replace(/<button type="button" class="mt37-s[^"]*"[^>]*data-v="archive"[\s\S]*?<\/button>/, "");
+  if (v==="arch") h = h.replace(/<div class="mt37"[\s\S]*?<\/div>(<p class="mt37-h">[\s\S]*?<\/p>)?/, "");
+  const seg = `<div class="pv72" role="tablist" aria-label="Projets affichés">
+    <button type="button" role="tab" aria-selected="${v==="act"}" class="${v==="act"?"on":""}" data-action="pv72" data-pv="act"><span class="pv72-d act"></span>Actifs <b>${ac}</b></button>
+    <button type="button" role="tab" aria-selected="${v==="arch"}" class="${v==="arch"?"on":""}" data-action="pv72" data-pv="arch"><span class="pv72-d arch"></span>Archivés <b>${ar}</b></button>
+    <button type="button" role="tab" aria-selected="${v==="all"}" class="${v==="all"?"on":""}" data-action="pv72" data-pv="all">Tous <b>${all.length}</b></button></div>
+    ${v==="arch" ? `<p class="pv72-h">Les projets archivés ne sont plus rattachés à aucune fiche ni action. « Restaurer » les rattache de nouveau.</p>` : ""}`;
+  const i = h.indexOf(`<div class="mt37"`); if (i>=0) return h.slice(0, i) + seg + h.slice(i);
+  const j = h.indexOf(`</div></div>`, h.indexOf(`class="phead"`)); return j>=0 ? h.slice(0, j+12) + seg + h.slice(j+12) : seg + h;
+};
+Object.assign(lot30Actions, {
+  "pv72"(el){ LS33.set(PV72_KEY, el.dataset.pv); if (S.filters?.statut==="archive") S.filters = {...S.filters, statut:""}; render(); },
+});
+const _rn72 = render;
+render = function(){ const r = _rn72.apply(this, arguments);
+  try { if (S.mod==="projets" && S.view==="list"){
+      document.querySelectorAll("#main .view [data-id]").forEach(el=>{ const t = S.data.projets.get(el.dataset.id); if (!t) return;
+        el.classList.toggle("arch72", isArch72(t));
+        if (isArch72(t) && W() && !el.querySelector(".rs72") && el.matches(".row-i, .kb-c, .card, .pcard, [class*=card]")){ const nm = el.querySelector(".nm") || el; nm.insertAdjacentHTML("beforeend", `<span class="rs72" role="link" tabindex="0" data-action="prj71-rest" data-id="${esc(t._id)}">↺ Restaurer et rattacher</span>`); } });
+      const L = document.querySelector("#rows"); if (L && pv72()==="arch" && !L.querySelector("[data-id]") && !L.querySelector(".pv72-e")) L.insertAdjacentHTML("beforeend", `<p class="pv72-e muted">Aucun projet archivé. Pour archiver un projet abandonné, ouvrez-le puis cliquez sur « Archiver ».</p>`);
+  } } catch(e){ console.error(e); }
+  return r; };
+document.addEventListener("keydown", e => { const t = e.target; if ((e.key==="Enter"||e.key===" ") && t.classList?.contains("rs72")){ e.preventDefault(); e.stopPropagation(); restPrj71(t.dataset.id); } }, true);
+
+/* ---------- 2. Célébrations : chaque aboutissement, quel que soit l'écran ---------- */
+let celT72 = 0;
+const _cel72 = celebrate32;
+celebrate32 = function(){ const now = Date.now(); if (now - celT72 < 1800) return; celT72 = now; return _cel72.apply(this, arguments); };
+const ok72 = msg => !/^(Automatique|Automatisme|Clôture automatique|Statut du contrat rétabli|Action rouverte|Projet .* archivé|Rattachement annulé)/.test(String(msg||""));
+function cheer72(mod, t, p, msg){
+  if (!p || !t || t.exemple) return;
+  const was = k => p[k], now = k => t[k], to = (k, v) => now(k)===v && was(k)!==v;
+  const C = (a, b) => setTimeout(()=>celebrate32(a, b), 300);
+  if (mod==="actions" && to("statut","fait")){
+    if (!items("actions").some(x=>x.statut!=="fait" && !x.exemple)) return C("Plan d'actions terminé", "Toutes les actions sont faites. Bravo !");
+    return C(t.autoClosed ? "Point réglé" : "Action terminée", t.autoClosed ? `« ${t.titre||"Action"} » est résolu et sort du plan d'actions.` : `« ${t.titre||"Action"} » est faite.`); }
+  if (mod==="demandes" && to("statut","cloturee")) return C("Exercice de droit traité", `La demande de ${t.demandeur||"la personne"} est clôturée${typeof echeanceDDR==="function" && echeanceDDR(t) && (t.dateReponse||today())<=echeanceDDR(t) ? ", dans les délais" : ""}.`);
+  if (mod==="violations" && to("statut","close")) return C("Violation close", "Le dossier est complet et consigné au registre.");
+  if (mod==="aipd" && to("statut","validee")) return C("AIPD validée", `« ${t.titre||"Analyse"} » est validée et documentée.`);
+  if (mod==="conservation" && to("statut","realisee")) return C("Suppression effectuée", `${t.ref||"L'échéance"} est réalisée et tracée.`);
+  if (mod==="projets" && to("statut","service")) return C("Projet en service", `« ${t.nom||"Projet"} » est en service.`);
+  if (mod==="soustraitants" && to("contrat","signe")) return C("Contrat signé", `Le contrat de ${t.nom||"ce sous-traitant"} est signé.`);
+  if (mod==="formations" && (to("statut","realisee") || to("statut","terminee"))) return C("Formation réalisée", `« ${t.titre||t.nom||"Formation"} » est réalisée.`);
+  if (mod==="traitements"){
+    if (to("statut","actif") && was("statut")==="brouillon") return C("Fiche validée", `« ${t.nom||"Traitement"} » passe en actif dans le registre.`);
+    try { const nb = MODS.traitements.alerts(p).filter(a=>a.sev!=="info").length, na = MODS.traitements.alerts(t).filter(a=>a.sev!=="info").length;
+      if (nb > 0 && na===0) return C("Fiche à jour", `« ${t.nom||"Traitement"} » n'a plus aucun point à revoir.`); } catch {}
+  }
+}
+const _ps72 = persist;
+persist = async function(mod, id, data, action){
+  const prev = id && S.data[mod]?.get(id) ? structuredClone(S.data[mod].get(id)) : null;
+  const r = await _ps72.apply(this, arguments);
+  try { if (prev && ok72(action)) cheer72(mod, S.data[mod]?.get(id), prev, action); } catch(e){ console.error(e); }
+  return r;
+};
+/* l'ancien déclencheur (à l'enregistrement d'un formulaire) est repris par celui-ci */
+if (typeof cheer32==="function") cheer32 = function(){};
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
