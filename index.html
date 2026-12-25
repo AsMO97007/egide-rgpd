@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.25-b
+  Égide · version 2026.12.25-c
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4575,6 +4575,13 @@ li.crit .rv67-s{color:var(--crit)}
 @media (max-width:720px){.ex70-bar{flex-direction:column;align-items:flex-start}}
 .allgood svg{width:24px;height:24px;flex:none}
 
+/* ext71 */
+.arch71{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;padding:.9rem 1.1rem;border-radius:14px;background:var(--bg-2,rgba(0,0,0,.04));border:1px dashed var(--line-2,#c9ced6)}
+.arch71 b{display:block} .arch71 p{margin:.15rem 0 0;color:var(--muted);font-size:.86rem}
+.rv67 header .fx71{margin-left:auto}
+.fx71-none{font-size:.8rem;color:var(--muted)}
+.fx71-all{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1rem;padding:.7rem 1rem;border-radius:12px;background:linear-gradient(135deg,var(--primary-soft),transparent);border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);font-size:.88rem}
+
 </style>
 
 <div class="app">
@@ -5010,7 +5017,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.25-b";
+const EGIDE_VERSION = "2026.12.25-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -21575,6 +21582,137 @@ render = function(){ const r = _rn70.apply(this, arguments);
           cs.forEach(x=>{ if (x.textContent.trim()==="Suivi") { x.textContent = "À faire"; } if (x.textContent.trim()==="Plan d'actions") x.textContent = "Actions planifiées"; }); } }
     }
   } catch(e){ console.error(e); }
+  return r; };
+
+/* ===== ext71 : archiver un projet (détaché de tout, rattaché à la restauration) · corriger automatiquement les fiches ===== */
+
+/* ---------- 1. Archivage des projets ---------- */
+MODS.projets.opts.statut.archive = {l:"Archivé", tone:"neutral"};
+if (!MODS.projets.closed.includes("archive")) MODS.projets.closed.push("archive");
+const REF_MODS71 = () => MOD_KEYS.filter(m=>m!=="projets" && S.data[m]);
+async function archPrj71(id){
+  const p = S.data.projets.get(id); if (!p || !W() || p.statut==="archive") return;
+  const snap = {statut:p.statut, traitementIds:arr(p.traitementIds), refs:[], acts:[], liens:[], le:today()};
+  try {
+    /* références vers le projet dans les autres fiches */
+    for (const m of REF_MODS71()) for (const r of items(m)){
+      if (m==="actions" && r.lienMod==="projets" && r.lienId===id) continue;
+      const ch = {}; for (const [k, v] of Object.entries(r)){ if (k==="history" || k.startsWith("_")) continue;
+        if (v===id){ ch[k] = ""; snap.refs.push({m, id:r._id, k, t:"s"}); }
+        else if (Array.isArray(v) && v.includes(id)){ ch[k] = v.filter(x=>x!==id); snap.refs.push({m, id:r._id, k, t:"a"}); } }
+      if (Object.keys(ch).length) await persist(m, r._id, {...r, ...ch}, `Projet ${p.ref||p.nom} archivé : lien retiré`);
+    }
+    /* actions du projet encore ouvertes : retirées du plan */
+    for (const a of items("actions").filter(a=>a.lienMod==="projets" && a.lienId===id && a.statut!=="fait")){
+      snap.acts.push({id:a._id, statut:a.statut}); await persist("actions", a._id, {...a, statut:"fait", autoClosed:true, closedWhy64:`projet ${p.ref||p.nom} archivé`, arch71:id}, "Action retirée : projet archivé"); }
+    /* pièces partagées avec le projet */
+    for (const pc of [...S.pieces.values()]){ if (arr(pc.liens).some(l=>l.mod==="projets" && l.id===id)){ snap.liens.push(pc._id); const b = {...pc, liens:arr(pc.liens).filter(l=>!(l.mod==="projets" && l.id===id))}; delete b._id; await S.db.collection("pieces").doc(pc._id).set(b); S.pieces.set(pc._id, {...b, _id:pc._id}); } }
+    const cur = S.data.projets.get(id);
+    await persist("projets", id, {...cur, statut:"archive", traitementIds:[], arch71:snap}, "Projet archivé : détaché des fiches et actions");
+    const n = snap.traitementIds.length + snap.refs.length, a = snap.acts.length;
+    toast(`Projet archivé. ${n ? `${n} lien${n>1?"s":""} retiré${n>1?"s":""}` : "Aucun lien"}${a ? `, ${a} action${a>1?"s":""} retirée${a>1?"s":""} du plan` : ""}. « Restaurer » les remettra.`);
+  } catch(e){ writeError(e); }
+  render();
+}
+async function restPrj71(id){
+  const p = S.data.projets.get(id); if (!p || !W()) return; const s = p.arch71 || {};
+  try {
+    for (const x of arr(s.refs)){ const r = S.data[x.m]?.get(x.id); if (!r) continue;
+      const v = x.t==="s" ? (r[x.k] ? r[x.k] : id) : [...new Set([...arr(r[x.k]), id])];
+      if (JSON.stringify(v)!==JSON.stringify(r[x.k])) await persist(x.m, x.id, {...r, [x.k]:v}, `Projet ${p.ref||p.nom} restauré : lien rétabli`); }
+    for (const x of arr(s.acts)){ const a = S.data.actions.get(x.id); if (a && a.statut==="fait" && a.arch71===id){ const {arch71, closedWhy64, autoClosed, ...b} = a; await persist("actions", x.id, {...b, statut:x.statut||"a_faire"}, "Action rétablie : projet restauré"); } }
+    for (const pid of arr(s.liens)){ const pc = S.pieces.get(pid); if (pc && !arr(pc.liens).some(l=>l.mod==="projets" && l.id===id)){ const b = {...pc, liens:[...arr(pc.liens), {mod:"projets", id}]}; delete b._id; await S.db.collection("pieces").doc(pid).set(b); S.pieces.set(pid, {...b, _id:pid}); } }
+    const trts = arr(s.traitementIds).filter(t=>S.data.traitements.has(t));
+    const cur = S.data.projets.get(id); const {arch71, ...b} = cur;
+    await persist("projets", id, {...b, statut:s.statut && s.statut!=="archive" ? s.statut : "abandonne", traitementIds:[...new Set([...arr(cur.traitementIds), ...trts])]}, "Projet restauré : liens rétablis");
+    toast(`Projet restauré et de nouveau rattaché${trts.length ? ` à ${trts.length} traitement${trts.length>1?"s":""}` : ""}${arr(s.acts).length ? `, ${s.acts.length} action${s.acts.length>1?"s":""} rétablie${s.acts.length>1?"s":""}` : ""}.`);
+  } catch(e){ writeError(e); }
+  render();
+}
+const _db71 = deleteBlock;
+deleteBlock = function(t){ let h = _db71.apply(this, arguments); if (S.mod!=="projets" || !W() || S.confirmDel) return h;
+  const b = t.statut==="archive" ? `<button class="btn" data-action="prj71-rest" data-id="${esc(t._id)}">Restaurer le projet</button>` : `<button class="btn" data-action="prj71-arch" data-id="${esc(t._id)}" title="Le projet est détaché des fiches de traitement, des actions et des pièces. Restaurer le rattache de nouveau.">Archiver</button>`;
+  return h.replace(`<div class="actions">`, `<div class="actions">${b}`); };
+Object.assign(lot30Actions, {
+  async "prj71-arch"(el){ const p = S.data.projets.get(el.dataset.id); if (!p) return;
+    const r = await ask65({title:"Archiver ce projet ?", text:`« ${esc(p.nom||"")} » sera détaché des fiches de traitement, des AIPD, des actions et des pièces. Ses actions ouvertes sortiront du plan. <b>Restaurer</b> remettra tous ces liens.`, label:"Motif (facultatif)", ph:"Ex. : projet abandonné en comité du 12/12", ok:"Archiver", need:false});
+    if (r){ if (r.motif){ const c = S.data.projets.get(p._id); await persist("projets", p._id, {...c, motifArch71:r.motif}, "Motif d'archivage : " + r.motif); } archPrj71(p._id); } },
+  "prj71-rest"(el){ restPrj71(el.dataset.id); },
+});
+/* bandeau sur un projet archivé */
+const _rn71 = render;
+render = function(){ const r = _rn71.apply(this, arguments);
+  try { const host = document.querySelector("#main .view");
+    if (host && S.view==="detail" && S.mod==="projets"){ const p = S.data.projets.get(S.selId);
+      if (p?.statut==="archive" && !host.querySelector(".arch71")){ const s = p.arch71 || {}; const n = arr(s.traitementIds).length + arr(s.refs).length;
+        const h = `<div class="arch71"><div><b>Projet archivé${s.le?` le ${fmtD(s.le)}`:""}</b><p>${p.motifArch71?`Motif : ${esc(p.motifArch71)}. `:""}Il n'est plus rattaché à aucune fiche ni action${n||arr(s.acts).length?` (${n} lien${n>1?"s":""} et ${arr(s.acts).length} action${arr(s.acts).length>1?"s":""} mis de côté)`:""}.</p></div>${W()?`<button class="btn sm" data-action="prj71-rest" data-id="${esc(p._id)}">Restaurer et rattacher</button>`:""}</div>`;
+        const hd = host.querySelector(":scope > .dhero, :scope > .edhero"); hd ? hd.insertAdjacentHTML("afterend", h) : host.insertAdjacentHTML("afterbegin", h);
+        host.querySelectorAll(".panel").forEach(x=>{ if (/^Pour avancer/.test(x.querySelector("h2")?.textContent||"")) x.hidden = true; }); } }
+    if (host && S.view==="detail" && S.mod==="traitements") fixBtnDom71();
+  } catch(e){ console.error(e); }
+  return r; };
+
+/* ---------- 2. Corriger automatiquement les points d'une fiche ---------- */
+const nAl71 = t => MODS.traitements.alerts(t).filter(a=>a.sev!=="info").length;
+/* corrections sûres, appliquées sur une copie de la fiche */
+function autoFix71(t){
+  const d = structuredClone(t); const done = [];
+  try { complete70(d).forEach(x=>done.push(x)); } catch {}
+  try { for (const g of ptAllGaps(d)){ if (typeof g.patch==="function"){ const before = JSON.stringify(d); g.patch(d); if (JSON.stringify(d)!==before) done.push(g.fix || g.t); } } } catch {}
+  if (!d.prochaineRevue){ const base = d.derniereRevue || today(); const x = new Date(base+"T00:00:00"); x.setFullYear(x.getFullYear()+1); d.prochaineRevue = x.toISOString().slice(0,10); done.push("date de la prochaine revue (dans un an)"); }
+  delete d.ex70Fill;
+  return {d, done:[...new Set(done.filter(Boolean))]};
+}
+const needSt71 = t => arr(t.stL).filter(r=>r.nom?.trim() && !r.stId && !stOfName(r.nom));
+async function applyFix71(id, quiet){
+  const t = S.data.traitements.get(id); if (!t || !W()) return {done:[], before:0, after:0};
+  const before = nAl71(t); const {d, done} = autoFix71(t); const snap = structuredClone(t);
+  const st = needSt71(d);
+  if (done.length){ const {_id, ...b} = d; await persist("traitements", id, {...b, fix71:{le:today(), quoi:done}}, "Correction automatique : " + done.join(", ")); }
+  for (const r of st){ try { await ensureSt68("new:" + r.nom); done.push(`fiche sous-traitant « ${r.nom} » créée`); } catch {} }
+  const after = nAl71(S.data.traitements.get(id));
+  return {done, before, after, snap};
+}
+function fixBtnDom71(){
+  const box = document.querySelector(".rv67"); if (!box || box.querySelector(".fx71") || !W()) return;
+  const t = S.data.traitements.get(S.selId); if (!t) return; const {done} = autoFix71(t); const st = needSt71(t).length;
+  const n = done.length + st; const hd = box.querySelector("header");
+  hd.insertAdjacentHTML("beforeend", n ? `<button type="button" class="btn sm primary fx71" data-action="fx71" data-id="${esc(t._id)}" title="${esc([...done, ...needSt71(t).map(r=>`fiche sous-traitant « ${r.nom} »`)].join("\n"))}">✨ Corriger automatiquement (${n})</button>` : `<span class="fx71 fx71-none">Le reste demande votre réponse</span>`);
+}
+async function runFix71(id){
+  const r = await applyFix71(id);
+  if (!r.done.length){ toast("Rien à corriger automatiquement : les points restants demandent votre réponse."); return; }
+  const fixed = Math.max(0, r.before - r.after);
+  toastUndo(`Égide a complété : ${r.done.join(", ")}.${fixed ? ` ${fixed} point${fixed>1?"s":""} réglé${fixed>1?"s":""}.` : ""}${r.after ? ` Reste ${r.after} point${r.after>1?"s":""} qui demande${r.after>1?"nt":""} votre réponse.` : " La fiche est à jour."}`,
+    async()=>{ const {_id, ...b} = r.snap; await persist("traitements", _id, b, "Correction automatique annulée"); });
+  render();
+}
+const C71 = new Map();
+const can71 = t => { const k = t._id + "|" + (t.dateMaj||"") + "|" + S.data.soustraitants.size + "|" + S.data.projets.size; const c = C71.get(t._id); if (c && c.k===k) return c.v; const v = !!(autoFix71(t).done.length || needSt71(t).length); C71.set(t._id, {k, v}); return v; };
+/* toutes les fiches d'un coup */
+async function runAll71(){
+  const L = items("traitements").filter(t=>t.statut!=="archive" && !t.exemple);
+  const todo = L.filter(t=>autoFix71(t).done.length || needSt71(t).length);
+  if (!todo.length){ toast("Aucune correction automatique possible : les points restants demandent votre réponse."); return; }
+  const r0 = await ask65({title:`Corriger automatiquement ${todo.length} fiche${todo.length>1?"s":""} ?`, text:`Égide complète ce qu'il peut déduire (bases légales évidentes, mesures de sécurité recommandées, caractère obligatoire, outils, modalités du consentement, date de revue, fiches sous-traitants manquantes). Chaque ajout est noté dans l'historique de la fiche et peut être annulé.`, label:"Note (facultatif)", need:false, ok:"Corriger"});
+  if (!r0) return;
+  const snaps = []; let pts = 0, fic = 0;
+  for (const t of todo){ const r = await applyFix71(t._id, true); if (r.done.length){ fic++; snaps.push(r.snap); pts += Math.max(0, r.before - r.after); } }
+  const left = L.reduce((n, t)=>n + nAl71(S.data.traitements.get(t._id) || t), 0);
+  toastUndo(`${fic} fiche${fic>1?"s":""} complétée${fic>1?"s":""}, ${pts} point${pts>1?"s":""} réglé${pts>1?"s":""}. Restent ${left} point${left>1?"s":""} qui demandent votre réponse.`,
+    async()=>{ for (const s of snaps){ const {_id, ...b} = s; await persist("traitements", _id, b, "Correction automatique annulée"); } });
+  render();
+}
+Object.assign(lot30Actions, { "fx71"(el){ runFix71(el.dataset.id); }, "fx71-all"(){ runAll71(); } });
+/* bouton global dans « À faire » et dans le registre */
+const _rn71b = render;
+render = function(){ const r = _rn71b.apply(this, arguments);
+  try { if (!W()) return r; const host = document.querySelector("#main .view");
+    const where = S.view==="alertes" ? host?.querySelector(".af70") : (S.view==="list" && S.mod==="traitements") ? host?.querySelector(".vw32, .lbar, .toolbar") : null;
+    if (where && !host.querySelector(".fx71-all")){
+      const n = items("traitements").filter(t=>t.statut!=="archive" && !t.exemple && can71(t)).length;
+      if (n) where.insertAdjacentHTML("afterend", `<div class="fx71-all"><span>✨ Égide peut compléter automatiquement <b>${n} fiche${n>1?"s":""}</b> (ce qui se déduit sans vous).</span><button type="button" class="btn sm primary" data-action="fx71-all">Corriger automatiquement</button></div>`);
+    } } catch(e){ console.error(e); }
   return r; };
 
 /* ================= Exports ================= */
