@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.24-j
+  Égide · version 2026.12.25-b
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4542,6 +4542,39 @@ li.crit .rv67-s{color:var(--crit)}
 .ct68-lk{grid-column:1/-1}
 @media (max-width:720px){.ct68-r{grid-template-columns:auto minmax(0,1fr)}.ct68-a{grid-column:1/-1;justify-content:flex-start}}
 
+/* ext69 */
+.sensh-a{display:inline-flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+.sensh-no{margin:.5rem 0 0;font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.sensh-no .chip{display:inline-flex;gap:.35rem;align-items:center}
+.rv69-i{margin-top:.5rem!important}
+.rv69-i li{border-left-color:var(--line-2,#c9ced6)!important} .rv69-i .rv67-s{color:var(--muted)!important}
+.rv67.rv69-soft{border-color:var(--line)}
+.pre69{display:block;margin-top:.3rem;font-size:.76rem;color:#7A4B00;background:color-mix(in srgb,#E89B2B 12%,transparent);border-radius:8px;padding:.25rem .55rem;width:max-content;max-width:100%}
+.pre69 .lnk{font-size:.76rem;margin-left:.4rem}
+
+/* ext70 */
+.att70{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin-top:.45rem;grid-column:2/-1}
+.att70-b{display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.78rem;font-weight:600;color:var(--primary);background:transparent;border:1px dashed color-mix(in srgb,var(--primary) 45%,transparent);border-radius:999px;padding:.22rem .65rem;cursor:pointer}
+.att70-b:hover,.att70-b:focus-within,.att70-b:focus-visible{background:var(--primary-soft);border-style:solid;outline:none}
+.att70-c{display:inline-flex;align-items:center;font-size:.8rem;background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:999px;padding:.18rem .6rem}
+.att70-n{font-size:.78rem;color:var(--muted)}
+.att70-f{flex-basis:100%}
+.ex70-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;padding:.9rem 1.1rem;border-radius:14px;background:linear-gradient(135deg,var(--primary-soft),color-mix(in srgb,var(--primary) 4%,transparent));border:1px solid color-mix(in srgb,var(--primary) 25%,transparent)}
+.ex70-bar b{display:block;font-size:.95rem} .ex70-bar span{font-size:.84rem;color:var(--ink)}
+.ex70-bar.off{background:transparent;border-style:dashed;padding:.55rem .9rem} .ex70-bar.off span{color:var(--muted)}
+.ex70-a{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;flex:none}
+#edit-form.ex70 .f:not([data-ex70]),#edit-form.ex70 section.ex70-hide,#edit-form.ex70 .sensh,#edit-form.ex70 .riskh,#edit-form.ex70 .sensx,#edit-form.ex70 .rf-sug-ed,#edit-form.ex70 .pre69{display:none!important}
+#edit-form.ex70 [data-ex70] .f{display:block!important}
+.editor.ex70-ed .steps,.editor.ex70-ed .snav,.editor.ex70-ed > nav{display:none}
+.editor.ex70-ed{grid-template-columns:minmax(0,1fr)!important}
+.af70{display:inline-flex;gap:.3rem;padding:.3rem;margin:.2rem 0 1.1rem;border-radius:12px;background:var(--bg-2,rgba(0,0,0,.04));border:1px solid var(--line)}
+.af70 button{font:inherit;font-size:.88rem;font-weight:600;border:0;background:transparent;color:var(--muted);padding:.45rem .9rem;border-radius:9px;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center}
+.af70 button span{font-size:.75rem;background:var(--line);color:var(--ink);border-radius:999px;padding:.05rem .45rem}
+.af70 button.on{background:var(--surface,#fff);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.af70 button.on span{background:var(--primary);color:#fff}
+@media (max-width:720px){.ex70-bar{flex-direction:column;align-items:flex-start}}
+.allgood svg{width:24px;height:24px;flex:none}
+
 </style>
 
 <div class="app">
@@ -4977,7 +5010,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.24-j";
+const EGIDE_VERSION = "2026.12.25-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -21358,6 +21391,191 @@ linkSave = async function(){ const L = S.linkForm; if (L && L.mod==="soustraitan
 Object.assign(lot30Actions, {
   "ct68-lk"(el){ if (S.mod && S.selId) S.pjOpen = S.mod+"|"+S.selId; S.linkForm = {mod:"soustraitants", rid:el.dataset.rid, cat:"dpa", desc:"Contrat "+(el.dataset.n||""), c68:true}; render(); setTimeout(()=>{ $("#lk-url")?.focus(); const t = $("#lk-t"); if (t && !t.value) t.value = "Contrat " + (el.dataset.n||""); }, 30); },
 });
+
+/* ===== ext69 : un seul bloc « points à revoir », indices sensibles réfutables, champs pré-remplis ===== */
+
+/* ---------- 1. Indices de données sensibles : « Ce n'est pas le cas » ---------- */
+const _sh69 = sensHints;
+sensHints = function(t){ const no = new Set(arr(t?.sensFaux)); return _sh69.apply(this, arguments).filter(h=>!no.has(h.cat)); };
+const _sp69 = sensPanel;
+sensPanel = function(d){
+  let h = _sp69.apply(this, arguments);
+  h = h.replace(/(<button type="button" class="btn sm" data-action="sens-add" data-v="([^"]*)">Cocher<\/button>)/g, (m, b, v) => `<span class="sensh-a">${b}<button type="button" class="btn sm ghost" data-action="sens-faux" data-v="${v}">Ce n'est pas le cas</button></span>`);
+  const no = arr(d.sensFaux);
+  if (no.length) h += `<p class="sensh-no">Indices écartés : ${no.map(c=>`<span class="chip">${esc(c)} <button type="button" class="lnk" data-action="sens-faux-x" data-v="${esc(c)}" aria-label="Rétablir l'indice ${esc(c)}">rétablir</button></span>`).join(" ")}</p>`;
+  return h;
+};
+Object.assign(lot30Actions, {
+  "sens-faux"(el){ if (!S.draft) return; const v = el.dataset.v; S.draft.sensFaux = [...new Set([...arr(S.draft.sensFaux), v])]; S.dirty = true; render(); toast(`« ${v} » : indice écarté pour cette fiche. Il ne sera plus signalé.`); },
+  "sens-faux-x"(el){ if (!S.draft) return; S.draft.sensFaux = arr(S.draft.sensFaux).filter(x=>x!==el.dataset.v); S.dirty = true; render(); },
+});
+
+/* ---------- 2. Un seul bloc « points à revoir » ---------- */
+const _box67 = box67;
+box67 = function(t){
+  const all = MODS.traitements.alerts(t); const L = all.filter(a=>a.sev!=="info"), I2 = all.filter(a=>a.sev==="info");
+  if (!all.length) return "";
+  const li = a => `<li class="${a.sev}"><span class="rv67-s">${SEVL67[a.sev]||"Conseil"}</span><div class="rv67-t"><b>${esc(a.t)}</b>${a.s?`<small>${esc(a.s)}</small>`:""}</div>${fixBtn67(t, a)}</li>`;
+  const open = S.rv69===t._id || !L.length;
+  return `<section class="rv67 ${L.length?"":"rv69-soft"}" aria-labelledby="rv67-h"><header><h2 id="rv67-h">${L.length ? (L.length===1?"Le point à revoir":`Les ${L.length} points à revoir`) : "Suggestions d'amélioration"}</h2><span>${L.length?"Ce qui empêche la fiche d'être à jour, et où le corriger.":"Facultatif : la fiche est à jour."}</span></header>
+    ${L.length?`<ol>${L.map(li).join("")}</ol>`:""}
+    ${I2.length ? (L.length ? `<p class="rv67-more">${I2.length} suggestion${I2.length>1?"s":""} d'amélioration facultative${I2.length>1?"s":""} : <button type="button" class="lnk" data-action="rv69-tog" data-id="${esc(t._id)}" aria-expanded="${open}">${open?"masquer":"les voir"}</button></p>` : "") + (open ? `<ol class="rv69-i">${I2.map(li).join("")}</ol>` : "") : ""}</section>`;
+};
+Object.assign(lot30Actions, { "rv69-tog"(el){ S.rv69 = S.rv69===el.dataset.id ? null : el.dataset.id; render(); } });
+const _rn69 = render;
+render = function(){ const r = _rn69.apply(this, arguments);
+  try { if (S.view==="detail" && S.mod==="traitements"){ const host = document.querySelector("#main .view");
+      if (host && host.querySelector(".rv67")) host.querySelectorAll(".panel.dalerts").forEach(p=>p.hidden = true); }
+    if (S.view==="edit" && S.mod==="traitements" && S.draft) pre69(); } catch(e){ console.error(e); }
+  return r; };
+
+/* ---------- 3. Champs pré-remplis par Égide (à vérifier) ---------- */
+const TOOLS69 = ["Microsoft 365","Office 365","Excel","Word","PowerPoint","SharePoint","Teams","Outlook","OneDrive","Power BI","Power Apps","Forms","SAP","Workday","Nibelis","Lucca","PayFit","Silae","ADP","Cegid","Sage","Oracle","Salesforce","HubSpot","Zoho","Google Workspace","Gmail","Google Drive","Slack","Zoom","Webex","Jira","Confluence","ServiceNow","GLPI","DocuSign","Yousign","Youtrust","Welcome to the Jungle","LinkedIn","Indeed","Taleo","Concur","Coupa","Mailchimp","Brevo","Sendinblue","Eventbrite","Typeform","SurveyMonkey","Qualtrics","Doctolib","Karos","Klaxit","Waze","WhatsApp","Signal"];
+const toolRe69 = n => new RegExp(`(^|[^\\p{L}\\d])${n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}($|[^\\p{L}\\d])`, "iu");
+function toolsOf69(d){
+  const txt = [d.nom, d.finalites, d.description, d.notes, d.consentModalites, arr(d.stL).map(r=>`${r.nom} ${r.role||""}`).join(" "), d.transfertDetail, d.hebergement].join(" \n ");
+  const out = TOOLS69.filter(n=>toolRe69(n).test(txt));
+  arr(d.stL).forEach(r=>{ if (r.nom && !out.some(o=>norm2(r.nom).includes(norm2(o)) || norm2(o).includes(norm2(r.nom))) && /logiciel|saas|plateforme|outil|application|solution|cloud|h[ée]bergement|messagerie|crm|sirh|signature/i.test(r.role||"") && !out.some(o=>norm2(o)===norm2(r.nom))) out.push(r.nom.trim()); });
+  items("projets").filter(p=>arr(p.traitementIds).includes(d._id) && p.fournisseur).forEach(p=>{ if (!out.some(o=>norm2(p.fournisseur).includes(norm2(o)) || norm2(o).includes(norm2(p.fournisseur)))) out.push(p.fournisseur.trim()); });
+  return [...new Set(out)].slice(0, 12).join(", ");
+}
+function oblig69(d){
+  const L = finL(d).filter(x=>x.f.trim()); const by = k => L.filter(x=>x.b===k).map(x=>x.f.trim().replace(/[.;]$/,"").toLowerCase());
+  const B = basesOf(d); if (!B.length) return "";
+  const p = [], j = a => a.length ? ` (${a.slice(0,2).join(", ")}${a.length>2?"…":""})` : "";
+  if (B.includes("obligation_legale")) p.push(`Obligatoires lorsqu'un texte les impose${j(by("obligation_legale"))} : sans elles, l'entreprise ne peut pas respecter son obligation légale`);
+  if (B.includes("mission_publique")) p.push(`Obligatoires pour l'exercice de la mission d'intérêt public${j(by("mission_publique"))}`);
+  if (B.includes("contrat")) p.push(`Obligatoires pour conclure ou exécuter le contrat${j(by("contrat"))} : sans elles, il ne peut pas être conclu ou exécuté`);
+  if (B.includes("interet_legitime")) p.push(`Les informations marquées d'un astérisque sont nécessaires${j(by("interet_legitime"))} ; les autres sont facultatives`);
+  if (B.includes("consentement")) p.push(`Facultatives lorsque la personne donne son accord${j(by("consentement"))} : refuser ou retirer cet accord est sans conséquence pour elle`);
+  if (B.includes("interets_vitaux")) p.push(`Communiquées pour protéger la vie de la personne ou d'un tiers`);
+  return p.join(". ") + ".";
+}
+const CONS69 = "Case à cocher non pré-cochée, distincte des conditions générales, au moment de la collecte ; date, heure et texte accepté conservés comme preuve ; retrait à tout moment, aussi simplement que l'accord a été donné (lien dans chaque message ou demande au DPO), sans conséquence pour la personne.";
+const PRE69 = {obligatoire:{f:oblig69, l:"d'après les bases légales"}, outils:{f:toolsOf69, l:"d'après les sous-traitants, projets et textes de la fiche"}, consentModalites:{f:d=>basesOf(d).includes("consentement")?CONS69:"", l:"modèle conforme à l'art. 7, à adapter"}};
+function pre69(){
+  const d = S.draft; const key = d._id || "new"; S.p69 = S.p69 && S.p69.id===key ? S.p69 : {id:key, k:{}};
+  for (const [k, P] of Object.entries(PRE69)){
+    const el = document.getElementById("e-"+k); if (!el) continue;
+    if (!String(d[k]||"").trim() && !S.p69.k[k] && !S.p69["no_"+k]){ const v = P.f(d); if (v){ d[k] = v; el.value = v; S.p69.k[k] = v; } }
+    const f = el.closest(".f"); if (!f) continue; f.querySelector(".pre69")?.remove();
+    if (S.p69.k[k] && d[k]===S.p69.k[k]) f.insertAdjacentHTML("beforeend", `<span class="pre69">Proposé par Égide ${esc(P.l)} · à vérifier <button type="button" class="lnk" data-action="pre69-x" data-k="${k}">Effacer</button></span>`);
+  }
+}
+document.addEventListener("input", e => { const k = e.target?.dataset?.field; if (S.p69 && k && S.p69.k[k]){ const f = e.target.closest(".f"); f?.querySelector(".pre69")?.remove(); } });
+Object.assign(lot30Actions, { "pre69-x"(el){ const k = el.dataset.k; if (!S.draft) return; S.draft[k] = ""; S.p69["no_"+k] = true; delete S.p69.k[k]; const i = document.getElementById("e-"+k); if (i){ i.value = ""; i.focus(); } el.closest(".pre69")?.remove(); } });
+
+/* ===== ext70 : trombone dans la fiche · mode express · « À faire » unique ===== */
+
+/* ---------- 1. Joindre sur place, à côté du champ ---------- */
+const ATT70 = {
+  traitements: {informationPersonnes:["information","Mention d'information"], consentModalites:["consentement","Preuve du consentement"], accordConjoint:["contrat","Accord de responsabilité conjointe"], aipd:["rapport","AIPD"], transfertGaranties:["dpa","Garanties du transfert"], sensiblesJustif:["procedure","Justification de l'exception (art. 9)"]},
+  soustraitants: {garanties:["dpa","Garanties du transfert"]},
+  aipd: {},
+};
+const recId70 = () => S.view==="edit" ? S.draft?._id : S.selId;
+function attHTML70(mod, id, k, cat, lab){
+  const P = piecesOf(mod, id).filter(p=>p.categorie===cat && (!p.champ70 || p.champ70===k));
+  const busy = S.pjBusy && S.pjBusy.key===mod+"/"+id;
+  const lk = S.linkForm && S.linkForm.a70===k && S.linkForm.rid===id;
+  return `<div class="att70" data-k70="${k}">${P.map(p=>`<span class="att70-c"><button type="button" class="lnk" data-action="pj-open" data-id="${esc(p._id)}">${pjIsLink(p)?"🔗":"📎"} ${esc(p.nom)}</button></span>`).join("")}
+    ${pjCanUp() ? `<label class="att70-b ${busy?"busy":""}" title="Joindre un fichier (${esc(lab)})">📎 ${P.length?"Autre fichier":"Joindre un fichier"}<input type="file" multiple accept="${PJ_ACCEPT}" data-pjin data-mod="${mod}" data-rid="${esc(id)}" data-cat="${cat}" data-desc="${esc(lab)}" data-champ70="${k}" hidden></label><button type="button" class="att70-b" data-action="att70-lk" data-mod="${mod}" data-rid="${esc(id)}" data-cat="${cat}" data-k="${k}" data-l="${esc(lab)}">🔗 Coller un lien</button>` : ""}
+    ${lk ? `<div class="att70-f">${linkForm()}</div>` : ""}</div>`;
+}
+function att70(){
+  const mod = S.mod, M = ATT70[mod]; if (!M || (S.view!=="edit")) return;
+  const form = document.getElementById("edit-form") || document.querySelector("#main .view form"); if (!form) return;
+  const id = recId70();
+  for (const [k, [cat, lab]] of Object.entries(M)){
+    const el = form.querySelector(`[data-field="${k}"], #e-${k}`); const f = el?.closest(".f"); if (!f || f.hidden) continue;
+    f.querySelector(".att70")?.remove();
+    if (!id){ f.insertAdjacentHTML("beforeend", `<div class="att70"><span class="att70-n">📎 Enregistrez une première fois la fiche pour joindre un document ici.</span></div>`); continue; }
+    f.insertAdjacentHTML("beforeend", attHTML70(mod, id, k, cat, lab));
+  }
+}
+/* le champ d'origine est gardé sur la pièce, pour l'afficher au bon endroit */
+document.addEventListener("change", e => { const i = e.target; if (i?.dataset?.champ70) S.champ70 = {k:i.dataset.champ70, at:Date.now()}; }, true);
+const _pju70 = pjUpload;
+pjUpload = async function(files, mod, rid){ const ch = S.champ70 && Date.now()-S.champ70.at < 4000 ? S.champ70.k : null; S.champ70 = null;
+  const before = new Set(S.pieces.keys()); const r = await _pju70.apply(this, arguments);
+  if (ch){ for (const [id, p] of S.pieces){ if (!before.has(id)){ const b = {...p, champ70:ch}; delete b._id; try { await S.db.collection("pieces").doc(id).set(b); S.pieces.set(id, {...b, _id:id}); } catch {} } } render(); }
+  return r; };
+const _lks70 = linkSave;
+linkSave = async function(){ const L = S.linkForm; const ch = L?.a70; const before = new Set(S.pieces.keys()); const r = await _lks70.apply(this, arguments);
+  if (ch){ for (const [id, p] of S.pieces){ if (!before.has(id)){ const b = {...p, champ70:ch}; delete b._id; try { await S.db.collection("pieces").doc(id).set(b); S.pieces.set(id, {...b, _id:id}); } catch {} } } render(); }
+  return r; };
+Object.assign(lot30Actions, {
+  "att70-lk"(el){ S.linkForm = {mod:el.dataset.mod, rid:el.dataset.rid, cat:el.dataset.cat, desc:el.dataset.l, a70:el.dataset.k}; render();
+    setTimeout(()=>{ const t = $("#lk-t"); if (t && !t.value) t.value = el.dataset.l; $("#lk-url")?.focus(); }, 30); },
+});
+
+/* ---------- 2. Mode express ---------- */
+const EX70_KEY = "egide-ex70";
+const ex70On = () => S.view==="edit" && S.mod==="traitements" && S.draft && (S.ex70?.id===(S.draft._id||"new") ? S.ex70.on : (!S.draft._id && LS33.get(EX70_KEY, true)!==false));
+const EX70_SEL = ['#e-nom', '#e-service-sel', '[data-field="service"]', '#finl', '[data-arr="personnes"]', '[data-arr="donnees"]', '[data-field="destinatairesInternes"]', '#e-destinatairesInternes', '[data-field="destinatairesExternes"]', '#e-destinatairesExternes', '#e-conservation', '#e-durref'];
+/* ce qu'Égide complète : bases légales, mesures de sécurité, précisions, champs de collecte */
+function complete70(d){
+  const done = [];
+  if (Array.isArray(d.finalitesL) || String(d.finalites||"").trim()){
+    const L = finL(d).filter(x=>x.f.trim()); let n = 0; L.forEach(x=>{ if (!x.b){ const g = baseGuess(x.f); if (g){ x.b = g; n++; } } });
+    if (n){ d.finalitesL = L; d.finalites = L.map(x=>x.f).join("\n"); done.push(`${n} base${n>1?"s":""} légale${n>1?"s":""}`); } }
+  for (const k of ["sec","dd","trhue","nir"]){ const F = FIX.find(f=>f.k===k); try { if (F && F.ok(d)){ F.ap(d); done.push({sec:"mesures de sécurité recommandées", dd:"précisions sur les données", trhue:"transferts hors UE", nir:"usage du NIR"}[k]); } } catch {} }
+  for (const [k, P] of Object.entries(PRE69)){ if (!String(d[k]||"").trim()){ const v = P.f(d); if (v){ d[k] = v; done.push({obligatoire:"caractère obligatoire des réponses", outils:"outils utilisés", consentModalites:"modalités du consentement"}[k]); } } }
+  if (done.length) d.ex70Fill = {le:today(), quoi:done};
+  return done;
+}
+function ex70Dom(){
+  const form = document.getElementById("edit-form"); if (!form) return; const on = ex70On();
+  form.classList.toggle("ex70", on); document.querySelector("#main .view .editor")?.classList.toggle("ex70-ed", on);
+  const host = document.querySelector("#main .view"); host.querySelector(".ex70-bar")?.remove();
+  if (on){
+    form.querySelectorAll("[data-ex70]").forEach(x=>x.removeAttribute("data-ex70"));
+    EX70_SEL.forEach(s=>form.querySelectorAll(s).forEach(el=>{ const f = el.closest(".f") || el.closest(".finbox") || el.parentElement; f?.setAttribute("data-ex70","1"); }));
+    form.querySelectorAll("section.panel").forEach(sec=>sec.classList.toggle("ex70-hide", !sec.querySelector("[data-ex70]")));
+  }
+  const bar = on ? `<div class="ex70-bar"><div><b>Mode express</b><span>Six questions suffisent : le nom, ce que fait le traitement, qui est concerné, quelles données, qui les reçoit, combien de temps. Égide complète le reste à l'enregistrement et le marque « à vérifier ».</span></div><span class="ex70-a"><button type="button" class="btn sm" data-action="ex70-fill">Compléter avec Égide maintenant</button><button type="button" class="lnk" data-action="ex70-off">Voir la fiche complète</button></span></div>`
+    : `<div class="ex70-bar off"><span>Trop de questions ? Le <b>mode express</b> n'affiche que l'essentiel et Égide complète le reste.</span><button type="button" class="lnk" data-action="ex70-on">Passer en mode express</button></div>`;
+  const anchor = host.querySelector(".editor"); anchor?.insertAdjacentHTML("beforebegin", bar);
+}
+Object.assign(lot30Actions, {
+  "ex70-on"(){ S.ex70 = {id:S.draft?._id||"new", on:true}; if (!S.draft?._id) LS33.set(EX70_KEY, true); render(); scrollTo({top:0}); },
+  "ex70-off"(){ S.ex70 = {id:S.draft?._id||"new", on:false}; if (!S.draft?._id) LS33.set(EX70_KEY, false); render(); },
+  "ex70-fill"(){ if (!S.draft) return; const done = complete70(S.draft); S.dirty = true; render(); toast(done.length ? `Égide a complété : ${done.join(", ")}. À vérifier dans la fiche complète.` : "Rien à compléter pour l'instant : remplissez d'abord les six questions."); },
+});
+const _sd70 = saveDraft;
+saveDraft = async function(){ let done = [];
+  if (ex70On() && S.draft){ done = complete70(S.draft); }
+  const r = await _sd70.apply(this, arguments);
+  if (done.length) setTimeout(()=>toast(`Fiche enregistrée. Égide a complété : ${done.join(", ")} (à vérifier).`), 400);
+  return r; };
+
+/* ---------- 3. « À faire » : points détectés + actions planifiées ---------- */
+NAV33.forEach(g=>{ if (Array.isArray(g.items)) g.items = g.items.filter(k=>k!=="mod:actions"); });
+const _nc70 = navCur;
+navCur = function(key){ if (key==="alertes" && S.mod==="actions" && ["list","detail","edit","import"].includes(S.view)) return true; if (key==="mod:actions") return false; return _nc70.apply(this, arguments); };
+function afTabs70(cur){
+  const al = (()=>{ try { return afCount().n||0; } catch { return 0; } })();
+  const ac = items("actions").filter(a=>a.statut!=="fait" && !a.exemple).length;
+  return `<nav class="af70" aria-label="À faire"><button type="button" class="${cur==="al"?"on":""}" data-action="af70" data-t="al" aria-current="${cur==="al"?"page":"false"}">Points détectés <span>${al}</span></button><button type="button" class="${cur==="ac"?"on":""}" data-action="af70" data-t="ac" aria-current="${cur==="ac"?"page":"false"}">Actions planifiées <span>${ac}</span></button></nav>`;
+}
+Object.assign(lot30Actions, { "af70"(el){ if (el.dataset.t==="al"){ go("alertes"); } else { S.mod = "actions"; go("list"); } scrollTo({top:0}); } });
+
+const _rn70 = render;
+render = function(){ const r = _rn70.apply(this, arguments);
+  try {
+    if (S.view==="edit"){ att70(); if (S.mod==="traitements") ex70Dom(); }
+    const host = document.querySelector("#main .view");
+    if (host && !host.querySelector(".af70")){
+      const t = S.view==="alertes" ? "al" : (S.mod==="actions" && S.view==="list") ? "ac" : null;
+      if (t){ const h1 = host.querySelector("h1"); const top = h1?.closest(".page-h, .phead, header, .vhead") || h1;
+        if (top) top.insertAdjacentHTML("afterend", afTabs70(t)); else host.insertAdjacentHTML("afterbegin", afTabs70(t));
+        if (h1) h1.textContent = "À faire";
+        if (t==="ac"){ const sub = h1?.parentElement?.querySelector("p, small, .sub, .muted"); if (sub && /fiche/.test(sub.textContent)){ const n = items("actions").filter(a=>a.statut!=="fait").length; sub.textContent = `${n} action${n>1?"s":""} en cours`; }
+          const bc = document.querySelector("#main .crumbs, #main nav[aria-label*=riane], #main .bc"); const cs = bc ? [...bc.querySelectorAll("a, span, b, strong")] : [];
+          cs.forEach(x=>{ if (x.textContent.trim()==="Suivi") { x.textContent = "À faire"; } if (x.textContent.trim()==="Plan d'actions") x.textContent = "Actions planifiées"; }); } }
+    }
+  } catch(e){ console.error(e); }
+  return r; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
