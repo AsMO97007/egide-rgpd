@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-g
+  Égide · version 2026.12.26-h
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4818,6 +4818,13 @@ body:has(#rb73) #toast{bottom:calc(var(--fabh,52px) + 175px)!important}
 #rb73.out .b76-msg{transform:translateY(-6px) scale(.96);filter:blur(3px);transition:opacity .25s,transform .25s,filter .25s}
 :root[data-theme="dark"] #rb73 .b76-msg,.dark #rb73 .b76-msg{box-shadow:0 10px 30px rgba(0,0,0,.4)}
 
+/* ext81 */
+.finj label{display:inline-flex;align-items:center;gap:.4rem}
+.fj81{font:inherit;font-size:.74rem;font-weight:600;color:#6B4FBB;background:color-mix(in srgb,#6B4FBB 9%,transparent);border:0;border-radius:999px;padding:.15rem .6rem;margin-left:.5rem;cursor:pointer;vertical-align:middle}
+.fj81:hover,.fj81:focus-visible{background:#6B4FBB;color:#fff;outline:none}
+.fj81-all{margin-left:1rem;color:#6B4FBB!important}
+.fj81-w{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}.fj81{width:auto!important;justify-self:start;display:inline-block}
+
 </style>
 
 <div class="app">
@@ -5253,7 +5260,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-g";
+const EGIDE_VERSION = "2026.12.26-h";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22449,6 +22456,78 @@ render = function(){ const r = _rn79.apply(this, arguments);
   return r; };
 
 /* ext80 : style seul */
+
+/* ===== ext81 : Égide rédige les justifications des bases légales ===== */
+/* textes de référence pour l'obligation légale, selon le sujet de la finalité */
+const LAW81 = [
+  [/paie|salaire|bulletin|rémunération/i, "Code du travail, art. L3243-1 et suivants (bulletin de paie) et Code de la sécurité sociale, art. L133-5-3 (déclaration sociale nominative)"],
+  [/dsn|déclaration sociale|cotisation|urssaf/i, "Code de la sécurité sociale, art. L133-5-3 (déclaration sociale nominative)"],
+  [/registre unique|entrée.*personnel|embauche|dpae/i, "Code du travail, art. L1221-10 (déclaration préalable à l'embauche) et L1221-13 (registre unique du personnel)"],
+  [/médecine du travail|visites? médicales?|santé au travail|aptitude/i, "Code du travail, art. L4624-1 et suivants (suivi individuel de l'état de santé)"],
+  [/accident du travail|maladie professionnelle|\bat\b|\bmp\b/i, "Code de la sécurité sociale, art. L441-1 et suivants (déclaration des accidents du travail)"],
+  [/formation|entretien professionnel|compétence/i, "Code du travail, art. L6315-1 (entretien professionnel) et L6321-1 (obligation d'adaptation)"],
+  [/égalité|index|écart de rémunération/i, "Code du travail, art. L1142-8 (index de l'égalité professionnelle)"],
+  [/handicap|oeth|doeth|travailleur handicapé/i, "Code du travail, art. L5212-1 et suivants (obligation d'emploi des travailleurs handicapés)"],
+  [/élection|cse|représentant du personnel|vote/i, "Code du travail, art. L2314-1 et suivants (élection du comité social et économique)"],
+  [/alerte|lanceur|signalement|sapin/i, "Loi n° 2016-1691 du 9 décembre 2016 (Sapin II), art. 8, modifiée par la loi n° 2022-401 (protection des lanceurs d'alerte)"],
+  [/harcèlement|discrimination/i, "Code du travail, art. L1152-4 et L1153-5 (prévention du harcèlement)"],
+  [/factur|comptab|fiscal|impôt/i, "Code de commerce, art. L123-22 et Livre des procédures fiscales, art. L102 B (conservation des pièces comptables)"],
+  [/blanchiment|lcb|kyc|connaissance client/i, "Code monétaire et financier, art. L561-2 et suivants (lutte contre le blanchiment)"],
+  [/temps de travail|horaire|astreinte|badge|pointage/i, "Code du travail, art. L3171-2 et D3171-8 (décompte de la durée du travail)"],
+  [/sécurité ferroviaire|habilitation|aptitude.*sécurité|epsf/i, "Code des transports, art. L2221-1 et suivants, et décret n° 2019-525 (sécurité ferroviaire et aptitudes)"],
+  [/drone|télépilote|aéronef/i, "Code des transports, art. L6214-1 et suivants, et règlement (UE) 2019/947 (exploitation des aéronefs sans équipage)"],
+  [/réquisition|autorité judiciaire|police/i, "Code de procédure pénale, art. 60-1 et 77-1-1 (réquisitions judiciaires)"],
+];
+const INT81 = [
+  [/vidéo|caméra|sécurité des biens|intrusion|vol/i, "assurer la sécurité des personnes et des biens sur les sites"],
+  [/sécurité|cyber|journalis|log|traçab|accès/i, "garantir la sécurité du système d'information et détecter les usages anormaux"],
+  [/satisfaction|qualité|amélior|enquête|avis/i, "améliorer la qualité de ses services"],
+  [/prospect|commercial|client|newsletter|marketing|événement/i, "développer et entretenir sa relation commerciale avec ses clients et partenaires professionnels"],
+  [/annuaire|organigramme|contact|messagerie|collabor/i, "permettre aux équipes de communiquer et de travailler ensemble"],
+  [/statistique|pilotage|reporting|tableau de bord/i, "piloter son activité à partir d'indicateurs"],
+  [/fraude|contentieux|litige|recouvrement/i, "prévenir la fraude et défendre ses droits en justice"],
+  [/archiv/i, "conserver la preuve de ses opérations"],
+];
+const join81 = (L, n=3) => { L = arr(L).filter(Boolean).map(x=>String(x).toLowerCase()); if (!L.length) return ""; const s = L.slice(0, n); return s.length>1 ? s.slice(0,-1).join(", ") + " et " + s.slice(-1) : s[0]; };
+const FEM81 = /(tion|sion|ure|ance|ence|ité|ise|ie|ée|ette|ade|aison|esse|ique|erie|ude|ère|eille)$/i;
+function art81(f){ const w = f.split(/\s+/)[0] || ""; const lw = w.toLowerCase();
+  if (/^(le|la|les|l'|un|une|des|du|ce|cette|ces)$/i.test(lw) || /^l'/i.test(lw)) return {np:f, fem:/^(la|une|cette)$/i.test(lw), pl:/^(les|des|ces)$/i.test(lw)};
+  const pl = /[sx]$/.test(lw) && lw.length>3 && !/(ès|us|is|os|ais)$/.test(lw); const fem = FEM81.test(lw.replace(/s$/,""));
+  const a = pl ? "les " : /^[aeiouyhéèêàâîôû]/i.test(lw) ? "l'" : fem ? "la " : "le ";
+  return {np:a + f, fem, pl}; }
+function just81(t, x){
+  const f0 = String(x.f||"").trim().replace(/[.;]$/, ""); const A = art81(f0.charAt(0).toLowerCase() + f0.slice(1)); const fl = A.np;
+  const agr = (A.fem ? "e" : "") + (A.pl ? "s" : "");
+  const P = join81(t.personnes); const pers = P ? (/^(les|des)\s/i.test(P) ? P : "les " + P) : "les personnes concernées";
+  const D = join81(t.donnees, 4); const don = D ? `aux données suivantes : ${D}` : "aux seules données nécessaires";
+  const dur = String(t.conservation||"").trim(); const txt = `${f0} ${t.nom||""} ${t.description||""}`;
+  switch (x.b){
+    case "obligation_legale": { const L = LAW81.find(([re])=>re.test(txt)); return L ? `Le traitement répond à une obligation légale : ${L[1]}. Les données collectées se limitent à ce que ce texte exige pour ${fl}.` : `Le traitement répond à une obligation imposée à l'entreprise par un texte qui fixe ce qu'il faut collecter pour ${fl} (référence exacte à confirmer avec le service juridique).`; }
+    case "contrat": { const emp = /salari|agent|collaborat|personnel|candidat/i.test(pers); return `Le traitement est nécessaire à ${emp ? (/candidat/i.test(pers) ? "l'examen de la candidature, à la demande de la personne (mesures précontractuelles)" : "l'exécution du contrat de travail") : "l'exécution du contrat conclu avec la personne ou des mesures précontractuelles prises à sa demande"} : sans ces données, ${fl} ne ${A.pl?"peuvent":"peut"} pas être assuré${agr}.`; }
+    case "consentement": return `La personne donne son accord avant ${fl}, de façon libre, spécifique, éclairée et univoque (case non pré-cochée). Elle peut le retirer à tout moment, aussi simplement qu'elle l'a donné, sans conséquence pour elle (art. 7 RGPD).`;
+    case "interet_legitime": { const I = INT81.find(([re])=>re.test(txt)); const goal = I ? I[1] : fl;
+      return `Intérêt poursuivi : l'entreprise a un intérêt légitime à ${goal}. Nécessité : le traitement se limite ${don}, sans solution moins intrusive permettant d'atteindre le même objectif. Mise en balance : ${pers} peuvent raisonnablement s'attendre à ce traitement dans le cadre de leur relation avec l'entreprise ; ${dur ? `les données sont conservées ${dur.toLowerCase()} ; ` : ""}elles sont informées et peuvent s'opposer au traitement (art. 21 RGPD).`; }
+    case "mission_publique": return `Le traitement est nécessaire à l'exécution d'une mission d'intérêt public confiée à l'entreprise (texte de délégation à préciser), pour ${fl}.`;
+    case "interets_vitaux": return `Le traitement est nécessaire pour protéger la vie ou la santé de la personne ou d'un tiers, lorsqu'aucune autre base n'est mobilisable, notamment en cas d'urgence.`;
+  } return "";
+}
+/* bouton « Rédiger » sur chaque finalité, et pour toutes d'un coup */
+const _fr81 = finRow;
+finRow = function(x, i, n){ let h = _fr81.apply(this, arguments); if (!x.b || !W()) return h;
+  const btn = `<button type="button" class="fj81" data-action="fj81" data-i="${i}" title="Égide rédige la justification d'après la fiche">✨ ${String(x.j||"").trim() ? "Réécrire" : "Rédiger"}</button>`;
+  if (h.includes('class="finj"')) return h.replace(/(<div class="finj"><label for="fj-\d+">)([\s\S]*?)(<\/label>)/, `$1$2${btn}$3`);
+  return h.replace(/(<button type="button" class="lnk finj-add"[^>]*>[\s\S]*?<\/button>)/, `<span class="fj81-w">$1${btn}</span>`); };
+const _fbe81 = finBasesEditor;
+finBasesEditor = function(d){ const h = _fbe81.apply(this, arguments); if (!W()) return h;
+  return h.replace(`<button type="button" class="lnk" data-action="fin-add">+ Ajouter une finalité</button>`, `<button type="button" class="lnk" data-action="fin-add">+ Ajouter une finalité</button><button type="button" class="lnk fj81-all" data-action="fj81-all">✨ Rédiger les justifications manquantes</button>`); };
+function fill81(d, onlyEmpty=true){ const L = finL(d).map(r=>({...r})); let n = 0; L.forEach(r=>{ if (r.b && (!onlyEmpty || !String(r.j||"").trim())){ const j = just81(d, r); if (j){ r.j = j; r.jo = true; r.j81 = true; n++; } } }); if (n){ d.finalitesL = L; } return n; }
+Object.assign(lot30Actions, {
+  "fj81"(el){ const d = S.draft; if (!d) return; const i = +el.dataset.i; const L = finL(d).map(r=>({...r})); if (!L[i]) return; L[i].j = just81(d, L[i]); L[i].jo = true; L[i].j81 = true; d.finalitesL = L; finRedraw(); toast("Justification rédigée : relisez-la et ajustez si besoin."); },
+  "fj81-all"(){ const d = S.draft; if (!d) return; const n = fill81(d); finRedraw(); toast(n ? `${n} justification${n>1?"s":""} rédigée${n>1?"s":""} : relisez-les et ajustez si besoin.` : "Toutes les finalités ont déjà une justification."); },
+});
+/* le mode express et la correction automatique les rédigent aussi */
+const _c70 = complete70;
+complete70 = function(d){ const done = _c70.apply(this, arguments); const n = fill81(d); if (n){ done.push(`${n} justification${n>1?"s":""} de base légale`); if (d.ex70Fill) d.ex70Fill.quoi = done; } return done; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
