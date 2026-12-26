@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-a
+  Égide · version 2026.12.27-b
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5045,6 +5045,8 @@ kbd{display:inline-block;min-width:1.6em;padding:2px 7px;border-radius:6px;borde
 .nw87 svg{width:13px;height:13px}.nw87:hover{background:color-mix(in srgb,var(--nc,var(--primary)) 16%,transparent)}
 @media (max-width:700px){.dc87-i{grid-template-columns:1fr}.ct87-t thead{display:none}.ct87-t,.ct87-t tbody,.ct87-t tr,.ct87-t td{display:block;width:auto}.ct87-t tr{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:6px 4px}.ct87-t td{border:0;padding:4px 8px}.ct87-t{margin:0 12px 12px}}
 
+.rv87-top span:last-child{display:flex;align-items:center;gap:10px}.rv87-x{border:0;background:var(--bg-soft,rgba(0,0,0,.05));color:var(--muted);width:30px;height:30px;border-radius:50%;font-size:1.25rem;line-height:1;cursor:pointer}.rv87-x:hover{color:var(--ink);background:var(--line)}
+
 /* ext88 — versions, propositions */
 .hs77 h3{display:flex;align-items:center;gap:8px}.ver88-b{margin-left:auto;font-size:.82rem;font-weight:600}
 .ver88{width:min(900px,calc(100vw - 32px))}
@@ -5560,7 +5562,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-a";
+const EGIDE_VERSION = "2026.12.27-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22982,7 +22984,8 @@ document.addEventListener("keydown", async e => {
 const KEYS85 = [["Ctrl + K","Chercher une fiche ou lancer une action"],["/","Aller dans la recherche de la page"],["N","Nouvelle fiche (dans une liste)"],["E","Modifier la fiche ouverte"],["Ctrl + Z","Annuler la dernière action (hors d'un champ)"],["Ctrl + S","Enregistrer maintenant (version PC)"],["Échap","Fermer une fenêtre ou un panneau"],["?","Afficher cette aide"]];
 function keys85(){
   let d = document.getElementById("keys85"); if (!d){ d = document.createElement("dialog"); d.id = "keys85"; d.className = "ask65 k85"; document.body.appendChild(d); }
-  d.innerHTML = `<form method="dialog"><h2>Raccourcis clavier</h2><ul class="k85-l">${KEYS85.map(([k,l])=>`<li><span>${k.split(" + ").map(x=>`<kbd>${esc(x)}</kbd>`).join(" + ")}</span><span>${esc(l)}</span></li>`).join("")}</ul><div class="ask65-a"><button class="btn primary" value="ok">Fermer</button></div></form>`;
+  d.innerHTML = `<form method="dialog"><h2>Raccourcis clavier</h2><ul class="k85-l">${KEYS85.map(([k,l])=>`<li><span>${k.split(" + ").map(x=>`<kbd>${esc(x)}</kbd>`).join(" + ")}</span><span>${esc(l)}</span></li>`).join("")}</ul><div class="ask65-a"><button type="button" class="btn primary" data-kx>Fermer</button></div></form>`;
+  d.querySelector("[data-kx]").onclick = () => d.close();
   d.showModal();
 }
 document.addEventListener("keydown", e => {
@@ -23395,13 +23398,15 @@ async function rv87Apply(x, keep){
 function rv87Render(){
   let d = document.getElementById("rv87d"); if (!d){ d = document.createElement("dialog"); d.id = "rv87d"; d.className = "ask65 rv87d"; document.body.appendChild(d); }
   const n = RV87.L.length, x = RV87.L[RV87.i];
-  if (!x){ d.innerHTML = `<form method="dialog" class="rv87-end"><span class="rv87-big">${I.check}</span><h2>Revue terminée</h2><p>${RV87.ok} élément${RV87.ok>1?"s":""} confirmé${RV87.ok>1?"s":""}, ${RV87.re} rouvert${RV87.re>1?"s":""}. Elle est consignée dans le registre des décisions.</p><div class="ask65-a"><button class="btn primary" value="ok">Fermer</button></div></form>`;
+  if (!x){ d.innerHTML = `<form method="dialog" class="rv87-end"><span class="rv87-big">${I.check}</span><h2>Revue terminée</h2><p>${RV87.ok} élément${RV87.ok>1?"s":""} confirmé${RV87.ok>1?"s":""}, ${RV87.re} rouvert${RV87.re>1?"s":""}. Elle est consignée dans le registre des décisions.</p><div class="ask65-a"><button type="button" class="btn primary" data-rvx>Fermer</button></div></form>`;
+    d.querySelector("[data-rvx]").onclick = () => d.close();
     if (!d.open) d.showModal(); return; }
-  d.innerHTML = `<form method="dialog"><div class="rv87-top"><span>Revue des éléments écartés</span><span>${RV87.i+1} / ${n}</span></div><div class="rv87-bar"><i style="width:${Math.round(100*RV87.i/n)}%"></i></div>
+  d.innerHTML = `<form method="dialog"><div class="rv87-top"><span>Revue des éléments écartés</span><span>${RV87.i+1} / ${n}<button type="button" class="rv87-x" data-rvx aria-label="Fermer la revue" title="Fermer (vous pourrez reprendre plus tard)">×</button></span></div><div class="rv87-bar"><i style="width:${Math.round(100*RV87.i/n)}%"></i></div>
     <p class="rv87-rec">${esc(recL87(x.mod, x.id))}</p><h2>${esc(x.objet)}</h2><p class="rv87-dec">${esc(x.decision)}${x.date?` · depuis le ${fmtD(x.date)}`:""}</p>
     ${x.motif?`<blockquote class="rv87-m">${esc(x.motif)}</blockquote>`:`<p class="muted">Aucun motif n'avait été indiqué.</p>`}
     <p class="rv87-q">Est-ce toujours valable aujourd'hui ?</p>
     <div class="rv87-a"><button type="button" class="btn" data-rv="skip">Passer</button><button type="button" class="btn" data-rv="open">Voir la fiche</button><button type="button" class="btn warn" data-rv="re">Rouvrir le point</button><button type="button" class="btn primary" data-rv="ok">Toujours valable</button></div></form>`;
+  d.querySelector("[data-rvx]").onclick = () => { d.close(); if (RV87.ok + RV87.re) rv87Done(); };
   if (!d.open) d.showModal();
   d.querySelectorAll("[data-rv]").forEach(b=>b.onclick = async () => { const k = b.dataset.rv;
     if (k==="open"){ d.close(); actions.open({dataset:{mod:x.mod, id:x.id}}); return; }
