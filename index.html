@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-c
+  Égide · version 2026.12.26-f
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4734,6 +4734,65 @@ li.crit .rv67-s{color:var(--crit)}
 .pil76 .doctabs.pn76 button{padding:.6rem .7rem .7rem}
 @media (max-width:1420px){.pn76-t small{display:none}.pn76-i{width:26px;height:26px}}
 
+/* ext77 : historique */
+.sect.hs77{display:block!important;grid-template-columns:none!important}
+.hs77 h3{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
+.hs77-n{font-size:.72rem;font-weight:700;background:var(--line);color:var(--ink);border-radius:999px;padding:.05rem .5rem}
+.hs77-l{list-style:none;margin:0 0 .6rem;padding:0;position:relative}
+.hs77-l:before{content:"";position:absolute;left:15px;top:24px;bottom:12px;width:2px;background:var(--line);border-radius:2px}
+.hs77-d{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.9rem 0 .4rem 44px}
+.hs77-d:first-child{margin-top:0}
+.hs77-e{display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;gap:12px;align-items:start;padding:.35rem 0;position:relative}
+.hs77-e:before,.hs77-e:after{display:none!important;content:none!important}
+.hs77-i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface,#fff);border:2px solid var(--line);color:var(--muted);position:relative;z-index:1}
+.hs77-i svg{width:15px;height:15px}
+.hs77-e.auto .hs77-i{border-color:#7FC8EE;color:#0088CE;background:#EAF6FD}
+.hs77-e.new .hs77-i{border-color:#9ED8B5;color:#1F8A4C;background:#EAF7EF}
+.hs77-e.del .hs77-i{border-color:#F2B8B5;color:var(--crit);background:#FDEEEE}
+.hs77-e.undo .hs77-i{border-color:#E9C98F;color:#B4610B;background:#FDF5E8}
+.hs77-c{min-width:0;padding-top:2px}
+.hs77-t{font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.hs77-m{font-size:.78rem;color:var(--muted);margin-top:.1rem}
+.hs77-auto{color:#0088CE;font-weight:600}
+.hs77-x{margin-top:.35rem}
+.hs77-x summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--primary);width:max-content;list-style:none;display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:999px;background:var(--primary-soft)}
+.hs77-x summary::-webkit-details-marker{display:none}
+.hs77-x summary:before{content:"›";display:inline-block;transition:transform .2s}
+.hs77-x[open] summary:before{transform:rotate(90deg)}
+.hs77-x ul{list-style:none;margin:.45rem 0 0;padding:.55rem .7rem;border-radius:10px;background:var(--bg-2,rgba(0,0,0,.03));display:grid;gap:.45rem;font-size:.8rem}
+.hs77-x li{display:flex!important;flex-wrap:wrap;gap:.25rem .5rem;align-items:baseline;padding:0!important;margin:0!important;border:0!important}
+.hs77-x li:before,.hs77-x li:after{display:none!important;content:none!important}
+.hs77-x li b{flex-basis:100%;color:var(--heading);font-size:.78rem}
+.hs77-a{text-decoration:line-through;color:var(--muted)} .hs77-b{color:var(--ink);font-weight:600} .hs77-a.e,.hs77-b.e{font-style:italic;text-decoration:none;font-weight:400;color:var(--muted)}
+
+/* ext78 */
+.b78-msg{max-width:320px;min-width:230px}
+.b78-t{display:block;font-size:.92rem}
+.b78-p{margin:.25rem 0 0;font-size:.84rem;opacity:.92;line-height:1.4}
+.b78-l{margin:.4rem 0 0;padding:0 0 0 1rem;font-size:.82rem;line-height:1.4;display:grid;gap:.2rem}
+.b78-l li::marker{color:#7CFFCB}
+.b78-more{list-style:none;margin-left:-1rem;opacity:.75;font-style:italic}
+
+/* ext79 */
+.b79-lnk{font:inherit;font-size:.82rem;font-weight:700;border:0;background:transparent;color:#7CFFCB;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.b79-d{margin-top:.2rem}
+.b79-da{display:flex;gap:.4rem;margin-top:.45rem}
+.b79-s{font:inherit;font-size:.76rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;padding:.22rem .65rem;cursor:pointer}
+.b78-msg{min-width:0}
+.lk79{margin:0 0 1rem;padding:.9rem 1.1rem;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line)}
+.lk79 h3{margin:0 0 .55rem;font-size:.95rem}
+.lk79-r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:.7rem;align-items:start;padding:.45rem 0;border-top:1px solid var(--line)}
+.lk79-r:first-of-type{border-top:0}
+.lk79-l{font-size:.82rem;font-weight:650;color:var(--muted);padding-top:.25rem}
+.lk79-v{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.lk79-c{display:inline-flex;align-items:center;gap:.1rem;font-size:.82rem;background:var(--bg-2,rgba(0,0,0,.04));border:1px solid var(--line);border-radius:999px;padding:.15rem .2rem .15rem .65rem}
+.lk79-x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:0 .35rem;border-radius:50%}
+.lk79-x:hover,.lk79-x:focus-visible{color:var(--crit);background:var(--line);outline:none}
+.lk79-add{font:inherit;font-size:.8rem;font-weight:600;color:var(--primary);background:transparent;border:1px dashed color-mix(in srgb,var(--primary) 45%,transparent);border-radius:999px;padding:.2rem .7rem;cursor:pointer}
+.lk79-add:hover,.lk79-add:focus-visible{background:var(--primary-soft);border-style:solid;outline:none}
+@media (max-width:640px){.lk79-r{grid-template-columns:1fr}}
+body:has(#rb73) #toast{bottom:calc(var(--fabh,52px) + 175px)!important}
+
 </style>
 
 <div class="app">
@@ -5169,7 +5228,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-c";
+const EGIDE_VERSION = "2026.12.26-f";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22068,7 +22127,7 @@ fixBtn67 = function(t, a, cls){ const h = _fb73.apply(this, arguments); if (!W()
 /* ---------- 1. Les automatismes ne parlent plus que par le robot ---------- */
 const _to74 = toast;
 toast = function(msg){
-  if (/^Automatismes : /.test(String(msg||"")) && LS33.get("egide-robot73", true)!==false){
+  if (/^Automatismes : /.test(String(msg||"")) && !(typeof A39!=="undefined" && A39.batch?.length) && LS33.get("egide-robot73", true)!==false){
     const n = +String(msg).match(/(\d+)/)?.[1] || 1; const B = (typeof A60!=="undefined" && A60.cur?.length) ? (A60.shown = A60.cur, A60.cur = [], A60.shown) : [];
     try { robot73(n, () => { if (B.length) au60Open(B); else if (A60?.shown?.length) au60Open(A60.shown); }); } catch {}
     return; }
@@ -22205,6 +22264,163 @@ render = function(){ const r = _rn76.apply(this, arguments);
         const cnt = b.querySelector("span"); const lbl = [...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
         b.innerHTML = `<span class="pn76-i">${svg76(PIL_IC76[k]||PIL_IC76.dirs)}</span><span class="pn76-t"><b>${esc(lbl)}</b><small>${esc(PIL_SUB76[k]||"")}</small></span>${cnt && cnt.textContent.trim()?`<span class="pn76-n">${esc(cnt.textContent.trim())}</span>`:""}`; }); }
   } } catch(e){ console.error(e); }
+  return r; };
+
+/* ===== ext77 : historique lisible (par jour, icône par type, changements dépliables) ===== */
+const HK77 = x => { const a = String(x.action||"");
+  if (/^(Automatique|Automatisme|Correction automatique|Clôture automatique|Action terminée :|Contrat marqué signé|Lien automatique)/i.test(a)) return ["auto","Égide"];
+  if (/créé|création|ajouté|importé/i.test(a)) return ["new",""];
+  if (/supprim|corbeille|archiv/i.test(a)) return ["del",""];
+  if (/annul|rétabli|restaur|rouvert/i.test(a)) return ["undo",""];
+  return ["edit",""]; };
+const HIC77 = {auto:'<rect x="6" y="8" width="12" height="10" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/>', new:'<path d="M12 5v14M5 12h14"/>', del:'<path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', undo:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'};
+const day77 = iso => { const d = String(iso||"").slice(0,10); if (!d) return "Date inconnue"; const t = today(); const y = new Date(t+"T00:00:00"); y.setDate(y.getDate()-1);
+  return d===t ? "Aujourd'hui" : d===y.toISOString().slice(0,10) ? "Hier" : fmtD(d); };
+const hm77 = iso => { try { return new Date(iso).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}); } catch { return ""; } };
+historyBlock = function(t){
+  const H = [...arr(t.history)].reverse(); const all = S.histAll===t._id; const shown = all ? H : H.slice(0,4);
+  if (!H.length) return `<div class="sect hs77"><h3>Historique</h3><p class="muted">Aucun historique.</p></div>`;
+  let cur = null; const out = [];
+  shown.forEach(x=>{ const d = day77(x.at); if (d!==cur){ cur = d; out.push(`<li class="hs77-d">${esc(d)}</li>`); }
+    const [k, who] = HK77(x); const ch = arr(x.ch);
+    const act = String(x.action||"").replace(/^(Automatique|Automatisme)\s*:\s*/i, "");
+    out.push(`<li class="hs77-e ${k}"><span class="hs77-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${HIC77[k]}</svg></span>
+      <div class="hs77-c"><div class="hs77-t">${esc(act)}</div><div class="hs77-m">${hm77(x.at)} · ${who ? `<span class="hs77-auto">Fait par Égide</span>` : `<span data-uid="${esc(x.by||"")}">${x.by?"…":"Exemple fourni"}</span>`}</div>
+      ${ch.length ? `<details class="hs77-x"><summary>${ch.length} changement${ch.length>1?"s":""}</summary><ul>${ch.map(c=>`<li><b>${esc(c.l)}</b><span class="hs77-a ${c.a?"":"e"}">${esc(c.a||"vide")}</span><span aria-hidden="true">→</span><span class="hs77-b ${c.b?"":"e"}">${esc(c.b||"vide")}</span></li>`).join("")}</ul></details>` : ""}</div></li>`); });
+  return `<div class="sect hs77"><h3>Historique <span class="hs77-n">${H.length}</span></h3><ol class="hs77-l">${out.join("")}</ol>
+    ${H.length>4 ? `<button class="lnk hist-more" data-action="hist-all" data-id="${esc(t._id)}">${all ? "Afficher seulement les dernières" : `Voir tout l'historique (${H.length})`}</button>` : ""}</div>`;
+};
+
+/* ===== ext78 : le robot annonce lui-même ce qu'il a fait (plus de messages séparés) ===== */
+const SAY78 = /^(Égide a complété|Fiche enregistrée\. Égide|Point réglé|Points réglés|Contrat «|\d+ fiches? complétées?|Réglé :|Projet archivé|Projet restauré|Fiche sous-traitant «|Aucune suppression ne sera programmée|Cette durée ne sera plus proposée)/;
+function say78({title, text, lines = [], undo, open}){
+  document.getElementById("rb73")?.remove();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = document.createElement("div"); el.id = "rb73"; el.className = `b76 b78 ${reduce?"still":""}`;
+  const L = lines.filter(Boolean); const more = L.length - 3;
+  el.innerHTML = `<div class="b76-msg b78-msg" role="status"><b class="b78-t">${esc(title)}</b>${text?`<p class="b78-p">${esc(text)}</p>`:""}
+    ${L.length?`<ul class="b78-l">${L.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}${more>0?`<li class="b78-more">et ${more} autre${more>1?"s":""}</li>`:""}</ul>`:""}
+    <span class="b76-a">${open?`<button type="button" class="rb73-v">Voir le détail</button>`:""}${undo?`<button type="button" class="rb73-u">Annuler</button>`:""}<button type="button" class="rb73-x" aria-label="Fermer">×</button></span></div>
+    <div class="b76-win"><span class="b76-bot">${BUST76}</span></div>`;
+  document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add("in"));
+  const close = () => { el.classList.remove("in"); el.classList.add("out"); setTimeout(()=>el.remove(), 700); const t = $("#toast-u"); if (t?.classList.contains("rb73-tu")){ t.querySelector(".tu-x")?.click(); setTimeout(()=>t.classList.remove("rb73-tu"), 50); } };
+  el.querySelector(".rb73-v")?.addEventListener("click", ()=>{ close(); open(); });
+  el.querySelector(".rb73-u")?.addEventListener("click", ()=>{ close(); undo(); });
+  el.querySelector(".rb73-x").onclick = close;
+  const ms = 9000 + Math.min(L.length, 3) * 1800 + (text ? Math.min(String(text).length * 25, 4000) : 0);
+  setTimeout(()=>{ if (!el.matches(":hover, :focus-within")) close(); else el.addEventListener("mouseleave", ()=>setTimeout(close, 1500), {once:true}); }, ms);
+}
+const cap78 = s => { s = String(s||"").trim(); return s ? s[0].toUpperCase() + s.slice(1) : s; };
+/* passes des automatismes : la liste de ce qui a été fait */
+robot73 = function(n, open){
+  const B = (typeof A60!=="undefined" && A60.shown?.length) ? A60.shown : [];
+  const lines = B.map(r=>cap78(r.why || r.t || "")).filter(Boolean);
+  say78({title:`J'ai fait ${n} chose${n>1?"s":""} pour vous`, lines, undo:undo73, open: B.length ? open : null});
+};
+/* les autres actions d'Égide : c'est aussi le robot qui les annonce */
+const _tu78 = toastUndo;
+toastUndo = function(msg, undo){
+  const r = _tu78.apply(this, arguments);
+  try { const m = String(msg||""); if (SAY78.test(m) && LS33.get("egide-robot73", true)!==false){
+      const t = $("#toast-u"); const tb = t ? [...t.querySelectorAll(".tu-b")].find(b=>!b.classList.contains("tu-v") && !b.classList.contains("tu64")) : null;
+      const extra = t ? [...t.querySelectorAll(".tu64")] : [];
+      if (t) t.classList.add("rb73-tu");
+      const parts = m.replace(/^Égide a complété/, "J'ai complété").replace(/Égide a /g, "J'ai ").split(/(?<=[.:])\s+(?=[A-ZÉÈÀ0-9])/).filter(Boolean);
+      say78({title:"C'est fait", text: parts[0], lines: parts.slice(1), undo: tb ? () => tb.click() : null, open: extra.length ? () => extra[0].click() : null});
+      const b = document.querySelector("#rb73 .rb73-v"); if (b && extra.length) b.textContent = extra[0].textContent;
+    } } catch(e){ console.error(e); }
+  return r; };
+const _to78 = toast;
+toast = function(msg){ const m = String(msg||""); if (SAY78.test(m) && LS33.get("egide-robot73", true)!==false){ say78({title:"C'est fait", text:m.replace(/^Égide a /, "J'ai ")}); return; } return _to78.apply(this, arguments); };
+
+/* ===== ext79 : bulle du robot courte · lier AIPD, traitements et projets entre eux ===== */
+
+/* ---------- 1. Une phrase courte et un lien « Voir le détail » ---------- */
+const _say79 = say78;
+say78 = function(o){
+  _say79.call(this, {title:o.title, undo:o.undo, open:o.open});
+  const el = document.getElementById("rb73"); if (!el) return;
+  const msg = el.querySelector(".b78-msg"); const acts = msg.querySelector(".b76-a");
+  const full = (o.text ? [o.text] : []).concat(arr(o.lines));
+  const t0 = String(o.text||""); const short = o.short || (!t0 ? "" : t0.length <= 64 ? t0 : t0.slice(0, 60).replace(/\s+\S*$/, "") + "…");
+  if (short && short!==o.title) msg.querySelector(".b78-t").insertAdjacentHTML("afterend", `<p class="b78-p">${esc(short)}</p>`);
+  const v = acts.querySelector(".rb73-v"), u = acts.querySelector(".rb73-u");
+  /* les boutons deviennent un simple lien ; le détail s'ouvre dans la bulle si besoin */
+  const link = document.createElement("button"); link.type = "button"; link.className = "b79-lnk"; link.textContent = "Voir le détail ›";
+  if (v || full.length || u){ acts.prepend(link); }
+  if (v) v.hidden = true; if (u) u.hidden = true;
+  link.onclick = () => {
+    if (v) return v.click();
+    if (msg.querySelector(".b79-d")){ msg.querySelector(".b79-d").remove(); link.textContent = "Voir le détail ›"; return; }
+    msg.querySelector(".b78-t").parentElement.insertBefore(Object.assign(document.createElement("div"), {className:"b79-d", innerHTML:`<ul class="b78-l">${full.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><span class="b79-da">${v?`<button type="button" class="b79-s" data-k="v">Tout le détail</button>`:""}${u?`<button type="button" class="b79-s" data-k="u">Annuler</button>`:""}</span>`}), acts);
+    msg.querySelector('.b79-s[data-k="v"]')?.addEventListener("click", ()=>v.click()); msg.querySelector('.b79-s[data-k="u"]')?.addEventListener("click", ()=>u.click());
+    link.textContent = "Masquer le détail"; };
+};
+robot73 = function(n, open){
+  const B = (typeof A60!=="undefined" && A60.shown?.length) ? A60.shown : [];
+  say78({title:`J'ai fait ${n} chose${n>1?"s":""} pour vous`, lines:B.map(r=>cap78(r.why||"")).filter(Boolean), undo:undo73, open:B.length ? open : null});
+};
+
+/* ---------- 2. Lier : projet ↔ AIPD ↔ traitements ---------- */
+function pick79({title, text, list, sel, multi=true}){
+  return new Promise(res=>{
+    let d = document.getElementById("pk79"); if (!d){ d = document.createElement("dialog"); d.id = "pk79"; d.className = "ask65 ct66"; document.body.appendChild(d); }
+    const S0 = new Set(sel||[]); const L = [...list].sort((a,b)=>(S0.has(b.id)-S0.has(a.id)) || ALPHA(a.l, b.l));
+    d.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2>${text?`<p>${text}</p>`:""}${L.length>6?`<input type="search" class="ct66-q" placeholder="Chercher…" aria-label="Chercher">`:""}
+      <div class="ct66-l">${L.length ? L.map(x=>`<label class="ct66-r" data-n="${esc(norm2(x.l+" "+(x.s||"")))}"><input type="${multi?"checkbox":"radio"}" name="pk79" value="${esc(x.id)}" ${S0.has(x.id)?"checked":""}><span><b>${esc(x.l)}</b>${x.s?`<small>${esc(x.s)}</small>`:""}</span></label>`).join("") : `<p class="muted">Rien à lier pour l'instant.</p>`}</div>
+      <div class="ask65-a"><button type="button" class="btn" value="no">Annuler</button><button type="submit" class="btn primary">Enregistrer les liens</button></div></form>`;
+    d.querySelector(".ct66-q")?.addEventListener("input", e=>{ const q = norm2(e.target.value); d.querySelectorAll(".ct66-r").forEach(r=>r.hidden = q && !r.dataset.n.includes(q)); });
+    let done = false; const fin = v => { if (done) return; done = true; d.close(); res(v); };
+    d.querySelector('[value=no]').onclick = () => fin(null); d.addEventListener("cancel", ()=>fin(null), {once:true});
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); fin([...d.querySelectorAll("input[name=pk79]:checked")].map(i=>i.value)); };
+    d.showModal(); d.querySelector(".ct66-q")?.focus();
+  });
+}
+const lbl79 = (m, x) => `${x.ref ? x.ref + " · " : ""}${titleOf(m, x) || ""}`;
+const live79 = m => items(m).filter(x=>!x.exemple && !(MODS[m].closed||[]).includes(x.statut) || false);
+const chip79 = (m, x, rm) => `<span class="lk79-c ${MODS[m].cls||""}"><button type="button" class="lnk" data-action="open" data-mod="${m}" data-id="${esc(x._id)}">${esc(lbl79(m, x))}</button>${rm && W() ? `<button type="button" class="lk79-x" data-action="lk79-rm" data-k="${rm}" data-id="${esc(x._id)}" aria-label="Retirer le lien avec ${esc(lbl79(m, x))}">×</button>` : ""}</span>`;
+function panel79(mod, t){
+  const rows = [];
+  if (mod==="projets"){
+    const T = arr(t.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean);
+    const A = items("aipd").filter(a=>a.projetId===t._id);
+    rows.push(["Traitements", T.map(x=>chip79("traitements", x, "p-t")).join(""), "lk79-pt", "Lier un traitement"]);
+    rows.push(["AIPD", A.map(x=>chip79("aipd", x, "p-a")).join(""), "lk79-pa", "Lier une AIPD"]);
+  } else if (mod==="aipd"){
+    const P = t.projetId ? S.data.projets.get(t.projetId) : null; const T = arr(t.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean);
+    rows.push(["Projet", P ? chip79("projets", P, "a-p") : "", "lk79-ap", P ? "Changer de projet" : "Lier un projet"]);
+    rows.push(["Traitements", T.map(x=>chip79("traitements", x, "a-t")).join(""), "lk79-at", "Lier un traitement"]);
+  } else return "";
+  return `<section class="lk79" aria-label="Fiches liées"><h3>Fiches liées</h3>${rows.map(([l, c, act, b])=>`<div class="lk79-r"><span class="lk79-l">${l}</span><div class="lk79-v">${c || `<span class="muted">Aucun</span>`}${W()?`<button type="button" class="lk79-add" data-action="${act}">+ ${b}</button>`:""}</div></div>`).join("")}</section>`;
+}
+async function setP79(m, id, ch, msg){ const x = S.data[m].get(id); if (x) await persist(m, id, {...x, ...ch}, msg); }
+Object.assign(lot30Actions, {
+  async "lk79-pt"(){ const p = S.data.projets.get(S.selId); if (!p) return;
+    const r = await pick79({title:"Traitements liés au projet", text:`Cochez les fiches de traitement concernées par « ${esc(p.nom||"")} ».`, list:items("traitements").filter(x=>x.statut!=="archive" && !x.exemple).map(x=>({id:x._id, l:lbl79("traitements", x), s:x.service||""})), sel:arr(p.traitementIds)});
+    if (r) { await setP79("projets", p._id, {traitementIds:r, rattach:r.length?"existant":p.rattach}, "Traitements liés modifiés"); toast("Liens enregistrés."); render(); } },
+  async "lk79-pa"(){ const p = S.data.projets.get(S.selId); if (!p) return; const cur = items("aipd").filter(a=>a.projetId===p._id).map(a=>a._id);
+    const r = await pick79({title:"AIPD liées au projet", list:items("aipd").filter(a=>!a.exemple).map(a=>({id:a._id, l:lbl79("aipd", a), s:a.projetId && a.projetId!==p._id ? `liée à ${S.data.projets.get(a.projetId)?.nom||"un autre projet"}` : optL(MODS.aipd.opts?.statut||{}, a.statut)})), sel:cur});
+    if (!r) return; for (const a of items("aipd")){ const on = r.includes(a._id); if (on && a.projetId!==p._id) await setP79("aipd", a._id, {projetId:p._id}, `Liée au projet ${p.ref||p.nom}`); if (!on && a.projetId===p._id) await setP79("aipd", a._id, {projetId:""}, `Déliée du projet ${p.ref||p.nom}`); }
+    toast("Liens enregistrés."); render(); },
+  async "lk79-ap"(){ const a = S.data.aipd.get(S.selId); if (!a) return;
+    const r = await pick79({title:"Projet lié à l'AIPD", multi:false, list:items("projets").filter(p=>p.statut!=="archive" && !p.exemple).map(p=>({id:p._id, l:lbl79("projets", p), s:optL(MODS.projets.opts.statut, p.statut)})), sel:a.projetId?[a.projetId]:[]});
+    if (r){ await setP79("aipd", a._id, {projetId:r[0]||""}, r[0] ? "Projet lié" : "Projet délié"); toast("Lien enregistré."); render(); } },
+  async "lk79-at"(){ const a = S.data.aipd.get(S.selId); if (!a) return;
+    const r = await pick79({title:"Traitements couverts par l'AIPD", list:items("traitements").filter(x=>x.statut!=="archive" && !x.exemple).map(x=>({id:x._id, l:lbl79("traitements", x), s:x.service||""})), sel:arr(a.traitementIds)});
+    if (r){ await setP79("aipd", a._id, {traitementIds:r}, "Traitements liés modifiés"); toast("Liens enregistrés."); render(); } },
+  async "lk79-rm"(el){ const k = el.dataset.k, id = el.dataset.id, cur = S.selId;
+    if (k==="p-t"){ const p = S.data.projets.get(cur); await setP79("projets", cur, {traitementIds:arr(p.traitementIds).filter(x=>x!==id)}, "Traitement délié"); }
+    if (k==="p-a") await setP79("aipd", id, {projetId:""}, "Déliée du projet");
+    if (k==="a-p") await setP79("aipd", cur, {projetId:""}, "Projet délié");
+    if (k==="a-t"){ const a = S.data.aipd.get(cur); await setP79("aipd", cur, {traitementIds:arr(a.traitementIds).filter(x=>x!==id)}, "Traitement délié"); }
+    render(); },
+});
+const _rn79 = render;
+render = function(){ const r = _rn79.apply(this, arguments);
+  try { if (S.view==="detail" && (S.mod==="projets" || S.mod==="aipd")){ const host = document.querySelector("#main .view"); if (!host || host.querySelector(".lk79")) return r;
+      const t = S.data[S.mod].get(S.selId); if (!t || (S.mod==="projets" && t.statut==="archive")) return r;
+      const h = panel79(S.mod, t); const anchor = host.querySelector(":scope > .arch71, :scope > .au61-s, :scope > .au61-mini") || host.querySelector(":scope > .dhero, :scope > .edhero, :scope > header");
+      anchor ? anchor.insertAdjacentHTML("afterend", h) : host.insertAdjacentHTML("afterbegin", h); } } catch(e){ console.error(e); }
   return r; };
 
 /* ================= Exports ================= */
