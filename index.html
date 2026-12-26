@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-i
+  Égide · version 2026.12.26-j
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4838,6 +4838,47 @@ body:has(#rb73) #toast{bottom:calc(var(--fabh,52px) + 175px)!important}
 .fj81-all{margin-left:1rem;color:#6B4FBB!important}
 .fj81-w{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}.fj81{width:auto!important;justify-self:start;display:inline-block}
 
+/* ext82 : actualités en magazine */
+.nm82-mode{display:inline-flex;padding:3px;border-radius:10px;background:var(--bg-2,rgba(0,0,0,.04));border:1px solid var(--line);flex:none}
+.nm82-mode button{font:inherit;font-size:.8rem;font-weight:600;border:0;background:transparent;color:var(--muted);padding:.35rem .75rem;border-radius:8px;cursor:pointer}
+.nm82-mode button[aria-pressed="true"]{background:var(--surface,#fff);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.nw37-bar{align-items:center;gap:.8rem}
+.nw37-cat{position:relative}
+.nm82-h{display:flex;align-items:baseline;gap:.5rem;font-size:1.05rem;margin:1.4rem 0 .8rem;color:var(--heading)}
+.nm82-h small{font-size:.75rem;font-weight:700;color:var(--muted);background:var(--line);border-radius:999px;padding:.05rem .5rem}
+.nm82-ug{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.nm82-side{display:grid;gap:14px}
+.nm82-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.nm82{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem .85rem;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+.nm82:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--nc)}
+.nm82:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,40,80,.10);border-color:color-mix(in srgb,var(--nc) 35%,var(--line))}
+.nm82.open{grid-column:1/-1}
+.nm82.big{padding:1.4rem 1.5rem 1.1rem;background:linear-gradient(160deg,color-mix(in srgb,var(--nc) 10%,var(--surface,#fff)) 0%,var(--surface,#fff) 55%);gap:.7rem}
+.nm82.big:before{height:6px}
+.nm82-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.nm82-cat{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--nc);background:color-mix(in srgb,var(--nc) 10%,transparent);border-radius:999px;padding:.2rem .6rem .2rem .3rem}
+.nm82-ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--nc);color:#fff} .nm82-ic svg{width:12px;height:12px}
+.nm82-dt{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.nm82-new{font-size:.68rem;font-weight:800;color:#fff;background:#1F8A4C;border-radius:999px;padding:.1rem .5rem;letter-spacing:.03em}
+.nm82 h3{margin:0;font-size:.98rem;line-height:1.35}
+.nm82.big h3{font-size:1.35rem;line-height:1.3}
+.nm82-t{all:unset;cursor:pointer;color:var(--heading,var(--ink));font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nm82.big .nm82-t,.nm82.open .nm82-t{-webkit-line-clamp:unset}
+.nm82-t:hover,.nm82-t:focus-visible{color:var(--nc);text-decoration:underline;text-underline-offset:3px}
+.nm82-r{margin:0;font-size:.86rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nm82.big .nm82-r{font-size:.95rem;-webkit-line-clamp:5;color:var(--ink)}
+.nm82.open .nm82-r{-webkit-line-clamp:unset;color:var(--ink)}
+.nm82-k{font-size:.85rem;line-height:1.45;padding:.6rem .75rem;border-radius:10px;background:color-mix(in srgb,var(--nc) 7%,transparent);border-left:3px solid var(--nc)}
+.nm82-k b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--nc);margin-bottom:.15rem}
+.nm82-x{font-size:.85rem}
+.nm82-f{display:flex;align-items:center;gap:.7rem;margin-top:auto;padding-top:.45rem;border-top:1px dashed var(--line)}
+.nm82-src{font-size:.78rem;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm82-more{font:inherit;font-size:.78rem;font-weight:600;border:0;background:transparent;color:var(--nc);cursor:pointer;padding:0}
+.nm82-go{font-size:.8rem;font-weight:700;color:#fff;background:var(--nc);border-radius:999px;padding:.25rem .75rem;text-decoration:none;white-space:nowrap}
+.nm82-go:hover,.nm82-go:focus-visible{filter:brightness(1.1);outline:none}
+@media (max-width:900px){.nm82-ug{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.nm82{transition:none}.nm82:hover{transform:none}}
+
 </style>
 
 <div class="app">
@@ -5273,7 +5314,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-i";
+const EGIDE_VERSION = "2026.12.26-j";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22541,6 +22582,45 @@ Object.assign(lot30Actions, {
 /* le mode express et la correction automatique les rédigent aussi */
 const _c70 = complete70;
 complete70 = function(d){ const done = _c70.apply(this, arguments); const n = fill81(d); if (n){ done.push(`${n} justification${n>1?"s":""} de base légale`); if (d.ex70Fill) d.ex70Fill.quoi = done; } return done; };
+
+/* ===== ext82 : Actualités en magazine (à la une + cartes) ===== */
+const NWM_KEY = "egide-news-mode";
+const nwMode = () => LS33.get(NWM_KEY, "mag")==="list" ? "list" : "mag";
+const NWI82 = {cnil:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', sanction:'<path d="M14 4l6 6M4 20l7-7M11 6l7 7M8 9l7 7"/><path d="M3 21h8"/>', europe:'<circle cx="12" cy="12" r="9"/><path d="M12 6v.01M16.2 7.8v.01M18 12v.01M16.2 16.2v.01M12 18v.01M7.8 16.2v.01M6 12v.01M7.8 7.8v.01"/>',
+  jurisprudence:'<path d="M12 4v16M5 20h14M7 8l-3 6h6zM17 8l-3 6h6zM5 8h14"/>', legislation:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>', cyber:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', ia:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'};
+const ic82 = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NWI82[k] || NWI82.cnil}</svg>`;
+const dt82 = n => n.date ? new Date(String(n.date).slice(0,10)+"T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"short"}).replace(".","") : "";
+function card82(n, big){
+  const c = NEWS_CATS[n.categorie] || {l:"Actualité", c:"#0088CE"}; const k = nwKey(n); const o = NW37.has(k); const x = npCardExtra(n);
+  return `<article class="nm82 ${big?"big":""} ${o?"open":""}" style="--nc:${c.c}">
+    <div class="nm82-top"><span class="nm82-cat"><span class="nm82-ic">${ic82(n.categorie)}</span>${esc(c.l)}</span><span class="nm82-dt">${esc(dt82(n))}</span>${isNewNews(n)?'<span class="nm82-new">Nouveau</span>':""}</div>
+    <h3><button type="button" class="nm82-t" data-action="nw37" data-k="${esc(k)}" aria-expanded="${o}">${esc(n.titre||"")}</button></h3>
+    ${n.resume?`<p class="nm82-r">${esc(n.resume)}</p>`:""}
+    ${(o || big) && n.aRetenir ? `<div class="nm82-k"><b>Pour vous</b>${esc(n.aRetenir)}</div>` : ""}
+    ${o && x ? `<div class="nm82-x">${x}</div>` : ""}
+    <div class="nm82-f"><span class="nm82-src">${esc(n.source||"")}</span>${!big?`<button type="button" class="nm82-more" data-action="nw37" data-k="${esc(k)}">${o?"Réduire":"Pour vous ›"}</button>`:""}${n.url?`<a class="nm82-go" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">Lire ↗</a>`:""}</div></article>`;
+}
+const _vn82 = vNews;
+vNews = function(){
+  let h = _vn82.apply(this, arguments);
+  const tog = `<div class="nm82-mode" role="group" aria-label="Affichage"><button type="button" data-action="nm82" data-m="mag" aria-pressed="${nwMode()==="mag"}">Magazine</button><button type="button" data-action="nm82" data-m="list" aria-pressed="${nwMode()==="list"}">Liste</button></div>`;
+  h = h.replace(`<div class="nw37-q">`, `${tog}<div class="nw37-q">`);
+  if (nwMode()==="list" || !S.newsLoaded) return h;
+  const all = newsItems(); const nf = S.newsFilter || {cat:"", q:"", lim:24};
+  const words = norm(nf.q||"").split(/\s+/).filter(Boolean);
+  const list = all.filter(n=>(!nf.cat || n.categorie===nf.cat) && words.every(w=>norm([n.titre,n.resume,n.source,n.aRetenir].join(" ")).includes(w)));
+  if (!list.length) return h;
+  const lim = nf.lim || 24; const shown = list.slice(0, lim);
+  const une = !nf.q ? shown.slice(0, 3) : []; const rest = shown.slice(une.length);
+  const groups = []; rest.forEach(n=>{ const k = String(n.date||"").slice(0,7); let g = groups[groups.length-1]; if (!g || g.k!==k){ g = {k, l:k?`${NEWS_MOIS[+k.slice(5,7)-1]} ${k.slice(0,4)}`:"Sans date", items:[]}; groups.push(g); } g.items.push(n); });
+  const body = (une.length ? `<section class="nm82-une" aria-label="À la une"><h2 class="nm82-h">À la une</h2><div class="nm82-ug">${card82(une[0], true)}<div class="nm82-side">${une.slice(1).map(n=>card82(n)).join("")}</div></div></section>` : "")
+    + groups.map(g=>`<section class="nm82-m"><h2 class="nm82-h">${esc(g.l.charAt(0).toUpperCase()+g.l.slice(1))} <small>${g.items.length}</small></h2><div class="nm82-g">${g.items.map(n=>card82(n)).join("")}</div></section>`).join("")
+    + (list.length>shown.length ? `<div class="nw37-more"><button class="btn" data-action="nmore">Voir les actualités plus anciennes <span class="muted">(${list.length-shown.length})</span></button></div>` : "");
+  const a = h.indexOf(`<section class="nw37-m">`); if (a<0) return h;
+  let b = h.indexOf(`<details class="nw37-np">`); if (b<0) b = h.indexOf(`<p class="muted nnote">`);
+  return h.slice(0, a) + body + h.slice(b);
+};
+Object.assign(lot30Actions, { "nm82"(el){ LS33.set(NWM_KEY, el.dataset.m); render(); } });
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
