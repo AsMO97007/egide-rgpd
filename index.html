@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-m
+  Égide · version 2026.12.27-a
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4747,7 +4747,7 @@ li.crit .rv67-s{color:var(--crit)}
 .pil76 .doctabs.pn76 .pn76-i{transition:background .15s,color .15s}
 .pil76 .doctabs.pn76{overflow-y:hidden;scrollbar-width:none}.pil76 .doctabs.pn76::-webkit-scrollbar{display:none}
 /* tous les onglets visibles : icône au-dessus du libellé, sur une seule ligne de grille */
-.pil76 .doctabs.pn76{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));overflow:visible;gap:2px}
+.pil76 .doctabs.pn76{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));overflow:visible;gap:2px}
 .pil76 .doctabs.pn76 button{flex-direction:column;justify-content:flex-start;align-items:center;gap:.3rem;padding:.55rem .3rem .6rem!important;text-align:center;min-width:0}
 .pil76 .doctabs.pn76 .pn76-t b{white-space:normal;font-size:.8rem;line-height:1.2}
 .pil76 .doctabs.pn76 .pn76-t small{display:none}
@@ -4934,6 +4934,196 @@ body:has(#rb73) #toast{bottom:calc(var(--fabh,52px) + 175px)!important}
 .pj74 li,.nw82-card,.hs77-day{content-visibility:auto;contain-intrinsic-size:auto 120px}
 .rise31{animation-duration:.18s!important}
 @media (prefers-reduced-motion:reduce){.rise31{animation:none!important}}
+
+/* ext85 — raccourcis, modification rapide */
+.k85-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.k85-l li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 10px;border-radius:9px;background:var(--bg-soft,rgba(0,0,0,.03));font-size:.9rem}
+kbd{display:inline-block;min-width:1.6em;padding:2px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--surface,#fff);font:600 .78rem/1.4 ui-monospace,Menlo,monospace;text-align:center;color:var(--ink)}
+.qe85-host{position:relative}
+.qe85-b{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--surface,#fff);border:1px solid var(--line);color:var(--muted);opacity:0;transition:opacity .15s,background .15s;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,30,60,.08)}
+.qe85-b svg{width:15px;height:15px}
+.qe85-host:hover>.qe85-b,.qe85-b:focus-visible{opacity:1}
+.qe85-b:hover{background:var(--primary-soft);color:var(--primary)}
+.kb-c.qe85-host>.qe85-b{top:10px;transform:none}
+.qe85-inl{position:static;transform:none;opacity:1;display:inline-grid;width:26px;height:26px}
+.qe85{position:fixed;z-index:400;width:280px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,30,60,.22);padding:12px 14px;display:flex;flex-direction:column;gap:8px;animation:qe85in .16s cubic-bezier(.2,.8,.2,1)}
+@keyframes qe85in{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.qe85-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.qe85-h b{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qe85-x{border:0;background:none;font-size:1.2rem;color:var(--muted);cursor:pointer;line-height:1}
+.qe85-f{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted);font-weight:600}
+.qe85-f select,.qe85-f input{font:inherit;font-size:.88rem;font-weight:400;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff)}
+.qe85-a{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+@media (hover:none){.qe85-b{opacity:.85}}
+
+/* ext86 — dépôt intelligent, pièces groupées, questionnaires */
+#dz86{position:fixed;inset:0;z-index:500;background:color-mix(in srgb,var(--primary) 14%,rgba(10,20,40,.45));backdrop-filter:blur(3px);display:grid;place-items:center;animation:dz86in .15s ease}
+#dz86[hidden]{display:none}
+@keyframes dz86in{from{opacity:0}}
+.dz86-c{pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:42px 56px;border-radius:22px;background:var(--surface,#fff);color:var(--ink);border:2px dashed var(--primary);box-shadow:0 24px 60px rgba(0,0,0,.25);max-width:440px}
+.dz86-c b{font-size:1.2rem}.dz86-c span{color:var(--muted);font-size:.92rem}
+.dz86-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);animation:dz86b 1.2s ease-in-out infinite}
+.dz86-ic svg{width:26px;height:26px}
+@keyframes dz86b{50%{transform:translateY(-5px)}}
+.dz86d{width:min(600px,calc(100vw - 32px))}
+.dz86-why{background:var(--primary-soft);color:var(--ink)!important;padding:9px 12px;border-radius:10px}
+.dz86-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dz86-g label,.dz86-desc,.dc87d label{display:flex;flex-direction:column;gap:4px}
+.dz86-g select,.dz86-g input,.dz86-desc input,.dc87d input,.dc87d select,#pw89 input{font:inherit;font-weight:400;padding:.5rem .65rem;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);color:var(--ink)}
+.dz86-s{font-weight:650;font-size:.88rem;color:var(--ink)!important;margin-top:4px!important}
+.dz86-l{max-height:min(30vh,260px)}
+.dz86-cur{font-weight:400!important}
+.pj86-tip{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.84rem;margin:4px 0 10px}.pj86-tip svg{width:16px;height:16px}
+.pj86 .pj86-h{display:flex;align-items:center;gap:8px}
+.pj86 .pj86-h .pj74-h{flex:1;min-width:0}
+.pj86-m{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);flex:none}
+.pj86-o{flex:none;font-size:.82rem;padding-right:10px}
+.q86d{width:min(620px,calc(100vw - 32px))}
+.q86-l{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.q86-r{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-weight:400!important;margin:0!important;cursor:pointer}
+.q86-r input{margin-top:3px}.q86-r span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.q86-r b{font-size:.86rem}.q86-a{color:var(--muted);text-decoration:line-through;font-size:.8rem}.q86-b{font-size:.86rem;white-space:pre-wrap;word-break:break-word}
+@media (max-width:600px){.dz86-g{grid-template-columns:1fr}}
+
+.dz86-why svg{width:16px;height:16px;vertical-align:-3px;color:var(--primary)}
+
+/* ext87 — décisions, revue des écartés, contrats, veille reliée */
+.dc87-act{display:flex;gap:8px;flex-wrap:wrap}
+.dc87 .panel-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rv87-band,.rv87-home,.wr89-home{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:linear-gradient(120deg,var(--primary-soft),transparent);border:1px solid color-mix(in srgb,var(--primary) 25%,var(--line));margin:0 16px 12px}
+.rv87-home,.wr89-home{margin:0 0 16px}
+.rv87-band.ok{background:none}
+.rv87-band div,.rv87-home div,.wr89-home div{flex:1;display:flex;flex-direction:column;gap:2px}.rv87-band small,.rv87-home small,.wr89-home small{color:var(--muted)}
+.rv87-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface,#fff);color:var(--primary);flex:none}.rv87-ic svg{width:18px;height:18px}
+.wr89-home>span:first-child{font-size:1.5rem}
+.wr89-home{background:linear-gradient(120deg,#EFE6FA,#E2F1FA);border-color:#D9C8F0}
+[data-theme=dark] .wr89-home{background:linear-gradient(120deg,#2B2140,#0E3556)}
+.dc87-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:0 16px 10px}
+.dc87-bar .search{min-width:240px}
+.dc87-l{list-style:none;margin:0;padding:0 16px 16px;display:flex;flex-direction:column;gap:8px}
+.dc87-i{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;border-left:4px solid var(--primary)}
+.dc87-i.t-ecart{border-left-color:#B7791F}.dc87-i.t-validation{border-left-color:var(--ok)}.dc87-i.t-refus{border-left-color:#C8243D}.dc87-i.t-revue{border-left-color:#6B3FA0}
+.dc87-d{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.dc87-b{display:flex;flex-direction:column;gap:3px;min-width:0}.dc87-b p{margin:0;font-size:.9rem}.dc87-b small{color:var(--muted);font-size:.82rem}
+.dc87-ty{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dc87-r{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:.82rem;align-items:center}
+.dc87d{width:min(600px,calc(100vw - 32px))}
+.dc87d textarea{min-height:70px}
+.dc87-lk{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg-soft,rgba(0,0,0,.03));font-size:.88rem}
+.dc87-card{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px;background:var(--surface,#fff)}
+.dc87-ch{display:flex;align-items:center;gap:8px}.dc87-ch .lnk{margin-left:auto;font-size:.84rem}
+.dc87-card ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.dc87-card .dc87-ty{margin-right:6px}.dc87-card p{margin:6px 0 0;font-size:.86rem}
+#print87{display:none}
+@media print{body.print87>*:not(#print87){display:none!important}body.print87 #print87{display:block;font:11pt/1.4 Arial,sans-serif;color:#000}#print87 table{width:100%;border-collapse:collapse}#print87 th,#print87 td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;font-size:9pt}#print87 h1{font-size:16pt;margin:0 0 4px}}
+.rv87d{width:min(560px,calc(100vw - 32px))}
+.rv87-top{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.rv87-bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden}.rv87-bar i{display:block;height:100%;background:var(--primary);transition:width .3s}
+.rv87-rec{font-size:.82rem!important}.rv87-dec{color:var(--ink)!important}
+.rv87-m{margin:4px 0;padding:10px 14px;border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;font-size:.9rem}
+.rv87-q{font-weight:650;color:var(--ink)!important;margin-top:6px!important}
+.rv87-a{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rv87-a .btn.warn{border-color:#E0B25C;color:#8A5A00}
+.rv87-end{align-items:center;text-align:center}.rv87-big{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);animation:wpop .5s cubic-bezier(.3,1.8,.5,1)}.rv87-big svg{width:30px;height:30px}
+.ct87 .panel-h{display:block}
+.ct87-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:0 16px 14px}
+.ct87-kc{padding:12px 14px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column}.ct87-kc b{font-size:1.5rem;line-height:1.1}.ct87-kc span{font-size:.8rem;color:var(--muted)}
+.ct87-kc.k-late b{color:#C8243D}.ct87-kc.k-soon b{color:#C2410C}.ct87-kc.k-mid b{color:#B7791F}.ct87-kc.k-audit b{color:#6B3FA0}
+.ct87-tl{display:grid;grid-template-columns:repeat(12,minmax(54px,1fr));gap:4px;padding:0 16px 14px;overflow-x:auto}
+.ct87-m{border-top:3px solid var(--line);padding-top:6px;min-height:64px}.ct87-m.on{border-top-color:var(--primary)}
+.ct87-ml{display:block;font-size:.74rem;font-weight:650;color:var(--muted);text-transform:capitalize}.ct87-ml small{font-weight:400}
+.ct87-dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.ct87-dot{width:26px;height:26px;border-radius:50%;border:0;font:700 .62rem system-ui;color:#fff;background:var(--primary);cursor:pointer;transition:transform .15s}.ct87-dot:hover{transform:scale(1.12)}
+.ct87-dot.t-late{background:#C8243D}.ct87-dot.t-soon{background:#C2410C}.ct87-dot.t-mid{background:#B7791F}.ct87-dot.t-ok{background:var(--ok)}
+.ct87-t{width:calc(100% - 32px);margin:0 16px 16px;border-collapse:collapse;font-size:.88rem}
+.ct87-t th{text-align:left;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ct87-t td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.ct87-t td small{display:block;color:var(--muted);font-size:.78rem}
+.ct87-p{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:650;background:var(--bg-soft,rgba(0,0,0,.05))}
+.ct87-p.t-late{background:#FBE3E7;color:#A01A31}.ct87-p.t-soon{background:#FDE7D9;color:#9A3412}.ct87-p.t-mid{background:#FBF0D5;color:#8A5A00}.ct87-p.t-ok{background:#DDF3E6;color:#16653E}
+[data-theme=dark] .ct87-p.t-late{background:#4A1520;color:#FFB4C0}[data-theme=dark] .ct87-p.t-soon{background:#4A2412;color:#FFC9A8}[data-theme=dark] .ct87-p.t-mid{background:#45360F;color:#F5D58A}[data-theme=dark] .ct87-p.t-ok{background:#123A26;color:#9BE3B8}
+.ct87-a{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.nw87{display:inline-flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--nc,var(--primary)) 35%,var(--line));background:color-mix(in srgb,var(--nc,var(--primary)) 8%,transparent);color:var(--ink);border-radius:999px;padding:3px 10px;font:600 .76rem system-ui;cursor:pointer;margin-right:auto}
+.nw87 svg{width:13px;height:13px}.nw87:hover{background:color-mix(in srgb,var(--nc,var(--primary)) 16%,transparent)}
+@media (max-width:700px){.dc87-i{grid-template-columns:1fr}.ct87-t thead{display:none}.ct87-t,.ct87-t tbody,.ct87-t tr,.ct87-t td{display:block;width:auto}.ct87-t tr{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:6px 4px}.ct87-t td{border:0;padding:4px 8px}.ct87-t{margin:0 12px 12px}}
+
+/* ext88 — versions, propositions */
+.hs77 h3{display:flex;align-items:center;gap:8px}.ver88-b{margin-left:auto;font-size:.82rem;font-weight:600}
+.ver88{width:min(900px,calc(100vw - 32px))}
+.ver88-g{display:grid;grid-template-columns:240px 1fr;gap:14px;min-height:300px}
+.ver88-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto}
+.ver88-l button{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit}
+.ver88-l button.on{border-color:var(--primary);background:var(--primary-soft)}.ver88-l b{font-size:.84rem}.ver88-l small{font-size:.74rem;color:var(--muted)}
+.ver88-d{max-height:60vh;overflow:auto}.ver88-h{margin:0 0 8px!important}
+.ver88-d table{width:100%;border-collapse:collapse;font-size:.84rem}.ver88-d th{text-align:left;font-size:.72rem;color:var(--muted);text-transform:uppercase;padding:5px 6px;border-bottom:1px solid var(--line)}
+.ver88-d td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+.ver88-now{color:var(--muted)}.ver88-old{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.ask88{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:2px 0 0 2px;cursor:pointer;font-weight:500}
+.pr88-band{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0 16px 10px;padding:10px 14px;border-radius:12px;background:var(--primary-soft)}
+.pr88{width:min(640px,calc(100vw - 32px))}
+.pr88-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto}
+.pr88-l li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;transition:opacity .2s,transform .2s}
+.pr88-l li.gone{opacity:0;transform:translateX(20px)}
+.pr88-l li div{display:flex;flex-direction:column;gap:2px;min-width:0}.pr88-l b{font-size:.88rem}.pr88-l small{font-size:.78rem;color:var(--muted)}
+.pr88-k{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--primary)}
+.pr88-a{display:flex;gap:6px;flex:none}
+@media (max-width:700px){.ver88-g{grid-template-columns:1fr}.pr88-l li{flex-direction:column;align-items:stretch}}
+
+/* ext89 — robot vivant, score en direct, votre année, copies, mobile */
+#rb73.b89-joy .b76-bot svg,#rb73.b89-joy .b76-win{animation:b89joy .9s cubic-bezier(.3,1.6,.5,1) 2}
+@keyframes b89joy{0%,100%{transform:none}30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+#rb73.b89-mini .b78-msg{display:none}
+#rb73.b89-mini.b89-open .b78-msg{display:flex}
+#rb73.b89-mini .b76-win{transform:scale(.72);transform-origin:bottom right;cursor:pointer}
+#rb73.b89-mini .b76-win::after{content:"";position:absolute;top:6px;right:8px;width:12px;height:12px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px var(--surface,#fff);animation:b89ping 1.4s ease-in-out infinite}
+#rb73.b89-mini.b89-open .b76-win::after{display:none}
+@keyframes b89ping{50%{transform:scale(1.25)}}
+#rb89t{position:fixed}
+#rb89t .b78-msg{display:flex;align-items:center;gap:10px}
+.b89-dots{display:inline-flex;gap:4px}.b89-dots i{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:b89d 1s ease-in-out infinite}
+.b89-dots i:nth-child(2){animation-delay:.15s}.b89-dots i:nth-child(3){animation-delay:.3s}
+@keyframes b89d{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.b89-think .b76-head,.b89-think .b76-bot svg{animation:b89tilt 1.6s ease-in-out infinite}
+@keyframes b89tilt{50%{transform:rotate(-5deg)}}
+#sc89{position:fixed;left:20px;bottom:20px;z-index:300;display:flex;flex-direction:column;gap:2px;min-width:150px;padding:10px 14px 12px;border-radius:14px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,30,60,.18);overflow:hidden}
+#sc89[hidden]{display:none}
+#sc89 b{font-size:1.05rem}#sc89.up b{color:var(--ok)}#sc89.down b{color:#C8243D}#sc89 span{font-size:.78rem;color:var(--muted)}
+#sc89 i{position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:linear-gradient(90deg,var(--primary),var(--ok));animation:sc89w .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes sc89w{from{width:0}}
+#wr89{border:0;padding:0;width:min(520px,100vw);height:min(760px,100vh);border-radius:24px;overflow:hidden;background:transparent;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#wr89::backdrop{background:rgba(8,12,24,.72);backdrop-filter:blur(4px)}
+.wr89{position:relative;height:100%;background:radial-gradient(120% 80% at 20% 10%,color-mix(in srgb,var(--wc) 75%,#fff),var(--wc) 55%,color-mix(in srgb,var(--wc) 60%,#000));color:#fff;display:flex;flex-direction:column;overflow:hidden;transition:background .6s}
+.wr89-p{display:flex;gap:4px;padding:16px 18px 0;position:relative;z-index:2}.wr89-p i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.wr89-p i b{display:block;height:100%;width:0;background:#fff}.wr89-p i.done b{width:100%}.wr89-p i.on b{animation:wr89p 4.2s linear forwards}
+@keyframes wr89p{to{width:100%}}
+.wr89-x{position:absolute;top:24px;right:14px;z-index:3;border:0;background:rgba(255,255,255,.18);color:#fff;width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.wr89-s{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 34px;position:relative;z-index:2;animation:wr89in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes wr89in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.wr89-big{font:800 clamp(3.4rem,15vw,6.2rem)/1 system-ui;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px rgba(0,0,0,.2)}.wr89-big small{font-size:.35em;opacity:.75;font-weight:700}
+.wr89-t{font:700 1.45rem/1.2 system-ui;margin-top:10px}
+.wr89-sub{font-size:1rem;line-height:1.5;opacity:.88;margin:14px 0 0;max-width:32ch}.wr89-sub b{font-weight:800}
+.wr89-n{display:flex;justify-content:space-between;padding:0 20px 22px;position:relative;z-index:2}
+.wr89-n button{border:0;background:rgba(255,255,255,.2);color:#fff;min-width:46px;height:46px;border-radius:23px;font:700 1.2rem system-ui;cursor:pointer;padding:0 16px}.wr89-n button[disabled]{opacity:.3}
+.wr89-o{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(2px);animation:wr89f 9s ease-in-out infinite alternate}
+.wr89-o.o1{width:260px;height:260px;right:-80px;top:80px}.wr89-o.o2{width:160px;height:160px;left:-40px;bottom:110px;animation-duration:7s}.wr89-o.o3{width:90px;height:90px;right:60px;bottom:60px;animation-duration:11s}
+@keyframes wr89f{to{transform:translate(-30px,40px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.wr89-o,.wr89-s,.wr89-p i.on b,.b89-dots i,#rb73.b89-joy .b76-win{animation:none!important}.wr89-p i.on b{width:100%}}
+.sn89 .panel-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.sn89-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sn89-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);flex-wrap:wrap}
+.sn89-l li span:first-child{display:flex;flex-direction:column}.sn89-l small{color:var(--muted);font-size:.78rem}
+.sn89-a{display:flex;gap:12px;align-items:center;font-size:.84rem;flex-wrap:wrap}
+/* mobile : plus d'air, rien ne déborde */
+@media (max-width:700px){
+  .ask65,.dz86d,.q86d,.dc87d,.ver88,.pr88{width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+  .ask65 form{padding:18px 16px}
+  .ask65-a{justify-content:stretch}.ask65-a .btn{flex:1}
+  .qe85{width:calc(100vw - 16px)!important;left:8px!important}
+  .rv87-home,.wr89-home,.rv87-band{flex-wrap:wrap}.rv87-home .btn,.wr89-home .btn{flex:1}
+  #sc89{left:10px;bottom:10px}
+  #main .view{padding-bottom:96px}
+  .pt76{grid-template-columns:1fr!important}
+  .dc87-bar .search{min-width:0;flex:1}
+  #wr89{width:100vw;height:100vh;border-radius:0}
+}
 
 </style>
 
@@ -5370,7 +5560,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-m";
+const EGIDE_VERSION = "2026.12.27-a";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22772,6 +22962,849 @@ coherence = (function(orig){ let key = null, val = null; return function(){ cons
 /* 5. tableaux (kanban) : 30 cartes par colonne, puis « Afficher plus » */
 window.KBLIM84 = {};
 Object.assign(lot30Actions, { "kb84-more": (el)=>{ const k = el.dataset.m+"|"+el.dataset.k; KBLIM84[k] = (KBLIM84[k]||30) + 30; render(); } });
+
+/* ===== ext85 — palette enrichie, raccourcis, Ctrl+Z partout, modification directe dans les listes ===== */
+
+/* ---------- 1. Ctrl+Z : annule la dernière action annulable, où qu'elle ait été faite ---------- */
+const UNDO85 = {fn:null, msg:"", at:0};
+const _tu85 = toastUndo;
+toastUndo = function(msg, undo){ if (undo){ UNDO85.fn = undo; UNDO85.msg = String(msg||""); UNDO85.at = Date.now(); } return _tu85.apply(this, arguments); };
+document.addEventListener("keydown", async e => {
+  if (!(e.ctrlKey||e.metaKey) || e.shiftKey || e.key.toLowerCase()!=="z") return;
+  if (e.target.closest?.("input,textarea,select,[contenteditable]")) return; /* dans un champ : annulation du texte, comme d'habitude */
+  if (!UNDO85.fn || Date.now() - UNDO85.at > 10*60*1000){ toast("Rien à annuler pour l'instant"); return; }
+  e.preventDefault(); const f = UNDO85.fn; UNDO85.fn = null;
+  try { await f(); toast("Annulé : " + (UNDO85.msg.length>70 ? UNDO85.msg.slice(0,68)+"…" : UNDO85.msg)); } catch(err){ writeError(err); }
+  document.getElementById("toast-u")?.querySelector(".tu-x")?.click(); render();
+});
+
+/* ---------- 2. Raccourcis : « ? » affiche l'aide ---------- */
+const KEYS85 = [["Ctrl + K","Chercher une fiche ou lancer une action"],["/","Aller dans la recherche de la page"],["N","Nouvelle fiche (dans une liste)"],["E","Modifier la fiche ouverte"],["Ctrl + Z","Annuler la dernière action (hors d'un champ)"],["Ctrl + S","Enregistrer maintenant (version PC)"],["Échap","Fermer une fenêtre ou un panneau"],["?","Afficher cette aide"]];
+function keys85(){
+  let d = document.getElementById("keys85"); if (!d){ d = document.createElement("dialog"); d.id = "keys85"; d.className = "ask65 k85"; document.body.appendChild(d); }
+  d.innerHTML = `<form method="dialog"><h2>Raccourcis clavier</h2><ul class="k85-l">${KEYS85.map(([k,l])=>`<li><span>${k.split(" + ").map(x=>`<kbd>${esc(x)}</kbd>`).join(" + ")}</span><span>${esc(l)}</span></li>`).join("")}</ul><div class="ask65-a"><button class="btn primary" value="ok">Fermer</button></div></form>`;
+  d.showModal();
+}
+document.addEventListener("keydown", e => {
+  if (e.key!=="?" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,textarea,select,[contenteditable]") || document.querySelector("dialog[open]")) return;
+  e.preventDefault(); keys85();
+});
+
+/* ---------- 3. La palette (Ctrl+K) connaît toutes les nouveautés ---------- */
+const CMD85 = [
+  ["Déposer un document","Égide reconnaît la nature et le prestataire, puis rattache partout","dz86-pick",{},"deposer document piece contrat dpa ajouter fichier glisser reconnaitre"],
+  ["Revoir ce qui a été écarté","Revue annuelle des « Ne s'applique pas », suppressions non programmées…","rv87-open",{},"revue ecartes ignore ne s applique pas motif annuelle reouvrir"],
+  ["Consigner une décision du DPO","Avis, arbitrage, validation, refus","dc87-new",{},"decision dpo avis arbitrage registre consigner"],
+  ["Registre des décisions du DPO","Pilotage › Décisions","pil85",{k:"decisions"},"registre decisions dpo avis arbitrages"],
+  ["Échéancier des contrats","Pilotage › Contrats","pil85",{k:"contrats"},"echeancier contrats dpa renouvellement echeance fin audit"],
+  ["Questionnaire pour un prestataire","Depuis la fiche du sous-traitant","q86-pick",{},"questionnaire prestataire sous traitant securite envoyer"],
+  ["Formulaire « nouveau projet » pour les métiers","Un fichier à envoyer aux chefs de projet","q86-prj",{},"formulaire projet metiers chef de projet privacy by design demande"],
+  ["Importer une réponse (questionnaire ou formulaire)","Fichier .json renvoyé par un prestataire ou un métier","q86-imp",{},"importer reponse questionnaire formulaire json"],
+  ["Votre année RGPD","Le récapitulatif animé de l'année","wr89-open",{},"annee rgpd recapitulatif bilan wrapped animation"],
+  ["Copies automatiques","Sauvegardes faites par Égide sur cet appareil","nav",{view:"backup"},"sauvegarde copie automatique restaurer snapshot"],
+  ["Propositions des automatismes","Ce qu'Égide attend que vous validiez","pr88-open",{},"propositions automatismes valider proposer d abord"],
+  ["Mode discret du robot","Le robot s'efface, ses messages restent à un clic","rb89-mode",{},"robot discret silencieux animation"],
+  ["Raccourcis clavier","Toutes les touches utiles","keys85",{},"raccourcis clavier touches aide"],
+];
+CMDS.push(...CMD85);
+Object.assign(lot30Actions, {
+  keys85(){ keys85(); },
+  pil85(el){ S.pilTab = el.dataset.k; go("pilotage"); },
+});
+
+/* ---------- 4. Modifier sans ouvrir : statut, échéance, responsable depuis les listes ---------- */
+const QE85 = {
+  traitements:[["statut","Statut","sel",()=>Object.fromEntries(Object.entries(STATUTS).map(([k,v])=>[k,v.l]))],["prochaineRevue","Prochaine revue","date"]],
+  actions:[["statut","Statut","sel"],["priorite","Priorité","sel"],["echeance","Échéance","date"],["responsable","Responsable","text"]],
+  demandes:[["statut","Statut","sel"],["dateReponse","Date de réponse","date"]],
+  soustraitants:[["statut","Relation","sel"],["contrat","Contrat art. 28","sel"],["echeance","Échéance du contrat","date"]],
+  aipd:[["statut","Statut","sel"],["prochaineRevue","Prochaine revue","date"],["responsable","Responsable","text"]],
+  conservation:[["statut","Statut","sel"],["echeance","Échéance","date"]],
+  projets:[["statut","Phase","sel"],["dateMep","Mise en service prévue","date"]],
+  violations:[["statut","Statut","sel"]],
+  formations:[["statut","Statut","sel"],["date","Date","date"]],
+};
+const qeOpts85 = (m, k, f) => { const o = f ? f() : (MODS[m].opts||{})[k] || {}; return Object.entries(o).map(([v,x])=>[v, typeof x==="string" ? x : (x?.l||v)]); };
+function qeOpen85(btn){
+  const m = btn.dataset.mod, id = btn.dataset.id, t = S.data[m]?.get(id); const F = QE85[m]; if (!t || !F) return;
+  document.getElementById("qe85")?.remove();
+  const el = document.createElement("form"); el.id = "qe85"; el.className = "qe85"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Modification rapide");
+  el.innerHTML = `<div class="qe85-h"><b>${esc(titleOf(m,t)||t.ref||"")}</b><button type="button" class="qe85-x" aria-label="Fermer">×</button></div>
+    ${F.map(([k,l,ty,f])=>`<label class="qe85-f"><span>${esc(l)}</span>${ty==="sel" ? `<select name="${k}">${qeOpts85(m,k,f).map(([v,lb])=>`<option value="${esc(v)}" ${String(t[k]||"")===v?"selected":""}>${esc(lb)}</option>`).join("")}</select>` : `<input name="${k}" type="${ty}" value="${esc(t[k]||"")}">`}</label>`).join("")}
+    <div class="qe85-a"><button type="button" class="lnk" data-qe="open">Ouvrir la fiche</button><button type="submit" class="btn sm primary">Enregistrer</button></div>`;
+  document.body.appendChild(el);
+  const r = btn.getBoundingClientRect(); const w = 280;
+  el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + "px"; el.style.top = Math.min(innerHeight - el.offsetHeight - 8, r.bottom + 6) + "px";
+  el.querySelector("select, input")?.focus();
+  const close = () => { el.remove(); document.removeEventListener("mousedown", out, true); };
+  const out = e => { if (!el.contains(e.target)) close(); };
+  setTimeout(()=>document.addEventListener("mousedown", out, true), 0);
+  el.querySelector(".qe85-x").onclick = close;
+  el.addEventListener("keydown", e => { if (e.key==="Escape"){ e.stopPropagation(); close(); } });
+  el.querySelector('[data-qe="open"]').onclick = () => { close(); actions.open({dataset:{mod:m, id}}); };
+  el.onsubmit = async e => { e.preventDefault(); const ch = {}; F.forEach(([k])=>{ const v = el.elements[k].value; if (String(t[k]||"")!==v) ch[k] = v; });
+    close(); if (!Object.keys(ch).length) return;
+    if (m==="actions" && ch.statut==="fait" && !t.dateRealisation) ch.dateRealisation = today();
+    const prev = structuredClone(t);
+    try { await persist(m, id, {...t, ...ch}, "Modification rapide depuis la liste");
+      toastUndo(`${t.ref||"Fiche"} mise à jour`, async ()=>{ const cur = S.data[m].get(id); await persist(m, id, {...cur, ...Object.fromEntries(Object.keys(ch).concat(ch.dateRealisation?["dateRealisation"]:[]).map(k=>[k, prev[k]??""]))}, "Annulation d'une modification rapide"); });
+    } catch(err){ writeError(err); }
+    render(); };
+}
+function qeDecorate85(){
+  try { if (!W() || S.view!=="list" || !QE85[S.mod]) return;
+    document.querySelectorAll(`#main [data-action="open"][data-id], #main [data-action="open34"][data-id]`).forEach(row=>{
+      const m = row.dataset.mod || S.mod; if (m!==S.mod || row.querySelector(":scope > .qe85-b") || row.closest(".qe85-no") || row.matches(".lnk, .chip, .pill") || row.parentElement?.closest('[data-action="open"]')) return;
+      const b = document.createElement("span"); b.className = "qe85-b"; b.setAttribute("role","button"); b.tabIndex = 0; b.title = "Modifier sans ouvrir"; b.setAttribute("aria-label","Modifier sans ouvrir");
+      b.dataset.mod = m; b.dataset.id = row.dataset.id; b.innerHTML = I.edit;
+      row.classList.add("qe85-host"); row.appendChild(b); });
+  } catch(e){ console.error(e); }
+}
+let QE85T = 0;
+new MutationObserver(()=>{ if (QE85T) return; QE85T = requestAnimationFrame(()=>{ QE85T = 0; qeDecorate85(); }); }).observe(document.getElementById("main") || document.body, {childList:true, subtree:true});
+document.addEventListener("click", e => { const b = e.target.closest?.(".qe85-b"); if (!b) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); qeOpen85(b); }, true);
+document.addEventListener("keydown", e => { const b = e.target.closest?.(".qe85-b"); if (b && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.stopPropagation(); qeOpen85(b); } }, true);
+
+/* ===== ext86 — dépôt intelligent · page des pièces compacte · questionnaires prestataire et métiers ===== */
+
+/* ---------- 1. Reconnaître un document ---------- */
+const CAT86 = [
+  ["dpa", /\bdpa\b|sous traitance|article 28|\bart 28\b|data processing|accord de traitement|clauses rgpd|annexe rgpd|protection des donnees personnelles du contrat/],
+  ["certification", /iso 27001|iso27001|\bhds\b|secnumcloud|soc 2|soc2|certificat iso|attestation de certification/],
+  ["rapport", /\baipd\b|\bpia\b|analyse d impact|audit|rapport|pentest|test d intrusion|questionnaire|evaluation securite/],
+  ["information", /mention d information|mention information|notice|politique de confidentialite|information des (salaries|candidats|clients|personnes)/],
+  ["consentement", /consentement|opt in|autorisation droit a l image/],
+  ["suppression", /suppression|destruction|purge|certificat de destruction|effacement/],
+  ["notification", /cnil|notification|violation|incident/],
+  ["formation", /emargement|formation|sensibilisation|attestation de presence/],
+  ["procedure", /procedure|politique|charte|pssi|reglement interieur|guide/],
+  ["contrat", /contrat|convention|accord|\bcgv\b|\bcgu\b|conditions generales|bon de commande|avenant|devis signe/],
+  ["courrier", /courrier|lettre|\bmail\b|e mail|email|reponse/],
+];
+const stLive86 = () => items("soustraitants").filter(s=>!s.exemple);
+function guess86(name, text){
+  const hay = norm2(name.replace(/\.[a-z0-9]+$/i,"").replace(/[_\-.]+/g," ") + " " + String(text||"").slice(0, 60000));
+  const cat = (CAT86.find(([,re])=>re.test(hay))||["autre"])[0];
+  const st = stLive86().map(s=>{ const n = norm2(s.nom); if (n.length<3) return null; const re = new RegExp(`(^| )${n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}( |$)`); return re.test(hay) ? {s, l:n.length} : null; }).filter(Boolean).sort((a,b)=>b.l-a.l).map(x=>x.s);
+  const T = liveTrt().filter(t=>{ const n = norm2(t.nom); return n.length>5 && hay.includes(n); });
+  return {cat, st:st[0]||null, trt:T};
+}
+const readText86 = f => new Promise(res=>{ if (!/\.(txt|md|csv|html?|json|eml)$/i.test(f.name) || f.size > 3e6) return res(""); const r = new FileReader(); r.onload = () => res(String(r.result||"")); r.onerror = () => res(""); r.readAsText(f); });
+const trtOfSt86 = id => liveTrt().filter(t=>arr(t.stL).some(r=>r.stId===id) || arr(S.data.soustraitants.get(id)?.traitementIds).includes(t._id));
+
+/* ---------- 2. La fenêtre de rangement ---------- */
+function dz86Dialog(file, g){
+  return new Promise(res=>{
+    let d = document.getElementById("dz86d"); if (!d){ d = document.createElement("dialog"); d.id = "dz86d"; d.className = "ask65 dz86d"; document.body.appendChild(d); }
+    const cur = S.view==="detail" && S.mod && S.selId && S.data[S.mod]?.get(S.selId) ? {mod:S.mod, id:S.selId} : null;
+    const stSel = g.st?._id || (cur?.mod==="soustraitants" ? cur.id : "");
+    const pre = new Set([...g.trt.map(t=>t._id), ...(stSel ? trtOfSt86(stSel).map(t=>t._id) : []), ...(cur?.mod==="traitements" ? [cur.id] : [])]);
+    const T = liveTrt().slice().sort((a,b)=>(pre.has(b._id)-pre.has(a._id)) || ALPHA(a.nom,b.nom));
+    const sure = g.cat!=="autre";
+    d.innerHTML = `<form method="dialog"><h2>Ranger « ${esc(file.name)} »</h2>
+      <p class="dz86-why">${sure?`${I.spark||""} J'y reconnais : <b>${esc(PJ_CATS[g.cat])}</b>${g.st?` de <b>${esc(g.st.nom)}</b>`:""}.`:"Je n'ai pas reconnu la nature du document : choisissez-la."} Vérifiez et ajustez si besoin.</p>
+      <div class="dz86-g"><label>Nature<select name="cat">${Object.entries(PJ_CATS).map(([k,v])=>`<option value="${k}" ${k===g.cat?"selected":""}>${esc(v)}</option>`).join("")}</select></label>
+      <label>Prestataire concerné<select name="st"><option value="">Aucun</option>${stLive86().sort((a,b)=>ALPHA(a.nom,b.nom)).map(s=>`<option value="${esc(s._id)}" ${s._id===stSel?"selected":""}>${esc(s.nom)}</option>`).join("")}</select></label></div>
+      ${cur && cur.mod!=="traitements" && cur.mod!=="soustraitants" ? `<label class="chk dz86-cur"><input type="checkbox" name="cur" checked> Rattacher à la fiche ouverte : <b>${esc(lbl79(cur.mod, S.data[cur.mod].get(cur.id)))}</b></label>` : ""}
+      <p class="dz86-s">Rattacher aussi aux traitements</p>
+      ${T.length>6?`<input type="search" class="ct66-q" placeholder="Chercher un traitement…" aria-label="Chercher un traitement">`:""}
+      <div class="ct66-l dz86-l">${T.map(t=>`<label class="ct66-r" data-n="${esc(norm2(t.ref+" "+t.nom))}"><input type="checkbox" name="t" value="${esc(t._id)}" ${pre.has(t._id)?"checked":""}><span><b>${esc(t.nom)}</b><small>${esc(t.ref||"")}</small></span></label>`).join("") || `<p class="muted">Aucun traitement dans le registre.</p>`}</div>
+      <label class="dz86-desc">Description (facultatif)<input name="desc" type="text" placeholder="Ex. : version signée du 12 mars"></label>
+      <div class="ask65-a"><button type="button" class="btn" value="no">Annuler</button><button type="submit" class="btn primary">Ranger le document</button></div></form>`;
+    const q = d.querySelector(".ct66-q"); q?.addEventListener("input", e=>{ const v = norm2(e.target.value); d.querySelectorAll(".dz86-l .ct66-r").forEach(r=>r.hidden = v && !r.dataset.n.includes(v)); });
+    d.querySelector('select[name=st]').addEventListener("change", e=>{ trtOfSt86(e.target.value).forEach(t=>{ const c = d.querySelector(`input[name=t][value="${CSS.escape(t._id)}"]`); if (c) c.checked = true; }); });
+    let done = false; const fin = v => { if (done) return; done = true; d.close(); res(v); };
+    d.querySelector('[value=no]').onclick = () => fin(null); d.addEventListener("cancel", ()=>fin(null), {once:true});
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); const f = e.target;
+      fin({cat:f.cat.value, st:f.st.value, trt:[...d.querySelectorAll("input[name=t]:checked")].map(i=>i.value), cur:f.cur?.checked ? cur : null, desc:f.desc.value.trim()}); };
+    d.showModal();
+  });
+}
+async function dz86Files(files){
+  files = [...files]; if (!files.length) return;
+  if (!W()) return toast("Lecture seule : impossible d'ajouter un document.");
+  for (const f of files){
+    if (/\.json$/i.test(f.name)){ const txt = await f.text().catch(()=>""); let o = null; try { o = JSON.parse(txt); } catch {}
+      if (o?.app==="egide-q"){ await q86Import(o); continue; }
+      if (o?.app==="registre-rgpd" || o?.app==="egide-chiffre"){ toast("C'est une sauvegarde : ouvrez la page Sauvegarde pour la restaurer."); go("backup"); return; }
+      if (o?.app==="egide-news"){ toast("Fichier d'actualités : importez-le depuis la page Actualités."); continue; } }
+    if (!pjCanUp()){ toast("L'ajout de pièces n'est pas disponible ici."); return; }
+    const g = guess86(f.name, await readText86(f));
+    const r = await dz86Dialog(f, g); if (!r) continue;
+    const before = new Set(S.pieces.keys());
+    const main = r.st ? {mod:"soustraitants", id:r.st} : r.cur ? r.cur : r.trt.length ? {mod:"traitements", id:r.trt[0]} : {mod:"", id:""};
+    await pjUpload([f], main.mod, main.id, r.cat, r.desc);
+    const pid = [...S.pieces.keys()].find(k=>!before.has(k)); if (!pid) continue;
+    try {
+      if (r.st && ["contrat","dpa"].includes(r.cat) && typeof apply66==="function") await apply66(pid, [r.st]);
+      const p = S.pieces.get(pid); const have = new Set(pjAttach(p).map(x=>x.mod+"/"+x.id));
+      const add = [...r.trt.map(id=>({mod:"traitements", id})), ...(r.cur ? [r.cur] : [])].filter(x=>!have.has(x.mod+"/"+x.id) && !(x.mod===p.mod && x.id===p.recId));
+      if (add.length){ const body = {...p, liens:[...arr(p.liens), ...add]}; delete body._id; await S.db.collection("pieces").doc(pid).set(body); S.pieces.set(pid, {...body, _id:pid}); }
+      const n = add.length + (main.id ? 1 : 0);
+      toastUndo(`Document rangé${n?` et rattaché à ${n} fiche${n>1?"s":""}`:" dans les documents généraux"}`, async ()=>{ await S.db.collection("pieces").doc(pid).delete(); S.pieces.delete(pid); });
+    } catch(e){ writeError(e); }
+    render();
+  }
+}
+/* glisser n'importe où (hors des zones de dépôt déjà prévues) */
+let DZ86 = 0;
+const dzEl86 = () => { let el = document.getElementById("dz86"); if (!el){ el = document.createElement("div"); el.id = "dz86"; el.hidden = true;
+  el.innerHTML = `<div class="dz86-c"><span class="dz86-ic">${I.clip}</span><b>Déposez le document</b><span>Je reconnais sa nature et le prestataire, puis je le range au bon endroit.</span></div>`; document.body.appendChild(el); } return el; };
+const isFiles86 = e => [...(e.dataTransfer?.types||[])].includes("Files");
+const inZone86 = e => !!e.target.closest?.(".pjdrop, .att70, [data-drop], .dropzone, input[type=file], #imp-drop, .impdrop");
+document.addEventListener("dragenter", e => { if (!isFiles86(e) || inZone86(e) || !W() || document.querySelector("dialog[open]")) return; DZ86++; dzEl86().hidden = false; });
+document.addEventListener("dragleave", e => { if (!isFiles86(e)) return; DZ86 = Math.max(0, DZ86-1); if (!DZ86) dzEl86().hidden = true; });
+document.addEventListener("dragover", e => { if (isFiles86(e) && !inZone86(e) && !dzEl86().hidden) e.preventDefault(); });
+document.addEventListener("drop", e => { const el = document.getElementById("dz86"); if (!el || el.hidden) return; DZ86 = 0; el.hidden = true; if (inZone86(e)) return; e.preventDefault(); dz86Files(e.dataTransfer.files); });
+const pickFiles86 = (accept, multi=true) => new Promise(res=>{ const i = document.createElement("input"); i.type = "file"; i.multiple = multi; if (accept) i.accept = accept; i.onchange = () => res([...i.files]); i.click(); });
+
+/* ---------- 3. Page « Pièces justificatives » : groupée par fiche, une ligne par pièce ---------- */
+const PJG86 = {};
+const row86 = p => {
+  if (S.pjEdit===p._id || S.pjDel===p._id) return pjCard(p, true);
+  const lk = pjIsLink(p); const host = lk ? (()=>{ try { return new URL(p.url).hostname.replace(/^www\./,""); } catch { return "lien"; } })() : pjSize(p.taille||0);
+  const n = pjAttach(p).length - 1;
+  return `<li class="pj74-r"><button type="button" class="pj74-m" data-action="pj-open" data-id="${esc(p._id)}" title="Ouvrir « ${esc(p.nom)} »">${pjBadge(p)}<span class="pj74-n">${esc(p.nom)}</span><small>${esc(PJ_CATS[p.categorie]||"Autre pièce")} · ${esc(host)} · ${fmtDs((p.ajouteLe||"").slice(0,10))}${n>0?` · partagée avec ${n} autre${n>1?"s":""} fiche${n>1?"s":""}`:""}</small></button>
+    <span class="pj74-a">${pjCanUp()?`<button class="btn xs ghost" data-action="pj-edit" data-id="${esc(p._id)}" aria-label="Modifier ${esc(p.nom)}" title="Classer ou décrire">${I.edit}</button><button class="btn xs ghost pjdel" data-action="pj-ask-del" data-id="${esc(p._id)}" aria-label="Supprimer ${esc(p.nom)}" title="Supprimer">${I.trash}</button>`:""}</span></li>`; };
+function pjGroups86(list){
+  const by = new Map(); list.forEach(p=>{ const k = p.mod && p.recId && S.data[p.mod]?.get(p.recId) ? p.mod+"|"+p.recId : "|"; (by.get(k) || by.set(k, []).get(k)).push(p); });
+  const G = [...by.entries()].map(([k, L])=>{ const [m, id] = k.split("|"); const t = m ? S.data[m].get(id) : null; return {k, m, id, t, L, l: t ? lbl79(m, t) : "Documents généraux"}; })
+    .sort((a,b)=>(!a.m) - (!b.m) || (a.m!==b.m ? MOD_KEYS.indexOf(a.m) - MOD_KEYS.indexOf(b.m) : ALPHA(a.l, b.l)));
+  const f = S.pjFilter || {}; const openAll = !!(f.q || f.cat || (f.mod && f.mod!=="*")) || G.length<=3;
+  return `<ul class="pj74 pj86">${G.map(g=>{ const open = openAll || PJG86[g.k] || g.L.some(p=>S.pjEdit===p._id || S.pjDel===p._id);
+    const cats = [...new Set(g.L.map(p=>PJ_CATS[p.categorie]||"Autre"))];
+    return `<li class="pj74-g ${open?"open":""} ${g.m?MODS[g.m].cls:""}"><div class="pj86-h"><button type="button" class="pj74-h" data-action="pj86-g" data-k="${esc(g.k)}" aria-expanded="${!!open}"><span class="pj74-chev" aria-hidden="true">›</span><span class="pj86-m">${g.m?esc(MODS[g.m].single):""}</span><b>${esc(g.l)}</b><span class="pj74-c">${g.L.length}</span>${!open?`<small>${esc(cats.slice(0,3).join(" · "))}${cats.length>3?"…":""}</small>`:""}</button>${g.t?`<button type="button" class="lnk pj86-o" data-action="open" data-mod="${g.m}" data-id="${esc(g.id)}">Ouvrir la fiche</button>`:""}</div>
+      ${open?`<ul class="pj74-l">${g.L.map(row86).join("")}</ul>`:""}</li>`; }).join("")}</ul>`;
+}
+const _vp86 = vPieces;
+vPieces = function(){ let h = _vp86.apply(this, arguments);
+  const mm = h.match(/<ul class="pjlist wide[^"]*">/); if (!mm) return h; const a = mm.index;
+  const f = S.pjFilter || {q:"",mod:"*",cat:""}; const q = norm(f.q||"");
+  const list = pjItems().filter(p=>(f.mod==="*" || (p.mod||"")===f.mod) && (!f.cat || p.categorie===f.cat) && (!q || norm([p.nom,p.description,PJ_CATS[p.categorie],p.mod&&S.data[p.mod]?.get(p.recId)?titleOf(p.mod,S.data[p.mod].get(p.recId)):""].join(" ")).includes(q)));
+  let depth = 0, i = a, end = -1; const re = /<ul\b|<\/ul>/g; re.lastIndex = a; let m;
+  while ((m = re.exec(h))){ if (m[0]==="</ul>"){ depth--; if (!depth){ end = m.index + 5; break; } } else depth++; }
+  if (end<0) return h;
+  const head = h.slice(0, a).replace(/<div class="vw32">[\s\S]*?<\/div><\/div>\s*$/, "");
+  return head + `<p class="pj86-tip">${I.info} Astuce : glissez un document n'importe où dans Égide, je le range tout seul.</p>` + pjGroups86(list) + h.slice(end);
+};
+
+/* ---------- 4. Questionnaires : un fichier à envoyer, une réponse à déposer ---------- */
+const MES86 = ["Authentification forte (MFA) des administrateurs et utilisateurs","Gestion et revue des habilitations","Journalisation des accès et des actions","Chiffrement des données au repos","Chiffrement des échanges (TLS)","Sauvegardes régulières et testées","Plan de continuité et de reprise d'activité","Tests d'intrusion ou audits de sécurité réguliers","Procédure de gestion des incidents et des violations","Sensibilisation et engagement de confidentialité du personnel","Cloisonnement des données entre clients","Suppression ou restitution des données en fin de contrat"];
+const qStyle86 = `body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:#F4F6F9;color:#1D2433;margin:0;padding:24px}main{max-width:760px;margin:auto;background:#fff;border-radius:14px;padding:28px 32px;box-shadow:0 6px 24px rgba(20,30,60,.08)}h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1rem;margin:26px 0 8px;color:#0B5CAD;border-top:1px solid #E5E8EE;padding-top:18px}p.s{color:#5B6475;margin:0 0 18px}label{display:block;margin:10px 0 4px;font-weight:600;font-size:.92rem}input[type=text],input[type=email],input[type=date],select,textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #C9CFDA;border-radius:8px;font:inherit}textarea{min-height:80px}.c{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:6px 0}.c input{margin-top:4px}.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}button{background:#0B5CAD;color:#fff;border:0;border-radius:9px;padding:12px 20px;font:600 1rem system-ui;cursor:pointer;margin-top:22px}.ok{display:none;background:#E8F6EE;border:1px solid #9AD3B0;border-radius:10px;padding:14px 16px;margin-top:18px}.ok textarea{min-height:120px;font:12px monospace}footer{color:#8A92A3;font-size:.8rem;margin-top:22px}@media(max-width:600px){.row{grid-template-columns:1fr}main{padding:20px}}`;
+const qScript86 = meta => `const META=${JSON.stringify(meta)};
+document.querySelector("form").onsubmit=e=>{e.preventDefault();const f=e.target;const a={};
+for(const el of f.elements){if(!el.name)continue;if(el.type==="checkbox"){(a[el.name]=a[el.name]||[]);if(el.checked)a[el.name].push(el.value);}else if(el.type==="radio"){if(el.checked)a[el.name]=el.value;}else a[el.name]=el.value.trim();}
+const out={app:"egide-q",v:1,...META,repondu:new Date().toISOString(),answers:a};const txt=JSON.stringify(out,null,2);
+const b=new Blob([txt],{type:"application/json"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download=META.file;document.body.appendChild(l);l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+const ok=document.querySelector(".ok");ok.style.display="block";ok.querySelector("textarea").value=txt;ok.scrollIntoView({behavior:"smooth"});};`;
+function qHtml86(title, intro, body, meta){
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${qStyle86}</style></head><body><main>
+<h1>${esc(title)}</h1><p class="s">${intro}</p><form>${body}<button type="submit">Générer ma réponse</button></form>
+<div class="ok"><b>Merci ! Votre réponse a été téléchargée</b> (fichier <code>${esc(meta.file)}</code>).<br>Renvoyez ce fichier par e-mail à ${esc(meta.dpoMail||meta.dpo||"votre contact")}. Si le téléchargement n'a pas démarré, copiez le texte ci-dessous dans votre e-mail.<textarea readonly></textarea></div>
+<footer>Formulaire généré par Égide pour ${esc(meta.org||"")} · ${esc(meta.le)}. Aucune donnée n'est envoyée sur Internet : la réponse reste sur votre ordinateur jusqu'à ce que vous l'envoyiez.</footer></main><script>${qScript86(meta)}<\/script></body></html>`;
+}
+const qIn86 = (n, l, v="", t="text") => `<label for="${n}">${esc(l)}</label><input id="${n}" name="${n}" type="${t}" value="${esc(v||"")}">`;
+const qTa86 = (n, l, v="", ph="") => `<label for="${n}">${esc(l)}</label><textarea id="${n}" name="${n}" placeholder="${esc(ph)}">${esc(v||"")}</textarea>`;
+const qRad86 = (n, l, o) => `<label>${esc(l)}</label>${o.map(([v,t])=>`<label class="c"><input type="radio" name="${n}" value="${esc(v)}"> ${esc(t)}</label>`).join("")}`;
+const qChk86 = (n, L) => L.map(x=>`<label class="c"><input type="checkbox" name="${n}" value="${esc(x)}"> ${esc(x)}</label>`).join("");
+const orgName86 = () => S.org?.raisonSociale || S.org?.nom || "notre organisation";
+const fileSafe86 = s => norm2(s).replace(/ /g,"-").slice(0,40) || "reponse";
+async function q86St(st){
+  const meta = {kind:"st", stId:st._id, stRef:st.ref||"", stNom:st.nom, org:orgName86(), dpo:S.org?.dpoNom||"", dpoMail:S.org?.dpoEmail||S.org?.dpoMail||"", le:today(), file:`reponse-questionnaire-${fileSafe86(st.nom)}.json`};
+  const body = `<h2>1. Vos coordonnées</h2><div class="row"><div>${qIn86("contact","Votre nom et fonction", st.contact)}</div><div>${qIn86("contactEmail","Votre e-mail", st.contactEmail, "email")}</div></div>${qIn86("dpo","Délégué à la protection des données (ou contact RGPD) de votre société")}
+    <h2>2. Localisation des données</h2>${qIn86("pays","Pays d'hébergement des données", st.pays)}${qRad86("horsUE","Des personnes ou des serveurs situés hors de l'Union européenne accèdent-ils aux données ?",[["non","Non"],["oui","Oui"]])}${qIn86("garanties","Si oui : pays concernés et garanties (clauses contractuelles types, Data Privacy Framework…)", st.garanties)}${qIn86("sauvegardes","Lieu des sauvegardes")}
+    <h2>3. Sous-traitants ultérieurs</h2>${qTa86("sousTraitants","Liste de vos propres sous-traitants qui accèdent aux données (nom, rôle, pays)","","Ex. : Hébergeur X (hébergement, France)")}
+    <h2>4. Sécurité</h2>${qIn86("certifications","Certifications en cours de validité", st.certifications)}<label>Mesures en place</label>${qChk86("mesures", MES86)}${qRad86("notif","Délai dans lequel vous nous informez d'une violation de données",[["24h","24 heures ou moins"],["48h","48 heures"],["72h","72 heures"],["aucun","Pas d'engagement"]])}
+    <h2>5. Commentaires</h2>${qTa86("commentaire","Précisions utiles")}<div class="row"><div>${qIn86("signataire","Nom du signataire")}</div><div>${qIn86("date","Date", today(), "date")}</div></div>`;
+  const html = qHtml86(`Questionnaire RGPD et sécurité — ${st.nom}`, `${esc(orgName86())} vous confie des données personnelles. L'article 28 du RGPD nous impose de vérifier les garanties de nos prestataires. Merci de compléter ce questionnaire (10 minutes environ), puis de nous renvoyer le fichier de réponse généré.`, body, meta);
+  await save(`questionnaire-rgpd-${fileSafe86(st.nom)}.html`, html);
+  const mail = st.contactEmail ? `mailto:${encodeURIComponent(st.contactEmail)}?subject=${encodeURIComponent("Questionnaire RGPD et sécurité — " + orgName86())}&body=${encodeURIComponent(`Bonjour,\n\nDans le cadre de nos obligations au titre de l'article 28 du RGPD, merci de bien vouloir compléter le questionnaire joint (fichier HTML à ouvrir dans votre navigateur), puis de nous renvoyer le fichier de réponse qu'il génère.\n\nBien cordialement,\n${S.org?.dpoNom||""}`)}` : "";
+  say78({title:"Questionnaire prêt", text:`Joignez le fichier à un e-mail pour ${st.nom}. Quand la réponse revient, déposez-la n'importe où dans Égide.`, open: mail ? () => { location.href = mail; } : null});
+  const b = document.querySelector("#rb73 .b79-lnk"); if (b && mail) b.textContent = "Préparer l'e-mail ›";
+}
+async function q86Prj(){
+  const meta = {kind:"projet", org:orgName86(), dpo:S.org?.dpoNom||"", dpoMail:S.org?.dpoEmail||S.org?.dpoMail||"", le:today(), file:"demande-projet-rgpd.json"};
+  const dirs = arr(S.org?.directions).map(d=>typeof d==="string"?d:(d?.nom||d?.l||"")).filter(Boolean);
+  const body = `<h2>1. Le projet</h2>${qIn86("nom","Nom du projet")}<div class="row"><div>${dirs.length?`<label for="service">Direction porteuse</label><select id="service" name="service"><option value=""></option>${dirs.map(d=>`<option>${esc(d)}</option>`).join("")}</select>`:qIn86("service","Direction porteuse")}</div><div>${qIn86("dateMep","Mise en service prévue","","date")}</div></div><div class="row"><div>${qIn86("chefProjet","Chef de projet")}</div><div>${qIn86("contactEmail","E-mail","","email")}</div></div>${qTa86("description","À quoi servira le projet ?","","Objectif, utilisateurs, ce qui change")}
+    <h2>2. Les données</h2>${qRad86("donneesPerso","Le projet utilise-t-il des données sur des personnes (salariés, clients, candidats, riverains…) ?",[["oui","Oui"],["non","Non"],["inconnu","Je ne sais pas"]])}<label>Quelles données ?</label>${qChk86("donnees",["Identité, coordonnées","Données professionnelles (poste, matricule)","Données de connexion ou de géolocalisation","Images, vidéos, voix","Données financières ou bancaires","Données de santé","Numéro de sécurité sociale","Données d'infraction ou de sanction","Autres"])}${qIn86("personnes","Personnes concernées","","Ex. : agents de maintenance, clients")}
+    <h2>3. L'outil</h2>${qIn86("fournisseur","Fournisseur ou éditeur de l'outil")}${qIn86("hebergement","Où les données seront-elles hébergées ?")}${qRad86("iaUtilise","Le projet utilise-t-il de l'intelligence artificielle ?",[["oui","Oui"],["non","Non"],["inconnu","Je ne sais pas"]])}${qTa86("commentaire","Autre chose à signaler ?")}`;
+  const html = qHtml86("Nouveau projet : vos 5 minutes RGPD", `Vous lancez un projet ? Décrivez-le en quelques questions. Le délégué à la protection des données de ${esc(orgName86())} reviendra vers vous avec ce qu'il faut prévoir, avant qu'il ne soit trop tard pour l'intégrer simplement.`, body, meta);
+  await save("formulaire-nouveau-projet-rgpd.html", html);
+  say78({title:"Formulaire prêt", text:"Diffusez-le aux chefs de projet (intranet, e-mail). Chaque réponse déposée dans Égide crée une fiche projet à valider."});
+}
+/* réception d'une réponse */
+function q86Preview(rows){
+  return new Promise(res=>{
+    let d = document.getElementById("q86d"); if (!d){ d = document.createElement("dialog"); d.id = "q86d"; d.className = "ask65 q86d"; document.body.appendChild(d); }
+    d.innerHTML = `<form method="dialog"><h2>${esc(rows.title)}</h2><p>${rows.text}</p><div class="q86-l">${rows.list.map((r,i)=>`<label class="q86-r"><input type="checkbox" name="r" value="${i}" ${r.on!==false?"checked":""}><span><b>${esc(r.l)}</b>${r.a!==undefined?`<small class="q86-a">${esc(r.a||"(vide)")}</small>`:""}<span class="q86-b">${esc(r.b)}</span></span></label>`).join("")}</div>
+      <div class="ask65-a"><button type="button" class="btn" value="no">Annuler</button><button type="submit" class="btn primary">${esc(rows.ok)}</button></div></form>`;
+    let done = false; const fin = v => { if (done) return; done = true; d.close(); res(v); };
+    d.querySelector('[value=no]').onclick = () => fin(null); d.addEventListener("cancel", ()=>fin(null), {once:true});
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); fin([...d.querySelectorAll("input[name=r]:checked")].map(i=>+i.value)); };
+    d.showModal();
+  });
+}
+async function q86Import(o){
+  const a = o.answers || {};
+  if (o.kind==="st"){
+    const st = S.data.soustraitants.get(o.stId) || stLive86().find(s=>norm2(s.nom)===norm2(o.stNom)); if (!st) return toast(`Prestataire « ${o.stNom} » introuvable dans Égide.`);
+    const notifL = {"24h":"24 heures","48h":"48 heures","72h":"72 heures","aucun":"pas d'engagement"}[a.notif] || "non précisé";
+    const memo = `Questionnaire du ${fmtD((o.repondu||"").slice(0,10))}${a.signataire?` (${a.signataire})`:""} : ${arr(a.mesures).length}/${MES86.length} mesures déclarées${arr(a.mesures).length<MES86.length?` ; absentes : ${MES86.filter(m=>!arr(a.mesures).includes(m)).join(", ")}`:""}. Notification d'une violation : ${notifL}.${a.sousTraitants?` Sous-traitants ultérieurs : ${a.sousTraitants.replace(/\s+/g," ")}.`:""}${a.sauvegardes?` Sauvegardes : ${a.sauvegardes}.`:""}${a.dpo?` DPO du prestataire : ${a.dpo}.`:""}${a.commentaire?` Commentaire : ${a.commentaire}`:""}`;
+    const C = [["contact","Contact", a.contact],["contactEmail","E-mail du contact", a.contactEmail],["pays","Pays d'hébergement", a.pays],["horsUE","Accès hors UE", a.horsUE ? (a.horsUE==="oui") : undefined],["garanties","Garanties du transfert", a.garanties],["certifications","Certifications", a.certifications],["dernierAudit","Dernier questionnaire sécurité", (o.repondu||"").slice(0,10)||today()]]
+      .filter(([k,,v])=>v!==undefined && v!=="" && String(st[k]??"")!==String(v));
+    const list = [...C.map(([k,l,v])=>({k, l, a:typeof st[k]==="boolean"?(st[k]?"Oui":"Non"):String(st[k]||""), b:typeof v==="boolean"?(v?"Oui":"Non"):String(v), v})), {k:"notes", l:"Synthèse ajoutée aux notes", b:memo, v:memo}];
+    const sel = await q86Preview({title:`Réponse de ${st.nom}`, text:`Voici ce que la réponse change sur la fiche du sous-traitant. Décochez ce que vous ne voulez pas reprendre.`, list, ok:"Mettre à jour la fiche"}); if (!sel) return;
+    const prev = structuredClone(st); const d = {...st};
+    sel.forEach(i=>{ const r = list[i]; d[r.k] = r.k==="notes" ? [st.notes, r.v].filter(Boolean).join("\n\n") : r.v; });
+    d.questionnaire86 = {le:(o.repondu||"").slice(0,10), mesures:arr(a.mesures), notif:a.notif||"", sousTraitants:a.sousTraitants||""};
+    await persist("soustraitants", st._id, d, `Réponse au questionnaire RGPD et sécurité intégrée`);
+    const gaps = MES86.length - arr(a.mesures).length;
+    toastUndo(`Fiche de ${st.nom} mise à jour${gaps>2?` : ${gaps} mesures absentes à examiner`:""}`, async ()=>{ await persist("soustraitants", st._id, prev, "Annulation de l'intégration du questionnaire"); });
+    S.mod = "soustraitants"; S.selId = st._id; go("detail"); return;
+  }
+  if (o.kind==="projet"){
+    if (!a.nom) return toast("Cette réponse ne contient pas de nom de projet.");
+    const dup = items("projets").find(p=>norm2(p.nom)===norm2(a.nom));
+    const desc = [a.description, arr(a.donnees).length?`Données : ${arr(a.donnees).join(", ")}.`:"", a.personnes?`Personnes concernées : ${a.personnes}.`:"", a.commentaire?`Remarque du métier : ${a.commentaire}`:""].filter(Boolean).join("\n\n");
+    const list = [["Nom", a.nom],["Direction", a.service],["Chef de projet", [a.chefProjet, a.contactEmail].filter(Boolean).join(" · ")],["Mise en service", a.dateMep?fmtD(a.dateMep):""],["Données personnelles", {oui:"Oui",non:"Non",inconnu:"À vérifier"}[a.donneesPerso]||""],["Outil", [a.fournisseur, a.hebergement].filter(Boolean).join(" · ")],["IA", {oui:"Oui",non:"Non",inconnu:"À vérifier"}[a.iaUtilise]||""]].filter(x=>x[1]).map(([l,b])=>({l, b, on:true}));
+    const sel = await q86Preview({title:`Demande de projet : ${a.nom}`, text:`${dup?`<b>Attention :</b> un projet « ${esc(dup.nom)} » existe déjà. `:""}Une fiche projet sera créée en phase « Idée », à compléter et valider.`, list, ok:"Créer la fiche projet"}); if (!sel) return;
+    const id = S.db.collection("projets").doc().id;
+    const d = {...blankOf("projets"), nom:a.nom, service:a.service||"", chefProjet:a.chefProjet||"", contactOp:a.chefProjet||"", contactEmail:a.contactEmail||"", dateMep:a.dateMep||"", description:desc, donneesPerso:a.donneesPerso||"", iaUtilise:a.iaUtilise||"", fournisseur:a.fournisseur||"", hebergement:a.hebergement||"", statut:"idee", origine86:"Formulaire métier du " + fmtD((o.repondu||today()).slice(0,10)), ref:nextRef("projets"), dateCreation:new Date().toISOString()};
+    await persist("projets", id, d, "Créé depuis le formulaire « nouveau projet » rempli par le métier");
+    toastUndo(`Projet « ${a.nom} » créé depuis le formulaire`, async ()=>{ await S.db.collection("projets").doc(id).delete(); S.data.projets.delete(id); });
+    S.mod = "projets"; S.selId = id; go("detail"); return;
+  }
+  toast("Réponse non reconnue.");
+}
+Object.assign(lot30Actions, {
+  async "dz86-pick"(){ const f = await pickFiles86(""); dz86Files(f); },
+  "pj86-g"(el){ const k = el.dataset.k; PJG86[k] = !PJG86[k]; render(); },
+  async "q86-st"(){ const st = S.data.soustraitants.get(S.selId); if (st) q86St(st); },
+  async "q86-pick"(){ const L = stLive86().filter(s=>s.statut!=="termine"); if (!L.length) return toast("Aucun sous-traitant actif.");
+    const r = await pick79({title:"Questionnaire pour quel prestataire ?", list:L.map(s=>({id:s._id, l:s.nom, s:s.ref})), multi:false}); if (r?.[0]) q86St(S.data.soustraitants.get(r[0])); },
+  "q86-prj"(){ q86Prj(); },
+  async "q86-imp"(){ const f = await pickFiles86(".json", false); if (f[0]) dz86Files(f); },
+});
+/* boutons dans la fiche sous-traitant et la liste des projets (rangés avec les autres actions) */
+const insAct86 = (h, btn) => { const a = h.indexOf('<div class="actions">'); return a<0 ? h : h.slice(0, a+21) + btn + h.slice(a+21); };
+const _vl86 = vList;
+vList = function(){ let h = _vl86.apply(this, arguments); if (S.mod==="projets" && W()) h = insAct86(h, `<button type="button" class="btn" data-action="q86-imp">Déposer une réponse de formulaire</button><button type="button" class="btn" data-action="q86-prj">Envoyer le formulaire aux métiers</button>`); return h; };
+const _vd86 = vDetail;
+vDetail = function(){ let h = _vd86.apply(this, arguments); if (S.mod==="soustraitants" && W()) h = insAct86(h, `<button type="button" class="btn" data-action="q86-st" title="Un fichier à envoyer au prestataire ; sa réponse se dépose ensuite dans Égide">Questionnaire au prestataire</button>`); return h; };
+
+/* ===== ext87 — registre des décisions du DPO · revue des éléments écartés · échéancier des contrats · veille reliée aux fiches ===== */
+
+/* ---------- 0. Stockage des décisions consignées (comprises dans les sauvegardes) ---------- */
+S.dec87 = S.dec87 || new Map();
+EXTRA_COLS.push(["decisions","dec87"]);
+(function hook87(){ if (!S.db){ setTimeout(hook87, 400); return; }
+  try { S.db.collection("decisions").onSnapshot(snap => { S.dec87 = new Map(snap.docs.map(d=>[d.id,{...d.data(),_id:d.id}])); if (S.view==="pilotage" && S.pilTab==="decisions" && !quiet()) render(); }, () => {}); } catch(e){ console.error(e); }
+})();
+const DT87 = {avis:"Avis", arbitrage:"Arbitrage", validation:"Validation", refus:"Refus", ecart:"Point écarté", revue:"Revue", autre:"Autre"};
+const recL87 = (m, id) => { const t = m && S.data[m]?.get(id); return t ? `${cap78(MODS[m].single)} ${lbl79(m, t)}` : ""; };
+
+/* ---------- 1. Ce qui a déjà été décidé dans les fiches ---------- */
+function derived87(){
+  const R = []; const T = items("traitements").filter(t=>!t.exemple);
+  T.forEach(t=>{
+    arr(t.alIgn73).forEach(x=>R.push({k:`al|${t._id}|${x.t}`, kind:"al", type:"ecart", date:x.le, mod:"traitements", id:t._id, objet:x.t, decision:"Ne s'applique pas à ce traitement", motif:x.motif, revu:x.revu87}));
+    if (t.noPurge65?.motif) R.push({k:`np|${t._id}`, kind:"np", type:"ecart", date:t.noPurge65.le, mod:"traitements", id:t._id, objet:"Suppression des données", decision:"Pas de suppression programmée", motif:t.noPurge65.motif, revu:t.noPurge65.revu87});
+    arr(t.sensFaux).forEach(v=>R.push({k:`sf|${t._id}|${v}`, kind:"sf", type:"ecart", date:"", mod:"traitements", id:t._id, objet:`Indice de donnée sensible (${v})`, decision:"Indice déclaré faux", motif:"Le mot relevé ne correspond pas à une donnée sensible", revu:(t.sfRev87||{})[v]}));
+    arr(t.rfIgn65).forEach(v=>R.push({k:`rf|${t._id}|${v}`, kind:"rf", type:"ecart", date:"", mod:"traitements", id:t._id, objet:"Durée de référence", decision:"Durée de référence ignorée", motif:String(v), revu:(t.rfRev87||{})[v]}));
+    if (t.rfHide65) R.push({k:`rh|${t._id}`, kind:"rh", type:"ecart", date:"", mod:"traitements", id:t._id, objet:"Durées de référence", decision:"Panneau des durées de référence masqué", motif:"", revu:t.rhRev87});
+  });
+  items("conservation").filter(c=>!c.exemple && c.motifSusp65).forEach(c=>R.push({k:`cs|${c._id}`, kind:"cs", type:"ecart", date:(c.dateSusp65||"").slice(0,10), mod:"conservation", id:c._id, objet:c.titre||"Suppression programmée", decision:"Suppression suspendue", motif:c.motifSusp65, revu:c.revu87}));
+  items("aipd").filter(a=>!a.exemple && a.decision).forEach(a=>R.push({k:`ai|${a._id}`, kind:"ai", type:"validation", date:a.dateValidation||"", mod:"aipd", id:a._id, objet:a.titre||"AIPD", decision:(MODS.aipd.opts.decision?.[a.decision]?.l)||a.decision, motif:a.decideur?`Décideur : ${a.decideur}`:"", auto:true}));
+  items("projets").filter(p=>!p.exemple && p.iaStatut).forEach(p=>R.push({k:`ia|${p._id}`, kind:"ia", type:"arbitrage", date:(p.dateMaj||"").slice(0,10), mod:"projets", id:p._id, objet:`Usage de l'IA : ${p.nom||""}`, decision:(MODS.projets.opts.iaStatut?.[p.iaStatut]?.l)||p.iaStatut, motif:p.iaCommentaire||"", auto:true}));
+  return R;
+}
+const manual87 = () => [...S.dec87.values()].map(d=>({...d, k:"m|"+d._id, kind:"m"}));
+const allDec87 = () => [...manual87(), ...derived87()].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+
+/* ---------- 2. Consigner une décision ---------- */
+function dec87Dialog(pre={}){
+  return new Promise(res=>{
+    let d = document.getElementById("dc87d"); if (!d){ d = document.createElement("dialog"); d.id = "dc87d"; d.className = "ask65 dc87d"; document.body.appendChild(d); }
+    const links = arr(pre.liens);
+    d.innerHTML = `<form method="dialog"><h2>${pre._id?"Modifier la décision":"Consigner une décision du DPO"}</h2>
+      <div class="dz86-g"><label>Date<input type="date" name="date" value="${esc(pre.date||today())}" required></label><label>Nature<select name="type">${Object.entries(DT87).filter(([k])=>k!=="ecart").map(([k,v])=>`<option value="${k}" ${k===(pre.type||"avis")?"selected":""}>${v}</option>`).join("")}</select></label></div>
+      <label>Objet<input name="objet" type="text" required value="${esc(pre.objet||"")}" placeholder="Ex. : déploiement de la vidéoprotection sur le site de Saint-Denis"></label>
+      <label>Décision ou avis<textarea name="decision" required rows="3" placeholder="Ex. : avis favorable sous réserve d'une durée de conservation de 30 jours">${esc(pre.decision||"")}</textarea></label>
+      <label>Justification<textarea name="motif" rows="3" placeholder="Base légale, analyse, éléments pris en compte…">${esc(pre.motif||"")}</textarea></label>
+      <div class="dc87-lk"><span>Fiches concernées : <b class="dc87-n">${links.length}</b></span><button type="button" class="lnk" data-lk>Choisir les fiches</button></div>
+      <div class="ask65-a"><button type="button" class="btn" value="no">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>`;
+    let L = links.slice();
+    d.querySelector("[data-lk]").onclick = async () => {
+      const list = MOD_KEYS.filter(m=>m!=="formations").flatMap(m=>items(m).filter(x=>!x.exemple).map(x=>({id:m+"|"+x._id, l:lbl79(m,x), s:MODS[m].single})));
+      d.close(); const r = await pick79({title:"Fiches concernées par la décision", list, sel:L.map(x=>x.mod+"|"+x.id)}); d.showModal();
+      if (r){ L = r.map(v=>{ const [mod,id] = v.split("|"); return {mod, id}; }); d.querySelector(".dc87-n").textContent = L.length; } };
+    let done = false; const fin = v => { if (done) return; done = true; d.close(); res(v); };
+    d.querySelector('[value=no]').onclick = () => fin(null); d.addEventListener("cancel", e=>{ if (!document.getElementById("pk79")?.open) fin(null); else e.preventDefault(); });
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); const f = e.target; fin({date:f.date.value, type:f.type.value, objet:f.objet.value.trim(), decision:f.decision.value.trim(), motif:f.motif.value.trim(), liens:L}); };
+    d.showModal();
+  });
+}
+async function dec87Save(v, id){
+  id = id || S.db.collection("decisions").doc().id;
+  const body = {...v, majLe:new Date().toISOString(), par:S.uid||null, ...(S.dec87.get(id) ? {} : {creeLe:new Date().toISOString()})};
+  const {_id, ...cur} = S.dec87.get(id) || {}; const doc = {...cur, ...body};
+  await S.db.collection("decisions").doc(id).set(doc); S.dec87.set(id, {...doc, _id:id});
+  return id;
+}
+
+/* ---------- 3. Pilotage › Décisions ---------- */
+if (typeof PIL_IC76!=="undefined"){
+  PIL_IC76.decisions = '<path d="M4 20h10M9 20V9M5 9l4-5 4 5M14 13l3-3 4 4-3 3zM16 12l-5 5"/>'; PIL_SUB76.decisions = "Avis et arbitrages";
+  PIL_IC76.contrats = '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h4"/><circle cx="5" cy="18" r="3"/><path d="M5 17v1.2l.8.6"/>'; PIL_SUB76.contrats = "Échéances et renouvellements";
+}
+PIL_TABS.splice(PIL_TABS.findIndex(x=>x[0]==="auto")>=0 ? PIL_TABS.findIndex(x=>x[0]==="auto") : PIL_TABS.length, 0, ["contrats","Contrats"], ["decisions","Décisions"]);
+function decPanel87(){
+  const f = S.dc87 || {v:"*", q:""}; const A = allDec87(); const q = norm2(f.q||"");
+  const L = A.filter(x=>(f.v==="*" || (f.v==="m" ? x.kind==="m" : f.v==="ecart" ? x.type==="ecart" : x.auto)) && (!q || norm2([x.objet,x.decision,x.motif,recL87(x.mod,x.id)].join(" ")).includes(q)));
+  const nE = A.filter(x=>x.type==="ecart").length, nM = A.filter(x=>x.kind==="m").length, nA = A.filter(x=>x.auto).length;
+  const last = LS33.get("egide-rv87", null);
+  return `<section class="dc87 panel"><div class="panel-h"><div><h2>Registre des décisions du DPO</h2><p class="muted" style="margin:2px 0 0;font-size:.86rem">Vos avis et arbitrages consignés, et ce que les fiches ont déjà tranché (points écartés, décisions d'AIPD, usages de l'IA). C'est la trace de votre <i>accountability</i>.</p></div>
+    <div class="dc87-act">${W()?`<button type="button" class="btn sm primary" data-action="dc87-new">${I.plus} Consigner une décision</button>`:""}<button type="button" class="btn sm" data-action="dc87-print">${I.dl} Imprimer / PDF</button></div></div>
+    <div class="rv87-band ${nE?"":"ok"}"><span class="rv87-ic">${I.check}</span><div><b>${nE?`${nE} élément${nE>1?"s":""} écarté${nE>1?"s":""} dans les fiches`:"Aucun élément écarté"}</b><small>${last?`Dernière revue le ${fmtD(last)}`:"Jamais revus ensemble"} · une revue par an est recommandée</small></div>${nE&&W()?`<button type="button" class="btn sm" data-action="rv87-open">Lancer la revue</button>`:""}</div>
+    <div class="dc87-bar"><div class="frow">${[["*","Toutes",A.length],["m","Consignées",nM],["ecart","Points écartés",nE],["auto","Issues des fiches",nA]].map(([v,l,n])=>`<button class="fchip" data-action="dc87-f" data-v="${v}" aria-pressed="${f.v===v}">${l} <span class="n">${n}</span></button>`).join("")}</div>
+      <div class="search">${I.search}<input type="search" id="dc87-q" placeholder="Chercher dans les décisions…" value="${esc(f.q||"")}" aria-label="Chercher dans les décisions"></div></div>
+    ${L.length?`<ol class="dc87-l">${L.slice(0,200).map(x=>`<li class="dc87-i t-${x.type}"><span class="dc87-d">${x.date?fmtD(x.date):"—"}</span><div class="dc87-b"><span class="dc87-ty">${esc(DT87[x.type]||x.type)}</span><b>${esc(x.objet||"")}</b><p>${esc(x.decision||"")}</p>${x.motif?`<small>${esc(x.motif)}</small>`:""}
+      <div class="dc87-r">${x.mod?`<button type="button" class="lnk" data-action="open" data-mod="${x.mod}" data-id="${esc(x.id)}">${esc(recL87(x.mod,x.id))}</button>`:""}${arr(x.liens).map(l=>recL87(l.mod,l.id)?`<button type="button" class="lnk" data-action="open" data-mod="${l.mod}" data-id="${esc(l.id)}">${esc(recL87(l.mod,l.id))}</button>`:"").join("")}${x.revu?`<span class="pill t-ok">Revu le ${fmtD(x.revu)}</span>`:""}${x.kind==="m"&&W()?`<button type="button" class="lnk" data-action="dc87-edit" data-id="${esc(x._id)}">Modifier</button>`:""}</div></div></li>`).join("")}</ol>`
+      :`<div class="empty"><p>${A.length?"Aucune décision ne correspond.":"Aucune décision pour l'instant. Consignez vos avis au fil de l'eau : ils seront prêts en cas de contrôle."}</p></div>`}
+  </section>`;
+}
+function dec87Print(){
+  const A = allDec87(); let el = document.getElementById("print87"); if (!el){ el = document.createElement("div"); el.id = "print87"; document.body.appendChild(el); }
+  el.innerHTML = `<h1>Registre des décisions du DPO</h1><p>${esc(S.org?.raisonSociale||"")} · ${esc(S.org?.dpoNom||"")} · édité le ${fmtD(today())}</p><table><thead><tr><th>Date</th><th>Nature</th><th>Objet</th><th>Décision</th><th>Justification</th><th>Fiches</th></tr></thead><tbody>${A.map(x=>`<tr><td>${x.date?fmtD(x.date):""}</td><td>${esc(DT87[x.type]||"")}</td><td>${esc(x.objet||"")}</td><td>${esc(x.decision||"")}</td><td>${esc(x.motif||"")}</td><td>${esc([recL87(x.mod,x.id), ...arr(x.liens).map(l=>recL87(l.mod,l.id))].filter(Boolean).join(" ; "))}</td></tr>`).join("")}</tbody></table>`;
+  document.body.classList.add("print87"); setTimeout(()=>{ window.print(); setTimeout(()=>document.body.classList.remove("print87"), 400); }, 60);
+}
+
+/* ---------- 4. La revue des éléments écartés ---------- */
+const RV87 = {i:0, L:[], ok:0, re:0};
+async function rv87Apply(x, keep){
+  const t = S.data[x.mod]?.get(x.id); if (!t) return;
+  const d = structuredClone(t); const td = today(); let why = "";
+  if (x.kind==="al"){ d.alIgn73 = arr(d.alIgn73).map(a=>a.t===x.objet ? (keep ? {...a, revu87:td} : null) : a).filter(Boolean); why = keep ? `Revue : « ${x.objet} » confirmé comme ne s'appliquant pas` : `Revue : « ${x.objet} » rouvert`; }
+  if (x.kind==="np"){ if (keep) d.noPurge65 = {...d.noPurge65, revu87:td}; else delete d.noPurge65; why = keep ? "Revue : absence de suppression programmée confirmée" : "Revue : suppression à programmer de nouveau"; }
+  if (x.kind==="sf"){ const v = x.k.split("|")[2]; if (keep) d.sfRev87 = {...(d.sfRev87||{}), [v]:td}; else d.sensFaux = arr(d.sensFaux).filter(s=>s!==v); why = keep ? "Revue : indice sensible écarté confirmé" : "Revue : indice sensible à réexaminer"; }
+  if (x.kind==="rf"){ const v = x.k.split("|")[2]; if (keep) d.rfRev87 = {...(d.rfRev87||{}), [v]:td}; else d.rfIgn65 = arr(d.rfIgn65).filter(s=>String(s)!==v); why = keep ? "Revue : durée de référence ignorée confirmée" : "Revue : durée de référence à reconsidérer"; }
+  if (x.kind==="rh"){ if (keep) d.rhRev87 = td; else d.rfHide65 = false; why = keep ? "Revue : panneau des durées masqué confirmé" : "Revue : panneau des durées réaffiché"; }
+  if (x.kind==="cs"){ if (keep) d.revu87 = td; else { delete d.motifSusp65; delete d.dateSusp65; if (d.statut==="suspendue") d.statut = "planifiee"; } why = keep ? "Revue : suspension de la suppression confirmée" : "Revue : suppression reprogrammée"; }
+  await persist(x.mod, x.id, d, why);
+}
+function rv87Render(){
+  let d = document.getElementById("rv87d"); if (!d){ d = document.createElement("dialog"); d.id = "rv87d"; d.className = "ask65 rv87d"; document.body.appendChild(d); }
+  const n = RV87.L.length, x = RV87.L[RV87.i];
+  if (!x){ d.innerHTML = `<form method="dialog" class="rv87-end"><span class="rv87-big">${I.check}</span><h2>Revue terminée</h2><p>${RV87.ok} élément${RV87.ok>1?"s":""} confirmé${RV87.ok>1?"s":""}, ${RV87.re} rouvert${RV87.re>1?"s":""}. Elle est consignée dans le registre des décisions.</p><div class="ask65-a"><button class="btn primary" value="ok">Fermer</button></div></form>`;
+    if (!d.open) d.showModal(); return; }
+  d.innerHTML = `<form method="dialog"><div class="rv87-top"><span>Revue des éléments écartés</span><span>${RV87.i+1} / ${n}</span></div><div class="rv87-bar"><i style="width:${Math.round(100*RV87.i/n)}%"></i></div>
+    <p class="rv87-rec">${esc(recL87(x.mod, x.id))}</p><h2>${esc(x.objet)}</h2><p class="rv87-dec">${esc(x.decision)}${x.date?` · depuis le ${fmtD(x.date)}`:""}</p>
+    ${x.motif?`<blockquote class="rv87-m">${esc(x.motif)}</blockquote>`:`<p class="muted">Aucun motif n'avait été indiqué.</p>`}
+    <p class="rv87-q">Est-ce toujours valable aujourd'hui ?</p>
+    <div class="rv87-a"><button type="button" class="btn" data-rv="skip">Passer</button><button type="button" class="btn" data-rv="open">Voir la fiche</button><button type="button" class="btn warn" data-rv="re">Rouvrir le point</button><button type="button" class="btn primary" data-rv="ok">Toujours valable</button></div></form>`;
+  if (!d.open) d.showModal();
+  d.querySelectorAll("[data-rv]").forEach(b=>b.onclick = async () => { const k = b.dataset.rv;
+    if (k==="open"){ d.close(); actions.open({dataset:{mod:x.mod, id:x.id}}); return; }
+    if (k==="ok" || k==="re"){ b.disabled = true; try { await rv87Apply(x, k==="ok"); k==="ok" ? RV87.ok++ : RV87.re++; } catch(e){ writeError(e); } }
+    RV87.i++; if (RV87.i>=n) await rv87Done(); rv87Render(); });
+}
+async function rv87Done(){
+  LS33.set("egide-rv87", today());
+  if (RV87.ok + RV87.re && W()) try { await dec87Save({date:today(), type:"revue", objet:"Revue annuelle des éléments écartés", decision:`${RV87.ok} élément${RV87.ok>1?"s":""} confirmé${RV87.ok>1?"s":""}, ${RV87.re} rouvert${RV87.re>1?"s":""}`, motif:"Relecture des points « Ne s'applique pas », suppressions non programmées ou suspendues, indices écartés et durées ignorées.", liens:[]}); } catch(e){ console.error(e); }
+  if (RV87.ok + RV87.re) celebrate32("Revue terminée", "Vos choix sont à jour et tracés.");
+  render();
+}
+function rv87Open(){
+  const L = derived87().filter(x=>x.type==="ecart").sort((a,b)=>(!!a.revu) - (!!b.revu) || String(a.date||"").localeCompare(String(b.date||"")));
+  if (!L.length) return toast("Rien n'a été écarté : aucune revue nécessaire.");
+  Object.assign(RV87, {i:0, L, ok:0, re:0}); rv87Render();
+}
+/* rappel discret sur l'accueil, une fois par an */
+const _vdb87 = vDashboard;
+vDashboard = function(){ const h = _vdb87.apply(this, arguments);
+  try { if (!W()) return h; const last = LS33.get("egide-rv87", null), snooze = LS33.get("egide-rv87-s", ""); if (snooze && snooze > today()) return h;
+    if (last && days64(last) > -365) return h; const n = derived87().filter(x=>x.type==="ecart" && !x.revu).length; if (n < 3) return h;
+    const band = `<div class="rv87-home"><span class="rv87-ic">${I.check}</span><div><b>${n} choix à relire</b><small>Des points ont été écartés au fil de l'année. Une revue de 5 minutes confirme qu'ils sont toujours justifiés.</small></div><button type="button" class="btn sm primary" data-action="rv87-open">Faire la revue</button><button type="button" class="lnk" data-action="rv87-later">Plus tard</button></div>`;
+    const i = h.indexOf('<section class="td"'); return i>=0 ? h.slice(0,i) + band + h.slice(i) : h + band; } catch(e){ return h; } };
+
+/* ---------- 5. Pilotage › Contrats : l'échéancier ---------- */
+function ctrRows87(){
+  return items("soustraitants").filter(s=>!s.exemple && s.statut!=="termine").map(s=>{ const d = s.echeance ? days64(s.echeance) : null; const au = s.dernierAudit ? -days64(s.dernierAudit) : null;
+    const act = items("actions").find(a=>String(a.auto39||"").startsWith("ctr87:"+s._id+":") && a.statut!=="fait");
+    const tone = d===null ? "none" : d<0 ? "late" : d<=30 ? "soon" : d<=90 ? "mid" : "ok"; return {s, d, au, act, tone}; });
+}
+function ctrPanel87(){
+  const R = ctrRows87(); const c = k => R.filter(r=>r.tone===k).length; const auditOld = R.filter(r=>r.au===null || r.au>3*365).length;
+  const months = Array.from({length:12}, (_,i)=>{ const dt = new Date(); dt.setDate(1); dt.setMonth(dt.getMonth()+i); return dt.toISOString().slice(0,7); });
+  const inM = m => R.filter(r=>r.s.echeance && r.s.echeance.slice(0,7)===m);
+  const sorted = R.slice().sort((a,b)=>(a.d===null) - (b.d===null) || (a.d??0) - (b.d??0) || ALPHA(a.s.nom, b.s.nom));
+  const lab = r => r.d===null ? "Sans date" : r.d<0 ? `Échu depuis ${-r.d} j` : r.d===0 ? "Aujourd'hui" : `Dans ${r.d} j`;
+  return `<section class="ct87 panel"><div class="panel-h"><div><h2>Échéancier des contrats</h2><p class="muted" style="margin:2px 0 0;font-size:.86rem">Les échéances des contrats et accords de sous-traitance. 90 jours avant, une action de renouvellement est inscrite au plan d'actions ; elle se clôt quand la nouvelle échéance est saisie.</p></div></div>
+    <div class="ct87-k">${[["late","Échus",c("late")],["soon","Sous 30 jours",c("soon")],["mid","Sous 90 jours",c("mid")],["none","Sans date d'échéance",c("none")],["audit","Questionnaire de plus de 3 ans",auditOld]].map(([k,l,n])=>`<div class="ct87-kc k-${k}"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+    <div class="ct87-tl" role="list" aria-label="Les 12 prochains mois">${months.map(m=>{ const L = inM(m); const dt = new Date(m+"-15T12:00:00"); return `<div class="ct87-m ${L.length?"on":""}" role="listitem"><span class="ct87-ml">${dt.toLocaleDateString("fr-FR",{month:"short"})}${dt.getMonth()===0?` <small>${dt.getFullYear()}</small>`:""}</span><div class="ct87-dots">${L.map(r=>`<button type="button" class="ct87-dot t-${r.tone}" data-action="open" data-mod="soustraitants" data-id="${esc(r.s._id)}" title="${esc(r.s.nom)} · ${fmtD(r.s.echeance)}">${esc(ini32(r.s.nom))}</button>`).join("")}</div></div>`; }).join("")}</div>
+    ${sorted.length?`<table class="ct87-t"><thead><tr><th>Prestataire</th><th>Contrat</th><th>Échéance</th><th>Questionnaire / audit</th><th>Suite</th></tr></thead><tbody>${sorted.map(r=>`<tr class="r87-${r.tone}"><td><button type="button" class="lnk" data-action="open" data-mod="soustraitants" data-id="${esc(r.s._id)}"><b>${esc(r.s.nom)}</b></button><small>${esc(r.s.prestation||"").slice(0,70)}</small></td>
+      <td>${esc(MODS.soustraitants.opts.contrat?.[r.s.contrat]?.l || r.s.contrat || "—")}</td><td><span class="ct87-p t-${r.tone}">${lab(r)}</span>${r.s.echeance?`<small>${fmtD(r.s.echeance)}</small>`:""}</td>
+      <td>${r.au===null?`<span class="muted">Jamais</span>`:`${fmtD(r.s.dernierAudit)}${r.au>3*365?` <span class="pill t-warn">à renouveler</span>`:""}`}</td>
+      <td class="ct87-a">${r.act?`<button type="button" class="lnk" data-action="open" data-mod="actions" data-id="${esc(r.act._id)}">Action en cours</button>`:""}${W()&&(r.au===null||r.au>3*365)?`<button type="button" class="lnk" data-action="ct87-q" data-id="${esc(r.s._id)}">Envoyer le questionnaire</button>`:""}${W()&&r.d===null?`<button type="button" class="qe85-b qe85-inl" data-mod="soustraitants" data-id="${esc(r.s._id)}" title="Saisir l'échéance">${I.edit}</button>`:""}</td></tr>`).join("")}</tbody></table>`
+      :`<div class="empty"><p>Aucun sous-traitant actif.</p></div>`}</section>`;
+}
+const _vp87 = vPilotage;
+vPilotage = function(){ let h = _vp87.apply(this, arguments); const k = S.pilTab||"dirs"; if (k!=="decisions" && k!=="contrats") return h;
+  const P = k==="decisions" ? decPanel87() : ctrPanel87();
+  const a = h.indexOf(`<section class="panel"><div class="panel-b">`); if (a>=0) return h.slice(0, a) + P + h.slice(h.indexOf("</section>", a) + 10);
+  const b = h.indexOf("</div>", h.indexOf('role="tablist"')); return b>0 ? h.slice(0, b+6) + P + h.slice(b+6) : h + P; };
+
+/* l'automatisme de renouvellement */
+AUTO39.push({k:"ctr", l:"Préparer le renouvellement des contrats", h:"90 jours avant l'échéance d'un contrat de sous-traitance, une action de renouvellement est inscrite au plan d'actions. Elle se clôt toute seule dès que la nouvelle échéance est saisie ou que la relation est terminée."});
+async function sweep87(){
+  if (!auto39("ctr")) return 0; let n = 0;
+  const A = items("actions").filter(a=>String(a.auto39||"").startsWith("ctr87:"));
+  for (const s of items("soustraitants").filter(x=>!x.exemple)){
+    const key = s.echeance ? `ctr87:${s._id}:${s.echeance}` : "";
+    for (const a of A.filter(a=>a.auto39.startsWith(`ctr87:${s._id}:`) && a.statut!=="fait" && (a.auto39!==key || s.statut==="termine")))
+      n += await put39("actions", a, {statut:"fait", dateRealisation:today(), closedWhy64: s.statut==="termine" ? "La relation avec le prestataire est terminée" : "La nouvelle échéance du contrat a été saisie"}, `action de renouvellement de ${s.nom} clôturée`);
+    if (!key || s.statut==="termine") continue; const d = days64(s.echeance); if (d>90) continue;
+    if (A.some(a=>a.auto39===key)) continue;
+    const ech = d>45 ? addDays(-30, s.echeance) : addDays(Math.max(3, Math.floor(d/2)));
+    const dd = blankOf("actions"); Object.assign(dd, {titre:`Renouveler le contrat de ${s.nom}`, description:`Le contrat arrive à échéance le ${fmtD(s.echeance)}. Vérifiez les clauses article 28, les garanties de sécurité (questionnaire) et, le cas échéant, les transferts hors UE avant de renouveler.`, statut:"a_faire", priorite:d<=30?"haute":"moyenne", echeance:ech, lienMod:"soustraitants", lienId:s._id, responsable:S.org?.dpoNom||"", auto39:key});
+    n += await add39("actions", dd, `action de renouvellement du contrat de ${s.nom} ajoutée`);
+  }
+  return n;
+}
+const _sw87 = sweep39; sweep39 = async function(){ let n = await _sw87.apply(this, arguments); try { n += await sweep87(); } catch(e){ console.error(e); } return n; };
+
+/* ---------- 6. Décisions visibles dans chaque fiche ---------- */
+const _hb87 = historyBlock;
+historyBlock = function(t){ const h = _hb87.apply(this, arguments);
+  try { if (S.view!=="detail" || !t?._id || !S.mod) return h; const m = S.mod;
+    const L = allDec87().filter(x=>(x.mod===m && x.id===t._id) || arr(x.liens).some(l=>l.mod===m && l.id===t._id));
+    if (!L.length && !W()) return h;
+    return `<section class="dc87-card"><div class="dc87-ch"><b>Décisions du DPO</b><span class="pj74-c">${L.length}</span>${W()?`<button type="button" class="lnk" data-action="dc87-new" data-mod="${m}" data-id="${esc(t._id)}">+ Consigner une décision</button>`:""}</div>
+      ${L.length?`<ul>${L.slice(0,6).map(x=>`<li><span class="dc87-ty">${esc(DT87[x.type]||"")}</span><b>${esc(x.objet||"")}</b> — ${esc(x.decision||"")}${x.date?` <small>· ${fmtD(x.date)}</small>`:""}</li>`).join("")}</ul>${L.length>6?`<button type="button" class="lnk" data-action="pil85" data-k="decisions">Voir les ${L.length}</button>`:""}`:`<p class="muted">Aucune décision consignée pour cette fiche.</p>`}</section>` + h;
+  } catch(e){ return h; } };
+
+/* ---------- 7. Veille reliée aux fiches ---------- */
+const TH87 = [
+  ["video", /video|camera|videoprotection|videosurveillance|lapi/, /video|camera|videoprotection|videosurveillance|image/],
+  ["geo", /geolocalisation|gps|localisation des vehicules|telematique/, /geolocalis|gps|localisation|vehicule/],
+  ["bio", /biometri|reconnaissance faciale|empreinte/, /biometri|empreinte|faciale/],
+  ["ia", /intelligence artificielle|\bia\b|ai act|algorithm|modele de langage|llm/, /intelligence artificielle|\bia\b|algorithm|apprentissage|modele/],
+  ["recru", /recrutement|candidat|cv\b/, /recrut|candidat|\bcv\b/],
+  ["sante", /sante|medical|medecine du travail|arret maladie/, /sante|medical|medecin|maladie|handicap/],
+  ["cookie", /cookie|traceur|site web|site internet|consentement en ligne/, /cookie|traceur|site internet|site web|navigation/],
+  ["prosp", /prospection|marketing|newsletter|demarchage/, /prospect|marketing|newsletter|commercial/],
+  ["rh", /salarie|employeur|ressources humaines|paie|surveillance des salaries|teletravail/, /salarie|personnel|paie|\brh\b|ressources humaines|agent/],
+  ["acces", /badge|controle d acces/, /badge|controle d acces/],
+  ["drone", /drone|aerien|image aerienne/, /drone|aerien|aeronef|lidar/],
+  ["transfert", /transfert|hors ue|data privacy framework|etats unis|cloud act/, /hors ue|transfert|etats unis|cloud/],
+  ["ssi", /violation|rancongiciel|cyberattaque|fuite de donnees|securite des donnees/, /__never__/],
+];
+const nwThemes87 = n => { const s = norm2([n.titre, n.resume, n.aRetenir, n.categorie].join(" ")); return TH87.filter(([,re])=>re.test(s)).map(x=>x[0]); };
+function nwImpact87(n){
+  const th = nwThemes87(n); if (!th.length) return [];
+  const T = liveTrt(); const out = new Map();
+  th.forEach(k=>{ const re = TH87.find(x=>x[0]===k)[2]; T.forEach(t=>{ if (re.test(norm2(trtText(t)))) out.set(t._id, t); });
+    if (k==="transfert") T.filter(t=>t.transfertHorsUE).forEach(t=>out.set(t._id, t)); });
+  return [...out.values()];
+}
+const _c82 = card82;
+card82 = function(n, big){ const h = _c82.apply(this, arguments);
+  try { const L = nwImpact87(n); if (!L.length) return h;
+    const chip = `<button type="button" class="nw87" data-action="nw87" data-k="${esc(nwKey(n))}" title="Les fiches du registre que cette actualité peut concerner">${I.list||I.doc}<span>Concerne ${L.length} de vos fiches</span></button>`;
+    return h.replace('<div class="nm82-f">', `<div class="nm82-f">${chip}`); } catch(e){ return h; } };
+Object.assign(lot30Actions, {
+  async "nw87"(el){ const n = newsItems().find(x=>nwKey(x)===el.dataset.k); if (!n) return; const L = nwImpact87(n);
+    const r = await pick79({title:`« ${n.titre} »`, text:"Ces fiches peuvent être concernées. Cochez celles à relire : une action « Relire à la lumière de l'actualité » sera créée pour chacune.", list:L.map(t=>({id:t._id, l:t.nom, s:t.ref})), sel:[]});
+    if (!r?.length || !W()) return; let k = 0;
+    for (const id of r){ const t = S.data.traitements.get(id); const d = blankOf("actions"); Object.assign(d, {titre:`Relire ${t.ref||t.nom} à la lumière de l'actualité`, description:`${n.titre}${n.source?` (${n.source}, ${n.date||""})`:""}. ${n.aRetenir||n.resume||""}`.slice(0,900), statut:"a_faire", priorite:"moyenne", echeance:addDays(30), lienMod:"traitements", lienId:id, responsable:S.org?.dpoNom||"", ref:nextRef("actions"), dateCreation:new Date().toISOString()});
+      await persist("actions", S.db.collection("actions").doc().id, d, "Action créée depuis la veille"); k++; }
+    toast(`${k} action${k>1?"s":""} ajoutée${k>1?"s":""} au plan d'actions`); render(); },
+  async "dc87-new"(el){ const pre = el?.dataset?.mod ? {liens:[{mod:el.dataset.mod, id:el.dataset.id}]} : {}; const v = await dec87Dialog(pre); if (!v) return; try { await dec87Save(v); toast("Décision consignée"); } catch(e){ writeError(e); } render(); },
+  async "dc87-edit"(el){ const x = S.dec87.get(el.dataset.id); if (!x) return; const v = await dec87Dialog(x); if (!v) return; try { await dec87Save(v, x._id); toast("Décision mise à jour"); } catch(e){ writeError(e); } render(); },
+  "dc87-f"(el){ S.dc87 = {...(S.dc87||{}), v:el.dataset.v}; render(); },
+  "dc87-print"(){ dec87Print(); },
+  "rv87-open"(){ rv87Open(); },
+  "rv87-later"(){ LS33.set("egide-rv87-s", addDays(30)); render(); },
+  "ct87-q"(el){ const s = S.data.soustraitants.get(el.dataset.id); if (s) q86St(s); },
+});
+document.addEventListener("input", e => { if (e.target.id==="dc87-q"){ S.dc87 = {...(S.dc87||{v:"*"}), q:e.target.value}; clearTimeout(S._dcT); S._dcT = setTimeout(()=>{ const p = e.target.selectionStart; render(); const q = document.getElementById("dc87-q"); if (q){ q.focus(); q.setSelectionRange(p,p); } }, 220); } });
+
+/* ===== ext88 — versions des fiches · automatismes en mode « proposer d'abord » ===== */
+
+/* ---------- 1. Versions : chaque enregistrement garde l'état précédent (sur cet appareil) ---------- */
+const VDB88 = () => new Promise((res, rej) => { const o = indexedDB.open("egide-versions", 1); o.onupgradeneeded = () => { const s = o.result.createObjectStore("v", {keyPath:"k"}); s.createIndex("r", "r"); }; o.onsuccess = () => res(o.result); o.onerror = () => rej(o.error); });
+async function verPut88(mod, id, prev, action){
+  try { const db = await VDB88(); const r = mod+"|"+id; const {history, _id, ...snap} = prev;
+    await new Promise((res)=>{ const tx = db.transaction("v", "readwrite"); const s = tx.objectStore("v");
+      s.put({k:r+"|"+Date.now()+"|"+Math.random().toString(36).slice(2,6), r, at:new Date().toISOString(), by:S.uid||null, next:String(action||""), snap});
+      const q = s.index("r").getAllKeys(IDBKeyRange.only(r)); q.onsuccess = () => { const K = q.result.sort(); K.slice(0, Math.max(0, K.length-25)).forEach(k=>s.delete(k)); };
+      tx.oncomplete = res; tx.onerror = res; }); } catch(e){ /* versions indisponibles dans ce navigateur */ }
+}
+async function verList88(mod, id){
+  try { const db = await VDB88(); return await new Promise(res=>{ const q = db.transaction("v").objectStore("v").index("r").getAll(IDBKeyRange.only(mod+"|"+id)); q.onsuccess = () => res(q.result.sort((a,b)=>b.at.localeCompare(a.at))); q.onerror = () => res([]); }); } catch(e){ return []; }
+}
+const _ps88 = persist;
+persist = async function(mod, id, data, action){
+  const prev = S.data[mod]?.get(id);
+  if (prev && !prev.exemple) verPut88(mod, id, structuredClone(prev), action);
+  return _ps88.apply(this, arguments);
+};
+function verDiff88(mod, a, b){
+  const out = []; let F = []; try { F = importFields(mod); } catch {}
+  const val = (f, o) => { let v = ""; try { v = xlsCell(f, o); } catch {} return String(v??"").replace(/\s+/g," ").trim(); };
+  F.forEach(f=>{ if (HIST_SKIP.has(f.k)) return; const x = val(f, a), y = val(f, b); if (x!==y) out.push({l:f.l.replace(/ \(.*\)$/,""), a:x, b:y}); });
+  return out;
+}
+async function ver88Open(mod, id){
+  const cur = S.data[mod]?.get(id); if (!cur) return;
+  const V = await verList88(mod, id);
+  let d = document.getElementById("ver88"); if (!d){ d = document.createElement("dialog"); d.id = "ver88"; d.className = "ask65 ver88"; document.body.appendChild(d); }
+  const show = sel => {
+    const v = V[sel];
+    const diff = v ? verDiff88(mod, v.snap, cur) : [];
+    d.innerHTML = `<form method="dialog"><h2>Versions de « ${esc(titleOf(mod,cur)||cur.ref||"")} »</h2>
+      ${V.length?`<div class="ver88-g"><ol class="ver88-l">${V.map((x,i)=>`<li><button type="button" class="${i===sel?"on":""}" data-v="${i}"><b>${fmtDT(x.at)}</b><small>avant : ${esc(x.next.replace(/^Automatique : /,"⚙ ").slice(0,70))}</small></button></li>`).join("")}</ol>
+        <div class="ver88-d">${v?`<p class="ver88-h">Ce qui changerait en revenant à la version du <b>${fmtDT(v.at)}</b> :</p>${diff.length?`<table><thead><tr><th>Champ</th><th>Aujourd'hui</th><th>Dans cette version</th></tr></thead><tbody>${diff.slice(0,40).map(c=>`<tr><td>${esc(c.l)}</td><td class="ver88-now">${esc(c.b.slice(0,220)||"—")}</td><td class="ver88-old">${esc(c.a.slice(0,220)||"—")}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">Aucune différence visible avec la fiche actuelle.</p>`}`:""}</div></div>`
+        :`<p class="muted">Pas encore de version précédente enregistrée sur cet appareil. Chaque nouvelle modification en gardera une trace (25 dernières versions par fiche).</p>`}
+      <div class="ask65-a"><button type="button" class="btn" value="no">Fermer</button>${v&&diff.length&&W()?`<button type="button" class="btn primary" data-restore>Revenir à cette version</button>`:""}</div></form>`;
+    d.querySelectorAll("[data-v]").forEach(b=>b.onclick = () => show(+b.dataset.v));
+    d.querySelector("[value=no]").onclick = () => d.close();
+    d.querySelector("[data-restore]")?.addEventListener("click", async () => { d.close(); const now = S.data[mod].get(id); const before = structuredClone(now);
+      try { await persist(mod, id, {...v.snap, history:now.history, ref:now.ref}, `Retour à la version du ${fmtDT(v.at)}`);
+        toastUndo("Fiche revenue à la version choisie", async ()=>{ await persist(mod, id, before, "Annulation du retour à une version précédente"); }); } catch(e){ writeError(e); }
+      render(); });
+  };
+  show(V.length ? 0 : -1); if (!d.open) d.showModal();
+}
+const _hb88 = historyBlock;
+historyBlock = function(t){ const h = _hb88.apply(this, arguments);
+  try { if (S.view!=="detail" || !t?._id || !S.mod || t.exemple) return h;
+    const btn = `<button type="button" class="lnk ver88-b" data-action="ver88" data-mod="${S.mod}" data-id="${esc(t._id)}">Versions précédentes</button>`;
+    return h.includes('<div class="sect hs77"><h3>') ? h.replace(/(<div class="sect hs77"><h3>[\s\S]*?)(<\/h3>)/, `$1${btn}$2`) : h + btn; } catch(e){ return h; } };
+
+/* ---------- 2. Automatismes : « me proposer d'abord » ---------- */
+const ASK88_KEY = "egide-auto-ask88", PROP88_KEY = "egide-prop88", NO88_KEY = "egide-prop88-no";
+const ask88 = k => !!LS33.get(ASK88_KEY, {})[k];
+const props88 = () => LS33.get(PROP88_KEY, []);
+let CUR88 = null;
+/* on sait quel automatisme est en train de tourner : le moteur lit son interrupteur juste avant */
+const _lsg88 = LS33.get;
+LS33.get = function(k, d){ const v = _lsg88.call(this, k, d); if (k===AUTO39_KEY && A39.busy && v && typeof v==="object") return new Proxy(v, {get(o, p){ if (typeof p==="string" && AUTO39.some(a=>a.k===p)) CUR88 = p; return o[p]; }}); return v; };
+const _sw88 = sweep39; sweep39 = async function(){ CUR88 = null; try { return await _sw88.apply(this, arguments); } finally { CUR88 = null; } };
+const pid88 = (mod, id, why, ch) => { const s = mod+"|"+id+"|"+why+"|"+JSON.stringify(ch||{}); let h = 0; for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i))|0; return "p"+(h>>>0).toString(36); };
+function prop88Add(p){ const no = new Set(LS33.get(NO88_KEY, [])); if (no.has(p.id)) return; const L = props88(); if (L.some(x=>x.id===p.id)) return; L.unshift(p); LS33.set(PROP88_KEY, L.slice(0, 150)); S.prop88New = (S.prop88New||0) + 1; }
+const _put88 = put39;
+put39 = async function(mod, t, ch, why){
+  if (A39.busy && CUR88 && ask88(CUR88)){ prop88Add({id:pid88(mod, t._id, why, ch), k:CUR88, kind:"put", mod, rid:t._id, ch, why, at:new Date().toISOString()}); return 0; }
+  return _put88.apply(this, arguments); };
+const _add88 = add39;
+add39 = async function(mod, d, why){
+  if (A39.busy && CUR88 && ask88(CUR88)){ prop88Add({id:pid88(mod, d.lienId||"", why, {titre:d.titre}), k:CUR88, kind:"add", mod, d, why, at:new Date().toISOString()}); return 0; }
+  return _add88.apply(this, arguments); };
+/* après une passe : le robot annonce les nouvelles propositions */
+const _run88 = run39;
+run39 = async function(){ const r = await _run88.apply(this, arguments); if (S.prop88New && !A39.busy){ const n = S.prop88New; S.prop88New = 0;
+  say78({title:`J'ai ${n} proposition${n>1?"s":""} pour vous`, text:"Vous m'avez demandé de vous consulter avant d'appliquer ces automatismes.", open:()=>prop88Open()}); renderNav?.(); } return r; };
+async function prop88Apply(p){
+  if (p.kind==="put"){ const t = S.data[p.mod]?.get(p.rid); if (!t) return 0; return await _put88(p.mod, t, p.ch, p.why); }
+  if (p.kind==="add") return await _add88(p.mod, structuredClone(p.d), p.why);
+  return 0;
+}
+const prop88Drop = (ids, refuse) => { LS33.set(PROP88_KEY, props88().filter(x=>!ids.includes(x.id))); if (refuse){ const N = LS33.get(NO88_KEY, []); LS33.set(NO88_KEY, [...N, ...ids].slice(-600)); } };
+function prop88Open(){
+  let d = document.getElementById("pr88"); if (!d){ d = document.createElement("dialog"); d.id = "pr88"; d.className = "ask65 pr88"; document.body.appendChild(d); }
+  const L = props88(); const lab = k => AUTO39.find(a=>a.k===k)?.l || k;
+  const rec = p => { const id = p.kind==="put" ? p.rid : p.d?.lienId; const m = p.kind==="put" ? p.mod : p.d?.lienMod; const t = m && S.data[m]?.get(id); return t ? lbl79(m, t) : ""; };
+  d.innerHTML = `<form method="dialog"><h2>Propositions des automatismes</h2><p>${L.length?`Ces automatismes sont en mode « me proposer d'abord ». Rien n'a été modifié : choisissez ce que vous acceptez.`:"Aucune proposition en attente."}</p>
+    ${L.length?`<ul class="pr88-l">${L.map(p=>`<li data-id="${esc(p.id)}"><div><span class="pr88-k">${esc(lab(p.k))}</span><b>${esc(cap78(p.why))}</b>${rec(p)?`<small>${esc(rec(p))}</small>`:""}</div><span class="pr88-a"><button type="button" class="btn sm" data-p="no">Refuser</button><button type="button" class="btn sm primary" data-p="ok">Accepter</button></span></li>`).join("")}</ul>`:""}
+    <div class="ask65-a">${L.length>1?`<button type="button" class="btn" data-p="allno">Tout refuser</button><button type="button" class="btn primary" data-p="allok">Tout accepter</button>`:""}<button type="button" class="btn" value="no">Fermer</button></div></form>`;
+  d.querySelector("[value=no]").onclick = () => d.close();
+  d.querySelectorAll("li [data-p]").forEach(b=>b.onclick = async () => { const li = b.closest("li"); const p = L.find(x=>x.id===li.dataset.id); b.disabled = true;
+    if (b.dataset.p==="ok"){ try { await prop88Apply(p); } catch(e){ writeError(e); } prop88Drop([p.id]); } else prop88Drop([p.id], true);
+    li.classList.add("gone"); setTimeout(()=>{ prop88Open(); render(); }, 220); });
+  d.querySelector('[data-p="allok"]')?.addEventListener("click", async () => { for (const p of L){ try { await prop88Apply(p); } catch(e){ console.error(e); } } prop88Drop(L.map(x=>x.id)); d.close(); toast(`${L.length} proposition${L.length>1?"s":""} appliquée${L.length>1?"s":""}`); render(); });
+  d.querySelector('[data-p="allno"]')?.addEventListener("click", () => { prop88Drop(L.map(x=>x.id), true); d.close(); toast("Propositions refusées : elles ne reviendront pas"); render(); });
+  if (!d.open) d.showModal();
+}
+/* réglage : une case par automatisme */
+const _ap88 = autoPanel39;
+autoPanel39 = function(){ let h = _ap88.apply(this, arguments);
+  AUTO39.forEach(a=>{ h = h.replace(new RegExp(`(<input type="checkbox" role="switch" data-au39="${a.k}"[^>]*><i></i></span></label>)`), `$1<label class="ask88"><input type="checkbox" data-ask88="${a.k}" ${ask88(a.k)?"checked":""}> Me proposer avant d'appliquer</label>`); });
+  const n = props88().length;
+  if (n) h = h.replace('<div class="panel-b"><ul class="au39-l">', `<div class="pr88-band"><b>${n} proposition${n>1?"s":""} en attente</b><button type="button" class="btn sm primary" data-action="pr88-open">Examiner</button></div><div class="panel-b"><ul class="au39-l">`);
+  return h; };
+document.addEventListener("change", e => { const k = e.target.dataset?.ask88; if (!k) return; const o = LS33.get(ASK88_KEY, {}); o[k] = e.target.checked; LS33.set(ASK88_KEY, o); toast(e.target.checked ? "Je vous proposerai d'abord ces modifications" : "Cet automatisme s'applique de nouveau tout seul"); });
+/* « À faire » : les propositions en tête */
+const _vdb88 = vDashboard;
+vDashboard = function(){ const h = _vdb88.apply(this, arguments); const n = props88().length; if (!n || !W()) return h;
+  const band = `<div class="rv87-home pr88-home"><span class="rv87-ic">${I.spark||I.check}</span><div><b>${n} proposition${n>1?"s":""} des automatismes</b><small>Elles attendent votre accord avant d'être appliquées.</small></div><button type="button" class="btn sm primary" data-action="pr88-open">Examiner</button></div>`;
+  const i = h.indexOf('<section class="td"'); return i>=0 ? h.slice(0,i) + band + h.slice(i) : h + band; };
+Object.assign(lot30Actions, {
+  "ver88"(el){ ver88Open(el.dataset.mod, el.dataset.id); },
+  "pr88-open"(){ prop88Open(); },
+});
+
+/* ===== ext89 — transitions, robot vivant, paliers, « Votre année RGPD », copies automatiques ===== */
+const RM89 = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- 1. Transition : la carte cliquée s'ouvre en fiche ---------- */
+let FROM89 = null;
+document.addEventListener("click", e => { const el = e.target.closest?.('[data-action="open"][data-id], [data-action="open34"][data-id]'); if (!el || e.target.closest(".qe85-b")) return; const r = el.getBoundingClientRect(); FROM89 = {x:r.left + r.width/2, y:r.top + r.height/2, t:Date.now()}; }, true);
+const _rn89 = render;
+render = function(){ const v0 = S._v89; const r = _rn89.apply(this, arguments); const key = S.view+"|"+S.mod+"|"+(S.selId||""); S._v89 = key;
+  try { if (key!==v0 && S.view==="detail" && FROM89 && Date.now()-FROM89.t < 700 && !RM89()){
+      const v = document.querySelector("#main .view"); if (v && v.animate){ const vr = v.getBoundingClientRect();
+        v.style.transformOrigin = `${Math.round(FROM89.x - vr.left)}px ${Math.round(Math.min(FROM89.y, innerHeight) - vr.top)}px`;
+        v.animate([{transform:"scale(.94)", opacity:.35, filter:"blur(2px)"}, {transform:"none", opacity:1, filter:"none"}], {duration:260, easing:"cubic-bezier(.2,.8,.2,1)"}); } }
+    if (S.view!=="detail") FROM89 = null;
+  } catch(e){}
+  return r; };
+
+/* ---------- 2. Robot vivant ---------- */
+const MINI89_KEY = "egide-rb89-mini";
+const mini89 = () => !!LS33.get(MINI89_KEY, false);
+const _say89 = say78;
+say78 = function(o){ _say89.apply(this, arguments); const el = document.getElementById("rb73"); if (!el) return;
+  if (o?.mood) el.classList.add("b89-" + o.mood);
+  if (mini89()){ el.classList.add("b89-mini"); const bot = el.querySelector(".b76-win"); if (bot && !bot.dataset.m89){ bot.dataset.m89 = 1; bot.setAttribute("role","button"); bot.setAttribute("aria-label","Afficher le message du robot"); bot.tabIndex = 0; bot.addEventListener("click", ()=>el.classList.toggle("b89-open")); } } };
+function think89(text){
+  if (LS33.get("egide-robot73", true)===false) return () => {};
+  document.getElementById("rb89t")?.remove();
+  const el = document.createElement("div"); el.id = "rb89t"; el.className = "b76 b89-think in"; el.setAttribute("role","status");
+  el.innerHTML = `<div class="b76-msg b78-msg"><b class="b78-t">${esc(text||"Je réfléchis…")}</b><span class="b89-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="b76-win"><span class="b76-bot">${BUST76}</span></div>`;
+  document.body.appendChild(el); const t0 = Date.now();
+  return () => setTimeout(()=>{ el.classList.add("out"); setTimeout(()=>el.remove(), 500); }, Math.max(0, 900 - (Date.now()-t0)));
+}
+if (typeof runAll71==="function"){ const _ra89 = runAll71; runAll71 = async function(){ const end = think89("Je corrige les fiches…"); try { return await _ra89.apply(this, arguments); } finally { end(); } }; }
+if (typeof runFix71==="function"){ const _rf89 = runFix71; runFix71 = async function(){ const end = think89("Je corrige la fiche…"); try { return await _rf89.apply(this, arguments); } finally { end(); } }; }
+["fj81-all","fj81"].forEach(k=>{ const f = lot30Actions[k]; if (typeof f!=="function") return; lot30Actions[k] = function(){ const end = think89("Je rédige la justification…"); try { return f.apply(this, arguments); } finally { end(); } }; });
+["ex70-fill"].forEach(k=>{ const f = lot30Actions[k]; if (typeof f!=="function") return; lot30Actions[k] = function(){ const end = think89("Je complète la fiche…"); try { return f.apply(this, arguments); } finally { end(); } }; });
+
+/* ---------- 3. Le score bouge en direct, et les paliers se fêtent ---------- */
+const PAL89 = [[90,"Palier des 90 atteint","Une conformité exemplaire : c'est rare, bravo."],[80,"Palier des 80 atteint","Votre registre est solide. Plus que quelques détails."],[70,"Palier des 70 atteint","Les fondations sont posées."]];
+let SC89 = null, SC89T = null;
+function scoreTick89(){
+  clearTimeout(SC89T); SC89T = setTimeout(()=>{ try {
+    if (MOD_KEYS.some(m=>!S.loaded?.[m])) return; const s = scoreInfo().score; if (typeof s!=="number") return;
+    if (SC89===null){ SC89 = s; return; } const d = s - SC89; SC89 = s; if (!d) return;
+    pill89(d, s);
+    const best = LS33.get("egide-pal89", 0); const p = PAL89.find(([v])=>s>=v && best<v);
+    if (p && d>0){ LS33.set("egide-pal89", p[0]); setTimeout(()=>{ celebrate32(p[1], p[2]); say78({title:p[1], text:`Le score de conformité est passé à ${s}/100.`, mood:"joy"}); }, 500); }
+    else if (d>=3) setTimeout(()=>{ const el = document.querySelector("#rb73"); if (el) el.classList.add("b89-joy"); }, 50);
+  } catch(e){} }, 700);
+}
+function pill89(d, s){
+  let el = document.getElementById("sc89"); if (!el){ el = document.createElement("div"); el.id = "sc89"; el.setAttribute("aria-live","polite"); document.body.appendChild(el); }
+  el.className = d>0 ? "up" : "down"; el.innerHTML = `<b>${d>0?"+":""}${d} pt${Math.abs(d)>1?"s":""}</b><span>Score ${s}/100</span><i style="--w:${s}%"></i>`;
+  el.hidden = false; el.getAnimations?.().forEach(a=>a.cancel()); clearTimeout(el._t);
+  if (!RM89() && el.animate) el.animate([{transform:"translateY(14px)", opacity:0},{transform:"none", opacity:1}], {duration:280, easing:"cubic-bezier(.2,.8,.2,1)"});
+  el._t = setTimeout(()=>{ el.hidden = true; }, 3200);
+}
+const _ps89 = persist; persist = async function(){ const r = await _ps89.apply(this, arguments); scoreTick89(); return r; };
+setTimeout(scoreTick89, 3000);
+
+/* ---------- 4. « Votre année RGPD » ---------- */
+function year89(){
+  const td = today(); const Y = +td.slice(0,4) - (+td.slice(5,7) <= 1 ? 1 : 0); const y = String(Y);
+  const inY = s => String(s||"").slice(0,4)===y;
+  const all = MOD_KEYS.flatMap(m=>items(m).filter(t=>!t.exemple).map(t=>[m,t]));
+  const created = all.filter(([,t])=>inY(t.dateCreation)).length;
+  const edits = all.reduce((n,[,t])=>n + arr(t.history).filter(h=>inY(h.at) && !/^Automatique/.test(h.action||"")).length, 0);
+  const months = Array(12).fill(0); all.forEach(([,t])=>arr(t.history).forEach(h=>{ if (inY(h.at)) months[+h.at.slice(5,7)-1]++; }));
+  const bm = months.indexOf(Math.max(...months));
+  const acts = items("actions").filter(a=>a.statut==="fait" && inY(a.dateRealisation||a.dateMaj)).length;
+  const vio = items("violations").filter(v=>!v.exemple && inY(v.dateDecouverte)).length; const vioC = items("violations").filter(v=>!v.exemple && v.statut==="close" && inY(v.dateDecouverte)).length;
+  const dem = items("demandes").filter(d=>!d.exemple && inY(d.dateReception)).length;
+  const ctr = items("soustraitants").filter(s=>!s.exemple && inY(s.dateContrat)).length;
+  const aipd = items("aipd").filter(a=>!a.exemple && a.statut==="validee" && inY(a.dateValidation||a.dateMaj)).length;
+  const valid = items("traitements").filter(t=>!t.exemple && t.statut==="actif").length;
+  const auto = jrn39Get().filter(j=>inY(j.at)).length;
+  let s0 = null; try { const P = scoreSeries48().filter(p=>inY(p.d)).sort((a,b)=>a.d.localeCompare(b.d)); s0 = P[0]?.s ?? null; } catch {}
+  const s1 = scoreInfo().score;
+  return {y, created, edits, bm, bmN:months[bm], acts, vio, vioC, dem, ctr, aipd, valid, auto, s0, s1, months};
+}
+const MOIS89 = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function wr89Open(){
+  const D = year89();
+  const slides = [
+    {c:"#0B5CAD", big:D.y, t:"Votre année RGPD", s:esc([S.org?.raisonSociale, S.org?.dpoNom].filter(Boolean).join(" · ") || "Tout ce que vous avez accompli cette année")},
+    {c:"#2A6496", big:D.valid, t:`fiche${D.valid>1?"s":""} de traitement validée${D.valid>1?"s":""}`, s:`${D.created} fiche${D.created>1?"s":""} créée${D.created>1?"s":""} dans l'année, tous modules confondus.`},
+    {c:"#6B3FA0", big:D.edits, t:"modifications de votre main", s:D.bmN?`Votre mois le plus intense : <b>${MOIS89[D.bm]}</b>, avec ${D.bmN} mises à jour.`:"Chaque modification est tracée dans l'historique."},
+    {c:"#1E8E5A", big:D.acts, t:`action${D.acts>1?"s":""} menée${D.acts>1?"s":""} à bien`, s:`${D.ctr} contrat${D.ctr>1?"s":""} signé${D.ctr>1?"s":""} · ${D.aipd} AIPD validée${D.aipd>1?"s":""} · ${D.dem} demande${D.dem>1?"s":""} de droits`},
+    {c:"#C8243D", big:D.vio, t:`violation${D.vio>1?"s":""} gérée${D.vio>1?"s":""}`, s:D.vio?`${D.vioC} close${D.vioC>1?"s":""}. Chaque incident documenté renforce votre maîtrise.`:"Aucune violation déclarée cette année."},
+    {c:"#0088CE", big:D.auto, t:"choses faites par Égide pour vous", s:"Répercussions, actions inscrites, fiches complétées : autant de temps rendu."},
+    {c:"#0B5CAD", big:(D.s1??"—")+"<small>/100</small>", t:"votre score de conformité", s:D.s0!==null && D.s1!==null ? (D.s1>=D.s0 ? `+${D.s1-D.s0} points depuis le début de l'année (${D.s0}/100).` : `${D.s1-D.s0} points depuis le début de l'année : la nouvelle année sera celle du rebond.`) : "Continuez sur cette lancée."},
+    {c:"#1D2433", big:"Merci", t:`pour cette année ${D.y}`, s:"La protection des données progresse grâce à vous."},
+  ];
+  let d = document.getElementById("wr89"); if (!d){ d = document.createElement("dialog"); d.id = "wr89"; document.body.appendChild(d); }
+  let i = 0, tm = null;
+  const count = (el) => { const n = parseInt(el.textContent, 10); if (!isFinite(n) || n>1900 || RM89() || String(n)!==el.firstChild?.textContent?.trim()) return; const t0 = performance.now(), dur = 900; const tail = el.innerHTML.replace(/^\d+/, "");
+    const step = t => { const k = Math.min(1, (t - t0)/dur); el.innerHTML = Math.round(n * (1 - Math.pow(1-k, 3))) + tail; if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const show = () => { clearTimeout(tm); const s = slides[i];
+    d.innerHTML = `<div class="wr89" style="--wc:${s.c}"><div class="wr89-p">${slides.map((_,k)=>`<i class="${k<i?"done":k===i?"on":""}"><b></b></i>`).join("")}</div>
+      <button type="button" class="wr89-x" aria-label="Fermer">×</button>
+      <div class="wr89-s" aria-live="polite"><div class="wr89-big">${s.big}</div><div class="wr89-t">${s.t}</div><p class="wr89-sub">${s.s}</p></div>
+      <div class="wr89-n"><button type="button" data-w="-1" ${i?"":"disabled"} aria-label="Précédent">‹</button><button type="button" data-w="1" aria-label="${i===slides.length-1?"Terminer":"Suivant"}">${i===slides.length-1?"Terminer":"›"}</button></div>
+      <span class="wr89-o o1"></span><span class="wr89-o o2"></span><span class="wr89-o o3"></span></div>`;
+    d.querySelector(".wr89-x").onclick = () => { clearTimeout(tm); d.close(); };
+    d.querySelectorAll("[data-w]").forEach(b=>b.onclick = () => { const n = i + +b.dataset.w; if (n>=slides.length){ d.close(); celebrate32("Belle année !", "À l'année prochaine."); return; } i = Math.max(0, n); show(); });
+    count(d.querySelector(".wr89-big"));
+    if (i < slides.length-1) tm = setTimeout(()=>{ if (d.open && !d.matches(":hover")){ i++; show(); } else if (d.open) tm = setTimeout(show, 1500); }, 4200);
+  };
+  d.addEventListener("close", ()=>clearTimeout(tm), {once:true});
+  show(); if (!d.open) d.showModal();
+}
+/* invitation en fin d'année sur l'accueil */
+const _vdb89 = vDashboard;
+vDashboard = function(){ const h = _vdb89.apply(this, arguments); const m = +today().slice(5,7);
+  if (!(m===12 || m===1) || LS33.get("egide-wr89-seen", "")===today().slice(0,4)+(m===1?"-1":"-12")) return h;
+  const band = `<div class="wr89-home"><span>✨</span><div><b>Votre année RGPD est prête</b><small>Un récapitulatif animé de tout ce que vous avez accompli.</small></div><button type="button" class="btn sm primary" data-action="wr89-open">Découvrir</button><button type="button" class="lnk" data-action="wr89-hide">Masquer</button></div>`;
+  const i = h.indexOf('<section class="td"'); return i>=0 ? h.slice(0,i) + band + h.slice(i) : h + band; };
+
+/* ---------- 5. Pilotage : deux outils de plus ---------- */
+const _rn89b = render;
+render = function(){ const r = _rn89b.apply(this, arguments);
+  try { if (S.view==="pilotage"){ const pt = document.querySelector("#main .pt76"); if (pt && !pt.querySelector('[data-action="wr89-open"]')){
+      const mk = (a, l, s, ic) => `<button type="button" class="pt76-c" data-action="${a}"><span class="pt76-i">${svg76(ic)}</span><span><b>${esc(l)}</b><small>${esc(s)}</small></span><span class="pt76-g" aria-hidden="true">›</span></button>`;
+      pt.insertAdjacentHTML("beforeend", mk("rv87-open","Éléments écartés","Les revoir une fois par an",'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M9 12l2 2 4-4"/>') + mk("wr89-open","Votre année RGPD","Le récapitulatif animé",'<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/>')); } } } catch(e){}
+  return r; };
+
+/* ---------- 6. Copies automatiques de toutes les données (sur cet appareil) ---------- */
+const SDB89 = () => new Promise((res, rej) => { const o = indexedDB.open("egide-copies", 1); o.onupgradeneeded = () => o.result.createObjectStore("c", {keyPath:"d"}); o.onsuccess = () => res(o.result); o.onerror = () => rej(o.error); });
+const snapAll89 = async () => { try { const db = await SDB89(); return await new Promise(res=>{ const q = db.transaction("c").objectStore("c").getAll(); q.onsuccess = () => res(q.result.sort((a,b)=>b.d.localeCompare(a.d))); q.onerror = () => res([]); }); } catch { return []; } };
+async function snapTake89(force){
+  if (MOD_KEYS.some(m=>!S.loaded?.[m]) || !S.data.traitements.size) return;
+  try { const L = await snapAll89(); const d = today(); if (!force && L.some(x=>x.d===d)) return;
+    const data = backupData(); const txt = JSON.stringify(data); const db = await SDB89();
+    await new Promise(res=>{ const tx = db.transaction("c", "readwrite"); const s = tx.objectStore("c"); s.put({d, at:new Date().toISOString(), size:txt.length, n:MOD_KEYS.reduce((k,m)=>k+S.data[m].size,0), txt});
+      L.filter(x=>x.d!==d).slice(13).forEach(x=>s.delete(x.d)); tx.oncomplete = res; tx.onerror = res; });
+    S.snap89 = null; if (S.view==="backup") render();
+  } catch(e){ console.error(e); }
+}
+setTimeout(()=>snapTake89(), 8000); setInterval(()=>snapTake89(), 3*3600*1000);
+const _vb89 = vBackup;
+vBackup = function(){ const h = _vb89.apply(this, arguments);
+  if (!S.snap89){ S.snap89 = "load"; snapAll89().then(L=>{ S.snap89 = L.map(({txt, ...x})=>x); if (S.view==="backup") render(); }); }
+  const L = Array.isArray(S.snap89) ? S.snap89 : [];
+  const panel = `<div class="panel sn89"><div class="panel-h"><div><h2>Copies automatiques</h2><p class="muted" style="margin:2px 0 0;font-size:.84rem">Chaque jour, Égide garde une copie complète de vos données dans ce navigateur (14 derniers jours). Utile en cas de mauvaise manipulation : elle ne remplace pas une sauvegarde rangée sur un espace partagé.</p></div>${W()?`<button type="button" class="btn sm" data-action="sn89-now">Faire une copie maintenant</button>`:""}</div>
+    <div class="panel-b">${L.length?`<ul class="sn89-l">${L.map(x=>`<li><span><b>${fmtD(x.d)}</b><small>${x.n} fiche${x.n>1?"s":""} · ${pjSize(x.size)} · ${hhmm(new Date(x.at).getTime())}</small></span><span class="sn89-a"><button type="button" class="lnk" data-action="sn89-dl" data-d="${x.d}">Télécharger</button><button type="button" class="lnk" data-action="sn89-dlp" data-d="${x.d}">Télécharger protégée</button>${W()?`<button type="button" class="btn xs" data-action="sn89-rest" data-d="${x.d}">Restaurer…</button>`:""}</span></li>`).join("")}</ul>`:`<p class="muted">${S.snap89==="load"?"Chargement…":"La première copie sera faite dans quelques instants."}</p>`}</div></div>`;
+  const i = h.indexOf('<div class="panel xfer">'); return i>=0 ? h.slice(0,i) + panel + h.slice(i) : h + panel; };
+const snapGet89 = async d => (await snapAll89()).find(x=>x.d===d);
+function pw89(){ return new Promise(res=>{ let d = document.getElementById("pw89"); if (!d){ d = document.createElement("dialog"); d.id = "pw89"; d.className = "ask65"; document.body.appendChild(d); }
+  d.innerHTML = `<form method="dialog"><h2>Protéger la copie</h2><p>Choisissez un mot de passe (10 caractères au moins). Il sera demandé pour la restaurer.</p><label>Mot de passe<input type="password" name="a" minlength="10" required autocomplete="new-password"></label><label>Confirmer<input type="password" name="b" required autocomplete="new-password"></label><div class="ask65-a"><button type="button" class="btn" value="no">Annuler</button><button type="submit" class="btn primary">Chiffrer et télécharger</button></div></form>`;
+  let done = false; const fin = v => { if (done) return; done = true; d.close(); res(v); };
+  d.querySelector("[value=no]").onclick = () => fin(null); d.addEventListener("cancel", ()=>fin(null), {once:true});
+  d.querySelector("form").onsubmit = e => { e.preventDefault(); const f = e.target; if (f.a.value!==f.b.value){ toast("Les deux mots de passe ne correspondent pas."); return; } fin(f.a.value); };
+  d.showModal(); }); }
+Object.assign(lot30Actions, {
+  "wr89-open"(){ wr89Open(); },
+  "wr89-hide"(){ const m = +today().slice(5,7); LS33.set("egide-wr89-seen", today().slice(0,4)+(m===1?"-1":"-12")); render(); },
+  "rb89-mode"(){ const v = !mini89(); LS33.set(MINI89_KEY, v); toast(v ? "Robot en mode discret : cliquez sur lui pour lire ses messages" : "Robot en mode normal"); },
+  async "sn89-now"(){ await snapTake89(true); toast("Copie faite"); },
+  async "sn89-dl"(el){ const x = await snapGet89(el.dataset.d); if (x) save(`${slugOrg()}-copie-auto-${x.d}.json`, x.txt); },
+  async "sn89-dlp"(el){ const x = await snapGet89(el.dataset.d); if (!x) return; const pw = await pw89(); if (!pw) return; toast("Chiffrement en cours…"); const enc = await egEncrypt(JSON.parse(x.txt), pw); save(`${slugOrg()}-copie-auto-protegee-${x.d}.json`, JSON.stringify(enc)); },
+  async "sn89-rest"(el){ const x = await snapGet89(el.dataset.d); if (!x) return; try { backupFromObj(JSON.parse(x.txt)); toast("Vérifiez ce qui sera restauré, puis confirmez plus bas."); setTimeout(()=>document.querySelector(".imp-prev, #imp-go, [data-action='imp-go']")?.scrollIntoView({behavior:"smooth", block:"center"}), 200); } catch(e){ toast("Copie illisible."); } },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
