@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-h
+  Égide · version 2026.12.26-i
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4733,6 +4733,19 @@ li.crit .rv67-s{color:var(--crit)}
 .pil76 .doctabs.pn76 button.on,.pil76 .doctabs.pn76 button.on .pn76-t b{color:var(--ink)!important}
 .pil76 .doctabs.pn76 button{padding:.6rem .7rem .7rem}
 @media (max-width:1420px){.pn76-t small{display:none}.pn76-i{width:26px;height:26px}}
+/* compteurs : pastille de notification sur l'icône, chiffres blancs */
+.pil76 .doctabs.pn76 button{position:relative}
+.pn76-i{position:relative}
+.pil76 .doctabs.pn76 .pn76-n{position:absolute;top:2px;left:30px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;display:inline-grid;place-items:center;
+  font-size:.68rem!important;font-weight:800;line-height:1;color:#fff!important;background:linear-gradient(180deg,#F0534F,#C9302C)!important;border-radius:999px;
+  box-shadow:0 0 0 2px var(--bg,#F4F6F9),0 2px 6px rgba(201,48,44,.35);letter-spacing:0;font-variant-numeric:tabular-nums}
+.pil76 .doctabs.pn76 button.on .pn76-n{box-shadow:0 0 0 2px var(--bg,#F4F6F9),0 2px 6px rgba(201,48,44,.45)}
+.pil76 .doctabs.pn76{gap:.15rem;padding:0 .2rem}
+.pil76 .doctabs.pn76 button{border-radius:10px 10px 0 0;transition:background .15s,color .15s}
+.pil76 .doctabs.pn76 button:hover .pn76-i{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+.pil76 .doctabs.pn76 button.on{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--primary) 6%,transparent))}
+.pil76 .doctabs.pn76 .pn76-i{transition:background .15s,color .15s}
+.pil76 .doctabs.pn76{overflow-y:hidden;scrollbar-width:none}.pil76 .doctabs.pn76::-webkit-scrollbar{display:none}
 
 /* ext77 : historique */
 .sect.hs77{display:block!important;grid-template-columns:none!important}
@@ -5260,7 +5273,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-h";
+const EGIDE_VERSION = "2026.12.26-i";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
