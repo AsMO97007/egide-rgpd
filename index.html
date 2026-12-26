@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.25-d
+  Égide · version 2026.12.25-e
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4597,6 +4597,57 @@ li.crit .rv67-s{color:var(--crit)}
 .rs72:hover,.rs72:focus-visible{text-decoration:underline;outline:none}
 .pv72-e{padding:18px 20px}
 
+/* ext73 : robot */
+.rb73{position:fixed;left:0;right:0;bottom:96px;height:0;z-index:96;pointer-events:none}
+.rb73-fly{position:absolute;bottom:0;left:0;display:flex;align-items:center;will-change:transform}
+.rb73-bot{display:block;width:58px;height:58px;filter:drop-shadow(0 8px 14px rgba(0,60,100,.28))}
+.rb73-bot svg{width:100%;height:100%;animation:rb73bob .35s ease-in-out infinite alternate}
+.rb73-trail{display:flex;gap:5px;margin-right:6px}
+.rb73-trail i{display:block;width:16px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#7FD3FF);opacity:.8}
+.rb73-trail i:nth-child(2){width:26px;opacity:.6}.rb73-trail i:nth-child(3){width:12px;opacity:.45}.rb73-trail i:nth-child(4){width:20px;opacity:.3}
+.rb73.ltr .rb73-fly{animation:rb73ltr 1.6s cubic-bezier(.55,.05,.35,1) forwards}
+.rb73.rtl .rb73-fly{animation:rb73rtl 1.6s cubic-bezier(.55,.05,.35,1) forwards;flex-direction:row-reverse}
+.rb73.rtl .rb73-trail{margin:0 0 0 6px;flex-direction:row-reverse} .rb73.rtl .rb73-trail i{background:linear-gradient(270deg,transparent,#7FD3FF)} .rb73.rtl .rb73-bot svg{transform:scaleX(-1)}
+@keyframes rb73ltr{0%{transform:translateX(-140px) rotate(-8deg)}70%{transform:translateX(calc(100vw + 20px)) rotate(4deg)}100%{transform:translateX(calc(100vw + 160px))}}
+@keyframes rb73rtl{0%{transform:translateX(calc(100vw + 60px)) rotate(8deg)}70%{transform:translateX(-120px) rotate(-4deg)}100%{transform:translateX(-260px)}}
+@keyframes rb73bob{from{translate:0 -3px}to{translate:0 3px}}
+.rb73-ant{animation:rb73blink .5s steps(2) infinite}
+@keyframes rb73blink{50%{fill:#FF5A5F}}
+.rb73-msg{position:absolute;left:50%;bottom:0;transform:translate(-50%,16px) scale(.9);opacity:0;display:flex;align-items:center;gap:.6rem;padding:.45rem .55rem .45rem .5rem;border-radius:999px;background:#0B3D5C;color:#fff;font-size:.88rem;box-shadow:0 12px 30px rgba(0,30,60,.3);pointer-events:auto;transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1);white-space:nowrap}
+.rb73.msg .rb73-msg{opacity:1;transform:translate(-50%,0) scale(1)}
+.rb73.out .rb73-msg{opacity:0;transform:translate(-50%,10px) scale(.95)}
+.rb73-mini{width:30px;height:30px;flex:none;background:#fff;border-radius:50%;padding:3px} .rb73-mini svg{width:100%;height:100%}
+.rb73-v{font:inherit;font-weight:700;font-size:.82rem;border:0;border-radius:999px;background:#7CFFCB;color:#0B3D5C;padding:.35rem .9rem;cursor:pointer}
+.rb73-x{font:inherit;font-size:1.1rem;line-height:1;border:0;background:transparent;color:#fff;opacity:.7;cursor:pointer;padding:0 .3rem}
+.rb73.still .rb73-fly{display:none}
+#toast-u.rb73-tu{opacity:0!important;pointer-events:none!important}
+.rb73-u{font:inherit;font-size:.8rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;padding:.3rem .75rem;cursor:pointer}
+/* session guidée */
+.ss73{border:0;border-radius:20px;padding:0;width:min(620px,calc(100vw - 28px));box-shadow:0 30px 80px rgba(0,20,50,.3);background:var(--surface,#fff);color:var(--ink)}
+.ss73::backdrop{background:rgba(10,25,45,.5);backdrop-filter:blur(2px)}
+.ss73-top{display:flex;align-items:center;gap:.8rem;padding:16px 22px 0}
+.ss73-n{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.ss73-bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden} .ss73-bar i{display:block;height:100%;background:linear-gradient(90deg,#0088CE,#7CFFCB);transition:width .4s}
+.ss73-q{font:inherit;font-size:.8rem;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.ss73-c{margin:16px 22px 0;padding:18px 20px;border-radius:14px;background:var(--bg-2,rgba(0,0,0,.025));border-left:5px solid #E89B2B;animation:ss73in .35s ease}
+.ss73-c.crit{border-left-color:var(--crit)}
+@keyframes ss73in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.ss73-sev{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#B4610B} .ss73-c.crit .ss73-sev{color:var(--crit)}
+.ss73-m{display:block;font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.ss73-c h2{margin:.5rem 0 .3rem;font-size:1.2rem} .ss73-c p{margin:.2rem 0;color:var(--ink);line-height:1.45} .ss73-w{font-size:.84rem;color:var(--muted)!important}
+.ss73-a{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:16px 22px 0}
+.ss73-f{margin:12px 22px 18px;font-size:.8rem;color:var(--muted)}
+.ss73-end{padding:30px 26px;text-align:center} .ss73-big{font-size:2.6rem} .ss73-end h2{margin:.4rem 0} .ss73-end p{color:var(--muted)}
+.ss73-p{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:94;display:flex;align-items:center;gap:.75rem;padding:.55rem .65rem .55rem .55rem;border-radius:16px;background:#0B3D5C;color:#fff;box-shadow:0 14px 34px rgba(0,30,60,.3);max-width:min(720px,calc(100vw - 260px))}
+.ss73-p.ok{background:#14663a}
+.ss73-pi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15);font-weight:800;flex:none}
+.ss73-p b{display:block;font-size:.86rem} .ss73-p small{display:block;font-size:.78rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:380px}
+.ss73-p .btn{background:#fff;color:#0B3D5C;border-color:#fff;flex:none} .ss73-p .lnk{color:#fff;opacity:.8;flex:none}
+.ss73-go{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1rem;padding:1rem 1.2rem;border-radius:16px;background:linear-gradient(135deg,#0B3D5C,#0088CE);color:#fff}
+.ss73-go b{display:block;font-size:1rem} .ss73-go span{font-size:.86rem;opacity:.9} .ss73-go .btn{background:#fff;color:#0B3D5C;border-color:#fff}
+.rv73{display:inline-flex;flex-direction:column;align-items:flex-end;gap:.25rem} .rv73-i{font-size:.76rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.ss73-c{animation:none}}
+
 </style>
 
 <div class="app">
@@ -5032,7 +5083,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.25-d";
+const EGIDE_VERSION = "2026.12.25-e";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -21806,6 +21857,125 @@ persist = async function(mod, id, data, action){
 };
 /* l'ancien déclencheur (à l'enregistrement d'un formulaire) est repris par celui-ci */
 if (typeof cheer32==="function") cheer32 = function(){};
+
+/* ===== ext73 : le robot des automatismes · session guidée « À faire » ===== */
+
+/* ---------- 1. Le robot ---------- */
+const ROBOT73 = `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rb73g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD3FF"/><stop offset="1" stop-color="#0088CE"/></linearGradient></defs>
+  <line x1="32" y1="6" x2="32" y2="14" stroke="#0B3D5C" stroke-width="2.4" stroke-linecap="round"/><circle class="rb73-ant" cx="32" cy="5" r="3.4" fill="#FFB020"/>
+  <rect x="12" y="14" width="40" height="30" rx="11" fill="url(#rb73g)" stroke="#0B3D5C" stroke-width="2.4"/>
+  <rect x="18" y="21" width="28" height="15" rx="7" fill="#0B3D5C"/><circle class="rb73-eye" cx="26" cy="28.5" r="3.2" fill="#7CFFCB"/><circle class="rb73-eye" cx="38" cy="28.5" r="3.2" fill="#7CFFCB"/>
+  <path d="M8 27v8M56 27v8" stroke="#0B3D5C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 44h24l-3 9H23z" fill="#E8F4FB" stroke="#0B3D5C" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="48.5" r="2" fill="#FFB020"/></svg>`;
+let dir73 = 1;
+let undo73 = null;
+function robot73(n, open){
+  document.getElementById("rb73")?.remove();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = document.createElement("div"); el.id = "rb73"; el.className = `rb73 ${dir73>0?"ltr":"rtl"} ${reduce?"still":""}`; dir73 = -dir73;
+  el.innerHTML = `<div class="rb73-fly"><span class="rb73-trail" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rb73-bot">${ROBOT73}</span></div>
+    <div class="rb73-msg" role="status"><span class="rb73-mini">${ROBOT73}</span><span>Égide vient de faire <b>${n} chose${n>1?"s":""}</b> pour vous</span><button type="button" class="rb73-v">Voir</button>${undo73?`<button type="button" class="rb73-u">Annuler</button>`:""}<button type="button" class="rb73-x" aria-label="Fermer">×</button></div>`;
+  document.body.appendChild(el);
+  const close = () => { el.classList.add("out"); setTimeout(()=>el.remove(), 400); const t = $("#toast-u"); if (t?.classList.contains("rb73-tu")){ t.querySelector(".tu-x")?.click(); setTimeout(()=>t.classList.remove("rb73-tu"), 50); } };
+  el.querySelector(".rb73-v").onclick = () => { close(); open(); };
+  el.querySelector(".rb73-x").onclick = close;
+  const ub = el.querySelector(".rb73-u"); if (ub) ub.onclick = () => { close(); undo73?.(); };
+  setTimeout(()=>el.classList.add("msg"), reduce ? 50 : 900);
+  setTimeout(()=>{ if (!el.matches(":hover, :focus-within")) close(); else el.addEventListener("mouseleave", ()=>setTimeout(close, 1500), {once:true}); }, 9000);
+}
+const _tu73 = toastUndo;
+toastUndo = function(msg, undo){
+  $("#toast-u")?.classList.remove("rb73-tu");
+  const r = _tu73.apply(this, arguments);
+  try { if (/^Automatismes : /.test(String(msg)) && LS33.get("egide-robot73", true)!==false){
+      const B = (typeof A60!=="undefined" && A60.shown?.length) ? A60.shown : [];
+      const n = B.length || (+String(msg).match(/(\d+)/)?.[1] || 1);
+      const t = $("#toast-u"); const tb = t ? [...t.querySelectorAll(".tu-b")].find(b=>!b.classList.contains("tu-v")) : null;
+      undo73 = tb ? () => tb.click() : null;
+      robot73(n, () => { if (B.length) au60Open(B); });
+      if (t) t.classList.add("rb73-tu"); } } catch(e){ console.error(e); }
+  return r; };
+
+/* ---------- 2. « Ce point ne s'applique pas » (avec motif) ---------- */
+const ign73 = (t, a) => arr(t?.alIgn73).some(x=>x.t===a.t);
+MOD_KEYS.forEach(m=>{ const f = MODS[m].alerts; if (typeof f!=="function") return;
+  MODS[m].alerts = function(t){ const L = f.apply(this, arguments); return arr(t?.alIgn73).length ? L.filter(a=>!ign73(t, a)) : L; }; });
+async function ignAl73(mod, id, title){
+  const t = S.data[mod]?.get(id); if (!t || !W()) return false;
+  const r = await ask65({title:"Ce point ne s'applique pas ?", text:`« ${esc(title)} » ne sera plus signalé pour <b>${esc(t.ref||titleOf(mod,t)||"")}</b>. Le motif est gardé dans la fiche comme justification.`, ph:"Ex. : le traitement ne concerne que des données publiques ; vérifié avec le métier le 12/12", ok:"Ne plus signaler"});
+  if (!r) return false;
+  await persist(mod, id, {...t, alIgn73:[...arr(t.alIgn73).filter(x=>x.t!==title), {t:title, motif:r.motif, le:today()}]}, `Point écarté : ${title} (${r.motif})`);
+  toast("Point écarté, motif enregistré."); return true;
+}
+
+/* ---------- 3. Session guidée : un point à la fois ---------- */
+const SS73 = {on:false, list:[], i:0, done:0, skip:0, cur:null};
+const key73 = a => `${a.mod||""}|${a.id||""}|${a.t}`;
+function pts73(){ try { return allAlerts().filter(a=>a.sev!=="info" && a.mod && a.id); } catch { return []; } }
+const still73 = a => { const t = S.data[a.mod]?.get(a.id); return !!t && MODS[a.mod].alerts(t).some(x=>x.t===a.t); };
+function start73(){ SS73.list = pts73(); SS73.i = 0; SS73.done = 0; SS73.skip = 0; SS73.on = true; if (!SS73.list.length){ toast("Aucun point à traiter : tout est à jour."); SS73.on = false; return; } show73(); }
+function next73(){ while (SS73.i < SS73.list.length && !still73(SS73.list[SS73.i])) { SS73.i++; } if (SS73.i >= SS73.list.length) return end73(); show73(); }
+function card73(a){
+  const t = S.data[a.mod].get(a.id); const N = SS73.list.length;
+  const canAuto = a.mod==="traitements" && typeof autoFix71==="function" && autoFix71(t).done.length;
+  const plan = a.mod==="traitements" && typeof alertPlan==="function" ? alertPlan(t, a) : null; const sec = plan?.sec;
+  const where = sec ? `Rubrique « ${SEC_NAME[sec]||"à compléter"} »` : `Fiche ${MODS[a.mod].single}`;
+  return `<div class="ss73-top"><span class="ss73-n">Point ${SS73.i+1} sur ${N}</span><div class="ss73-bar"><i style="width:${Math.round(SS73.i/N*100)}%"></i></div><button type="button" class="ss73-q" data-s73="end" aria-label="Terminer la session">Terminer</button></div>
+    <div class="ss73-c ${a.sev}"><span class="ss73-sev">${a.sev==="crit"?"Urgent":"Important"}</span><span class="ss73-m">${esc(MODS[a.mod].label)} · <b>${esc(t.ref||"")}</b> ${esc(titleOf(a.mod,t)||"")}</span>
+      <h2>${esc(a.t)}</h2>${a.s?`<p>${esc(a.s)}</p>`:""}<p class="ss73-w">Où : ${esc(where)}</p></div>
+    <div class="ss73-a">${W()?`<button type="button" class="btn primary" data-s73="fix">Corriger maintenant</button>${canAuto?`<button type="button" class="btn" data-s73="auto">✨ Laisser Égide compléter</button>`:""}`:""}<button type="button" class="btn ghost" data-s73="later">Plus tard</button>${W()?`<button type="button" class="lnk" data-s73="ign">Ne s'applique pas…</button>`:""}</div>
+    <p class="ss73-f">${SS73.done} réglé${SS73.done>1?"s":""} · ${SS73.skip} reporté${SS73.skip>1?"s":""} · environ ${Math.max(1, Math.round((N - SS73.i) * 1.5))} min restantes</p>`;
+}
+function dlg73(){ let d = document.getElementById("ss73"); if (!d){ d = document.createElement("dialog"); d.id = "ss73"; d.className = "ss73"; d.setAttribute("aria-label", "Session guidée"); document.body.appendChild(d);
+    d.addEventListener("click", e=>{ const b = e.target.closest("[data-s73]"); if (b) act73(b.dataset.s73); });
+    d.addEventListener("cancel", e=>{ e.preventDefault(); end73(); }); } return d; }
+function show73(){ const a = SS73.list[SS73.i]; SS73.cur = a; document.getElementById("ss73-pill")?.remove(); const d = dlg73(); d.innerHTML = card73(a); if (!d.open) d.showModal(); d.querySelector(".btn.primary, .btn")?.focus(); }
+async function act73(k){
+  const a = SS73.cur; const d = document.getElementById("ss73");
+  if (k==="end") return end73();
+  if (k==="later"){ SS73.skip++; SS73.i++; return next73(); }
+  if (k==="ign"){ d.close(); const ok = await ignAl73(a.mod, a.id, a.t); if (ok) SS73.done++; SS73.i++; return next73(); }
+  if (k==="auto"){ const r = await applyFix71(a.id); if (!still73(a)) { SS73.done++; SS73.i++; toast(`Réglé : ${r.done.join(", ")}.`); return next73(); }
+    toast(r.done.length ? `Égide a complété : ${r.done.join(", ")}. Ce point demande encore votre réponse.` : "Rien à compléter automatiquement pour ce point."); return show73(); }
+  if (k==="fix"){ d.close(); S.mod = a.mod; S.selId = a.id; go("detail");
+    if (a.mod==="traitements" && typeof alertPlan==="function"){ const t = S.data.traitements.get(a.id); const P = alertPlan(t, a); const pr = P.acts.find(x=>x.primary);
+      if (pr && ["open","nav","mention-open","aipd-from-trt"].includes(pr.action)){ try { await actions[pr.action]?.({dataset:{...pr.attrs}}); } catch {} }
+      else { actions.edit(); if (P.sec) flashSec(P.sec); } }
+    else if (W()) actions.edit();
+    pill73(); }
+}
+function pill73(){
+  document.getElementById("ss73-pill")?.remove(); const a = SS73.cur; if (!SS73.on || !a) return;
+  const ok = !still73(a);
+  const el = document.createElement("div"); el.id = "ss73-pill"; el.className = `ss73-p ${ok?"ok":""}`; el.setAttribute("role","status");
+  el.innerHTML = `<span class="ss73-pi">${ok?"✓":SS73.i+1}</span><span><b>${ok?"Point réglé":"Session guidée"}</b><small>${ok?esc(a.t):`Point ${SS73.i+1} sur ${SS73.list.length} : ${esc(a.t)}`}</small></span><button type="button" class="btn sm ${ok?"primary":""}" data-p73="next">${ok?"Point suivant →":"Passer au suivant"}</button><button type="button" class="lnk" data-p73="end">Terminer</button>`;
+  document.body.appendChild(el);
+  el.querySelector('[data-p73="next"]').onclick = () => { if (S.view==="edit" && S.dirty && !confirm0()) return; if (!still73(a)) SS73.done++; else SS73.skip++; SS73.i++; S.draft = null; S.dirty = false; go("alertes"); next73(); };
+  el.querySelector('[data-p73="end"]').onclick = () => end73();
+}
+const confirm0 = () => { toast("Enregistrez ou annulez vos modifications avant de passer au point suivant."); return false; };
+function end73(){
+  const d = document.getElementById("ss73"); const done = SS73.done, skip = SS73.skip; const wasOn = SS73.on;
+  SS73.on = false; document.getElementById("ss73-pill")?.remove();
+  if (d){ d.innerHTML = `<div class="ss73-end">${done?`<span class="ss73-big">🎉</span>`:""}<h2>${done ? `${done} point${done>1?"s":""} réglé${done>1?"s":""}` : "Session terminée"}</h2><p>${skip?`${skip} point${skip>1?"s":""} reporté${skip>1?"s":""} : ils vous attendent dans « À faire ».`:"Il ne reste rien de ce que vous aviez à traiter."}</p><button type="button" class="btn primary" data-s73="close">Fermer</button></div>`;
+    if (!d.open) d.showModal(); d.querySelector('[data-s73="close"]').onclick = () => d.close(); }
+  if (wasOn && done) setTimeout(()=>celebrate32(`${done} point${done>1?"s":""} réglé${done>1?"s":""}`, "Belle session ! Votre conformité progresse."), 200);
+}
+/* après un enregistrement pendant la session : la pastille dit si c'est réglé */
+const _rn73 = render;
+render = function(){ const r = _rn73.apply(this, arguments);
+  try { if (SS73.on && SS73.cur && !document.getElementById("ss73")?.open) pill73();
+    if (S.view==="alertes"){ const host = document.querySelector("#main .view"); const at = host?.querySelector(".af70");
+      if (at && !host.querySelector(".ss73-go")){ const n = pts73().length;
+        if (n) at.insertAdjacentHTML("afterend", `<div class="ss73-go"><div><b>Traiter mes points un par un</b><span>${n} point${n>1?"s":""} · environ ${Math.max(1, Math.round(n*1.5))} min. Égide vous emmène au bon endroit, vous corrigez, il passe au suivant.</span></div><button type="button" class="btn primary" data-action="ss73">▶ Commencer la session</button></div>`); } }
+  } catch(e){ console.error(e); }
+  return r; };
+Object.assign(lot30Actions, { "ss73"(){ start73(); }, async "al73-ign"(el){ if (await ignAl73(el.dataset.mod, el.dataset.id, el.dataset.t)) render(); } });
+
+/* « Ne s'applique pas » aussi dans l'encadré des points à revoir d'une fiche */
+const _fb73 = fixBtn67;
+fixBtn67 = function(t, a, cls){ const h = _fb73.apply(this, arguments); if (!W()) return h;
+  return `<span class="rv73">${h}<button type="button" class="lnk rv73-i" data-action="al73-ign" data-mod="traitements" data-id="${esc(t._id)}" data-t="${esc(a.t)}">Ne s'applique pas</button></span>`; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
