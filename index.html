@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-k
+  Égide · version 2026.12.26-m
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4746,6 +4746,13 @@ li.crit .rv67-s{color:var(--crit)}
 .pil76 .doctabs.pn76 button.on{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--primary) 6%,transparent))}
 .pil76 .doctabs.pn76 .pn76-i{transition:background .15s,color .15s}
 .pil76 .doctabs.pn76{overflow-y:hidden;scrollbar-width:none}.pil76 .doctabs.pn76::-webkit-scrollbar{display:none}
+/* tous les onglets visibles : icône au-dessus du libellé, sur une seule ligne de grille */
+.pil76 .doctabs.pn76{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));overflow:visible;gap:2px}
+.pil76 .doctabs.pn76 button{flex-direction:column;justify-content:flex-start;align-items:center;gap:.3rem;padding:.55rem .3rem .6rem!important;text-align:center;min-width:0}
+.pil76 .doctabs.pn76 .pn76-t b{white-space:normal;font-size:.8rem;line-height:1.2}
+.pil76 .doctabs.pn76 .pn76-t small{display:none}
+.pil76 .doctabs.pn76 .pn76-i{width:32px!important;height:32px!important}
+.pil76 .doctabs.pn76 .pn76-n{left:calc(50% + 8px)}
 
 /* ext77 : historique */
 .sect.hs77{display:block!important;grid-template-columns:none!important}
@@ -4920,6 +4927,13 @@ body:has(#rb73) #toast{bottom:calc(var(--fabh,52px) + 175px)!important}
 .sm83-fix{font:inherit;font-size:.76rem;font-weight:700;color:#B4610B;background:color-mix(in srgb,#E89B2B 14%,transparent);border:0;border-radius:999px;padding:.2rem .6rem;cursor:pointer}
 .sm83-fix:hover,.sm83-fix:focus-visible{background:#E89B2B;color:#fff;outline:none} .sm83-ok{color:var(--ok);font-weight:800}
 @media (max-width:900px){.sec83-g{grid-template-columns:1fr}}
+
+/* ext84 — fluidité : le navigateur ne calcule pas ce qui est hors de l'écran */
+.kb-c{content-visibility:auto;contain-intrinsic-size:auto 96px}
+#main tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
+.pj74 li,.nw82-card,.hs77-day{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.rise31{animation-duration:.18s!important}
+@media (prefers-reduced-motion:reduce){.rise31{animation:none!important}}
 
 </style>
 
@@ -5356,7 +5370,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-k";
+const EGIDE_VERSION = "2026.12.26-m";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -5607,7 +5621,7 @@ const daysBetween = (a,b) => Math.round((new Date(b+"T12:00:00") - new Date(a+"T
 const fmtD = iso => iso ? new Date(iso.length===10 ? iso+"T12:00:00" : iso).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}) : "—";
 const fmtDT = iso => iso ? new Date(iso).toLocaleString("fr-FR",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—";
 const arr = v => Array.isArray(v) ? v : [];
-const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/\p{M}/gu,"");
+const NORM_C = new Map(); const norm = s => { const k = String(s||""); let v = NORM_C.get(k); if (v===undefined){ v = k.toLowerCase().normalize("NFD").replace(/\p{M}/gu,""); if (NORM_C.size>20000) NORM_C.clear(); NORM_C.set(k,v); } return v; };
 const baseOf = k => BASES.find(b => b.k===k);
 const optsOf = o => Object.entries(o||{}).map(([k,v]) => [k, typeof v==="string" ? {l:v} : v]);
 const optL = (o,k) => { const v = o?.[k]; return v==null ? "" : typeof v==="string" ? v : v.l; };
@@ -7578,7 +7592,7 @@ function loadLib(url, get){
   return libs[url];
 }
 const loadXLSX = () => loadLib("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", ()=>window.XLSX);
-const norm2 = s => norm(s).replace(/[^a-z0-9]+/g," ").trim();
+const NORM2_C = new Map(); const norm2 = s => { const k = String(s||""); let v = NORM2_C.get(k); if (v===undefined){ v = norm(k).replace(/[^a-z0-9]+/g," ").trim(); if (NORM2_C.size>20000) NORM2_C.clear(); NORM2_C.set(k,v); } return v; };
 const splitList = s => String(s??"").split(/[;\n|•]+|,(?![^(]*\))/).map(x=>x.replace(/^[\s\-–*·]+/,"").trim()).filter(Boolean);
 const KW = [
   [/salari|employe|personnel|collaborat|agent/,"Salariés"],[/candidat/,"Candidats"],[/stagiaire|alternant|apprenti/,"Stagiaires et alternants"],[/interim|prestataire|consultant|freelance/,"Intérimaires et prestataires"],[/client|usager|abonne/,"Clients"],[/prospect/,"Prospects"],[/fournisseur/,"Fournisseurs"],[/partenaire/,"Partenaires"],[/visiteur/,"Visiteurs des locaux"],[/utilisateur|internaute|visiteur du site/,"Utilisateurs du site ou de l'application"],
@@ -8800,7 +8814,7 @@ const PJ_ACCEPT = Object.keys(PJ_TYPES).map(e=>"."+e).join(",");
 const pjExt = n => (String(n||"").toLowerCase().match(/\.([a-z0-9]+)$/)||[])[1]||"";
 const pjSize = b => b<1024 ? b+" o" : b<1048576 ? Math.round(b/1024)+" Ko" : (b/1048576).toFixed(b<10485760?1:0).replace(".",",")+" Mo";
 let PJC = null; const pjItems = () => { const m = S.pieces; const v = mapVer(m); if (PJC && PJC.m===m && PJC.v===v) return PJC.a.slice(); const a = [...m.values()].sort((x,y)=>ALPHA(x.nom,y.nom) || String(y.ajouteLe||"").localeCompare(String(x.ajouteLe||""))); PJC = {m, v, a}; return a.slice(); };
-const piecesOf = (mod,id) => pjItems().filter(p=>(p.mod===mod && p.recId===id) || (Array.isArray(p.liens) && p.liens.some(l=>l.mod===mod && l.id===id)));
+let PJX = null; const piecesOf = (mod,id) => { const m = S.pieces, v = mapVer(m); if (!PJX || PJX.m!==m || PJX.v!==v){ const ix = new Map(); const put = (k,p) => { let a = ix.get(k); if (!a){ a = []; ix.set(k,a); } if (!a.includes(p)) a.push(p); }; pjItems().forEach(p=>{ put(p.mod+"|"+p.recId, p); if (Array.isArray(p.liens)) p.liens.forEach(l=>put(l.mod+"|"+l.id, p)); }); PJX = {m, v, ix}; queueMicrotask(()=>{ PJX = null; }); } const a = PJX.ix.get(mod+"|"+id); return a ? a.slice() : []; };
 const pjCanUp = () => !!S.assets && W();
 const pjBadge = p => { const t=PJ_TYPES[p.ext]||{k:(p.ext||"?").toUpperCase().slice(0,4), c:"#7A736C"}; return `<span class="pjb" style="--pc:${t.c}"><i></i>${esc(t.k)}</span>`; };
 function pjCard(p, withLink){
@@ -21069,7 +21083,7 @@ const SO64 = [
 const so64 = () => { const k = LS33.get(SO64_KEY, "urg"); return SO64.some(x=>x[0]===k) ? k : "urg"; };
 const hd64 = () => LS33.get(HD64_KEY, true) !== false;
 const PRW64 = {haute:3, moyenne:2, basse:1};
-const days64 = d => { if (!d) return null; const a = new Date(String(d).slice(0,10)+"T00:00:00"), b = new Date(today()+"T00:00:00"); return Math.round((a-b)/864e5); };
+const D64C = new Map(); let D64T = null; const days64 = d => { if (!d) return null; const k = String(d).slice(0,10), t = today(); if (t !== D64T){ D64C.clear(); D64T = t; } let v = D64C.get(k); if (v === undefined){ v = Math.round((new Date(k+"T00:00:00") - new Date(t+"T00:00:00"))/864e5); D64C.set(k, v); } return v; };
 /* score d'urgence : retard (fort), proximité de l'échéance, priorité */
 function urg64(a){
   if (a.statut==="fait") return -1e9;
@@ -21216,11 +21230,12 @@ kbHTML = function(mod){
   const K = KB[mod]; const L = items(mod).filter(t=>matches(mod,t)); const hide = hd64();
   return K.cols.map(c=>{ let R = L.filter(c.f); const n = R.length;
     if (c.done) R = hide ? [] : R.sort((a,b)=>String(b.dateRealisation||b.dateMaj||"").localeCompare(String(a.dateRealisation||a.dateMaj||""))).slice(0,8);
-    else R = sortActs64(R);
+    else { R = sortActs64(R); const lim = (window.KBLIM84||{})[mod+"|"+c.k] || 30; R.more84 = Math.max(0, R.length - lim); R = Object.assign(R.slice(0, lim), {more84: Math.max(0, n - lim)}); }
     const body = R.map((t,i)=>`<div class="kb-c rise31" style="--d:${Math.min(i,8)*0.03}s" role="button" tabindex="0" draggable="${W()?"true":"false"}" data-action="open" data-mod="${mod}" data-id="${esc(t._id)}">${K.card(t)}</div>`).join("");
     const empty = c.done && hide ? `<div class="kb-empty kb-hid64">${n ? `${n} action${n>1?"s":""} terminée${n>1?"s":""}, masquée${n>1?"s":""}<button type="button" class="lnk" data-action="act64-hd">Afficher</button>` : (W()?"Glissez une carte ici":"Aucun élément")}</div>` : `<div class="kb-empty">${W()?"Glissez une carte ici":"Aucun élément"}</div>`;
     return `<section class="kb-col" data-kcol="${c.k}" style="--kc:${c.c}" aria-label="${esc(c.l)}"><header><i aria-hidden="true"></i><b>${esc(c.l)}</b><span>${n}</span></header>
       <div class="kb-l">${body || empty}
+      ${R.more84 ? `<button type="button" class="lnk kb-more" data-action="kb84-more" data-m="${mod}" data-k="${c.k}">Afficher ${Math.min(R.more84,30)} de plus <small>(${R.more84} restantes)</small></button>` : ""}
       ${c.done && !hide && n>R.length ? `<button type="button" class="lnk kb-more" data-action="vw32" data-m="${mod}" data-v="list">Voir les ${n} dans la liste</button>` : ""}</div></section>`; }).join("");
 };
 
@@ -22714,6 +22729,49 @@ Object.assign(lot30Actions, {
   "s83-sort"(el){ S.sec83 = {...(S.sec83||{}), sort:el.dataset.k}; render(); },
   "s83-fix"(el){ S.mod = "traitements"; S.selId = el.dataset.id; go("detail"); if (W()){ actions.edit(); flashSec("s-cons"); } },
 });
+
+/* ===== ext84 — fluidité : calculs mis en cache, rendu allégé ===== */
+/* 1. formats de date : un seul Intl.DateTimeFormat par combinaison (au lieu d'un par appel) */
+(()=>{ const orig = Date.prototype.toLocaleDateString, C = new Map();
+  Date.prototype.toLocaleDateString = function(loc, opt){
+    if (isNaN(this)) return orig.call(this, loc, opt);
+    const k = (loc||"") + "|" + (opt ? JSON.stringify(opt) : "");
+    let f = C.get(k); if (!f){ try { f = new Intl.DateTimeFormat(loc, opt); } catch(e){ return orig.call(this, loc, opt); } C.set(k, f); }
+    return f.format(this);
+  };
+})();
+/* 2. corbeille flottante : plus de mesure forcée de la page à chaque rendu, et rien n'est réécrit si rien n'a changé */
+const TR84 = {fw:0, fh:0};
+window.addEventListener("resize", ()=>{ TR84.fw = 0; });
+const _setIH84 = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+trDock55 = (function(orig){ return function(){
+  const fab = document.getElementById("chatfab");
+  if (fab && !TR84.fw){ TR84.fw = fab.offsetWidth; TR84.fh = fab.offsetHeight; }
+  const el = document.getElementById("tr55");
+  if (fab && TR84.fw){ Object.defineProperty(fab, "offsetWidth", {get:()=>TR84.fw, configurable:true}); Object.defineProperty(fab, "offsetHeight", {get:()=>TR84.fh, configurable:true}); }
+  if (el) Object.defineProperty(el, "innerHTML", {configurable:true, get(){ return _setIH84.get.call(this); }, set(v){ if (this._ih84 !== v){ this._ih84 = v; _setIH84.set.call(this, v); } }});
+  try { return orig.apply(this, arguments); }
+  finally { if (fab){ delete fab.offsetWidth; delete fab.offsetHeight; } if (el) delete el.innerHTML; }
+}; })(trDock55);
+
+/* 3. mémoïsation : trtText / finL / secReco recalculés au plus une fois par passage de rendu */
+const memoTick84 = (fn) => { let wm = new WeakMap(), armed = false;
+  return function(o){ if (!o || typeof o!=="object" || arguments.length>1) return fn.apply(this, arguments);
+    if (!armed){ armed = true; queueMicrotask(()=>{ wm = new WeakMap(); armed = false; }); }
+    if (wm.has(o)) return wm.get(o); const v = fn.apply(this, arguments); wm.set(o, v); return v; }; };
+try { trtText = memoTick84(trtText); } catch(e){}
+try { finL = memoTick84(finL); } catch(e){}
+try { secReco = memoTick84(secReco); } catch(e){}
+
+/* 4. contrôle de cohérence : refait seulement quand les données changent */
+let GEN84 = 0;
+const _persist84 = persist; persist = function(){ GEN84++; try { PJX = null; } catch(e){} return _persist84.apply(this, arguments); };
+const ver84 = () => { let v = GEN84 + ":" + mapVer(S.pieces) + ":" + (S.trash ? S.trash.size : 0); for (const k in S.data) v += ":" + mapVer(S.data[k]); return v; };
+coherence = (function(orig){ let key = null, val = null; return function(){ const k = ver84(); if (k !== key){ val = orig.apply(this, arguments); key = k; } return val.map(x=>({...x, list:x.list.slice()})); }; })(coherence);
+
+/* 5. tableaux (kanban) : 30 cartes par colonne, puis « Afficher plus » */
+window.KBLIM84 = {};
+Object.assign(lot30Actions, { "kb84-more": (el)=>{ const k = el.dataset.m+"|"+el.dataset.k; KBLIM84[k] = (KBLIM84[k]||30) + 30; render(); } });
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
