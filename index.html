@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.26-j
+  Égide · version 2026.12.26-k
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -4879,6 +4879,48 @@ body:has(#rb73) #toast{bottom:calc(var(--fabh,52px) + 175px)!important}
 @media (max-width:900px){.nm82-ug{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.nm82{transition:none}.nm82:hover{transform:none}}
 
+/* ext83 : cartographie sécurité */
+.sec83{display:flex;flex-direction:column;gap:14px}
+.sec83-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.sec83-h h2{margin:0;font-size:1.15rem} .sec83-h p{margin:.2rem 0 0;color:var(--muted);font-size:.88rem;max-width:640px}
+.sec83-f{display:flex;align-items:center;gap:.5rem;font-size:.85rem} .sec83-f select{font:inherit;padding:.35rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--surface,#fff);color:var(--ink)}
+.sk83-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.sk83{padding:.85rem 1rem;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line);display:flex;flex-direction:column;gap:.1rem;border-top:4px solid var(--primary)}
+.sk83 b{font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heading,var(--ink))} .sk83 span{font-size:.84rem;font-weight:600} .sk83 small{font-size:.76rem;color:var(--muted)}
+.sk83.ok{border-top-color:var(--ok)} .sk83.warn{border-top-color:#E89B2B} .sk83.bad{border-top-color:var(--crit)} .sk83.bad b{color:var(--crit)}
+.sec83-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.sec83-c{padding:1rem 1.1rem;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line)}
+.sec83-c h3{margin:0;font-size:.98rem} .sec83-c > p.muted{margin:.2rem 0 .7rem;font-size:.82rem}
+.sf83{border-top:1px solid var(--line)} .sf83:first-of-type{border-top:0}
+.sf83 summary{display:grid;grid-template-columns:minmax(0,1fr) 140px 48px;gap:.7rem;align-items:center;padding:.55rem 0;cursor:pointer;list-style:none;font-size:.86rem}
+.sf83 summary::-webkit-details-marker{display:none} .sf83-n{font-weight:600} .sf83 summary b{text-align:right;font-variant-numeric:tabular-nums}
+.sf83-bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden} .sf83-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#3E8FD1,#1F8A4C)}
+.sf83-bar.sm{height:5px}
+.sf83 ul{list-style:none;margin:0 0 .6rem;padding:.3rem .6rem;background:var(--bg-2,rgba(0,0,0,.025));border-radius:10px;display:grid;gap:.35rem}
+.sf83 li{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px auto;gap:.6rem;align-items:center;font-size:.8rem}
+.sf83 li small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums} .sf83 li em{font-style:normal;font-size:.72rem;font-weight:700;color:#B4610B;background:color-mix(in srgb,#E89B2B 14%,transparent);border-radius:999px;padding:.05rem .45rem;white-space:nowrap}
+.st83{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;gap:.45rem}
+.st83 li{counter-increment:st;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:10px;background:var(--bg-2,rgba(0,0,0,.025));font-size:.85rem}
+.st83 li:before{content:counter(st);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E89B2B;color:#fff;font-weight:800;font-size:.78rem}
+.st83 b{font-size:.78rem;color:#B4610B;white-space:nowrap} .sec83-ok{color:var(--ok);font-weight:600}
+.sm83-h{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem}
+.sm83-s{display:inline-flex;gap:.25rem;align-items:center;font-size:.8rem;color:var(--muted)} .sm83-s button{font:inherit;font-size:.78rem;border:1px solid var(--line);background:transparent;border-radius:999px;padding:.15rem .6rem;cursor:pointer;color:var(--ink)} .sm83-s button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.sm83-lg{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;color:var(--muted)} .sm83-lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.sm83-w{overflow-x:auto}
+.sm83-t{width:100%;border-collapse:separate;border-spacing:4px;font-size:.82rem}
+.sm83-t thead th{font-size:.7rem;font-weight:700;color:var(--muted);text-align:center;vertical-align:bottom;padding:0 2px 6px;max-width:90px;line-height:1.2}
+.sm83-t thead th:first-child{text-align:left}
+.sm83-t tbody th{text-align:left;font-weight:500;min-width:220px;max-width:320px;padding:.25rem .4rem}
+.sm83-t tbody th .lnk{font-weight:600;text-align:left} .sm83-t tbody th small{display:block;color:var(--muted);font-size:.72rem}
+.sm83-sens{font-size:.65rem;font-weight:800;color:#fff;background:var(--crit);border-radius:999px;padding:.02rem .4rem;margin-left:.35rem;vertical-align:middle}
+.sm83-cell{display:grid;place-items:center;height:30px;min-width:44px;border-radius:8px;font-weight:700;font-size:.78rem;font-variant-numeric:tabular-nums}
+.h0{background:color-mix(in srgb,var(--crit) 12%,transparent);color:var(--crit)} .h1{background:#FCE4C4;color:#8A4B0B} .h2{background:#D6EAF8;color:#0C447C} .h3{background:#A8D5BA;color:#0E5A31} .h4{background:#1F8A4C;color:#fff}
+.sm83-lg .h0{background:color-mix(in srgb,var(--crit) 25%,transparent)}
+.sm83-t td.num{text-align:center;font-weight:700}
+.sm83-fix{font:inherit;font-size:.76rem;font-weight:700;color:#B4610B;background:color-mix(in srgb,#E89B2B 14%,transparent);border:0;border-radius:999px;padding:.2rem .6rem;cursor:pointer}
+.sm83-fix:hover,.sm83-fix:focus-visible{background:#E89B2B;color:#fff;outline:none} .sm83-ok{color:var(--ok);font-weight:800}
+@media (max-width:900px){.sec83-g{grid-template-columns:1fr}}
+
 </style>
 
 <div class="app">
@@ -5314,7 +5356,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.26-j";
+const EGIDE_VERSION = "2026.12.26-k";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22621,6 +22663,57 @@ vNews = function(){
   return h.slice(0, a) + body + h.slice(b);
 };
 Object.assign(lot30Actions, { "nm82"(el){ LS33.set(NWM_KEY, el.dataset.m); render(); } });
+
+/* ===== ext83 : cartographie des mesures de sécurité (Pilotage › Sécurité) ===== */
+PIL_TABS.splice(PIL_TABS.findIndex(x=>x[0]==="cnil")>=0 ? PIL_TABS.findIndex(x=>x[0]==="cnil") : PIL_TABS.length, 0, ["secu","Sécurité"]);
+if (typeof PIL_IC76!=="undefined"){ PIL_IC76.secu = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>'; PIL_SUB76.secu = "Cartographie des mesures"; }
+const SECF83 = SECURITE_G.map(([g, L])=>({g, L}));
+const sensT83 = t => arr(t.sensibles).length > 0 || ["Numéro de sécurité sociale (NIR)","Coordonnées bancaires et moyens de paiement","Infractions et condamnations","Pièces d'identité et titres de séjour"].some(c=>arr(t.donnees).includes(c));
+function secData83(){
+  const dir = S.sec83?.dir || ""; const T = items("traitements").filter(t=>t.statut!=="archive" && !t.exemple && (!dir || t.service===dir));
+  const rows = T.map(t=>{ const S0 = new Set(arr(t.securite)); const reco = secReco(t); const fam = SECF83.map(f=>({n:f.L.filter(m=>S0.has(m)).length, of:f.L.length, has:f.L.filter(m=>S0.has(m)), miss:f.L.filter(m=>!S0.has(m))}));
+    return {t, n:S0.size, reco, fam, sens:sensT83(t), score: Math.round(100 * (S0.size ? 1 - reco.length / (reco.length + Math.min(S0.size, 12)) : 0))}; });
+  const per = SECURITE.map(m=>({m, n:T.filter(t=>arr(t.securite).includes(m)).length, recoMiss:rows.filter(r=>r.reco.includes(m)).length}));
+  return {T, rows, per};
+}
+const heat83 = (n, of) => { if (!n) return "h0"; const r = n/of; return r >= .7 ? "h4" : r >= .45 ? "h3" : r >= .2 ? "h2" : "h1"; };
+function secuPanel83(){
+  const {T, rows, per} = secData83(); const dirs = [...new Set(items("traitements").map(t=>t.service).filter(Boolean))].sort(ALPHA);
+  const sort = S.sec83?.sort || "risk";
+  const R = [...rows].sort(sort==="name" ? (a,b)=>ALPHA(a.t.nom||"", b.t.nom||"") : sort==="cov" ? (a,b)=>a.n-b.n : (a,b)=>(b.sens - a.sens) || (b.reco.length - a.reco.length) || (a.n - b.n));
+  const none = rows.filter(r=>!r.n).length, miss = rows.reduce((s,r)=>s+r.reco.length, 0), sensNoEnc = rows.filter(r=>r.sens && !arr(r.t.securite).includes("Chiffrement des données")).length;
+  const avg = rows.length ? Math.round(rows.reduce((s,r)=>s+r.n, 0) / rows.length) : 0;
+  const top = per.filter(p=>p.recoMiss).sort((a,b)=>b.recoMiss-a.recoMiss).slice(0, 6);
+  const kpi = (v, l, s, tone) => `<div class="sk83 ${tone||""}"><b>${v}</b><span>${esc(l)}</span>${s?`<small>${esc(s)}</small>`:""}</div>`;
+  const famBar = f => { const ms = per.filter(p=>f.L.includes(p.m)); const pct = T.length ? Math.round(ms.reduce((s,p)=>s+p.n,0) / (ms.length*T.length) * 100) : 0;
+    return `<details class="sf83"><summary><span class="sf83-n">${esc(f.g)}</span><span class="sf83-bar"><i style="width:${pct}%"></i></span><b>${pct} %</b></summary><ul>${ms.map(p=>{ const q = T.length ? Math.round(p.n/T.length*100) : 0; return `<li><span>${esc(p.m)}</span><span class="sf83-bar sm"><i style="width:${q}%"></i></span><small>${p.n}/${T.length}</small>${p.recoMiss?`<em title="Recommandée mais absente">${p.recoMiss} à ajouter</em>`:""}</li>`; }).join("")}</ul></details>`; };
+  return `<section class="sec83">
+    <div class="sec83-h"><div><h2>Cartographie des mesures de sécurité</h2><p>Ce que chaque traitement déclare, par famille de mesures (référentiel du guide CNIL), et ce qu'Égide recommande d'ajouter.</p></div>
+      <div class="sec83-f"><label for="s83-dir">Direction</label><select id="s83-dir"><option value="">Toutes</option>${dirs.map(d=>`<option ${S.sec83?.dir===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
+    <div class="sk83-row">${kpi(T.length, "traitements analysés")}${kpi(avg, "mesures en moyenne", "par traitement")}${kpi(none, "sans aucune mesure", "", none?"bad":"ok")}${kpi(miss, "mesures recommandées absentes", "", miss?"warn":"ok")}${kpi(sensNoEnc, "données sensibles sans chiffrement", "", sensNoEnc?"bad":"ok")}</div>
+    <div class="sec83-g">
+      <div class="sec83-c"><h3>Couverture par famille</h3><p class="muted">Part des traitements qui appliquent chaque mesure. Ouvrez une famille pour le détail.</p>${SECF83.map(famBar).join("")}</div>
+      <div class="sec83-c"><h3>À renforcer en priorité</h3><p class="muted">Mesures recommandées par Égide (selon les données traitées) mais non déclarées.</p>
+        ${top.length ? `<ol class="st83">${top.map(p=>`<li><span>${esc(p.m)}</span><b>${p.recoMiss} fiche${p.recoMiss>1?"s":""}</b></li>`).join("")}</ol>` : `<p class="sec83-ok">Toutes les mesures recommandées sont déclarées.</p>`}</div>
+    </div>
+    <div class="sec83-c sm83"><div class="sm83-h"><h3>Carte par traitement</h3><span class="sm83-s">Trier : ${[["risk","Priorité"],["cov","Moins couverts"],["name","Nom"]].map(([k,l])=>`<button type="button" class="${sort===k?"on":""}" data-action="s83-sort" data-k="${k}">${l}</button>`).join("")}</span>
+      <span class="sm83-lg" aria-hidden="true"><i class="h0"></i>aucune<i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i>complète</span></div>
+      <div class="sm83-w"><table class="sm83-t"><thead><tr><th scope="col">Traitement</th>${SECF83.map(f=>`<th scope="col" title="${esc(f.g)}"><span>${esc(f.g)}</span></th>`).join("")}<th scope="col">Mesures</th><th scope="col">À ajouter</th></tr></thead>
+      <tbody>${R.map(r=>`<tr><th scope="row"><button type="button" class="lnk" data-action="open" data-mod="traitements" data-id="${esc(r.t._id)}">${esc(r.t.ref||"")} ${esc(r.t.nom||"")}</button>${r.sens?'<span class="sm83-sens" title="Données sensibles ou à risque">sensible</span>':""}<small>${esc(r.t.service||"")}</small></th>
+        ${r.fam.map((f,i)=>`<td><span class="sm83-cell ${heat83(f.n, f.of)}" title="${esc(SECF83[i].g)} : ${f.n}/${f.of}${f.has.length?"\n✓ "+f.has.join("\n✓ "):""}">${f.n||""}</span></td>`).join("")}
+        <td class="num">${r.n}</td><td>${r.reco.length && W() ? `<button type="button" class="sm83-fix" data-action="s83-fix" data-id="${esc(r.t._id)}" title="${esc(r.reco.join("\n"))}">${r.reco.length} ›</button>` : r.reco.length ? r.reco.length : '<span class="sm83-ok">✓</span>'}</td></tr>`).join("")}</tbody></table></div>
+      ${!R.length ? `<p class="muted">Aucun traitement pour cette direction.</p>` : ""}</div>
+  </section>`;
+}
+const _vp83 = vPilotage;
+vPilotage = function(){ let h = _vp83(); if ((S.pilTab||"dirs")!=="secu") return h;
+  const a = h.indexOf(`<section class="panel"><div class="panel-b">`); if (a>=0) return h.slice(0, a) + secuPanel83() + h.slice(h.indexOf("</section>", a) + 10);
+  const b = h.indexOf("</div>", h.indexOf('role="tablist"')); return b>0 ? h.slice(0, b+6) + secuPanel83() + h.slice(b+6) : h + secuPanel83(); };
+document.addEventListener("change", e => { if (e.target.id==="s83-dir"){ S.sec83 = {...(S.sec83||{}), dir:e.target.value}; render(); } });
+Object.assign(lot30Actions, {
+  "s83-sort"(el){ S.sec83 = {...(S.sec83||{}), sort:el.dataset.k}; render(); },
+  "s83-fix"(el){ S.mod = "traitements"; S.selId = el.dataset.id; go("detail"); if (W()){ actions.edit(); flashSec("s-cons"); } },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
