@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-c
+  Égide · version 2026.12.27-e
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5171,6 +5171,40 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 #rb90 .b76-msg:after,#rb89t .b76-msg:after{display:none}
 #rb90 .b78-t,#rb89t .b78-t{color:var(--ink)}
 
+/* ext91 — Argos permanent entre la corbeille et l'Assistant */
+.ag91{animation:none;bottom:24px;right:166px;z-index:90}
+.ag91 .ag90-h{transition:transform .3s}
+.ag91:hover .ag90-h{transform:translateX(-50%) translateY(-2px)}
+.ag91.talk .ag90-h{animation:ag91talk 1.1s ease-in-out infinite}
+.ag91.think .ag90-h{animation:ag91think 1.4s ease-in-out infinite}
+.ag91.talk,.ag91.think{box-shadow:0 0 0 3px color-mix(in srgb,#0088CE 30%,transparent),0 8px 22px rgba(0,30,60,.18)}
+@keyframes ag91talk{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-3px) rotate(-3deg)}}
+@keyframes ag91think{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(-7deg)}}
+/* les bulles sortent d'Argos (placées par le script) : plus de second robot, une petite pointe vers l'avatar */
+.argos-dock .b76 .b76-win{display:none}
+.argos-dock .b76 .b76-msg{margin-bottom:0!important;border-radius:14px!important;max-width:300px}
+.argos-dock .b76 .b76-msg:before{display:none!important}
+.argos-dock .b76 .b76-msg:after{display:block!important;content:"";position:absolute;left:var(--a92-tail,150px);right:auto;bottom:-7px;top:auto;width:12px;height:12px;border:0!important;background:inherit;transform:rotate(45deg);border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.argos-dock .b76.a92-below .b76-msg:after{bottom:auto;top:-7px;border-right:0!important;border-bottom:0!important;border-left:1px solid var(--line)!important;border-top:1px solid var(--line)!important}
+.argos-dock #rb73 .b76-msg,.argos-dock #rb90 .b76-msg,.argos-dock #rb89t .b76-msg,.argos-dock #hp92 .b76-msg{background:var(--surface,#fff)!important;color:var(--ink)!important}
+.argos-dock #hp92 .b78-t{color:var(--ink)!important}
+.argos-dock .b76{position:fixed}
+.argos-dock #rb73.b89-mini .b78-msg{display:flex}
+@media (prefers-reduced-motion:reduce){.ag91.talk .ag90-h,.ag91.think .ag90-h{animation:none}}
+
+/* ext92 — Argos déplaçable */
+.ag91{touch-action:none;cursor:grab;width:46px;height:46px}
+.ag91 .ag90-h{top:6px;width:36px;height:56px}
+.ag91.drag{cursor:grabbing;transform:scale(1.12);box-shadow:0 16px 36px rgba(0,30,60,.3)!important;transition:none;z-index:600}
+.argos-dragging,.argos-dragging *{cursor:grabbing!important;user-select:none!important}
+#hl92{position:fixed;z-index:590;pointer-events:none;border:2px solid #0088CE;border-radius:12px;background:color-mix(in srgb,#0088CE 8%,transparent);transition:all .12s ease;box-shadow:0 0 0 4px color-mix(in srgb,#0088CE 15%,transparent)}
+#hl92::after{content:attr(data-l);position:absolute;left:0;top:-30px;background:#0B3D5C;color:#fff;font:600 .74rem system-ui;padding:4px 10px;border-radius:8px;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+.hp92 .b76-msg{max-width:330px!important;padding-right:1.8rem}
+.hp92 .b78-l{font-size:.74rem;margin:.35rem 0 0;padding-left:1rem}
+.hp92 .b90-a{gap:6px 10px}
+.hp92 .b90-a button:not(.b90-go):not(.b90-l){color:#0088CE;font-weight:650}
+.hp92 .b90-l{flex-basis:100%;text-align:left;font-weight:500;opacity:.75}
+
 </style>
 
 <div class="app">
@@ -5606,7 +5640,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-c";
+const EGIDE_VERSION = "2026.12.27-e";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -23994,6 +24028,212 @@ function carnet90(){
 setTimeout(dock90, 2500);
 CMDS.push(["Conseils d'Argos","Ce qu'Argos a remarqué, et ses réglages (niveau, taille, nom)","ag90",{},"argos robot conseils recommandations propositions reglages nom taille"]);
 Object.assign(lot30Actions, { ag90(){ carnet90(); } });
+
+/* ===== ext91 — Argos en permanence entre la corbeille et l'Assistant ; il annonce aussi les automatismes ===== */
+const robotOn91 = () => LS33.get("egide-robot73", true) !== false;
+
+/* ---------- 1. L'avatar permanent ---------- */
+dock90 = function(){
+  let d = document.getElementById("ag90");
+  if (!robotOn91()){ d?.remove(); document.documentElement.classList.remove("argos-dock"); return; }
+  if (!d){ d = document.createElement("button"); d.id = "ag90"; d.type = "button"; d.className = "ag90 ag91"; document.body.appendChild(d); d.onclick = () => carnet90(); }
+  document.documentElement.classList.add("argos-dock");
+  const n = lvl90()==="off" ? 0 : LS33.get(Q90_KEY, []).length;
+  const html = `<span class="ag90-h">${BUST76}</span>${n?`<span class="ag90-n">${n}</span>`:""}`;
+  if (d._h !== html){ d.innerHTML = html; d._h = html; }
+  d.setAttribute("aria-label", n ? `${argos()} : ${n} conseil${n>1?"s":""} en attente` : `${argos()}, votre assistant de conformité`);
+  d.title = n ? `${argos()} a ${n} conseil${n>1?"s":""} pour vous` : `${argos()} · conseils et réglages`;
+  place91();
+};
+
+/* ---------- 2. Placement : Argos à gauche de l'Assistant, la corbeille se décale d'un cran ---------- */
+function place91(){
+  const root = document.documentElement, fab = document.getElementById("chatfab"), ag = document.getElementById("ag90"), tr = document.getElementById("tr55");
+  if (!fab || !ag) return; const r = fab.getBoundingClientRect(); if (!r.height || r.top <= 0) return;
+  const S0 = 44, gap = 10;
+  const right = Math.round(innerWidth - r.left + gap), bottom = Math.round(innerHeight - r.bottom + (r.height - S0)/2);
+  ag.style.right = right + "px"; ag.style.bottom = bottom + "px";
+  if (tr) tr.style.setProperty("right", (right + S0 + gap) + "px", "important");
+  const a = ag.getBoundingClientRect();
+  root.style.setProperty("--argos-b", Math.round(innerHeight - a.top + 12) + "px");
+  root.style.setProperty("--argos-r", Math.max(12, Math.round(innerWidth - r.right)) + "px");
+  root.style.setProperty("--argos-tail", Math.round(r.right - a.right + S0/2 - 7) + "px");
+}
+addEventListener("resize", place91); setInterval(()=>{ dock90(); }, 2000); setTimeout(dock90, 400);
+const _rn91 = render; render = function(){ const r = _rn91.apply(this, arguments); requestAnimationFrame(()=>{ if (!document.getElementById("ag90")) dock90(); else place91(); }); return r; };
+/* il s'anime quand il parle ou réfléchit */
+new MutationObserver(()=>{ const ag = document.getElementById("ag90"); if (!ag) return;
+  ag.classList.toggle("talk", !!document.querySelector("#rb73, #rb90")); ag.classList.toggle("think", !!document.getElementById("rb89t")); }).observe(document.body, {childList:true});
+
+/* ---------- 3. Les messages des automatismes passent par Argos ---------- */
+const AUTO91 = /^(Automatique\s*:|\d+ modifications? automatiques? annulées?|Élément rétabli dans le pilote automatique|Élément écarté : Égide ne le proposera plus)/;
+const batch91 = () => typeof A39!=="undefined" && Array.isArray(A39.batch) && A39.batch.length > 0;
+const clean91 = m => String(m).replace(/^Automatismes?\s*:\s*/i, "").replace(/^Automatique\s*:\s*/i, "").replace(/Égide ne le proposera plus/, "je ne le proposerai plus");
+const title91 = m => /annulée/.test(m) ? "C'est annulé" : /rétabli/.test(m) ? "C'est rétabli" : /écarté/.test(m) ? "C'est noté" : "J'ai mis à jour l'outil";
+const _to91 = toast;
+toast = function(msg){ const m = String(msg||""); if (AUTO91.test(m) && robotOn91() && !batch91()){ say78({title:title91(m), text:cap78(clean91(m))}); return; } return _to91.apply(this, arguments); };
+const _tu91 = toastUndo;
+toastUndo = function(msg, undo){ const m = String(msg||""); if (AUTO91.test(m) && robotOn91() && !batch91()){ if (undo){ UNDO85.fn = undo; UNDO85.msg = m; UNDO85.at = Date.now(); } say78({title:title91(m), text:cap78(clean91(m)), undo}); return; } return _tu91.apply(this, arguments); };
+
+/* ===== ext92 — Argos : même taille que la corbeille, déplaçable à la souris, et aide sur ce qu'on lui montre ===== */
+const POS92_KEY = "egide-argos-pos";
+const pgName92 = () => (document.querySelector("#main .view h1, #main h1")?.textContent || "Égide").replace(/\s+/g," ").replace(/\?$/,"").trim();
+
+/* ---------- 1. Même allure que la corbeille ---------- */
+function look92(){
+  const ag = document.getElementById("ag90"); const tb = document.querySelector("#tr55 > button, #tr55 .tr55-b, #tr55 button");
+  if (!ag || !tb || ag._look) return; const cs = getComputedStyle(tb); if (!cs.width || cs.width==="auto" || parseFloat(cs.width) < 30) return;
+  ag._look = 1; ag.style.width = cs.width; ag.style.height = cs.height; ag.style.borderRadius = cs.borderRadius;
+  ag.style.background = cs.backgroundColor; ag.style.border = cs.border; ag.style.boxShadow = cs.boxShadow;
+}
+
+/* ---------- 2. Où est Argos : à sa place (entre corbeille et Assistant) ou là où vous l'avez posé ---------- */
+const pos92 = () => LS33.get(POS92_KEY, null);
+const _pl92 = place91;
+place91 = function(){
+  const ag = document.getElementById("ag90"); if (!ag) return; look92();
+  const p = pos92(); const root = document.documentElement;
+  if (!p){ root.classList.remove("argos-free"); _pl92(); return; }
+  root.classList.add("argos-free");
+  const w = ag.offsetWidth || 46, h = ag.offsetHeight || 46;
+  const x = Math.max(6, Math.min(innerWidth - w - 6, p.x)), y = Math.max(6, Math.min(innerHeight - h - 6, p.y));
+  ag.style.left = x + "px"; ag.style.top = y + "px"; ag.style.right = "auto"; ag.style.bottom = "auto";
+  document.getElementById("tr55")?.style.removeProperty("right");
+};
+
+/* ---------- 3. Les bulles s'ouvrent à côté d'Argos, où qu'il soit ---------- */
+function anchor92(el){
+  const ag = document.getElementById("ag90"); if (!el || !ag) return; const box = el;
+  if (!el._ro92 && window.ResizeObserver){ let w = 0; el._ro92 = new ResizeObserver(()=>{ const h = el.offsetHeight; if (h!==w){ w = h; anchor92(el); } }); el._ro92.observe(el); }
+  const a = ag.getBoundingClientRect(); const b = box.getBoundingClientRect(); const W = b.width || 300, H = b.height || 120;
+  let left = Math.round(a.left + a.width/2 - W + 40); left = Math.max(10, Math.min(innerWidth - W - 10, left));
+  const above = a.top - H - 14 > 6; const top = above ? Math.round(a.top - H - 12) : Math.round(Math.min(innerHeight - H - 8, a.bottom + 12));
+  box.style.setProperty("left", left + "px", "important"); box.style.setProperty("top", top + "px", "important");
+  box.style.setProperty("right", "auto", "important"); box.style.setProperty("bottom", "auto", "important");
+  box.classList.toggle("a92-below", !above);
+  box.style.setProperty("--a92-tail", Math.max(14, Math.min(W - 26, Math.round(a.left + a.width/2 - left - 7))) + "px");
+}
+const re92 = () => ["rb73","rb90","rb89t","cn90","hp92"].forEach(id=>{ const el = document.getElementById(id); if (el) anchor92(el); });
+new MutationObserver(m=>{ if (m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1 && /^(rb73|rb90|rb89t|cn90|hp92)$/.test(n.id)))) requestAnimationFrame(()=>{ re92(); setTimeout(re92, 60); }); }).observe(document.body, {childList:true});
+addEventListener("resize", ()=>{ place91(); re92(); });
+
+/* ---------- 4. Glisser Argos ---------- */
+let DR92 = null;
+document.addEventListener("pointerdown", e => {
+  const ag = e.target.closest?.("#ag90"); if (!ag || e.button!==0) return;
+  const r = ag.getBoundingClientRect(); DR92 = {ag, sx:e.clientX, sy:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, moved:false, id:e.pointerId};
+}, true);
+document.addEventListener("pointermove", e => {
+  if (!DR92) return; const d = Math.hypot(e.clientX - DR92.sx, e.clientY - DR92.sy);
+  if (!DR92.moved && d < 6) return;
+  if (!DR92.moved){ DR92.moved = true; DR92.ag.classList.add("drag"); document.documentElement.classList.add("argos-free", "argos-dragging"); ["rb73","rb90","cn90","hp92"].forEach(id=>document.getElementById(id)?.remove()); try { DR92.ag.setPointerCapture(DR92.id); } catch {} }
+  const x = e.clientX - DR92.dx, y = e.clientY - DR92.dy;
+  Object.assign(DR92.ag.style, {left:x+"px", top:y+"px", right:"auto", bottom:"auto"});
+  DR92.ag.style.pointerEvents = "none"; const under = document.elementFromPoint(e.clientX, e.clientY); DR92.ag.style.pointerEvents = "";
+  const tg = target92(under); hl92(tg);
+}, true);
+document.addEventListener("pointerup", e => {
+  if (!DR92) return; const D = DR92; DR92 = null;
+  if (!D.moved) return; e.preventDefault(); e.stopPropagation();
+  D.ag.classList.remove("drag"); document.documentElement.classList.remove("argos-dragging");
+  D.ag.style.pointerEvents = "none"; const under = document.elementFromPoint(e.clientX, e.clientY); D.ag.style.pointerEvents = "";
+  const r = D.ag.getBoundingClientRect(); LS33.set(POS92_KEY, {x:Math.round(r.left), y:Math.round(r.top)}); place91(); hl92(null);
+  D.ag._noClick = Date.now();
+  const tg = target92(under); help92(tg);
+}, true);
+document.addEventListener("click", e => { const ag = e.target.closest?.("#ag90"); if (ag && ag._noClick && Date.now() - ag._noClick < 400){ e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener("dblclick", e => { if (e.target.closest?.("#ag90")){ e.preventDefault(); home92(); } }, true);
+function home92(){ LS33.set(POS92_KEY, null); const ag = document.getElementById("ag90"); if (ag){ ag.style.left = ag.style.top = ""; } place91(); toast(`${argos()} est revenu à sa place`); }
+
+/* ---------- 5. Ce qu'Argos regarde ---------- */
+const MODHELP92 = {traitements:"registre", aipd:"aipd", soustraitants:"soustraitant", conservation:"conservation", demandes:"demandes", violations:"violations", actions:"actions", projets:"projets"};
+const VIEWHELP92 = {pieces:"pieces", pilotage:"pilotage", alertes:"revoir", dashboard:"score"};
+function target92(el){
+  if (!el || el.closest("#ag90, #hp92, #cn90")) return null;
+  /* une fiche (ligne, carte) */
+  const rec = el.closest('[data-action="open"][data-id], [data-action="open34"][data-id]');
+  if (rec){ const m = rec.dataset.mod || S.mod; const t = S.data[m]?.get(rec.dataset.id); if (t) return {kind:"rec", el:rec, mod:m, t, name:lbl79(m, t)}; }
+  /* un champ du formulaire */
+  const fld = el.closest(".field, .fld, .f-row, label");
+  const inp = fld?.querySelector("input:not([type=hidden]), select, textarea") || (el.matches("input, select, textarea") ? el : null);
+  if (S.draft && inp && el.closest("#main")){ const key = (inp.name || inp.id || "").replace(/^e-/, "").replace(/-sel$/, ""); const lab = ((inp.id && document.querySelector(`label[for="${CSS.escape(inp.id)}"]`)?.textContent) || inp.closest("label")?.firstChild?.textContent || fld?.querySelector("label, .lbl, .f-l, legend")?.textContent || inp.getAttribute("aria-label") || key).replace(/\s+/g," ").trim();
+    let hint = ""; for (let n = inp.parentElement, i = 0; n && i < 4 && !hint; n = n.parentElement, i++){ const h = n.querySelector(".hint, .help, .f-h, .fhint, p.muted, small"); if (h && !h.contains(inp)) hint = h.textContent.replace(/\s+/g," ").trim(); }
+    return {kind:"field", el:fld || inp, key, name:lab.replace(/[*?•]+/g,"").trim().slice(0,80), hint}; }
+  /* un sujet connu de l'aide d'Égide */
+  for (const [sel, fn] of (typeof HELP_AT!=="undefined" ? HELP_AT : [])){ const h = el.closest(sel); if (h){ const k = fn(h); if (k && HELP38[k]) return {kind:"topic", el:h, key:k, name:HELP38[k][0]}; } }
+  /* un point à revoir */
+  const al = el.closest(".al67, .pt67, .dal, .alert-row, [data-alert]");
+  if (al) return {kind:"alert", el:al, name:(al.querySelector("b, strong, h4")?.textContent || al.textContent).trim().slice(0,90), text:al.textContent.replace(/\s+/g," ").trim().slice(0,400)};
+  /* un menu ou un onglet */
+  const nav = el.closest('[data-action="nav"][data-view], [data-action="mod"][data-mod], nav [data-mod], .pn76 [data-k]');
+  if (nav){ const k = nav.dataset.mod ? MODHELP92[nav.dataset.mod] : nav.dataset.view ? VIEWHELP92[nav.dataset.view] : null; const name = nav.textContent.replace(/\s+/g," ").trim().slice(0,60);
+    return {kind:"nav", el:nav, key:k, name, view:nav.dataset.view, mod:nav.dataset.mod, tab:nav.dataset.k}; }
+  /* un bloc de la page */
+  const sec = el.closest("section, .panel, .card, .sect, .kb-col, .stat");
+  const h = sec?.querySelector("h2, h3, .panel-h h2, b")?.textContent?.replace(/\s+/g," ").trim();
+  if (sec && h && el.closest("#main")) return {kind:"section", el:sec, name:h.slice(0,70)};
+  if (el.closest("#main")) return {kind:"page", el:document.querySelector("#main .view"), name:pgName92()};
+  return null;
+}
+function hl92(tg){
+  let o = document.getElementById("hl92");
+  if (!tg || !tg.el){ o?.remove(); return; }
+  if (!o){ o = document.createElement("div"); o.id = "hl92"; document.body.appendChild(o); }
+  const r = tg.el.getBoundingClientRect(); Object.assign(o.style, {left:(r.left-4)+"px", top:(r.top-4)+"px", width:(r.width+8)+"px", height:(r.height+8)+"px"});
+  o.dataset.l = `${argos()} vous aide sur : ${tg.name}`;
+}
+
+/* ---------- 6. L'aide contextuelle ---------- */
+function ask92(q){ CHAT.open = true; chatRender(); setTimeout(()=>{ const i = document.getElementById("chat-in"); if (i){ i.value = q; i.dispatchEvent(new Event("input", {bubbles:true})); i.focus(); } }, 80); }
+function help92(tg){
+  if (!tg) return;
+  let title = tg.name, body = "", lines = [], acts = [];
+  const page = pgName92();
+  if (tg.kind==="rec"){ const {mod:m, t} = tg; const A = (()=>{ try { return MODS[m].alerts ? MODS[m].alerts(t) : []; } catch { return []; } })();
+    title = `${cap78(MODS[m].single)} ${lbl79(m, t)}`;
+    body = A.length ? `${A.length} point${A.length>1?"s":""} à revoir sur cette fiche :` : "Rien à signaler sur cette fiche. Bravo.";
+    lines = A.slice(0,4).map(a=>a.t);
+    acts.push(["Ouvrir la fiche", ()=>actions.open({dataset:{mod:m, id:t._id}})]);
+    if (m==="traitements" && typeof can71==="function" && can71(t)) acts.unshift(["Corriger automatiquement", ()=>runFix71(t._id)]);
+    if (QE85[m]) acts.push(["Modifier sans ouvrir", ()=>{ const a = document.getElementById("ag90").getBoundingClientRect(); const b = document.createElement("span"); b.dataset.mod = m; b.dataset.id = t._id; Object.assign(b.style, {position:"fixed", left:a.left+"px", top:a.top+"px", width:a.width+"px", height:a.height+"px", pointerEvents:"none"}); document.body.appendChild(b); qeOpen85(b); b.remove(); }]);
+    acts.push(["Demander à l'Assistant", ()=>ask92(`Aide-moi à améliorer la fiche « ${titleOf(m,t)} » (${MODS[m].single}). Quels sont les points prioritaires et comment les traiter ?`)]);
+  }
+  else if (tg.kind==="field"){
+    title = tg.name; body = tg.hint || `Je peux vous expliquer ce champ ou le remplir si j'ai assez d'éléments dans la fiche.`;
+    const H = Object.entries(HELP38).find(([k,v])=>norm2(tg.name).includes(norm2(v[0]).split(" ").slice(-1)[0]) ); if (H && !tg.hint) body = H[1][1];
+    try { if (S.draft && typeof complete70==="function"){ const c = structuredClone(S.draft); complete70(c); const k = tg.key; if (k && JSON.stringify(c[k]) !== JSON.stringify(S.draft[k]) && (c[k]!==undefined && c[k]!=="")) acts.push(["Remplir ce champ pour moi", ()=>{ S.draft[k] = c[k]; S.dirty = true; render(); toast(`${argos()} a rempli « ${tg.name} » : vérifiez avant d'enregistrer`); }]); } } catch(e){}
+    acts.push(["Demander à l'Assistant", ()=>ask92(`Dans ma fiche « ${S.draft?.nom||S.draft?.titre||""} », comment remplir le champ « ${tg.name} » ? Donne-moi un exemple adapté.`)]);
+  }
+  else if (tg.kind==="topic"){ const [t, d] = HELP38[tg.key]; title = t; body = d; acts.push(["En savoir plus avec l'Assistant", ()=>ask92(`Explique-moi « ${t} » simplement, avec un exemple concret pour une filiale ferroviaire.`)]); }
+  else if (tg.kind==="alert"){ title = "Ce point à revoir"; body = tg.text; acts.push(["Comment le régler ?", ()=>ask92(`Égide me signale : « ${tg.text.slice(0,300)} ». Comment le régler concrètement ?`)]); }
+  else if (tg.kind==="nav"){
+    if (tg.key && HELP38[tg.key]){ title = HELP38[tg.key][0]; body = HELP38[tg.key][1]; } else if (tg.tab && PIL_SUB76?.[tg.tab]){ title = tg.name; body = `Onglet du pilotage : ${PIL_SUB76[tg.tab]}.`; } else { body = `Je vous y emmène et je vous montre ce qu'on peut y faire.`; }
+    if (tg.mod){ const L = items(tg.mod).filter(x=>!x.exemple); const n = L.filter(x=>{ try { return (MODS[tg.mod].alerts?.(x)||[]).some(a=>a.sev!=="info"); } catch { return false; } }).length; lines = [`${L.length} fiche${L.length>1?"s":""}${n?`, dont ${n} avec des points à revoir`:""}`]; }
+    acts.push(["Y aller", ()=>tg.el.click()]);
+  }
+  else if (tg.kind==="section"){ body = `Voulez-vous que je vous explique ce bloc de la page « ${page} » ?`; acts.push(["Expliquer ce bloc", ()=>ask92(`Dans Égide, page « ${page} », explique-moi le bloc « ${tg.name} » : à quoi il sert et ce que je dois en faire.`)]); }
+  else { title = page; const k = MODHELP92[S.mod] || VIEWHELP92[S.view]; body = k && HELP38[k] ? HELP38[k][1] : "Dites-moi ce que vous cherchez à faire sur cette page."; acts.push(["Demander à l'Assistant", ()=>ask92(`Je suis sur la page « ${page} » d'Égide. Que dois-je y faire en priorité ?`)]); }
+  bubble92(title, body, lines, acts);
+}
+function bubble92(title, body, lines, acts){
+  document.getElementById("hp92")?.remove(); ["rb73","rb90","cn90"].forEach(id=>document.getElementById(id)?.remove());
+  const el = document.createElement("div"); el.id = "hp92"; el.className = "b76 b90 hp92 in"; el.setAttribute("role","dialog"); el.setAttribute("aria-label", `Aide d'${argos()}`);
+  el.innerHTML = `<div class="b76-msg b78-msg b90-msg"><span class="b90-n">${esc(argos())} · aide</span><b class="b78-t">${esc(title)}</b>${body?`<p class="b78-p">${esc(body)}</p>`:""}${lines.length?`<ul class="b78-l">${lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}
+    <div class="b90-a">${acts.map((a,i)=>`<button type="button" class="${i===0?"b90-go":""}" data-i="${i}">${esc(a[0])}</button>`).join("")}<button type="button" class="b90-l" data-home>Remettre ${esc(argos())} à sa place</button></div>
+    <button type="button" class="b90-x" aria-label="Fermer">×</button></div>`;
+  document.body.appendChild(el); anchor92(el);
+  const close = () => { el.remove(); document.removeEventListener("mousedown", out, true); };
+  const out = e => { if (!el.contains(e.target) && !e.target.closest("#ag90")) close(); };
+  setTimeout(()=>document.addEventListener("mousedown", out, true), 0);
+  el.querySelector(".b90-x").onclick = close; el.addEventListener("keydown", e=>{ if (e.key==="Escape") close(); });
+  el.querySelector("[data-home]").onclick = () => { close(); home92(); };
+  el.querySelectorAll("[data-i]").forEach(b=>b.onclick = async () => { close(); try { await acts[+b.dataset.i][1](); } catch(e){ writeError(e); } });
+}
+/* une petite astuce, la première fois */
+setTimeout(()=>{ if (LS33.get("egide-argos-astuce", false) || !document.getElementById("ag90") || document.querySelector("dialog[open]")) return; LS33.set("egide-argos-astuce", true);
+  bubble92(`Je suis ${argos()}`, "Faites-moi glisser avec la souris sur une fiche, un champ ou un menu : je vous aide sur ce que vous me montrez. Double-cliquez sur moi pour me ramener ici.", [], [["Compris", ()=>{}]]); const t = document.getElementById("hp92"); setTimeout(()=>{ if (t && t.isConnected) t.remove(); }, 12000); }, 6000);
+/* réglage : remettre à sa place */
+const _cn92 = carnet90; carnet90 = function(){ _cn92.apply(this, arguments); const s = document.querySelector("#cn90 .cn90-s"); if (s && pos92()) s.insertAdjacentHTML("beforeend", `<button type="button" class="lnk" data-home92>Remettre ${esc(argos())} entre la corbeille et l'Assistant</button>`); document.querySelector("#cn90 [data-home92]")?.addEventListener("click", ()=>{ document.getElementById("cn90")?.remove(); home92(); }); anchor92(document.getElementById("cn90")); };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
