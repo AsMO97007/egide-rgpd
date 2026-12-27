@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-g
+  Égide · version 2026.12.27-h
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5224,6 +5224,25 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .rp94-n select{font:inherit;font-size:.8rem;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface,#fff);color:var(--ink);margin-left:4px}
 .ask88.rp94-n{display:flex;align-items:center;gap:6px}.rp94-n select{width:auto!important;flex:none}
 
+/* ext95 — demandes à Argos */
+.ar95-f{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ar95-lab{font-size:.74rem;font-weight:700;color:var(--muted)}
+.ar95-row{display:flex;gap:6px}
+.ar95-row input{flex:1;min-width:0;font:inherit;font-size:.84rem;padding:8px 10px;border:1px solid var(--line-2,#d2d5da);border-radius:10px;background:var(--surface,#fff);color:var(--ink)}
+.ar95-row input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.ar95-row .b90-go{border:0;background:#0088ce;color:#fff;font:700 .8rem system-ui;border-radius:10px;padding:0 14px;cursor:pointer}
+.ar95-ex{display:flex;flex-wrap:wrap;gap:4px}
+.ar95-ex button{border:1px solid var(--line);background:var(--surface-2,#f7f9fb);color:var(--ink);font:500 .72rem/1.2 system-ui;border-radius:99px;padding:4px 9px;cursor:pointer;text-align:left}
+.ar95-ex button:hover{border-color:var(--primary);color:var(--primary)}
+.ar95{width:min(640px,calc(100vw - 24px))}
+.ar95-q{font-style:italic;color:var(--muted)!important;margin:2px 0 0!important}
+.ar95-t{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.ar95-t table{width:100%;border-collapse:collapse;font-size:.84rem}
+.ar95-t th{text-align:left;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface,#fff)}
+.ar95-t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ar95-t td small{display:block;color:var(--muted);font:500 .72rem "IBM Plex Mono",monospace}
+.ar95-new{color:var(--ok);font-weight:700}
+
 </style>
 
 <div class="app">
@@ -5659,7 +5678,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-g";
+const EGIDE_VERSION = "2026.12.27-h";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -24317,6 +24336,106 @@ autoPanel39 = function(){ let h = _ap94.apply(this, arguments); const n = LS33.g
   return h.replace(/(<label class="ask88"><input type="checkbox" data-ask88="report"[^>]*>[^<]*<\/label>)/, `$1<label class="ask88 rp94-n">Délai du report <select data-rep94>${[1,3,6].map(v=>`<option value="${v}" ${v===n?"selected":""}>${mois94(v)}</option>`).join("")}</select></label>`); };
 document.addEventListener("change", e => { if (e.target.matches?.("[data-rep94]")){ LS33.set(N94_KEY, +e.target.value); toast(`Les échéances dépassées seront reportées de ${mois94(+e.target.value)}`); } });
 CMDS.push(["Reporter une échéance","Crayon d'une action ou d'une suppression : +1, +3 ou +6 mois","nav",{view:"alertes"},"reporter repousser delai echeance purge suppression action mois"]);
+
+/* ===== ext95 — demander une action à Argos, en français : il montre ce qu'il va faire, puis l'exécute après votre accord ===== */
+const NUM95 = {un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6, sept:7, huit:8, neuf:9, dix:10, douze:12, quinze:15, trente:30};
+function period95(q){
+  const m = q.match(/(\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|trente)\s*(mois|semaines?|jours?|ans?|annees?)\b/);
+  if (!m) return null; const n = +m[1] || NUM95[m[1]] || 1; const u = m[2];
+  if (/^mois/.test(u)) return {n, u:"mois", add:iso=>addMonths(iso, n), l:`${n} mois`};
+  if (/^sem/.test(u)) return {n, u:"sem", add:iso=>addDays(7*n, iso), l:`${n} semaine${n>1?"s":""}`};
+  if (/^(an|annee)/.test(u)) return {n, u:"an", add:iso=>addMonths(iso, 12*n), l:`${n} an${n>1?"s":""}`};
+  return {n, u:"j", add:iso=>addDays(n, iso), l:`${n} jour${n>1?"s":""}`};
+}
+function scope95(q){
+  const mods = []; if (/suppression|purge|conservation|destruction/.test(q)) mods.push("conservation"); if (/action/.test(q)) mods.push("actions");
+  if (!mods.length && /echeance|delai|tout/.test(q)) mods.push("actions", "conservation");
+  const late = /retard|depass|echu|passe/.test(q);
+  const dirs = orgDirections(); const dir = dirs.find(d=>{ const n = norm2(d); return n.length>2 && q.includes(n); }) || null;
+  const resp = (q.match(/(?:de|du responsable|pour|attribuees? a|confiees? a)\s+([a-z][a-z .'-]{2,30})$/)||[])[1];
+  return {mods, late, dir};
+}
+const open95 = (m, t) => m==="actions" ? t.statut!=="fait" : ["planifiee","alertee"].includes(t.statut||"planifiee");
+const pick95 = s => s.mods.flatMap(m=>items(m).filter(t=>!t.exemple && open95(m, t) && (!s.late || (t.echeance && t.echeance < today())) && (!s.dir || norm2(t.service||t.direction||"")===norm2(s.dir) || (m==="actions" && t.lienMod && norm2(S.data[t.lienMod]?.get(t.lienId)?.service||"")===norm2(s.dir)))).map(t=>({m, t})));
+const scopeL95 = s => `${s.mods.map(m=>m==="conservation"?"suppressions programmées":"actions").join(" et ")}${s.late?" en retard":""}${s.dir?` de la direction ${s.dir}`:""}`;
+
+/* les intentions comprises */
+const INTENTS95 = [
+  {id:"report", re:/\b(report|repouss|decal|prolong|differ|retarder)/, plan(q){
+    const p = period95(q); const s = scope95(q); if (!p) return {ask:"De combien de temps ? Par exemple « reporter les suppressions de 6 mois »."};
+    if (!s.mods.length) s.mods.push("conservation", "actions");
+    const L = pick95(s).filter(x=>x.t.echeance || x.m==="conservation");
+    if (!L.length) return {none:`Aucune ${scopeL95(s)} à reporter.`};
+    const base = t => t.echeance && t.echeance >= today() ? t.echeance : today();
+    return {title:`Reporter ${L.length} ${scopeL95(s)} de ${p.l}`, note:"Chaque échéance est repoussée à partir de sa date actuelle (ou d'aujourd'hui si elle est déjà passée).",
+      rows:L.map(({m,t})=>({m, t, from:t.echeance, to:p.add(base(t))})),
+      apply:async r=>{ const d = {...r.t, echeance:r.to, report94:(r.t.report94||0)+1}; if (r.m==="conservation" && r.t.statut==="alertee") d.statut = "planifiee"; await persist(r.m, r.t._id, d, `Demandé à ${argos()} : échéance reportée de ${p.l}, au ${fmtD(r.to)}`); }};
+  }},
+  {id:"assign", re:/\b(attribu|affect|confi|assign)/, plan(q){
+    const who = (q.match(/\ba\s+([a-z][a-z .'-]{1,40})$/)||[])[1]; const s = scope95(q); s.mods = ["actions"];
+    if (!who) return {ask:"À qui ? Par exemple « attribuer les actions en retard à Claire Martin »."};
+    const name = who.replace(/\b\w/g, c=>c.toUpperCase()); const L = pick95(s);
+    if (!L.length) return {none:`Aucune ${scopeL95(s)} à attribuer.`};
+    return {title:`Confier ${L.length} ${scopeL95(s)} à ${name}`, rows:L.map(({m,t})=>({m, t, from:t.responsable||"—", to:name, txt:true})),
+      apply:async r=>{ await persist(r.m, r.t._id, {...r.t, responsable:r.to}, `Demandé à ${argos()} : action confiée à ${r.to}`); }};
+  }},
+  {id:"prio", re:/\bpriorit/, plan(q){
+    const lv = /haut|urgent|elev/.test(q) ? "haute" : /bas|faible/.test(q) ? "basse" : /moyen|normal/.test(q) ? "moyenne" : null; const s = scope95(q); s.mods = ["actions"];
+    if (!lv) return {ask:"Quelle priorité : haute, moyenne ou basse ?"}; const L = pick95(s).filter(x=>x.t.priorite!==lv);
+    if (!L.length) return {none:"Rien à changer."};
+    return {title:`Passer ${L.length} ${scopeL95(s)} en priorité ${lv}`, rows:L.map(({m,t})=>({m, t, from:t.priorite||"—", to:lv, txt:true})),
+      apply:async r=>{ await persist(r.m, r.t._id, {...r.t, priorite:r.to}, `Demandé à ${argos()} : priorité ${r.to}`); }};
+  }},
+  {id:"fix", re:/\b(corrig|repar)\w*\b.*\b(fiche|tout|registre|traitement)/, plan(){ return {run:()=>runAll71?.(), say:"Je corrige ce qui peut l'être automatiquement dans les fiches."}; }},
+  {id:"review", re:/\brevue\b.*\b(ecart|ignor)|\b(ecart|ignor).*\brevue\b|relire les (points|elements) ecartes/, plan(){ return {run:()=>rv87Open(), say:"J'ouvre la revue des éléments écartés."}; }},
+  {id:"year", re:/\b(annee|bilan|recap)\b.*\b(rgpd|annee)/, plan(){ return {run:()=>wr89Open(), say:"Voici votre année."}; }},
+  {id:"nav", re:/\b(ouvr|affich|montr|va |aller|emmen)/, plan(q){
+    const M = [["traitement|registre","traitements"],["aipd|analyse d impact","aipd"],["sous traitant|prestataire","soustraitants"],["suppression|conservation|purge","conservation"],["demande|droit","demandes"],["violation|incident","violations"],["action|plan d action","actions"],["projet","projets"]];
+    const f = M.find(([re])=>new RegExp(re).test(q)); if (f) return {run:()=>{ S.mod = f[1]; go("list"); }, say:`J'ouvre ${MODS[f[1]].label||f[1]}.`};
+    const V = [["pilotage","pilotage"],["actualit|veille","news"],["piece|document","pieces"],["sauvegarde","backup"],["a faire","alertes"],["accueil","dashboard"]];
+    const v = V.find(([re])=>new RegExp(re).test(q)); if (v) return {run:()=>go(v[1]), say:"C'est parti."};
+    return null;
+  }},
+];
+const EX95 = ["Reporter toutes les suppressions de 6 mois", "Reporter les actions en retard de 1 mois", "Attribuer les actions en retard à …", "Passer les actions en retard en priorité haute", "Corriger toutes les fiches", "Lancer la revue des éléments écartés"];
+
+async function ask95(text){
+  const q = norm2(text); if (!q) return;
+  for (const it of INTENTS95){ if (!it.re.test(q)) continue; const p = it.plan(q); if (!p) continue;
+    if (p.ask || p.none){ bubble92(`${argos()}`, p.ask || p.none, [], [["Demander à l'Assistant", ()=>ask92(text)]]); return; }
+    if (p.run){ document.getElementById("cn90")?.remove(); say78({title:p.say}); setTimeout(()=>p.run(), 300); return; }
+    if (!W()) return toast("Lecture seule : je ne peux rien modifier.");
+    return confirm95(text, p);
+  }
+  bubble92(`Je ne sais pas encore faire ça`, `« ${text} » : je comprends les reports d'échéance, l'attribution et la priorité des actions, la correction des fiches, la revue des éléments écartés et l'ouverture des pages.`, [], [["Poser la question à l'Assistant", ()=>ask92(text)]]);
+}
+function confirm95(text, p){
+  document.getElementById("cn90")?.remove();
+  let d = document.getElementById("ar95"); if (!d){ d = document.createElement("dialog"); d.id = "ar95"; d.className = "ask65 ar95"; document.body.appendChild(d); }
+  const R = p.rows; const show = R.slice(0, 12);
+  d.innerHTML = `<form method="dialog"><span class="b90-n">${esc(argos())} · votre demande</span><p class="ar95-q">« ${esc(text)} »</p><h2>${esc(p.title)}</h2>${p.note?`<p>${esc(p.note)}</p>`:""}
+    <div class="ar95-t"><table><thead><tr><th scope="col">Élément</th><th scope="col">Avant</th><th scope="col">Après</th></tr></thead><tbody>${show.map(r=>`<tr><td><b>${esc(titleOf(r.m, r.t)||r.t.ref||"")}</b><small>${esc(r.t.ref||"")}</small></td><td>${esc(r.txt ? r.from : (r.from ? fmtD(r.from) : "—"))}</td><td class="ar95-new">${esc(r.txt ? r.to : fmtD(r.to))}</td></tr>`).join("")}</tbody></table>${R.length>show.length?`<p class="muted">et ${R.length - show.length} autre${R.length - show.length>1?"s":""}</p>`:""}</div>
+    <p class="muted">Tout pourra être annulé en un clic, ou par Ctrl+Z.</p>
+    <div class="ask65-a"><button type="button" class="btn" data-x>Annuler</button><button type="button" class="btn primary" data-go>Exécuter (${R.length})</button></div></form>`;
+  d.querySelector("[data-x]").onclick = () => d.close();
+  d.querySelector("[data-go]").onclick = async () => { d.close(); const prev = R.map(r=>({m:r.m, id:r.t._id, snap:structuredClone(S.data[r.m].get(r.t._id))}));
+    const end = think89(`J'exécute : ${p.title.toLowerCase()}…`); let ok = 0;
+    for (const r of R){ try { await p.apply({...r, t:S.data[r.m].get(r.t._id) || r.t}); ok++; } catch(e){ console.error(e); } }
+    end(); render();
+    toastUndo(`C'est fait : ${ok} élément${ok>1?"s":""} modifié${ok>1?"s":""}`, async ()=>{ for (const x of prev) if (x.snap) await persist(x.m, x.id, x.snap, `Annulation d'une demande faite à ${argos()}`); render(); });
+    setTimeout(()=>say78({title:`C'est fait`, text:`${p.title} : ${ok} élément${ok>1?"s":""} modifié${ok>1?"s":""}. Vous pouvez annuler avec Ctrl+Z.`}), 400); };
+  d.showModal();
+}
+/* le champ de demande, en tête du carnet d'Argos */
+const _cn95 = carnet90;
+carnet90 = function(){ _cn95.apply(this, arguments); const el = document.getElementById("cn90"); if (!el || !W()) return;
+  el.querySelector(".cn90-h")?.insertAdjacentHTML("afterend", `<form class="ar95-f"><label class="ar95-lab" for="ar95-in">Demandez-moi une action</label><div class="ar95-row"><input id="ar95-in" type="text" autocomplete="off" placeholder="Ex. : reporter toutes les suppressions de 6 mois"><button type="submit" class="b90-go" aria-label="Envoyer la demande">Go</button></div><div class="ar95-ex">${EX95.slice(0,4).map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join("")}</div></form>`);
+  const f = el.querySelector(".ar95-f"), i = f.querySelector("input");
+  f.onsubmit = e => { e.preventDefault(); const v = i.value.trim(); if (v) ask95(v); };
+  f.querySelectorAll("[data-ex]").forEach(b=>b.onclick = () => { i.value = b.dataset.ex.replace(/…$/, ""); i.focus(); if (!/…$/.test(b.dataset.ex)) ask95(i.value); });
+  setTimeout(()=>i.focus(), 30); anchor92?.(el);
+};
+CMDS.push(["Demander une action à Argos","Ex. : reporter toutes les suppressions de 6 mois","ag90",{},"argos demander action executer reporter attribuer priorite commande"]);
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
