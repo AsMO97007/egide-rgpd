@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-b
+  Égide · version 2026.12.27-c
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5127,6 +5127,50 @@ kbd{display:inline-block;min-width:1.6em;padding:2px 7px;border-radius:6px;borde
   #wr89{width:100vw;height:100vh;border-radius:0}
 }
 
+/* ext90 — Argos : plus petit par défaut, conseils discrets */
+html:not(.argos-grand) .b76{right:18px;gap:6px}
+html:not(.argos-grand) .b76-win{width:56px;height:72px}
+html:not(.argos-grand) .b76-bot{left:3px;width:50px;height:78px}
+html:not(.argos-grand) .b76-msg{margin-bottom:34px;max-width:250px;padding:.5rem .65rem;font-size:.8rem;border-radius:13px 13px 4px 13px}
+html:not(.argos-grand) #rb73 .b78-t{font-size:.76rem}
+html:not(.argos-grand) #rb73 .b78-p{font-size:.72rem}
+html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
+.b90-n{display:block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0088CE;margin-bottom:2px}
+.b90 .b76-msg{position:relative;padding-right:1.6rem}
+.b90 .b78-t{display:block;font-size:.8rem;font-weight:700;line-height:1.3}
+.b90 .b78-p{font-size:.74rem;line-height:1.4;margin:.2rem 0 0;color:var(--muted)}
+.b90-a{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:.45rem}
+.b90-a button{border:0;background:none;padding:0;font:600 .72rem system-ui;color:var(--muted);cursor:pointer}
+.b90-a button:hover{color:var(--ink);text-decoration:underline}
+.b90-a .b90-go{background:#0088CE;color:#fff;border-radius:999px;padding:.25rem .7rem}
+.b90-a .b90-go:hover{background:#006FA8;color:#fff;text-decoration:none}
+.b90-a .b90-m{font-weight:500;opacity:.8}
+.b90-x{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--muted);font-size:1.05rem;line-height:1;cursor:pointer;padding:2px 4px}
+.b90-x:hover{color:var(--ink)}
+.ag90{position:fixed;right:20px;bottom:calc(var(--fabh,52px) + 30px);z-index:95;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface,#fff);box-shadow:0 8px 22px rgba(0,30,60,.18);padding:0;cursor:pointer;overflow:hidden;animation:ag90in .5s cubic-bezier(.3,1.5,.5,1)}
+.ag90:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,30,60,.24)}
+.ag90-h{position:absolute;left:50%;top:5px;width:36px;height:56px;transform:translateX(-50%)}
+.ag90-h svg{width:100%;height:100%}
+.ag90-n{position:absolute;top:-1px;right:-1px;min-width:17px;height:17px;border-radius:9px;background:linear-gradient(135deg,#E5484D,#C8243D);color:#fff!important;font:700 .62rem/17px system-ui;text-align:center;padding:0 4px;box-shadow:0 0 0 2px var(--surface,#fff)}
+@keyframes ag90in{from{transform:scale(.4);opacity:0}}
+.cn90{position:fixed;right:20px;bottom:calc(var(--fabh,52px) + 84px);z-index:401;width:min(340px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(0,30,60,.25);padding:12px 14px;animation:qe85in .18s cubic-bezier(.2,.8,.2,1)}
+.cn90-h{display:flex;align-items:center;gap:10px;position:relative;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cn90-h div{display:flex;flex-direction:column}.cn90-h small{color:var(--muted);font-size:.76rem}
+.cn90-av{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--primary-soft);position:relative;flex:none}.cn90-av svg{position:absolute;left:50%;top:3px;width:30px;height:46px;transform:translateX(-50%)}
+.cn90-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cn90-l li{padding:9px 10px;border-radius:12px;background:var(--bg-soft,rgba(0,0,0,.03))}
+.cn90-l b{font-size:.82rem;display:block}.cn90-l p{margin:.2rem 0 0;font-size:.76rem;color:var(--muted)}
+.cn90-e{color:var(--muted);font-size:.82rem}
+.cn90-s{margin-top:10px;font-size:.8rem}.cn90-s summary{cursor:pointer;color:var(--muted);font-weight:600}
+.cn90-s label{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-weight:600;color:var(--muted);font-size:.74rem}
+.cn90-s select,.cn90-s input{font:inherit;font-size:.82rem;font-weight:400;color:var(--ink);padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff)}
+.cn90-s .lnk{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.ag90{animation:none}}
+/* bulles d'Argos : même verre dépoli que les annonces */
+#rb90 .b76-msg,#rb89t .b76-msg{background:color-mix(in srgb,var(--surface,#fff) 96%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--ink);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 10px 30px rgba(0,30,60,.16)}
+#rb90 .b76-msg:after,#rb89t .b76-msg:after{display:none}
+#rb90 .b78-t,#rb89t .b78-t{color:var(--ink)}
+
 </style>
 
 <div class="app">
@@ -5562,7 +5606,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-b";
+const EGIDE_VERSION = "2026.12.27-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -23810,6 +23854,146 @@ Object.assign(lot30Actions, {
   async "sn89-dlp"(el){ const x = await snapGet89(el.dataset.d); if (!x) return; const pw = await pw89(); if (!pw) return; toast("Chiffrement en cours…"); const enc = await egEncrypt(JSON.parse(x.txt), pw); save(`${slugOrg()}-copie-auto-protegee-${x.d}.json`, JSON.stringify(enc)); },
   async "sn89-rest"(el){ const x = await snapGet89(el.dataset.d); if (!x) return; try { backupFromObj(JSON.parse(x.txt)); toast("Vérifiez ce qui sera restauré, puis confirmez plus bas."); setTimeout(()=>document.querySelector(".imp-prev, #imp-go, [data-action='imp-go']")?.scrollIntoView({behavior:"smooth", block:"center"}), 200); } catch(e){ toast("Copie illisible."); } },
 });
+
+/* ===== ext90 — Argos : le robot a un nom, prend moins de place, et conseille en temps réel sans déranger ===== */
+const NAME90_KEY = "egide-argos-nom", LVL90_KEY = "egide-argos-niveau", SIZE90_KEY = "egide-argos-taille", Q90_KEY = "egide-argos-carnet", MUTE90_KEY = "egide-argos-muets", SNZ90_KEY = "egide-argos-plustard", DAY90_KEY = "egide-argos-jour";
+const argos = () => LS33.get(NAME90_KEY, "") || "Argos";
+const lvl90 = () => LS33.get(LVL90_KEY, "normal"); /* off | essentiel | normal | tout */
+const LVLMAX90 = {off:0, essentiel:1, normal:2, tout:3};
+const applySize90 = () => document.documentElement.classList.toggle("argos-grand", LS33.get(SIZE90_KEY, "petit")==="grand");
+applySize90();
+
+/* ---------- 1. Le nom apparaît dans ses bulles ---------- */
+const _say90 = say78;
+say78 = function(){ _say90.apply(this, arguments); const m = document.querySelector("#rb73 .b78-msg"); if (m && !m.querySelector(".b90-n")) m.insertAdjacentHTML("afterbegin", `<span class="b90-n">${esc(argos())}</span>`); };
+if (typeof CMDS!=="undefined") CMDS.forEach(c=>{ if (/robot/i.test(c[0])) c[0] = c[0].replace(/du robot/i, "d'Argos"); });
+
+/* ---------- 2. Les règles : ce qu'Argos remarque après un enregistrement ---------- */
+const trtHasAipd90 = t => !["","non_requise","a_faire",undefined,null].includes(t.aipd) || items("aipd").some(a=>arr(a.traitementIds).includes(t._id));
+const stByName90 = n => items("soustraitants").find(s=>norm2(s.nom)===norm2(n));
+const alertsOf90 = (m, t) => { try { return (MODS[m].alerts ? MODS[m].alerts(t) : []).filter(a=>a.sev!=="info"); } catch { return []; } };
+const openEdit90 = (m, id) => { S.mod = m; S.selId = id; go("detail"); setTimeout(()=>actions.edit?.(), 30); };
+const RULES90 = [
+  {id:"sens-aipd", m:"traitements", p:1, test:(t,p)=>arr(t.sensibles).length && !arr(p?.sensibles).length && !trtHasAipd90(t),
+    s:t=>({title:"Données sensibles : une AIPD est sans doute nécessaire", text:`« ${t.nom} » traite désormais des données sensibles et n'est relié à aucune AIPD.`, btn:"Créer l'AIPD", run:async()=>{ const id = S.db.collection("aipd").doc().id; await persist("aipd", id, {...blankOf("aipd"), titre:`AIPD — ${t.nom}`, traitementIds:[t._id], statut:"a_lancer", responsable:S.org?.dpoNom||"", dateDebut:today(), ref:nextRef("aipd"), dateCreation:new Date().toISOString()}, `Créée par ${argos()} à partir du traitement ${t.ref||""}`); S.mod="aipd"; S.selId=id; go("detail"); }})},
+  {id:"hors-ue", m:"traitements", p:1, test:(t,p)=>t.transfertHorsUE===true && !String(t.transfertGaranties||"").trim() && !(p?.transfertHorsUE===true && !String(p?.transfertGaranties||"").trim()),
+    s:t=>({title:"Transfert hors UE sans garanties", text:`Précisez le pays et l'outil juridique (clauses types, Data Privacy Framework…) pour « ${t.nom} ».`, btn:"Compléter", run:()=>openEdit90("traitements", t._id)})},
+  {id:"st-contrat", m:"traitements", p:2, test:(t,p)=>{ const was = new Set(arr(p?.sousTraitants)); return arr(t.sousTraitants).some(n=>!was.has(n) && (stByName90(n)?.contrat||"")!=="signe"); },
+    s:t=>{ const n = arr(t.sousTraitants).find(n=>(stByName90(n)?.contrat||"")!=="signe"); return {title:`Contrat à obtenir : ${n}`, text:"Ce prestataire n'a pas de contrat article 28 signé. Déposez-le dès que vous l'avez : je le rangerai partout.", btn:"Déposer le contrat", run:()=>lot30Actions["dz86-pick"]()}; }},
+  {id:"revue", m:"traitements", p:3, test:(t,p)=>t.statut==="actif" && !t.prochaineRevue && p?.statut!=="actif",
+    s:t=>({title:"Programmer la prochaine revue", text:`« ${t.nom} » est validé. Je peux fixer sa revue dans un an.`, btn:"Dans un an", run:async()=>{ const c = S.data.traitements.get(t._id); await persist("traitements", t._id, {...c, prochaineRevue:addYear(today())}, `Revue programmée par ${argos()}`); toast("Revue programmée dans un an"); }})},
+  {id:"new-alert", m:"*", p:2, test:(t,p,m)=>{ if (!p) return false; const a = new Set(alertsOf90(m,p).map(x=>x.t)); return alertsOf90(m,t).some(x=>!a.has(x.t)); },
+    s:(t,p,m)=>{ const a = new Set(alertsOf90(m,p).map(x=>x.t)); const x = alertsOf90(m,t).find(x=>!a.has(x.t)); const fix = m==="traitements" && typeof can71==="function" && can71(t);
+      return {title:"Nouveau point à revoir", text:`${x.t}${x.s?` : ${String(x.s).slice(0,110)}`:""}`, btn: fix ? "Corriger automatiquement" : "Voir la fiche", run: fix ? ()=>runFix71(t._id) : ()=>{ S.mod=m; S.selId=t._id; go("detail"); }}; }},
+  {id:"st-echeance", m:"soustraitants", p:3, test:(t,p)=>t.contrat==="signe" && p?.contrat!=="signe" && !t.echeance,
+    s:t=>({title:"Échéance du contrat", text:`Le contrat de ${t.nom} est signé. Indiquez sa date de fin : je préparerai son renouvellement à temps.`, btn:"Saisir la date", run:()=>openEdit90("soustraitants", t._id)})},
+  {id:"vio-72h", m:"violations", p:1, test:(t,p)=>!p && t.dateDecouverte && t.notifCnil!=="non_requise",
+    s:t=>{ const lim = new Date(new Date(t.dateDecouverte).getTime() + 72*3600e3); return {title:`Notification CNIL avant le ${lim.toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"long"})} à ${lim.toLocaleTimeString("fr-FR",{hour:"2-digit", minute:"2-digit"})}`, text:"Si la violation présente un risque pour les personnes, la CNIL doit être notifiée sous 72 heures (art. 33).", btn:"Ouvrir la violation", run:()=>{ S.mod="violations"; S.selId=t._id; go("detail"); }}; }},
+  {id:"vio-info", m:"violations", p:1, test:(t,p)=>t.risque==="eleve" && p?.risque!=="eleve" && !t.infoPersonnes,
+    s:t=>({title:"Risque élevé : informer les personnes", text:"Avec un risque élevé, les personnes concernées doivent être informées dans les meilleurs délais (art. 34).", btn:"Compléter", run:()=>openEdit90("violations", t._id)})},
+  {id:"dem-delai", m:"demandes", p:2, test:(t,p)=>!p && t.dateReception && !items("actions").some(a=>a.lienMod==="demandes" && a.lienId===t._id),
+    s:t=>{ const lim = addMonths(t.dateReception, 1); return {title:`Réponse due avant le ${fmtD(lim)}`, text:"Le délai légal est d'un mois (prolongeable de deux mois si la demande est complexe).", btn:"Ajouter au plan d'actions", run:async()=>{ const d = blankOf("actions"); Object.assign(d, {titre:`Répondre à la demande ${t.ref||""} (${t.demandeur||""})`.replace(/\s+\(\)/,""), statut:"a_faire", priorite:"haute", echeance:addDays(-5, lim), lienMod:"demandes", lienId:t._id, responsable:S.org?.dpoNom||"", ref:nextRef("actions"), dateCreation:new Date().toISOString()}); await persist("actions", S.db.collection("actions").doc().id, d, `Ajoutée par ${argos()}`); toast("Action ajoutée au plan d'actions"); }}; }},
+  {id:"prj-trt", m:"projets", p:2, test:(t,p)=>t.donneesPerso==="oui" && p?.donneesPerso!=="oui" && !arr(t.traitementIds).length,
+    s:t=>({title:"Ce projet aura besoin d'une fiche de traitement", text:`« ${t.nom} » utilise des données personnelles. Reliez-le à un traitement existant ou créez-en un.`, btn:"Relier une fiche", run:()=>{ S.mod="projets"; S.selId=t._id; go("detail"); setTimeout(()=>document.querySelector(".lk79")?.scrollIntoView({behavior:"smooth", block:"center"}), 120); }})},
+  {id:"prj-ia", m:"projets", p:2, test:(t,p)=>t.iaUtilise==="oui" && p?.iaUtilise!=="oui" && !t.iaStatut,
+    s:t=>({title:"Qualifier l'usage de l'IA", text:"Indiquez le niveau de risque AI Act et la décision d'usage : c'est ce que demanderont la direction et un auditeur.", btn:"Compléter", run:()=>openEdit90("projets", t._id)})},
+  {id:"aipd-dec", m:"aipd", p:3, test:(t,p)=>t.decision && t.decision!==p?.decision,
+    s:t=>({title:"Garder une trace de cette décision ?", text:"Je peux l'ajouter au registre des décisions du DPO, avec l'AIPD en lien.", btn:"Consigner", run:async()=>{ const v = await dec87Dialog({type:"validation", objet:t.titre||"AIPD", decision:(MODS.aipd.opts.decision?.[t.decision]?.l)||t.decision, liens:[{mod:"aipd", id:t._id}]}); if (v){ await dec87Save(v); toast("Décision consignée"); } }})},
+];
+
+/* ---------- 3. Écouter sans gêner ---------- */
+let EV90 = [], T90 = null, LASTIN90 = 0, LASTSHOW90 = 0;
+document.addEventListener("input", ()=>{ LASTIN90 = Date.now(); }, true);
+const _ps90 = persist;
+persist = async function(mod, id, data, action){
+  const prev = S.data[mod]?.get(id); const pc = prev ? structuredClone(prev) : null;
+  const r = await _ps90.apply(this, arguments);
+  try { if (lvl90()!=="off" && !A39.busy && !/^Automatique|Annulation|par Argos|Créée par|Ajoutée par|Revue programmée/i.test(String(action||"")) && !data?.exemple){ EV90.push({mod, id, prev:pc}); clearTimeout(T90); T90 = setTimeout(think90, 1800); } } catch(e){}
+  return r; };
+const busy90 = () => !!S.draft || document.querySelector("dialog[open], #qe85, .wov:not([hidden])") || Date.now() - LASTIN90 < 4000 || document.getElementById("rb73") || document.getElementById("rb89t");
+function think90(){
+  if (busy90()){ clearTimeout(T90); T90 = setTimeout(think90, 2500); return; }
+  const E = EV90.splice(0); const max = LVLMAX90[lvl90()] || 0; if (!max) return;
+  const mute = new Set(LS33.get(MUTE90_KEY, [])), snz = LS33.get(SNZ90_KEY, {}); const td = today();
+  const found = [];
+  E.forEach(({mod, id, prev})=>{ const t = S.data[mod]?.get(id); if (!t) return;
+    RULES90.filter(r=>(r.m===mod || r.m==="*") && r.p<=max && !mute.has(r.id)).forEach(r=>{ try { if (!r.test(t, prev, mod)) return; const k = r.id+"|"+mod+"|"+id;
+      if (snz[k] && snz[k] > td) return; if (found.some(f=>f.k===k)) return;
+      const s = r.s(t, prev, mod); found.push({k, rule:r.id, p:r.p, mod, id, title:s.title, text:s.text, btn:s.btn, at:new Date().toISOString()}); RUN90.set(k, s.run); } catch(e){ console.error(e); } }); });
+  for (let i = found.length-1; i>=0; i--){ const f = found[i]; if (f.rule==='new-alert' && found.some(g=>g!==f && g.mod===f.mod && g.id===f.id && g.rule!=='new-alert')) found.splice(i,1); }
+  if (!found.length) return;
+  const Q = LS33.get(Q90_KEY, []).filter(q=>!found.some(f=>f.k===q.k)); LS33.set(Q90_KEY, [...found, ...Q].slice(0, 30));
+  found.sort((a,b)=>a.p-b.p);
+  const day = LS33.get(DAY90_KEY, {d:"", n:0}); const n = day.d===td ? day.n : 0;
+  const top = found[0]; const urgent = top.p===1;
+  if ((urgent || Date.now() - LASTSHOW90 > 90e3) && n < (urgent ? 20 : 8)){ LASTSHOW90 = Date.now(); LS33.set(DAY90_KEY, {d:td, n:n+1}); bubble90(top); }
+  dock90();
+}
+/* les actions des conseils (recréées si la page a été rechargée) */
+const RUN90 = new Map();
+function run90(q){
+  if (RUN90.has(q.k)) return RUN90.get(q.k)();
+  const t = S.data[q.mod]?.get(q.id); const r = RULES90.find(r=>r.id===q.rule); if (!t || !r) return;
+  const s = r.s(t, null, q.mod); return s.run();
+}
+const drop90 = k => { LS33.set(Q90_KEY, LS33.get(Q90_KEY, []).filter(q=>q.k!==k)); RUN90.delete(k); dock90(); };
+function later90(q){ const s = LS33.get(SNZ90_KEY, {}); s[q.k] = addDays(3); LS33.set(SNZ90_KEY, s); drop90(q.k); }
+function mute90(q){ const M = LS33.get(MUTE90_KEY, []); if (!M.includes(q.rule)) LS33.set(MUTE90_KEY, [...M, q.rule]); LS33.set(Q90_KEY, LS33.get(Q90_KEY, []).filter(x=>x.rule!==q.rule)); dock90(); toast(`${argos()} ne vous proposera plus ce type de conseil`); }
+
+/* ---------- 4. La bulle : petite, discrète, et qui s'efface seule ---------- */
+function bubble90(q){
+  document.getElementById("rb90")?.remove(); if (LS33.get("egide-robot73", true)===false){ dock90(); return; }
+  const el = document.createElement("div"); el.id = "rb90"; el.className = "b76 b90"; el.setAttribute("role","status"); el.setAttribute("aria-live","polite");
+  el.innerHTML = `<div class="b76-msg b78-msg b90-msg"><span class="b90-n">${esc(argos())} · conseil</span><b class="b78-t">${esc(q.title)}</b><p class="b78-p">${esc(q.text)}</p>
+    <div class="b90-a"><button type="button" class="b90-go">${esc(q.btn)}</button><button type="button" class="b90-l">Plus tard</button><button type="button" class="b90-m" title="Ne plus proposer ce type de conseil">Ne plus proposer</button></div>
+    <button type="button" class="b90-x" aria-label="Fermer">×</button></div><div class="b76-win"><span class="b76-bot">${BUST76}</span></div>`;
+  document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add("in"));
+  const close = () => { clearTimeout(el._t); el.classList.add("out"); setTimeout(()=>{ el.remove(); dock90(); }, 450); };
+  el.querySelector(".b90-go").onclick = async () => { close(); drop90(q.k); try { await run90(q); } catch(e){ writeError(e); } render(); };
+  el.querySelector(".b90-l").onclick = () => { later90(q); close(); };
+  el.querySelector(".b90-m").onclick = () => { mute90(q); close(); };
+  el.querySelector(".b90-x").onclick = close;
+  el.addEventListener("mouseenter", ()=>clearTimeout(el._t)); el.addEventListener("mouseleave", ()=>{ el._t = setTimeout(close, 6000); });
+  el._t = setTimeout(close, 14000);
+}
+
+/* ---------- 5. Le carnet : une petite tête d'Argos avec un compteur, seulement s'il a quelque chose à dire ---------- */
+function dock90(){
+  const Q = LS33.get(Q90_KEY, []); let d = document.getElementById("ag90");
+  if (!Q.length || lvl90()==="off" || LS33.get("egide-robot73", true)===false || document.getElementById("rb90")){ d?.remove(); return; }
+  if (!d){ d = document.createElement("button"); d.id = "ag90"; d.type = "button"; d.className = "ag90"; document.body.appendChild(d); d.onclick = () => carnet90(); }
+  d.innerHTML = `<span class="ag90-h">${BUST76}</span><span class="ag90-n">${Q.length}</span>`;
+  d.setAttribute("aria-label", `${argos()} : ${Q.length} conseil${Q.length>1?"s":""} en attente`); d.title = `${argos()} a ${Q.length} conseil${Q.length>1?"s":""} pour vous`;
+}
+function carnet90(){
+  document.getElementById("cn90")?.remove();
+  const Q = LS33.get(Q90_KEY, []).filter(q=>S.data[q.mod]?.get(q.id));
+  const el = document.createElement("div"); el.id = "cn90"; el.className = "cn90"; el.setAttribute("role","dialog"); el.setAttribute("aria-label", `Conseils de ${argos()}`);
+  el.innerHTML = `<div class="cn90-h"><span class="cn90-av">${BUST76}</span><div><b>${esc(argos())}</b><small>${Q.length?`${Q.length} conseil${Q.length>1?"s":""} en attente`:"Rien à signaler"}</small></div><button type="button" class="b90-x cn90-x" aria-label="Fermer">×</button></div>
+    <ul class="cn90-l">${Q.map(q=>`<li data-k="${esc(q.k)}"><b>${esc(q.title)}</b><p>${esc(q.text)}</p><div class="b90-a"><button type="button" class="b90-go">${esc(q.btn)}</button><button type="button" class="b90-l">Plus tard</button><button type="button" class="b90-m">Ne plus proposer</button></div></li>`).join("") || `<li class="cn90-e">Je vous préviendrai quand je remarquerai quelque chose d'utile.</li>`}</ul>
+    <details class="cn90-s"><summary>Réglages d'${esc(argos())}</summary>
+      <label>Conseils<select data-s="lvl">${[["essentiel","Seulement l'essentiel (délais, risques)"],["normal","Normal"],["tout","Tous, même les petits"],["off","Aucun"]].map(([v,l])=>`<option value="${v}" ${lvl90()===v?"selected":""}>${l}</option>`).join("")}</select></label>
+      <label>Taille<select data-s="size"><option value="petit" ${LS33.get(SIZE90_KEY,"petit")==="petit"?"selected":""}>Petit</option><option value="grand" ${LS33.get(SIZE90_KEY,"petit")==="grand"?"selected":""}>Grand</option></select></label>
+      <label>Nom<input data-s="name" type="text" maxlength="20" value="${esc(argos())}"></label>
+      ${LS33.get(MUTE90_KEY, []).length?`<button type="button" class="lnk" data-s="unmute">Réactiver les ${LS33.get(MUTE90_KEY, []).length} types de conseils masqués</button>`:""}</details>`;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); document.removeEventListener("mousedown", out, true); };
+  const out = e => { if (!el.contains(e.target) && !e.target.closest("#ag90")) close(); };
+  setTimeout(()=>document.addEventListener("mousedown", out, true), 0);
+  el.addEventListener("keydown", e=>{ if (e.key==="Escape") close(); });
+  el.querySelector(".cn90-x").onclick = close;
+  el.querySelectorAll(".cn90-l li[data-k]").forEach(li=>{ const q = Q.find(x=>x.k===li.dataset.k);
+    li.querySelector(".b90-go").onclick = async () => { close(); drop90(q.k); try { await run90(q); } catch(e){ writeError(e); } render(); };
+    li.querySelector(".b90-l").onclick = () => { later90(q); carnet90(); };
+    li.querySelector(".b90-m").onclick = () => { mute90(q); carnet90(); }; });
+  el.querySelector('[data-s="lvl"]').onchange = e => { LS33.set(LVL90_KEY, e.target.value); dock90(); toast(e.target.value==="off" ? `${argos()} se tait` : `Niveau de conseils : ${e.target.selectedOptions[0].text}`); };
+  el.querySelector('[data-s="size"]').onchange = e => { LS33.set(SIZE90_KEY, e.target.value); applySize90(); };
+  el.querySelector('[data-s="name"]').onchange = e => { LS33.set(NAME90_KEY, e.target.value.trim()); dock90(); toast(`Le robot s'appelle désormais ${argos()}`); carnet90(); };
+  el.querySelector('[data-s="unmute"]')?.addEventListener("click", ()=>{ LS33.set(MUTE90_KEY, []); toast("Tous les conseils sont de nouveau actifs"); carnet90(); });
+}
+setTimeout(dock90, 2500);
+CMDS.push(["Conseils d'Argos","Ce qu'Argos a remarqué, et ses réglages (niveau, taille, nom)","ag90",{},"argos robot conseils recommandations propositions reglages nom taille"]);
+Object.assign(lot30Actions, { ag90(){ carnet90(); } });
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
