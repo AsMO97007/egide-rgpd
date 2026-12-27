@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-f
+  Égide · version 2026.12.27-g
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5214,6 +5214,16 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 /* la fin des pages n'est jamais cachée par les boutons flottants */
 #main .view{padding-bottom:max(84px,var(--pb93,0px))}
 
+/* ext94 — boutons de report */
+.rp94{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rp94-l{font-size:.78rem;font-weight:600;color:var(--muted);margin-right:2px}
+.rp94-b{border:1px solid var(--line-2,#d2d5da);background:var(--surface,#fff);color:var(--heading,#003865);font:600 .78rem/1 "Public Sans",system-ui,sans-serif;border-radius:99px;padding:6px 10px;cursor:pointer}
+.rp94-b:hover{border-color:var(--primary);color:var(--primary)}
+.qe85 .rp94{padding:6px 0 2px;border-top:1px dashed var(--line)}
+.dactions .rp94,.actions .rp94{margin-right:6px}
+.rp94-n select{font:inherit;font-size:.8rem;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface,#fff);color:var(--ink);margin-left:4px}
+.ask88.rp94-n{display:flex;align-items:center;gap:6px}.rp94-n select{width:auto!important;flex:none}
+
 </style>
 
 <div class="app">
@@ -5649,7 +5659,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-f";
+const EGIDE_VERSION = "2026.12.27-g";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -23547,9 +23557,9 @@ vPilotage = function(){ let h = _vp87.apply(this, arguments); const k = S.pilTab
   const b = h.indexOf("</div>", h.indexOf('role="tablist"')); return b>0 ? h.slice(0, b+6) + P + h.slice(b+6) : h + P; };
 
 /* l'automatisme de renouvellement */
-AUTO39.push({k:"ctr", l:"Préparer le renouvellement des contrats", h:"90 jours avant l'échéance d'un contrat de sous-traitance, une action de renouvellement est inscrite au plan d'actions. Elle se clôt toute seule dès que la nouvelle échéance est saisie ou que la relation est terminée."});
+AUTO39.push({k:"renew", l:"Préparer le renouvellement des contrats", h:"90 jours avant l'échéance d'un contrat de sous-traitance, une action de renouvellement est inscrite au plan d'actions. Elle se clôt toute seule dès que la nouvelle échéance est saisie ou que la relation est terminée."});
 async function sweep87(){
-  if (!auto39("ctr")) return 0; let n = 0;
+  if (!auto39("renew")) return 0; let n = 0;
   const A = items("actions").filter(a=>String(a.auto39||"").startsWith("ctr87:"));
   for (const s of items("soustraitants").filter(x=>!x.exemple)){
     const key = s.echeance ? `ctr87:${s._id}:${s.echeance}` : "";
@@ -24253,6 +24263,60 @@ const _cn92 = carnet90; carnet90 = function(){ _cn92.apply(this, arguments); con
   try { trDock55(); } catch(e){}
   try { place91(); } catch(e){}
 })();
+
+/* ===== ext94 — reporter une échéance de 1, 3 ou 6 mois (actions et suppressions programmées), à la main ou par automatisme ===== */
+const REP94_MODS = ["actions", "conservation"];
+const repOpen94 = (m, t) => m==="actions" ? t.statut!=="fait" : ["planifiee","alertee"].includes(t.statut||"planifiee");
+const repBase94 = t => { const e = t.echeance || ""; return e && e >= today() ? e : today(); };
+const mois94 = n => `${n} mois`;
+async function report94(m, id, n, auto){
+  const t = S.data[m]?.get(id); if (!t) return;
+  const prev = structuredClone(t); const ech = addMonths(repBase94(t), n);
+  const d = {...t, echeance:ech, report94:(t.report94||0) + 1};
+  if (m==="conservation" && t.statut==="alertee") d.statut = "planifiee";
+  const why = auto ? `Automatique : échéance reportée de ${mois94(n)}, au ${fmtD(ech)}` : `Échéance reportée de ${mois94(n)}, au ${fmtD(ech)}`;
+  await persist(m, id, d, why);
+  if (!auto) toastUndo(`${t.ref||"Échéance"} reportée au ${fmtD(ech)}`, async ()=>{ await persist(m, id, prev, "Annulation du report d'échéance"); });
+  return ech;
+}
+const repBtns94 = (m, id) => `<span class="rp94" role="group" aria-label="Reporter l'échéance"><span class="rp94-l">Reporter</span>${[1,3,6].map(n=>`<button type="button" class="rp94-b" data-action="rp94" data-mod="${m}" data-id="${esc(id)}" data-n="${n}">+${n} mois</button>`).join("")}</span>`;
+
+/* 1. Dans la modification rapide (crayon des listes et des cartes) */
+const _qe94 = qeOpen85;
+qeOpen85 = function(btn){ _qe94.apply(this, arguments);
+  const m = btn.dataset.mod, id = btn.dataset.id, t = S.data[m]?.get(id); const f = document.getElementById("qe85");
+  if (!f || !REP94_MODS.includes(m) || !t || !repOpen94(m, t) || !W()) return;
+  f.querySelector(".qe85-a")?.insertAdjacentHTML("beforebegin", repBtns94(m, id));
+  f.querySelectorAll(".rp94-b").forEach(b=>b.addEventListener("click", async e=>{ e.preventDefault(); f.remove(); try { await report94(m, id, +b.dataset.n); } catch(err){ writeError(err); } render(); }));
+};
+
+/* 2. Dans la fiche d'une action ou d'une suppression programmée */
+const _vd94 = vDetail;
+vDetail = function(){ let h = _vd94.apply(this, arguments);
+  try { const m = S.mod, t = S.data[m]?.get(S.selId); if (!REP94_MODS.includes(m) || !t || !repOpen94(m, t) || !W()) return h;
+    const a = h.indexOf('<div class="actions">'); if (a<0) return h; return h.slice(0, a+21) + repBtns94(m, t._id) + h.slice(a+21); } catch(e){ return h; } };
+Object.assign(lot30Actions, { async rp94(el){ try { await report94(el.dataset.mod, el.dataset.id, +el.dataset.n); } catch(e){ writeError(e); } render(); } });
+
+/* 3. L'automatisme : désactivé par défaut, et en mode « me proposer d'abord » */
+const N94_KEY = "egide-report94-n";
+AUTO39.push({k:"report", l:"Reporter les échéances dépassées", h:"Une action ou une suppression programmée dont l'échéance est passée est reportée du délai choisi (1, 3 ou 6 mois). Au plus deux reports automatiques par élément : ensuite, elle reste en retard pour que vous tranchiez."});
+(()=>{ const o = LS33.get(AUTO39_KEY, {}); if (o.report===undefined){ o.report = false; LS33.set(AUTO39_KEY, o); }
+  const a = LS33.get("egide-auto-ask88", {}); if (a.report===undefined){ a.report = true; LS33.set("egide-auto-ask88", a); } })();
+async function sweep94(){
+  if (!auto39("report")) return 0; const n = LS33.get(N94_KEY, 1); let k = 0; const td = today();
+  for (const m of REP94_MODS) for (const t of items(m).filter(x=>!x.exemple && x.echeance && x.echeance < td && repOpen94(m, x) && (x.report94||0) < 2)){
+    const ech = addMonths(td, n);
+    k += await put39(m, t, {echeance:ech, report94:(t.report94||0) + 1, ...(m==="conservation" && t.statut==="alertee" ? {statut:"planifiee"} : {})}, `${t.ref||titleOf(m,t)||"échéance"} reportée de ${mois94(n)}, au ${fmtD(ech)}`);
+  }
+  return k;
+}
+const _sw94 = sweep39; sweep39 = async function(){ let n = await _sw94.apply(this, arguments); try { n += await sweep94(); } catch(e){ console.error(e); } return n; };
+/* le choix du délai, dans la ligne de l'automatisme */
+const _ap94 = autoPanel39;
+autoPanel39 = function(){ let h = _ap94.apply(this, arguments); const n = LS33.get(N94_KEY, 1);
+  return h.replace(/(<label class="ask88"><input type="checkbox" data-ask88="report"[^>]*>[^<]*<\/label>)/, `$1<label class="ask88 rp94-n">Délai du report <select data-rep94>${[1,3,6].map(v=>`<option value="${v}" ${v===n?"selected":""}>${mois94(v)}</option>`).join("")}</select></label>`); };
+document.addEventListener("change", e => { if (e.target.matches?.("[data-rep94]")){ LS33.set(N94_KEY, +e.target.value); toast(`Les échéances dépassées seront reportées de ${mois94(+e.target.value)}`); } });
+CMDS.push(["Reporter une échéance","Crayon d'une action ou d'une suppression : +1, +3 ou +6 mois","nav",{view:"alertes"},"reporter repousser delai echeance purge suppression action mois"]);
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
