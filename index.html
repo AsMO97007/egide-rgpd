@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-h
+  Égide · version 2026.12.27-i
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5243,6 +5243,12 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .ar95-t td small{display:block;color:var(--muted);font:500 .72rem "IBM Plex Mono",monospace}
 .ar95-new{color:var(--ok);font-weight:700}
 
+/* ext96 — rédaction des pièces */
+.btn.g96{background:linear-gradient(120deg,#800064,#0088ce);color:#fff;border:0}
+.btn.g96:hover{filter:brightness(1.08);color:#fff}
+.btn.g96 svg{width:14px;height:14px}
+.pjf-in .g96-all{margin:6px 0 4px}
+
 </style>
 
 <div class="app">
@@ -5678,7 +5684,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-h";
+const EGIDE_VERSION = "2026.12.27-i";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -24436,6 +24442,122 @@ carnet90 = function(){ _cn95.apply(this, arguments); const el = document.getElem
   setTimeout(()=>i.focus(), 30); anchor92?.(el);
 };
 CMDS.push(["Demander une action à Argos","Ex. : reporter toutes les suppressions de 6 mois","ag90",{},"argos demander action executer reporter attribuer priorite commande"]);
+
+/* ===== ext96 — Égide rédige lui-même trois pièces attendues : modèle de consentement, mise en balance, garanties du transfert hors UE ===== */
+const GEN96 = {
+  consentement:{l:"Modèle de recueil du consentement", cat:"consentement", file:"modele-consentement"},
+  balance:{l:"Analyse de mise en balance (intérêt légitime)", cat:"balance", file:"mise-en-balance"},
+  transfert:{l:"Documentation des garanties du transfert hors UE", cat:"transfert", file:"garanties-transfert-hors-ue"},
+};
+const finOf96 = (t, b) => { const L = arr(t.finalitesL).filter(r=>r.f && (!b || r.b===b)); return L.length ? L : (t.finalites ? [{f:t.finalites, b:t.baseLegale}] : []); };
+const list96 = (...xs) => xs.flat().filter(Boolean).join(", ");
+const todo96 = "[À compléter]";
+const stHors96 = t => arr(t.stL).filter(r=>r.heb==="hors_ue").map(r=>({r, s:stOfName(r.nom)}));
+function build96(J, k, t){
+  const o = S.org||{}; const g = GEN96[k];
+  const doc = new Pdf(J, {title:g.l, subtitle:[t.ref, t.nom].filter(Boolean).join(" · "), kicker:`Rédigé par ${argos()} le ${fmtD(today())}`, color:RGB.blue});
+  doc.callout(`Document rédigé par ${argos()} à partir de la fiche ${t.ref||""} du registre. Relisez-le, complétez les mentions « ${todo96} » et faites-le valider avant usage.`, "info", "À relire");
+  if (k==="consentement"){
+    const F = finOf96(t, "consentement");
+    doc.h2("1. Ce que nous vous demandons");
+    doc.para(`${o.raisonSociale||todo96} souhaite recueillir votre consentement pour les utilisations suivantes de vos données. Chaque case est facultative et décochée par défaut : vous pouvez accepter tout, une partie ou rien, sans conséquence sur le service rendu.`);
+    doc.table([{h:"Je donne mon accord pour…",w:150},{h:"Oui",w:28}], (F.length?F:[{f:todo96}]).map(r=>[r.f, "[   ]"]));
+    doc.h2("2. Les informations à connaître");
+    doc.kv([["Responsable du traitement", list96(o.raisonSociale, o.adresse) || todo96],["Données utilisées", list96(arr(t.donnees), t.donneesAutres) || todo96],["Destinataires", list96(t.destinatairesInternes, t.destinatairesExternes, arr(t.stL).map(r=>r.nom)) || todo96],["Durée de conservation", t.conservation || todo96],["Transfert hors de l'Union européenne", t.transfertHorsUE ? `Oui : ${t.transfertPays||todo96}, encadré par ${t.transfertGaranties||todo96}` : "Non"]]);
+    doc.h2("3. Vos droits");
+    doc.para("Vous pouvez retirer votre consentement à tout moment, aussi simplement que vous l'avez donné, sans que cela remette en cause ce qui a été fait avant. Vous disposez aussi d'un droit d'accès, de rectification, d'effacement, de limitation et de portabilité de vos données.");
+    doc.kv([["Pour exercer vos droits ou retirer votre accord", list96(o.dpoNom, o.dpoEmail) || todo96],["Réclamation", "Commission nationale de l'informatique et des libertés (CNIL), www.cnil.fr"]]);
+    doc.h2("4. Signature");
+    doc.kv([["Nom et prénom", ""],["Date", ""],["Signature", ""]]);
+    doc.h2("Preuve du consentement à conserver");
+    doc.bullets(["Date et heure du recueil, canal utilisé (formulaire papier, en ligne, oral confirmé par écrit)", "Version du présent modèle remise à la personne", "Choix exprimés finalité par finalité", "Date et modalité d'un éventuel retrait"], RGB.blue);
+  }
+  if (k==="balance"){
+    const F = finOf96(t, "interet_legitime");
+    doc.h2("1. L'intérêt poursuivi est-il légitime ?");
+    (F.length?F:[{f:todo96}]).forEach(r=>{ doc.h3(r.f); doc.para(r.j81 || t.baseLegaleDetail || `${todo96} : décrire l'intérêt (économique, de sécurité, de prévention de la fraude…), réel, présent et licite.`); });
+    doc.h2("2. Le traitement est-il nécessaire à cet intérêt ?");
+    doc.kv([["Données utilisées", list96(arr(t.donnees), t.donneesAutres) || todo96],["Minimisation", "Seules les données ci-dessus sont collectées ; aucune donnée n'est utilisée au-delà de la finalité."],["Solution moins intrusive envisagée", todo96]]);
+    doc.h2("3. La mise en balance avec les droits des personnes");
+    doc.kv([["Personnes concernées", list96(arr(t.personnes), t.personnesAutres) || todo96],["Attentes raisonnables", `${todo96} : la personne peut-elle s'attendre à ce traitement compte tenu de sa relation avec ${o.raisonSociale||"l'entreprise"} ?`],["Données sensibles", arr(t.sensibles).length ? `Oui : ${arr(t.sensibles).join(", ")} (l'intérêt légitime ne suffit pas seul)` : "Aucune"],["Information des personnes", t.informationPersonnes ? "Assurée" : todo96],["Droit d'opposition", "Les personnes peuvent s'opposer au traitement pour des raisons tenant à leur situation particulière (art. 21)."],["Durée de conservation", t.conservation || todo96],["Mesures de sécurité", list96(arr(t.securite), t.securiteAutres) || todo96]]);
+    doc.h2("4. Conclusion");
+    doc.table([{h:"Avis du DPO",w:110},{h:"Date",w:34},{h:"Visa",w:34}], [["[  ] Favorable    [  ] Favorable sous réserve    [  ] Défavorable", "", ""]]);
+  }
+  if (k==="transfert"){
+    const H = stHors96(t);
+    doc.h2("1. Le transfert");
+    doc.kv([["Traitement", list96(t.ref, t.nom)],["Pays de destination", t.transfertPays || list96(H.map(x=>x.s?.pays||x.r.pays)) || todo96],["Données transférées", list96(arr(t.donnees), t.donneesAutres) || todo96],["Personnes concernées", list96(arr(t.personnes), t.personnesAutres) || todo96]]);
+    doc.h2("2. Les destinataires");
+    doc.table([{h:"Prestataire",w:55},{h:"Pays",w:35},{h:"Garanties",w:88}], H.length ? H.map(x=>[{t:x.r.nom, b:true}, x.s?.pays||todo96, x.s?.garanties||t.transfertGaranties||todo96]) : [[todo96, t.transfertPays||todo96, t.transfertGaranties||todo96]]);
+    doc.h2("3. L'outil juridique retenu");
+    doc.bullets(["Décision d'adéquation de la Commission européenne (dont le Data Privacy Framework pour les entreprises américaines certifiées) : vérifier la certification sur dataprivacyframework.gov", "Clauses contractuelles types de la Commission (décision 2021/914), module adapté (responsable vers sous-traitant le plus souvent), annexées au contrat", "À défaut : règles d'entreprise contraignantes ou dérogation de l'article 49, à justifier"], RGB.blue);
+    doc.para(`Retenu pour ce traitement : ${t.transfertGaranties || todo96}.`, {style:"bold"});
+    doc.h2("4. Évaluation de l'impact du transfert");
+    doc.kv([["Accès possible des autorités du pays tiers", todo96],["Mesures complémentaires", list96(arr(t.securite).filter(m=>/chiffr|pseudonym|cle|clé/i.test(m))) || `${todo96} (chiffrement avec clés détenues dans l'UE, pseudonymisation…)`],["Conclusion", todo96]]);
+  }
+  return doc;
+}
+const md96 = (k, t) => `# ${GEN96[k].l}\n\n${t.ref||""} · ${t.nom||""}\n\nDocument rédigé par ${argos()} le ${fmtD(today())} à partir de la fiche. À relire, compléter et valider.\n\n- Finalités : ${finOf96(t).map(r=>r.f).join(" ; ")||todo96}\n- Données : ${list96(arr(t.donnees), t.donneesAutres)||todo96}\n- Personnes : ${list96(arr(t.personnes), t.personnesAutres)||todo96}\n- Conservation : ${t.conservation||todo96}\n- Transfert hors UE : ${t.transfertHorsUE?`${t.transfertPays||todo96} · ${t.transfertGaranties||todo96}`:"Non"}\n`;
+async function gen96(k, id, auto){
+  const t = S.data.traitements.get(id); if (!t || !GEN96[k]) return 0;
+  let file;
+  try { const J = await loadJsPDF(); const blob = build96(J, k, t).blob(); file = new File([blob], `${GEN96[k].file}-${slug(t.ref||t.nom)}.pdf`, {type:"application/pdf"}); }
+  catch(e){ file = new File([md96(k, t)], `${GEN96[k].file}-${slug(t.ref||t.nom)}.md`, {type:"text/markdown"}); }
+  const before = new Set(S.pieces.keys());
+  await pjUpload([file], "traitements", id, GEN96[k].cat, `Rédigé par ${argos()} le ${fmtD(today())} à partir de la fiche : à relire et valider.`);
+  const pid = [...S.pieces.keys()].find(x=>!before.has(x)); if (!pid) return 0;
+  const cur = S.data.traitements.get(id); const ch = {gen96:{...(cur.gen96||{}), [k]:today()}};
+  if (auto) await put39("traitements", cur, ch, `${GEN96[k].l.toLowerCase()} rédigé pour ${cur.ref||cur.nom}`);
+  else await persist("traitements", id, {...cur, ...ch}, `Pièce rédigée par ${argos()} : ${GEN96[k].l}`);
+  return 1;
+}
+const missing96 = t => { try { return pjReqs(t).filter(r=>GEN96[r.k] && !r.ok && !r.na); } catch { return []; } };
+async function genAll96(ids){
+  const jobs = ids.flatMap(id=>{ const t = S.data.traitements.get(id); return t ? missing96(t).map(r=>({id, k:r.k})) : []; });
+  if (!jobs.length) return toast("Aucune pièce à rédiger.");
+  const end = think89(`Je rédige ${jobs.length} pièce${jobs.length>1?"s":""}…`); let n = 0;
+  for (const j of jobs){ try { n += await gen96(j.k, j.id); } catch(e){ console.error(e); } }
+  end(); render();
+  setTimeout(()=>say78({title:`J'ai rédigé ${n} pièce${n>1?"s":""}`, text:"Elles sont jointes aux fiches, marquées « à relire et valider ». Complétez les mentions [À compléter] avant de les utiliser."}), 300);
+}
+/* un bouton sur chaque ligne concernée */
+const _rl96 = pjfReqLine;
+pjfReqLine = function(x, r){ const h = _rl96.apply(this, arguments);
+  if (!GEN96[r.k] || r.ok || r.na || !W() || x.mod!=="traitements" || !pjCanUp()) return h;
+  return h.replace('<span class="pjf-a">', `<span class="pjf-a"><button type="button" class="btn sm g96" data-action="gen96" data-id="${esc(x.t._id)}" data-k="${r.k}" title="${esc(argos())} rédige le document à partir de la fiche">${I.spark||""}Confier à ${esc(argos())}</button>`); };
+/* et « tout en une action » : sur la page Pièces à fournir et dans chaque fiche */
+const _rn96 = render;
+render = function(){ const r = _rn96.apply(this, arguments);
+  try { if (!W() || !pjCanUp()) return r;
+    if (S.view==="pjfournir" || document.querySelector("#main .pjf-gauge")){ const ids = items("traitements").filter(t=>t.statut!=="archive" && missing96(t).length).map(t=>t._id); const n = ids.reduce((a,id)=>a+missing96(S.data.traitements.get(id)).length, 0);
+      const host = document.querySelector("#main .head .actions"); if (host && n && !host.querySelector('[data-action="gen96-all"]')) host.insertAdjacentHTML("afterbegin", `<button class="btn primary" data-action="gen96-all">${I.spark||""}Confier les ${n} pièces standard à ${esc(argos())}</button>`); }
+    const inb = document.querySelector("#main .pjf-in > b"); if (inb && S.view==="detail" && S.mod==="traitements"){ const t = S.data.traitements.get(S.selId); const n = t ? missing96(t).length : 0;
+      if (n>1 && !inb.parentElement.querySelector('[data-action="gen96-fiche"]')) inb.insertAdjacentHTML("afterend", `<button class="btn sm g96 g96-all" data-action="gen96-fiche" data-id="${esc(t._id)}">${I.spark||""}Confier les ${n} pièces à ${esc(argos())}</button>`); }
+  } catch(e){ console.error(e); }
+  return r; };
+Object.assign(lot30Actions, {
+  async gen96(el){ el.disabled = true; const end = think89(`Je rédige : ${GEN96[el.dataset.k].l.toLowerCase()}…`); let n = 0; try { n = await gen96(el.dataset.k, el.dataset.id); } catch(e){ writeError(e); } end(); render(); if (n) say78({title:"C'est rédigé", text:`${GEN96[el.dataset.k].l} : jointe à la fiche, à relire et valider.`}); },
+  "gen96-fiche"(el){ genAll96([el.dataset.id]); },
+  "gen96-all"(){ genAll96(items("traitements").filter(t=>t.statut!=="archive" && missing96(t).length).map(t=>t._id)); },
+});
+/* l'automatisme */
+AUTO39.push({k:"docs", l:"Argos rédige les pièces standard", h:"Quand une fiche attend un modèle de recueil du consentement, une analyse de mise en balance ou la documentation d'un transfert hors UE, Argos le rédige à partir de la fiche et le joint, marqué « à relire et valider ». Une pièce supprimée n'est pas rédigée de nouveau."});
+async function sweep96(){
+  if (!auto39("docs") || !S.piecesLoaded || !pjCanUp()) return 0; let n = 0;
+  for (const t of items("traitements").filter(x=>!x.exemple && x.statut!=="archive")){
+    for (const r of missing96(t).filter(r=>!(t.gen96||{})[r.k])){
+      if (typeof ask88==="function" && ask88("docs")){ prop88Add({id:pid88("traitements", t._id, "gen96", {k:r.k}), k:"docs", kind:"gen96", mod:"traitements", rid:t._id, gk:r.k, why:`${GEN96[r.k].l} à rédiger pour ${t.ref||t.nom}`, at:new Date().toISOString()}); continue; }
+      try { n += await gen96(r.k, t._id, true); } catch(e){ console.error(e); }
+    }
+  }
+  return n;
+}
+const _sw96 = sweep39; sweep39 = async function(){ let n = await _sw96.apply(this, arguments); try { n += await sweep96(); } catch(e){ console.error(e); } return n; };
+if (typeof prop88Apply==="function"){ const _pa96 = prop88Apply; prop88Apply = async function(p){ if (p.kind==="gen96") return await gen96(p.gk, p.rid); return _pa96.apply(this, arguments); }; }
+CMDS.push(["Confier les pièces standard à Argos","Consentement, mise en balance, transferts hors UE : en une fois","gen96-all",{},"rediger generer pieces consentement mise en balance interet legitime transfert hors ue garanties"]);
+/* Argos comprend aussi : « rédige les pièces » */
+INTENTS95.unshift({id:"gen96", re:/\b(redig|gener|prepar)\w*\b.*\b(piece|consentement|balance|transfert|document)/, plan(){ const ids = items("traitements").filter(t=>t.statut!=="archive" && missing96(t).length).map(t=>t._id); if (!ids.length) return {none:"Aucune pièce standard à rédiger : tout est déjà fourni ou marqué sans objet."}; return {run:()=>genAll96(ids), say:"Je rédige les pièces standard manquantes."}; }});
+EX95.splice(4, 0, "Rédiger les pièces manquantes");
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
