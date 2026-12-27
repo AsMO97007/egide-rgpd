@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-e
+  Égide · version 2026.12.27-f
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5205,6 +5205,15 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .hp92 .b90-a button:not(.b90-go):not(.b90-l){color:#0088CE;font-weight:650}
 .hp92 .b90-l{flex-basis:100%;text-align:left;font-weight:500;opacity:.75}
 
+/* ext93 — Assistant en bouton rond, libellé en info-bulle */
+.chatfab.cf93{width:46px;height:46px;padding:0;justify-content:center;gap:0}
+.chatfab.cf93 .s{font-size:1.15rem;line-height:1}
+.chatfab.cf93 .cf93-l{position:absolute;right:0;bottom:calc(100% + 10px);white-space:nowrap;background:#003865;color:#fff;font:600 .78rem/1 "Public Sans",system-ui,sans-serif;padding:7px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,30,60,.2);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s}
+.chatfab.cf93:hover .cf93-l,.chatfab.cf93:focus-visible .cf93-l{opacity:1;transform:none}
+.chatfab.cf93:hover{transform:translateY(-2px)}
+/* la fin des pages n'est jamais cachée par les boutons flottants */
+#main .view{padding-bottom:max(84px,var(--pb93,0px))}
+
 </style>
 
 <div class="app">
@@ -5640,7 +5649,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-e";
+const EGIDE_VERSION = "2026.12.27-f";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -24234,6 +24243,16 @@ setTimeout(()=>{ if (LS33.get("egide-argos-astuce", false) || !document.getEleme
   bubble92(`Je suis ${argos()}`, "Faites-moi glisser avec la souris sur une fiche, un champ ou un menu : je vous aide sur ce que vous me montrez. Double-cliquez sur moi pour me ramener ici.", [], [["Compris", ()=>{}]]); const t = document.getElementById("hp92"); setTimeout(()=>{ if (t && t.isConnected) t.remove(); }, 12000); }, 6000);
 /* réglage : remettre à sa place */
 const _cn92 = carnet90; carnet90 = function(){ _cn92.apply(this, arguments); const s = document.querySelector("#cn90 .cn90-s"); if (s && pos92()) s.insertAdjacentHTML("beforeend", `<button type="button" class="lnk" data-home92>Remettre ${esc(argos())} entre la corbeille et l'Assistant</button>`); document.querySelector("#cn90 [data-home92]")?.addEventListener("click", ()=>{ document.getElementById("cn90")?.remove(); home92(); }); anchor92(document.getElementById("cn90")); };
+
+/* ===== ext93 — bouton Assistant compact : les trois boutons flottants prennent moins de place ===== */
+(function compact93(){
+  const fab = document.getElementById("chatfab"); if (!fab){ setTimeout(compact93, 300); return; }
+  if (!fab.dataset.c93){ fab.dataset.c93 = 1; fab.classList.add("cf93"); fab.setAttribute("aria-label", "Ouvrir l'Assistant"); fab.title = "Assistant";
+    [...fab.childNodes].forEach(n=>{ if (n.nodeType===3 && n.textContent.trim()){ const s = document.createElement("span"); s.className = "cf93-l"; s.textContent = n.textContent.trim(); n.replaceWith(s); } }); }
+  if (typeof TR84!=="undefined") TR84.fw = 0;
+  try { trDock55(); } catch(e){}
+  try { place91(); } catch(e){}
+})();
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
