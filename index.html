@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.27-i
+  Égide · version 2026.12.28-a
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5249,6 +5249,20 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .btn.g96 svg{width:14px;height:14px}
 .pjf-in .g96-all{margin:6px 0 4px}
 
+/* ext97 — voir le contenu d'un élément de la corbeille */
+.tr-it .tr-x b{cursor:pointer}
+.tr-it .tr-x b:hover{color:var(--primary);text-decoration:underline}
+.tr-a .btn svg{width:15px;height:15px}
+.tv97-tag{display:inline-block;background:var(--warn-soft,#fcefd9);color:var(--warn,#b86a06);font:700 .7rem/1 "Public Sans",system-ui,sans-serif;border-radius:99px;padding:4px 9px;margin-right:4px}
+.tv97{width:min(760px,calc(100vw - 24px))}
+.tv97-b{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.tv97-b table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tv97-b th{text-align:left;vertical-align:top;color:var(--heading);font-weight:600;width:34%;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.tv97-b td{padding:8px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.tv97-b h3{font-size:.9rem;margin:14px 0 6px;color:var(--heading)}
+.tv97-b ul{margin:0 0 8px;padding-left:18px;font-size:.82rem;color:var(--muted)}
+.tv97 .tv97-tag{align-self:flex-start}
+
 </style>
 
 <div class="app">
@@ -5684,7 +5698,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.27-i";
+const EGIDE_VERSION = "2026.12.28-a";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -24558,6 +24572,43 @@ CMDS.push(["Confier les pièces standard à Argos","Consentement, mise en balanc
 /* Argos comprend aussi : « rédige les pièces » */
 INTENTS95.unshift({id:"gen96", re:/\b(redig|gener|prepar)\w*\b.*\b(piece|consentement|balance|transfert|document)/, plan(){ const ids = items("traitements").filter(t=>t.statut!=="archive" && missing96(t).length).map(t=>t._id); if (!ids.length) return {none:"Aucune pièce standard à rédiger : tout est déjà fourni ou marqué sans objet."}; return {run:()=>genAll96(ids), say:"Je rédige les pièces standard manquantes."}; }});
 EX95.splice(4, 0, "Rédiger les pièces manquantes");
+
+/* ===== ext97 — corbeille : voir le contenu d'un élément avant de le restaurer ===== */
+const TRV97 = {tmp:null};
+function trView97(id){
+  const x = S.trash.get(id); if (!x) return;
+  if (x.kind==="piece"){
+    const tmp = "trv97-" + id; TRV97.tmp = tmp;
+    S.pieces.set(tmp, {...(x.data||{}), _id:tmp, asset:x.asset || x.data?.asset || "", mod:"", recId:"", liens:[]});
+    pjOpen(tmp);
+    const bar = document.querySelector("#pjv .pjv-t small"); if (bar) bar.insertAdjacentHTML("afterbegin", `<span class="tv97-tag">Dans la corbeille</span> `);
+    return;
+  }
+  /* une fiche, ou un autre élément : son contenu en lecture seule */
+  const m = x.mod || x.col; const t = {...(x.data||{}), _id:x.origId};
+  let rows = [];
+  try { if (MODS[m]) rows = importFields(m).map(f=>{ let v = ""; try { v = xlsCell(f, t); } catch {} return [f.l.replace(/ \(.*\)$/,""), String(v??"").replace(/(\s*\|\s*)+$/,"").replace(/(\s*\|\s*){2,}/g," | ").trim()]; }).filter(r=>r[1]); } catch {}
+  if (!rows.length) rows = Object.entries(t).filter(([k,v])=>!/^_|history|^gen|94$|^tr/.test(k) && v!=="" && v!=null && !(Array.isArray(v) && !v.length) && typeof v!=="object").map(([k,v])=>[k, String(v)]);
+  const hist = arr(t.history).slice(-5).reverse();
+  let d = document.getElementById("tv97"); if (!d){ d = document.createElement("dialog"); d.id = "tv97"; d.className = "ask65 tv97"; document.body.appendChild(d); }
+  d.innerHTML = `<form method="dialog"><span class="tv97-tag">Dans la corbeille</span><h2>${esc(x.titre||"Sans titre")}</h2><p>${esc(trSrc(x).l.charAt(0).toUpperCase()+trSrc(x).l.slice(1))}${x.ref?` · <span class="mono">${esc(x.ref)}</span>`:""} · supprimé le ${fmtDT(x.supprimeLe)}${x.supprimePar?` par ${esc(x.supprimePar)}`:""}</p>
+    <div class="tv97-b"><table><tbody>${rows.map(([l,v])=>`<tr><th scope="row">${esc(l)}</th><td>${esc(v.length>600?v.slice(0,600)+"…":v)}</td></tr>`).join("") || `<tr><td>Aucun contenu à afficher.</td></tr>`}</tbody></table>
+    ${hist.length?`<h3>Dernières modifications</h3><ul>${hist.map(h=>`<li><b>${fmtDT(h.at)}</b> · ${esc(h.action||"")}${h.by?` · ${esc(h.by)}`:""}</li>`).join("")}</ul>`:""}</div>
+    <div class="ask65-a"><button type="button" class="btn" data-x>Fermer</button>${W()?`<button type="button" class="btn primary" data-r>${I.back}Restaurer</button>`:""}</div></form>`;
+  d.querySelector("[data-x]").onclick = () => d.close();
+  d.querySelector("[data-r]")?.addEventListener("click", () => { d.close(); actions["tr-restore"]?.({dataset:{id}}); });
+  d.showModal();
+}
+const _pjc97 = pjClose;
+pjClose = function(){ const r = _pjc97.apply(this, arguments); if (TRV97.tmp){ S.pieces.delete(TRV97.tmp); TRV97.tmp = null; } return r; };
+const _vc97 = vCorbeille;
+vCorbeille = function(){ let h = _vc97.apply(this, arguments);
+  /* un bouton « Voir » à côté de Restaurer, et le titre cliquable */
+  h = h.replace(/<button class="btn sm primary" data-action="tr-restore" data-id="([^"]+)"/g, (m0, id)=>`<button class="btn sm" data-action="tv97" data-id="${id}" title="Voir le contenu avant de restaurer">${I.eye||I.search}Voir</button>${m0}`);
+  h = h.replace(/<b>([^<]*)<\/b>(<small>)/g, (m0, t, s)=>m0);
+  return h; };
+Object.assign(lot30Actions, { tv97(el){ trView97(el.dataset.id); } });
+document.addEventListener("click", e => { const b = e.target.closest?.("#main .tr-it .tr-x b"); if (!b) return; const id = b.closest(".tr-it")?.querySelector('[data-action="tv97"]')?.dataset.id; if (id) trView97(id); });
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
