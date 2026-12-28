@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.28-d
+  Égide · version 2026.12.28-e
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5204,6 +5204,11 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .hp92 .b90-a{gap:6px 10px}
 .hp92 .b90-a button:not(.b90-go):not(.b90-l){color:#0088CE;font-weight:650}
 .hp92 .b90-l{flex-basis:100%;text-align:left;font-weight:500;opacity:.75}
+/* bulles d'Argos : largeur fixe, contenu empilé, jamais tassé en colonnes */
+.argos-dock .b76 .b76-msg{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:min(300px,calc(100vw - 24px))!important;max-width:none!important;box-sizing:border-box;flex:none}
+.argos-dock .b76 .b76-msg > *{max-width:100%;min-width:0}
+.argos-dock .b76 .b76-a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.argos-dock .b76{width:auto!important;max-width:calc(100vw - 16px)}
 
 /* ext93 — Assistant en bouton rond, libellé en info-bulle */
 .chatfab.cf93{width:46px;height:46px;padding:0;justify-content:center;gap:0}
@@ -5724,7 +5729,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.28-d";
+const EGIDE_VERSION = "2026.12.28-e";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -22844,7 +22849,8 @@ say78 = function(o){
   const v = acts.querySelector(".rb73-v"), u = acts.querySelector(".rb73-u");
   /* les boutons deviennent un simple lien ; le détail s'ouvre dans la bulle si besoin */
   const link = document.createElement("button"); link.type = "button"; link.className = "b79-lnk"; link.textContent = "Voir le détail ›";
-  if (v || full.length || u){ acts.prepend(link); }
+  const more = full.length>1 || (full.length===1 && full[0]!==short);
+  if (v || u || more){ acts.prepend(link); }
   if (v) v.hidden = true; if (u) u.hidden = true;
   link.onclick = () => {
     if (v) return v.click();
@@ -24198,7 +24204,7 @@ function anchor92(el){
   box.style.setProperty("--a92-tail", Math.max(14, Math.min(W - 26, Math.round(a.left + a.width/2 - left - 7))) + "px");
 }
 const re92 = () => ["rb73","rb90","rb89t","cn90","hp92"].forEach(id=>{ const el = document.getElementById(id); if (el) anchor92(el); });
-new MutationObserver(m=>{ if (m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1 && /^(rb73|rb90|rb89t|cn90|hp92)$/.test(n.id)))) requestAnimationFrame(()=>{ re92(); setTimeout(re92, 60); }); }).observe(document.body, {childList:true});
+new MutationObserver(m=>{ if (m.some(x=>x.addedNodes.length)) requestAnimationFrame(()=>{ re92(); setTimeout(re92, 60); }); }).observe(document.body, {childList:true});
 addEventListener("resize", ()=>{ place91(); re92(); });
 
 /* ---------- 4. Glisser Argos ---------- */
@@ -24318,6 +24324,11 @@ setTimeout(()=>{ if (LS33.get("egide-argos-astuce", false) || !document.getEleme
   bubble92(`Je suis ${argos()}`, "Faites-moi glisser avec la souris sur une fiche, un champ ou un menu : je vous aide sur ce que vous me montrez. Double-cliquez sur moi pour me ramener ici.", [], [["Compris", ()=>{}]]); const t = document.getElementById("hp92"); setTimeout(()=>{ if (t && t.isConnected) t.remove(); }, 12000); }, 6000);
 /* réglage : remettre à sa place */
 const _cn92 = carnet90; carnet90 = function(){ _cn92.apply(this, arguments); const s = document.querySelector("#cn90 .cn90-s"); if (s && pos92()) s.insertAdjacentHTML("beforeend", `<button type="button" class="lnk" data-home92>Remettre ${esc(argos())} entre la corbeille et l'Assistant</button>`); document.querySelector("#cn90 [data-home92]")?.addEventListener("click", ()=>{ document.getElementById("cn90")?.remove(); home92(); }); anchor92(document.getElementById("cn90")); };
+
+/* ancrage garanti, quelle que soit la façon dont la bulle est créée */
+const _say92 = say78; say78 = function(){ const r = _say92.apply(this, arguments); requestAnimationFrame(()=>{ re92(); [80, 300, 700].forEach(t=>setTimeout(re92, t)); }); return r; };
+const _b92 = bubble90; bubble90 = function(){ const r = _b92.apply(this, arguments); requestAnimationFrame(()=>{ re92(); setTimeout(re92, 80); }); return r; };
+const _t92 = think89; think89 = function(){ const r = _t92.apply(this, arguments); requestAnimationFrame(re92); return r; };
 
 /* ===== ext93 — bouton Assistant compact : les trois boutons flottants prennent moins de place ===== */
 (function compact93(){
