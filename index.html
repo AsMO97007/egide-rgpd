@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.28-a
+  Égide · version 2026.12.28-b
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5263,6 +5263,20 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .tv97-b ul{margin:0 0 8px;padding-left:18px;font-size:.82rem;color:var(--muted)}
 .tv97 .tv97-tag{align-self:flex-start}
 
+/* ext98 — carte « Réponse attendue » compacte */
+.pcard.pc98{padding-top:12px;padding-bottom:12px;align-items:center}
+.pcard.pc98 .t{font-size:.95rem}
+.pcard.pc98 .s{font-size:.84rem}
+.pc98-late{color:var(--crit);font-weight:600}
+.pc98-tg{font-size:.84rem;font-weight:600}
+.pc98-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pc98-l[hidden]{display:none}
+.pc98-c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2,#f7f9fb);color:var(--heading);font:600 .8rem/1.2 "Public Sans",system-ui,sans-serif;border-radius:99px;padding:5px 11px;cursor:pointer;max-width:100%}
+.pc98-c .mono{font-size:.72rem;color:var(--muted);font-weight:500}
+.pc98-c:hover{border-color:var(--primary);color:var(--primary)}
+.pcard.pc98 > .btn.sm{display:inline-flex;align-items:center;gap:6px;flex:none}
+.pcard.pc98 > .btn.sm svg{width:15px;height:15px}
+
 </style>
 
 <div class="app">
@@ -5698,7 +5712,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.28-a";
+const EGIDE_VERSION = "2026.12.28-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -24609,6 +24623,25 @@ vCorbeille = function(){ let h = _vc97.apply(this, arguments);
   return h; };
 Object.assign(lot30Actions, { tv97(el){ trView97(el.dataset.id); } });
 document.addEventListener("click", e => { const b = e.target.closest?.("#main .tr-it .tr-x b"); if (!b) return; const id = b.closest(".tr-it")?.querySelector('[data-action="tv97"]')?.dataset.id; if (id) trView97(id); });
+
+/* ===== ext98 — « Réponse attendue » : une carte compacte, les fiches concernées à un clic ===== */
+const OPEN98 = new Set();
+function deco98(){
+  if (typeof mjWaiting!=="function") return; const W8 = mjWaiting(); if (!W8.length) return;
+  document.querySelectorAll("#main .pcard").forEach(c=>{
+    const tEl = c.querySelector(".t"); const m = /^Réponse attendue de (.+)$/.exec(tEl?.textContent||""); if (!m || c.dataset.d98) return;
+    const r = W8.find(x=>x.nom===m[1]); if (!r) return; c.dataset.d98 = 1; c.classList.add("pc98");
+    const late = r.ech && r.ech < today(); const k = r.id;
+    const s = c.querySelector(".s");
+    if (s) s.innerHTML = `${r.ts.length} traitement${r.ts.length>1?"s":""} à vérifier${r.ech?` · <span class="${late?"pc98-late":""}">retour ${late?"attendu depuis le":"avant le"} ${fmtD(r.ech)}</span>`:""} · <button type="button" class="lnk pc98-tg" aria-expanded="${OPEN98.has(k)}">${OPEN98.has(k)?"Masquer les fiches":"Voir les fiches"}</button>`;
+    const list = document.createElement("div"); list.className = "pc98-l"; list.hidden = !OPEN98.has(k);
+    list.innerHTML = r.ts.map(t=>`<button type="button" class="pc98-c" data-action="open" data-mod="traitements" data-id="${esc(t._id)}"><span class="mono">${esc(t.ref||"")}</span>${esc(t.nom||"Sans nom")}</button>`).join("");
+    (s?.parentElement || c).appendChild(list);
+    c.querySelector(".pc98-tg").onclick = e => { e.stopPropagation(); const o = list.hidden; list.hidden = !o; OPEN98[o?"add":"delete"](k); e.target.textContent = o ? "Masquer les fiches" : "Voir les fiches"; e.target.setAttribute("aria-expanded", o); };
+    const btn = c.querySelector(":scope > .btn"); if (btn){ btn.classList.add("sm"); btn.innerHTML = `${I.up}<span>Importer</span>`; btn.title = "Importer le fichier .json de réponse"; }
+  });
+}
+const _rn98 = render; render = function(){ const r = _rn98.apply(this, arguments); try { deco98(); } catch(e){ console.error(e); } return r; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
