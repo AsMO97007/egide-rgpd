@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.28-c
+  Égide · version 2026.12.28-d
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5282,6 +5282,13 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .tr99-m.auto{border-left-color:var(--primary)}
 .tr99-m b{color:var(--heading)}
 
+/* ext100 — contrôle de cohérence */
+details.pctl li{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+details.pctl li .c100{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:auto}
+details.pctl li .c100:hover{color:var(--primary)}
+.c100-add{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.86rem}
+.c100-add span{flex:1;min-width:240px}
+
 </style>
 
 <div class="app">
@@ -5717,7 +5724,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.28-c";
+const EGIDE_VERSION = "2026.12.28-d";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -24680,6 +24687,43 @@ const _tv99 = trView97;
 trView97 = function(id){ _tv99.apply(this, arguments); const x = S.trash.get(id); const m = x && motif99(x); if (!m) return;
   const p = document.querySelector("#tv97[open] form > p"); if (p) p.insertAdjacentHTML("afterend", `<p class="tr99-m auto"><b>Motif :</b> ${esc(m)}</p>`);
   const bar = document.querySelector("#pjv .pjv-t small"); if (bar && x.kind==="piece") bar.insertAdjacentHTML("beforeend", ` · ${esc(m)}`); };
+
+/* ===== ext100 — contrôle de cohérence : plus de fausses alertes sur les directions, et « ce n'est pas une incohérence » ===== */
+/* 1. Une direction est reconnue si elle correspond, même écrite un peu autrement, à une direction de l'Organisation */
+const dirOk100 = t => { const s = String(t?.service||"").trim(); if (!s) return true; const D = orgDirections(); if (!D.length) return true;
+  if (dirCanon(s) || dirMatch(s)) return true; const raw = norm2(S.org?.services||""); return !!raw && raw.includes(norm2(s)); };
+const unk100 = () => [...new Set(liveTrt().filter(t=>!dirOk100(t)).map(t=>t.service.trim()))];
+/* 2. Les points écartés par le DPO ne reviennent plus */
+const IGN100_KEY = "egide-coh-ign";
+const ign100 = () => LS33.get(IGN100_KEY, {});
+const _co100 = coherence;
+coherence = function(){ const C = _co100.apply(this, arguments); const I0 = ign100();
+  return C.map(r=>{ let L = r.list;
+    if (r.titre==="Directions hors organisation") L = L.filter(x=>!dirOk100(S.data.traitements.get(x.id)));
+    L = L.filter(x=>!I0[r.titre+"|"+x.id]);
+    return {...r, list:L}; }).filter(r=>r.list.length); };
+if (MODS.traitements.alerts){ const _al100 = MODS.traitements.alerts; MODS.traitements.alerts = function(t){ return _al100.apply(this, arguments).filter(a=>!(a.t==="Direction hors organisation" && dirOk100(t))); }; }
+/* 3. Dans le panneau : « Ce n'est pas une incohérence » sur chaque ligne, et la déclaration des directions en un clic */
+const _rn100 = render;
+render = function(){ const r = _rn100.apply(this, arguments);
+  try { if (S.view!=="pilotage" || (S.pilTab||"dirs")!=="controle" || !W()) return r;
+    document.querySelectorAll("#main details.pctl").forEach(d=>{ const g = d.querySelector("summary b")?.textContent || "";
+      d.querySelectorAll("li").forEach(li=>{ const b = li.querySelector('[data-action="open"][data-id]'); if (!b || li.querySelector(".c100")) return;
+        li.insertAdjacentHTML("beforeend", `<button type="button" class="lnk c100" data-action="c100-ign" data-g="${esc(g)}" data-id="${esc(b.dataset.id)}">Ce n'est pas une incohérence</button>`); });
+      if (g==="Directions hors organisation" && !d.querySelector(".c100-add")){ const U = unk100(); if (U.length && U.length<=12) d.querySelector("p.muted")?.insertAdjacentHTML("afterend", `<div class="c100-add"><span>Directions utilisées dans les fiches mais absentes de l'Organisation : <b>${U.map(esc).join("</b>, <b>")}</b></span><button type="button" class="btn sm primary" data-action="c100-add">Les déclarer dans l'Organisation</button></div>`); }
+    });
+  } catch(e){ console.error(e); }
+  return r; };
+Object.assign(lot30Actions, {
+  async "c100-ign"(el){ const m = await ask65({title:"Ce n'est pas une incohérence", text:"Indiquez brièvement pourquoi : ce point ne sera plus signalé pour cette fiche, et votre motif est gardé dans le registre des décisions.", ph:"Ex. : direction rattachée à la DRH du groupe"}); if (m===null || m===undefined) return;
+    const I0 = ign100(); I0[el.dataset.g+"|"+el.dataset.id] = {motif:String(m||"").trim(), le:today()}; LS33.set(IGN100_KEY, I0);
+    try { if (W() && typeof dec87Save==="function") await dec87Save({date:today(), type:"ecart", objet:el.dataset.g, decision:"Point du contrôle de cohérence écarté", motif:String(m||"").trim(), liens:[{mod:"traitements", id:el.dataset.id}]}); } catch(e){}
+    toastUndo("Ce point ne sera plus signalé", async ()=>{ const J = ign100(); delete J[el.dataset.g+"|"+el.dataset.id]; LS33.set(IGN100_KEY, J); render(); }); render(); },
+  async "c100-add"(){ const U = unk100(); if (!U.length) return; const prev = S.org.services||"";
+    const doc = {...S.org, services:[String(prev).trim(), ...U].filter(Boolean).join("\n"), majLe:new Date().toISOString()};
+    try { await S.db.doc("config/org").set(doc); S.org = doc; toastUndo(`${U.length} direction${U.length>1?"s":""} ajoutée${U.length>1?"s":""} à l'Organisation`, async ()=>{ const d2 = {...S.org, services:prev, majLe:new Date().toISOString()}; await S.db.doc("config/org").set(d2); S.org = d2; render(); }); } catch(e){ writeError(e); }
+    render(); },
+});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
