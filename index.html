@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.28-b
+  Égide · version 2026.12.28-c
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5277,6 +5277,11 @@ html:not(.argos-grand) #rb73.b89-mini .b76-win{transform:scale(.8)}
 .pcard.pc98 > .btn.sm{display:inline-flex;align-items:center;gap:6px;flex:none}
 .pcard.pc98 > .btn.sm svg{width:15px;height:15px}
 
+/* ext99 — motif de suppression */
+.tr99-m{display:block;margin-top:4px;font-size:.8rem;color:var(--ink);background:var(--surface-2,#f7f9fb);border-left:3px solid var(--line-2,#d2d5da);border-radius:0 8px 8px 0;padding:5px 9px;max-width:720px}
+.tr99-m.auto{border-left-color:var(--primary)}
+.tr99-m b{color:var(--heading)}
+
 </style>
 
 <div class="app">
@@ -5712,7 +5717,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.28-b";
+const EGIDE_VERSION = "2026.12.28-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -20671,7 +20676,7 @@ async function sweep58(){
     const snap = new Map(items("traitements").map(x=>[x._id, structuredClone(x)]));
     try { await menSave(); } catch(e){ console.error(e); continue; } finally { S.men = keep; QUIET58--; }
     for (const [id, pv] of snap) await keepRev58("traitements", id, pv, null);
-    try { await trPut("piece", "pieces", last._id, last, last.nom, "", {asset:last.asset||""}); await S.db.collection("pieces").doc(last._id).delete(); S.pieces.delete(last._id); } catch {}
+    try { await trPut("piece", "pieces", last._id, last, last.nom, "", {asset:last.asset||"", supprimePar:"Égide (automatisme)", motif:`Ancienne version de la mention d'information, remplacée par une version régénérée automatiquement après la modification de ${t.ref||t.nom}.`}); await S.db.collection("pieces").doc(last._id).delete(); S.pieces.delete(last._id); } catch {}
     jrn39(`mention d'information régénérée${scope!=="fiche"?` (${MEN_TITLE[scope].toLowerCase()})`:""} après modification de ${t.ref||t.nom} ; l'ancienne version est dans la corbeille`, "traitements", t._id); n++;
   }
 
@@ -22633,7 +22638,7 @@ async function dedupe74(){
     const parties = [...new Set([...arr(keep.parties66), ...dup.flatMap(d=>arr(d.parties66))])];
     const b = {...keep, liens}; if (parties.length) b.parties66 = parties; delete b._id;
     await S.db.collection("pieces").doc(keep._id).set(b); S.pieces.set(keep._id, {...b, _id:keep._id});
-    for (const d of dup){ try { await trPut("piece", "pieces", d._id, d, d.nom + " (doublon fusionné)", "", {asset:d.asset||""}); } catch {} await S.db.collection("pieces").doc(d._id).delete(); S.pieces.delete(d._id); n++; }
+    for (const d of dup){ try { await trPut("piece", "pieces", d._id, d, d.nom + " (doublon fusionné)", "", {asset:d.asset||"", supprimePar:"Égide (automatisme)", motif:`Doublon : le même fichier « ${keep.nom} » était joint plusieurs fois. Ses rattachements ont été regroupés sur l'exemplaire conservé.`}); } catch {} await S.db.collection("pieces").doc(d._id).delete(); S.pieces.delete(d._id); n++; }
     try { jrn39(`${dup.length} doublon${dup.length>1?"s":""} de « ${keep.nom} » fusionné${dup.length>1?"s":""} (à la corbeille)`, keep.mod||"", keep.recId||""); } catch {}
   }
   return n;
@@ -24642,6 +24647,39 @@ function deco98(){
   });
 }
 const _rn98 = render; render = function(){ const r = _rn98.apply(this, arguments); try { deco98(); } catch(e){ console.error(e); } return r; };
+
+/* ===== ext99 — corbeille : le motif de chaque suppression ===== */
+const _tp99 = trPut;
+trPut = async function(kind, col, id, data, titre, ref, extra){
+  const x = {...(extra||{})};
+  if (typeof A39!=="undefined" && A39.busy && !x.supprimePar) x.supprimePar = "Égide (automatisme)";
+  if (!x.motif && x.avec62) x.motif = `Supprimé en même temps que ${x.avec62}.`;
+  return _tp99.call(this, kind, col, id, data, titre, ref, x);
+};
+/* motif retrouvé pour les éléments supprimés avant cette version */
+function motif99(x){
+  if (x.motif) return x.motif;
+  if (x.avec62) return `Supprimé en même temps que ${x.avec62}.`;
+  if (/\(doublon fusionné\)$/.test(x.titre||"")) return "Doublon : le même fichier était joint plusieurs fois. Ses rattachements ont été regroupés sur l'exemplaire conservé.";
+  const at = new Date(x.supprimeLe).getTime(); const ref = (/^mention-information-(.+?)-\d{4}-\d{2}-\d{2}/i.exec(x.titre||"")||[])[1] || "";
+  const J = (typeof jrn39Get==="function" ? jrn39Get() : []).filter(e=>Math.abs(new Date(e.at).getTime() - at) < 3*60e3 && /corbeille|doublon|supprim/i.test(e.t));
+  const j = ref ? J.find(e=>e.t.includes(ref)) : J.length===1 ? J[0] : null;
+  if (j) return cap78(j.t) + ".";
+  if (x.kind==="piece" && /^mention-information-/i.test(x.titre||"")) return `Ancienne version de la mention d'information${ref && ref!=="fiche" ? ` de ${ref}` : ""}, remplacée par une version régénérée automatiquement après une modification de la fiche (automatisme « Tenir la mention d'information à jour »).`;
+  return "";
+}
+const _vc99 = vCorbeille;
+vCorbeille = function(){ let h = _vc99.apply(this, arguments);
+  for (const x of S.trash.values()){ const m = motif99(x); if (!m) continue;
+    const key = `data-action="tv97" data-id="${x._id}"`; const i = h.indexOf(key); if (i<0) continue;
+    const li = h.lastIndexOf('<li class="tr-it', i); const sm = h.indexOf("</small>", li); if (sm<0 || sm>i) continue;
+    h = h.slice(0, sm+8) + `<span class="tr99-m${/automatisme|Égide/.test(x.supprimePar||"")||/automatiquement|doublon|régénér/i.test(m)?" auto":""}"><b>Motif :</b> ${esc(m)}</span>` + h.slice(sm+8); }
+  return h; };
+/* dans l'aperçu aussi */
+const _tv99 = trView97;
+trView97 = function(id){ _tv99.apply(this, arguments); const x = S.trash.get(id); const m = x && motif99(x); if (!m) return;
+  const p = document.querySelector("#tv97[open] form > p"); if (p) p.insertAdjacentHTML("afterend", `<p class="tr99-m auto"><b>Motif :</b> ${esc(m)}</p>`);
+  const bar = document.querySelector("#pjv .pjv-t small"); if (bar && x.kind==="piece") bar.insertAdjacentHTML("beforeend", ` · ${esc(m)}`); };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
