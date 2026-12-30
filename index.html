@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.30-b
+  Égide · version 2026.12.30-c
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5311,6 +5311,25 @@ details.pctl li .c100:hover{color:var(--primary)}
 
 .ar103-pv{font-size:.85rem;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:10px 12px}
 
+
+.dc105{max-width:600px;width:calc(100vw - 32px)}.dc105 textarea{width:100%;min-height:130px}
+
+.sim106{max-width:620px;width:calc(100vw - 32px)}
+.sim106 form{position:relative}
+.sim-k{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+.sim-bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:4px 0 6px}.sim-bar i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
+.sim-q,.sim-a{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sim-q{background:var(--surface-2)}.sim-q p{font-size:1.02rem;color:var(--heading);margin:0}
+.sim-who{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sim-r{margin:0;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px}.sim-r b{font-size:.85rem}
+.sim-r.ok{background:var(--ok-soft,#E1F3E9);color:var(--ok)}.sim-r.ko{background:var(--crit-soft,#FBE4E8);color:var(--crit)}
+.sim-res{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--surface-2)}
+.sim-res b{font-size:2rem;font-family:var(--fd,inherit);line-height:1}.sim-res.ok b{color:var(--ok)}.sim-res.warn b{color:var(--warn)}.sim-res.ko b{color:var(--crit)}
+.sim-ko{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.sim-ko li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+.sim106 h3{margin:8px 0 2px;font-size:.95rem}
+.sim106-c .panel-b{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.sim106-c .panel-b>div:first-child{display:flex;flex-direction:column;gap:2px}
+.dir-tr106{grid-column:1/-1}.dg106-sv{width:100%;height:auto;max-height:160px}
+
 </style>
 
 <div class="app">
@@ -5746,7 +5765,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.30-b";
+const EGIDE_VERSION = "2026.12.30-c";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -10008,7 +10027,7 @@ function zipStore(files){
   const enc = new TextEncoder(); const parts=[]; const cen=[]; let off=0;
   const u16 = v => [v&255,(v>>8)&255], u32 = v => [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
   files.forEach(([name, text])=>{
-    const nb = enc.encode(name), db = enc.encode(text), crc = crc32(db);
+    const nb = enc.encode(name), db = text instanceof Uint8Array ? text : enc.encode(text), crc = crc32(db);
     const loc = new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
     parts.push(loc, nb, db);
     cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]), nb);
@@ -24789,7 +24808,7 @@ function ar2Writer(){
   const H = [], B = []; let ch = 0, sec = 0, cur = "";
   const W = {
     H, B, toc:[],
-    ch(t, s, o={}){ sec = 0; let n; if (o.n===""){ n = ""; cur = ""; } else { ch = ch+1; n = ch; cur = ch; } const lab = o.kick || (n!==""?`Chapitre ${n}`:"");
+    ch(t, s, o={}){ sec = 0; let n; if (o.n===""){ n = ""; cur = ""; } else { ch = o.num ? o.num : ch+1; n = ch; cur = ch; } const lab = o.kick || (n!==""?`Chapitre ${n}`:"");
       H.push(`<div class="b ch kn" data-toc="1" data-tn="${esc(String(n))}" data-tt="${esc(t)}" style="--c:${o.c||"#0088CE"}"><span class="chk">${esc(lab)}</span><h2 data-ed="h2-${esc(o.key||n)}">${esc(t)}</h2>${s?`<p class="chs">${esc(s)}</p>`:""}</div>`);
       B.push(["pb"]); B.push(["h2", (n!==""?n+". ":"")+t]); if (s) B.push(["p", s, "note"]); return W; },
     sec(t){ sec++; const num = cur!=="" ? `${cur}.${sec}` : ""; H.push(`<h3 class="b sec kn" data-toc="2" data-tn="${num}" data-tt="${esc(t)}">${num?`<span>${num}</span>`:""}${esc(t)}</h3>`); B.push(["h3", (num?num+" ":"")+t]); return W; },
@@ -24887,7 +24906,7 @@ function ar2Build(o={}){
   W.sec("Méthode");
   W.p(`Les données sont issues du registre et des dossiers tenus dans Égide : fiches de traitement, analyses d'impact, contrats des sous-traitants, demandes d'exercice des droits, violations, durées de conservation, formations, projets et décisions du DPO. Chaque chiffre peut être retrouvé dans l'application, avec son historique et ses pièces justificatives.`, "i-methode");
   W.sec("Plan du rapport");
-  W.p(`Après cette introduction, le rapport examine successivement le registre (chapitre 2), les analyses d'impact (3), les sous-traitants (4), les droits des personnes (5), les violations de données (6), les durées de conservation et la sécurité (7), la sensibilisation (8), les projets (9), puis évalue le niveau réel de maturité (10), les risques (11) et l'évolution du contexte réglementaire (12). Il se conclut par les décisions attendues de la direction (13), la feuille de route (14) et le pilotage par direction (15). Les annexes détaillent les listes et la méthode de calcul.`, "i-plan");
+  W.p(`Après cette introduction, le rapport examine successivement le registre (chapitre 2), les analyses d'impact (3), les sous-traitants (4), les droits des personnes (5), les violations de données (6), les durées de conservation et la sécurité (7), la sensibilisation (8), les projets (9), puis évalue le niveau réel de maturité (10), les risques (11) et l'évolution du contexte réglementaire (12). Il se conclut par les décisions attendues de la direction (13), la feuille de route (14), le pilotage par direction (15), puis l'évolution depuis le précédent rapport avec le classement des directions (16). Les annexes détaillent les listes et la méthode de calcul.`, "i-plan");
 
   /* ===== 2. Registre ===== */
   W.ch("Le registre des activités de traitement", "Article 30 du RGPD", {c:"#0088CE"});
@@ -25026,7 +25045,7 @@ function ar2Build(o={}){
 
   const meta = {title, org, author, per, P, T, isYear, Y, lv, score:k.score, delta, mode:o.mode};
   const body = ar2Paginate(W.H, meta);
-  return {body, k, preview:!isYear, P, title, ar2:true, docx:W.B, meta};
+  return {body, k, preview:!isYear, P, title, ar2:true, docx:W.B, meta, flow:W.H};
 }
 
 /* ---------- Mise en page : couverture, sommaire, pagination ---------- */
@@ -25222,7 +25241,7 @@ function ar2Dialog(pre){
   const L = ar2Periods();
   let d = document.getElementById("ar2d"); if (!d){ d = document.createElement("dialog"); d.id = "ar2d"; d.className = "ask65 ar2d"; document.body.appendChild(d); }
   d.innerHTML = `<form method="dialog"><button type="button" class="ar2d-x" data-x aria-label="Fermer">${I.close}</button><h2>Exporter le rapport du DPO</h2>
-    <p class="muted" style="margin:0 0 6px">Couverture, sommaire, synthèse pour la direction, 15 chapitres rédigés et annexes. Vous pourrez modifier les textes avant de l'imprimer.</p>
+    <p class="muted" style="margin:0 0 6px">Couverture, sommaire, synthèse pour la direction, 16 chapitres rédigés et annexes. Vous pourrez modifier les textes avant de l'imprimer.</p>
     <fieldset class="ar2d-p"><legend>Période</legend>${L.map((p,i)=>`<label class="${i===0?"on":""}"><input type="radio" name="per" value="${p.k}" ${p.k===(pre||"date")?"checked":""}><span><b>${esc(p.l)}</b><small>${esc(p.s)}</small></span></label>`).join("")}
       <div class="ar2d-cu" hidden><label>Du<input type="date" name="from" value="${L.find(x=>x.k==="perso").from}"></label><label>Au<input type="date" name="to" value="${today()}" max="${today()}"></label></div></fieldset>
     <fieldset class="ar2d-f"><legend>Format</legend><label><input type="radio" name="fmt" value="voir" checked><span><b>Afficher</b><small>Lire, modifier, imprimer en PDF</small></span></label><label><input type="radio" name="fmt" value="word"><span><b>Word</b><small>Fichier .docx modifiable</small></span></label></fieldset>
@@ -25605,6 +25624,364 @@ const _sw103 = sweep39; sweep39 = async function(){ let n = await _sw103.apply(t
 setTimeout(()=>{ const go103 = () => { if (window.EGIDE_NOAUTO || typeof allLoaded!=="function" || !allLoaded()) return setTimeout(go103, 1500); try { lundi103(); coh103(); } catch(e){ console.error(e); } }; go103(); }, 4000);
 CMDS.push(["Préparer le comité RGPD du trimestre", "Ordre du jour en Word, préparé par Argos", "cmt103", {}, "comite reunion ordre du jour trimestre direction argos"]);
 Object.assign(lot30Actions, {"cmt103"(){ comite103(); }});
+
+/* ================= 2026.12.30 : rapport mensuel archivé, contrôle du registre archivé, veille → actions, comparaison et classement ================= */
+S.rm104 = S.rm104 || new Map();
+EXTRA_COLS.push(["rapportsMensuels","rm104"]);
+(function hook104(){ if (!S.db){ setTimeout(hook104, 400); return; }
+  try { S.db.collection("rapportsMensuels").onSnapshot(snap => { S.rm104 = new Map(snap.docs.map(d=>[d.id,{...d.data(),_id:d.id}])); S.rm104Loaded = true; if (S.view==="rapport" && !quiet()) render(); }, () => {}); } catch(e){ console.error(e); }
+})();
+const MOIS104 = m => `${ar2Months[+m.slice(5,7)-1]} ${m.slice(0,4)}`;
+AUTO39.push({k:"mens104", l:"Argos archive un rapport à date chaque mois", h:"Le premier jour d'utilisation du mois, Argos rédige le rapport du DPO à la date du jour (12 derniers mois), y joint le contrôle du registre et la préparation à un contrôle CNIL, et l'archive dans la page Rapport annuel."},
+  {k:"veille104", l:"Argos transforme la veille en actions", h:"Quand une actualité réglementaire concerne des fiches du registre, Argos inscrit une action « Relire à la lumière de l'actualité » au plan d'actions."});
+try { const c = LS33.get(AUTO39_KEY, {}); if (c.mens104===undefined || c.veille104===undefined){ LS33.set(AUTO39_KEY, {...c, mens104:c.mens104??true, veille104:c.veille104??true}); const a = LS33.get(ASK88_KEY, {}); if (a.veille104===undefined) LS33.set(ASK88_KEY, {...a, veille104:true}); } } catch(e){}
+
+/* ---------- Instantané mensuel : rapport + contrôle du registre + directions ---------- */
+function snap104(){
+  const C = coherence(); const ck = cnilChecks();
+  return {coh:{crit:C.filter(r=>r.sev==="crit").reduce((n,r)=>n+r.list.length,0), warn:C.filter(r=>r.sev==="warn").reduce((n,r)=>n+r.list.length,0), top:C.filter(r=>r.sev!=="info").slice(0,8).map(r=>({t:r.t||r.titre||r.l||"", n:r.list.length, sev:r.sev}))},
+    cnil:{ok:ck.filter(x=>x.ok).length, n:ck.length, ko:ck.filter(x=>!x.ok).map(x=>x.t||x.l||"").slice(0,10)},
+    dirs:orgDirections().map(dirStats).filter(s=>s.trt.length).map(s=>({d:s.d, score:s.score??0, compl:s.compl, pts:s.al.length}))};
+}
+async function mens104(force){
+  if (!W() || !S.db || !S.rm104Loaded || typeof allLoaded!=="function" || !allLoaded()) return false;
+  const m = today().slice(0,7); if (!force && (S.rm104.has(m) || !auto39("mens104"))) return false;
+  if (!liveTrt().length) return false;
+  const P = ar2Periods()[0]; const r = ar2Build({mode:"date", from:P.from, to:P.to});
+  const doc = {mois:m, genereLe:new Date().toISOString(), score:r.k.score, periode:{from:P.from, to:P.to}, asset:"", ...snap104(),
+    kpis:{trt:r.k.trt, compl:r.k.compl, st:r.k.st, stSigne:r.k.stSigne, dem:r.k.dem, vio:r.k.vio, aipd:r.k.aipd, aipdMissing:r.k.aipdMissing, purges:r.k.purges.length, forPart:r.k.forPart, actDone:r.k.actDone, actOpen:r.k.actOpen, crit:r.k.crit, warn:r.k.warn}};
+  try { if (S.assets){ const up = await S.assets.upload(new Blob([r.body],{type:"text/plain"}), LOCAL?{type:"text/plain",name:`rapport-dpo-${m}.html`,sub:spSub("rapport")}:{type:"text/plain"}); doc.asset = up.id; } } catch(e){ console.error(e); }
+  try { await S.db.collection("rapportsMensuels").doc(m).set(doc); S.rm104.set(m, {...doc, _id:m}); } catch(e){ console.error(e); return false; }
+  return doc;
+}
+async function rm104Open(m){
+  const d = S.rm104.get(m); if (!d) return;
+  let body = "";
+  try { const raw = d.asset ? (LOCAL ? await LS.getAsset(d.asset) : await (await fetch("/_blob/"+d.asset)).blob()) : null; if (raw) body = await raw.text(); } catch(e){}
+  if (!body.includes('class="ar')) return toast("Le rapport archivé n'a pas pu être relu : affichez un rapport à date à la place.");
+  arOpen({body, preview:true, title:`Rapport du DPO · ${MOIS104(m)}`}, "m-"+m);
+}
+function rm104Section(){
+  const L = [...S.rm104.values()].sort((a,b)=>b.mois.localeCompare(a.mois));
+  const rows = L.map((d,i)=>{ const p = L[i+1]; const ds = p ? d.score - p.score : null; const dc = p ? (d.coh.crit+d.coh.warn) - (p.coh.crit+p.coh.warn) : null;
+    return `<li><button data-action="rm104-open" data-m="${esc(d.mois)}" style="grid-template-columns:110px minmax(0,1fr) auto"><span class="dt">${esc(MOIS104(d.mois))}</span><span class="x">Rapport à date et contrôle du registre<small>Score ${d.score}/100${ds!=null?` (${ds>=0?"+":""}${ds})`:""} · ${d.coh.crit} incohérence${d.coh.crit>1?"s":""} critique${d.coh.crit>1?"s":""}, ${d.coh.warn} à vérifier${dc!=null&&dc?` (${dc>0?"+":""}${dc})`:""} · CNIL ${d.cnil.ok}/${d.cnil.n}</small></span><span class="when">Ouvrir ›</span></button></li>`; }).join("");
+  return `<section><div class="sec-t"><h2>Rapports mensuels et contrôles du registre</h2>${W()?`<button class="btn sm" data-action="rm104-now">${I.plus}Archiver la situation d'aujourd'hui</button>`:""}</div>
+    ${L.length?`<ul class="next">${rows}</ul>`:`<p class="muted">Le premier sera archivé automatiquement au début du mois prochain, ou dès maintenant avec le bouton ci-dessus.</p>`}</section>`;
+}
+const _vR104 = vRapport;
+vRapport = function(){ const h = _vR104.apply(this, arguments); const i = h.lastIndexOf("<section><div class=\"sec-t\"><h2>Rapports archivés"); return i>=0 ? h.slice(0,i) + rm104Section() + h.slice(i) : h + rm104Section(); };
+Object.assign(lot30Actions, {
+  "rm104-open"(el){ rm104Open(el.dataset.m); },
+  async "rm104-now"(){ const end = think89("J'archive la situation d'aujourd'hui…"); const d = await mens104(true); end(); if (d){ toast(`Rapport et contrôle du registre de ${MOIS104(d.mois)} archivés`); render(); } else toast("L'archivage n'a pas pu se faire."); }
+});
+
+/* ---------- Veille → actions ---------- */
+async function veille104(){
+  if (!auto39("veille104") || !W()) return 0; let n = 0;
+  const done = new Set(LS33.get("egide-veille104", []));
+  const N = newsItems().filter(x=>x.date && String(x.date).slice(0,10) >= addDays(-45));
+  for (const nw of N){ const k = nwKey(nw); if (done.has(k)) continue;
+    const L = nwImpact87(nw); if (!L.length){ done.add(k); continue; }
+    if (items("actions").some(a=>a.veille104===k)){ done.add(k); continue; }
+    if (ask88("veille104")){ prop88Add({id:pid88("actions", k, "veille104", {}), k:"veille104", kind:"veille104", mod:"actions", rid:"", nk:k, why:`Relire ${L.length} fiche${L.length>1?"s":""} après l'actualité « ${String(nw.titre).slice(0,80)} »`, at:new Date().toISOString()}); done.add(k); continue; }
+    n += await act104(nw, L); done.add(k);
+  }
+  LS33.set("egide-veille104", [...done].slice(-400));
+  return n;
+}
+async function act104(nw, L){
+  L = L || nwImpact87(nw); if (!L.length) return 0;
+  const d = blankOf("actions"); Object.assign(d, {titre:`Relire ${L.length} fiche${L.length>1?"s":""} à la lumière de l'actualité : ${String(nw.titre).slice(0,90)}`, description:`Actualité du ${fmtD(String(nw.date).slice(0,10))}${nw.source?` (${nw.source})`:""}. Fiches concernées : ${L.map(t=>`${t.ref} ${t.nom}`).join(" ; ")}.`, statut:"a_faire", priorite:["sanction","legislation","cnil"].includes(nw.categorie)?"haute":"moyenne", echeance:addDays(30), origine:"veille", lienMod:"traitements", lienId:L[0]._id, veille104:nwKey(nw), responsable:S.org.dpoNom||""});
+  return await add39("actions", d, `action de relecture créée suite à l'actualité « ${String(nw.titre).slice(0,60)} »`);
+}
+const _sw104 = sweep39; sweep39 = async function(){ let n = await _sw104.apply(this, arguments); try { n += await veille104(); } catch(e){ console.error(e); } return n; };
+if (typeof prop88Apply==="function"){ const _pa104 = prop88Apply; prop88Apply = async function(p){ if (p.kind==="veille104"){ const nw = newsItems().find(x=>nwKey(x)===p.nk); return nw ? await act104(nw) : 0; } return _pa104.apply(this, arguments); }; }
+setTimeout(()=>{ const go104 = () => { if (window.EGIDE_NOAUTO) return; if (!S.rm104Loaded || typeof allLoaded!=="function" || !allLoaded()) return setTimeout(go104, 2000);
+  mens104().then(d=>{ if (d) setTimeout(()=>say78({title:`Rapport de ${MOIS104(d.mois)} archivé`, text:`J'ai archivé le rapport à date et le contrôle du registre : score ${d.score}/100, ${d.coh.crit} incohérence${d.coh.crit>1?"s":""} critique${d.coh.crit>1?"s":""}.`, open:()=>go("rapport")}), 8000); }).catch(e=>console.error(e)); };
+  go104(); }, 5000);
+
+/* ---------- Le rapport compare avec le précédent et classe les directions ---------- */
+const _ar2B104 = ar2Build;
+ar2Build = function(o={}){
+  const r = _ar2B104.apply(this, arguments);
+  try {
+    const prevM = [...S.rm104.values()].filter(d=>d.mois < (o.to||today()).slice(0,7)).sort((a,b)=>b.mois.localeCompare(a.mois))[0];
+    const prevA = [...(S.rapports?.values()||[])].filter(d=>d.kpis && String(d.genereLe||"").slice(0,10) < (o.to||today())).sort((a,b)=>String(b.genereLe).localeCompare(String(a.genereLe)))[0];
+    const prev = prevM && (!prevA || prevM.genereLe > prevA.genereLe) ? {l:`rapport de ${MOIS104(prevM.mois)}`, score:prevM.score, k:prevM.kpis, dirs:prevM.dirs} : prevA ? {l:`rapport annuel ${prevA.annee}`, score:prevA.score, k:prevA.kpis} : null;
+    const k = r.k, W2 = ar2Writer();
+    W2.ch("Évolution et classement des directions", prev ? `Comparaison avec le ${prev.l}` : "Situation de référence pour les prochains rapports", {c:"#1F8A52", num:16});
+    W2.sec("Ce qui a changé");
+    if (prev){
+      const rows = [["Score de conformité", prev.score, k.score, true],["Traitements au registre", prev.k?.trt, k.trt, true],["Complétude moyenne (%)", prev.k?.compl, k.compl, true],["Contrats signés", prev.k?.stSigne, k.stSigne, true],["AIPD manquantes", prev.k?.aipdMissing, k.aipdMissing, false],["Points urgents", prev.k?.crit, k.crit, false],["Actions réalisées", prev.k?.actDone, k.actDone, true],["Actions en cours", prev.k?.actOpen, k.actOpen, false]].filter(x=>x[1]!=null);
+      W2.p(`Le tableau compare les principaux indicateurs avec le ${prev.l}. Une évolution en vert est favorable, en rouge défavorable.`, "ev-intro");
+      W2.tbl([{h:"Indicateur",w:2.6},{h:"Précédent",w:1,a:"r"},{h:"Actuel",w:1,a:"r"},{h:"Évolution",w:1,a:"r"}], rows.map(([l,a,b,up])=>{ const dlt = b-a; return [l, a, b, {t:dlt===0?"=":(dlt>0?"+":"")+dlt, tone:dlt===0?"":((dlt>0)===up?"ok":"crit")}]; }));
+    } else W2.p("Aucun rapport précédent n'est archivé : ce rapport sert de référence. À partir du mois prochain, Argos archive chaque mois un rapport à date, ce qui permettra de mesurer l'évolution.", "ev-none");
+    W2.sec("Classement des directions");
+    const D = orgDirections().map(dirStats).filter(s=>s.trt.length).map(s=>{ const p = prev?.dirs?.find(x=>x.d===s.d); return {...s, prog:p ? (s.score??0)-(p.score??0) : null}; }).sort((a,b)=>(b.score??0)-(a.score??0));
+    const best = D.filter(x=>x.prog>0).sort((a,b)=>b.prog-a.prog)[0];
+    W2.p(D.length ? `Le classement combine la complétude des fiches, les points ouverts et les retards de suppression de chaque direction. ${best?`La meilleure progression revient à la <b>${esc(best.d)}</b> (+${best.prog} points).`:""}` : "Aucune direction déclarée dans l'organisation.", "ev-dirs");
+    if (D.length) W2.tbl([{h:"Rang",w:0.6,a:"c"},{h:"Direction",w:2.4},{h:"Score",w:0.9,a:"r"},{h:"Complétude",w:1,a:"r"},{h:"Points",w:0.8,a:"r"},{h:"Évolution",w:1,a:"r"}], D.map((s,i)=>[i+1, {t:s.d+(best&&best.d===s.d?" ★":"")}, {t:(s.score??0)+"/100", tone:(s.score??0)>=70?"ok":(s.score??0)>=50?"warn":"crit"}, s.compl+" %", s.al.length, s.prog==null?"—":{t:(s.prog>0?"+":"")+s.prog, tone:s.prog>0?"ok":s.prog<0?"crit":""}]));
+    /* insérer avant les annexes, puis repaginer */
+    const H = r.flow; if (!H) return r;
+    const at = H.findIndex(x=>x.includes('data-tt="Annexes"'));
+    const flow = at>=0 ? [...H.slice(0,at), ...W2.H, ...H.slice(at)] : [...H, ...W2.H];
+    const dAt = r.docx.findIndex(x=>x[0]==="h2" && x[1]==="Annexes");
+    const docx = dAt>0 ? [...r.docx.slice(0,dAt-1), ...W2.B, ...r.docx.slice(dAt-1)] : [...r.docx, ...W2.B];
+    return {...r, body:ar2Paginate(flow, r.meta), docx, flow};
+  } catch(e){ console.error(e); return r; }
+};
+
+/* ================= 2026.12.30 : décrire un traitement à Argos, avenant au contrat, réponse d'accès préremplie ================= */
+
+/* ---------- 1. Décrire un traitement en quelques phrases ---------- */
+const KW105 = {
+  personnes:[[/salari|collaborat|employe|agents?\b|personnel/,"Salariés"],[/candidat|recrut/,"Candidats"],[/stagiaire|alternant|apprenti/,"Stagiaires et alternants"],[/interim|prestataire externe|sous-traitant humain/,"Intérimaires et prestataires"],[/client|abonne|usager|voyageur/,"Clients"],[/prospect/,"Prospects"],[/fournisseur/,"Fournisseurs"],[/partenaire/,"Partenaires"],[/visiteur/,"Visiteurs des locaux"],[/utilisateur|internaute|application mobile|site web/,"Utilisateurs du site ou de l'application"]],
+  donnees:[[/\bnom\b|prenom|identite|identifiant|matricule/,"État civil, identité, identifiants"],[/e-?mail|courriel|adresse|telephone|coordonnee/,"Coordonnées"],[/image|photo|video|camera|drone|voix|enregistrement/,"Images, photos, vidéos, voix"],[/geoloc|gps|localisation|position/,"Données de localisation"],[/\bip\b|logs?\b|connexion|journaux/,"Données de connexion (adresse IP, logs…)"],[/iban|rib|bancaire|carte bancaire|paiement/,"Coordonnées bancaires et moyens de paiement"],[/\bnir\b|securite sociale/,"Numéro de sécurité sociale (NIR)"],[/salaire|paie|remuneration|financ|facture/,"Informations économiques et financières"],[/\bcv\b|diplome|carriere|formation professionnelle/,"Vie professionnelle (CV, formation, carrière…)"],[/absence|conge|temps de travail|horaire|pointage/,"Temps de travail, congés et absences"],[/badge|acces aux locaux|controle d.acces/,"Accès aux locaux"],[/vehicule|permis|immatriculation/,"Véhicule et permis de conduire"],[/evaluation|entretien annuel|notation|test/,"Évaluations, tests et appréciations"],[/piece d.identite|passeport|titre de sejour/,"Pièces d'identité et titres de séjour"]],
+  sensibles:[[/sante|medical|maladie|handicap|mutuelle/,"Données de santé"],[/biometr|empreinte|reconnaissance faciale/,"Données biométriques"],[/syndica/,"Appartenance syndicale"],[/religi/,"Convictions religieuses ou philosophiques"]],
+  autresPers:[[/riverain|passant|public|tiers/,"Riverains et tiers présents sur les lieux"]]
+};
+const PROV105 = [[/\baws\b|amazon web/,"AWS","hors_ue","États-Unis"],[/azure|microsoft|office 365|teams|sharepoint/,"Microsoft","hors_ue","États-Unis"],[/google|gmail|workspace/,"Google","hors_ue","États-Unis"],[/salesforce/,"Salesforce","hors_ue","États-Unis"],[/mailchimp/,"Mailchimp","hors_ue","États-Unis"],[/\bzoom\b/,"Zoom","hors_ue","États-Unis"],[/slack/,"Slack","hors_ue","États-Unis"],[/dropbox/,"Dropbox","hors_ue","États-Unis"],[/workday/,"Workday","hors_ue","États-Unis"],[/\bovh/,"OVHcloud","france","France"],[/scaleway/,"Scaleway","france","France"],[/outscale/,"Outscale","france","France"],[/\bsap\b/,"SAP","ue","Allemagne"],[/oracle/,"Oracle","hors_ue","États-Unis"]];
+function parse105(text){
+  const raw = String(text||"").trim(); const q = norm2(raw); const d = blankOf("traitements"); const got = [];
+  const sentences = raw.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const mN = raw.match(/(?:traitement|fiche)\s*(?:de|du|des|pour|sur|:)?\s*(?:la|le|les|l')?\s*([^.,;:]{4,70})/i);
+  const fins0 = sentences.map(s=>(s.match(/\b(?:pour|afin de|afin d'|permet de)\s+([^.;,]{4,60})/i)||[])[1]).filter(Boolean);
+  const verbe = (sentences[0]||"").match(/\b(?:utilise|utilisent|utilisons|gère|gèrent|collecte|collectent|traite|traitent)\s+(?:des|les|un|une)?\s*([^.;,]{3,40}?)\s+(?:pour|afin)/i);
+  d.nom = (mN ? mN[1] : fins0[0] ? fins0[0].replace(/\s+(afin|pour|et)\b.*$/i,"") + (verbe ? ` (${verbe[1]})` : "") : sentences[0]||raw).replace(/^(on|nous)\s+(utilise|utilisons|fait|faisons|gere|gerons)\s+/i,"").replace(/^(des|les|la|le|un|une)\s+/i,"").trim().slice(0,70);
+  d.nom = d.nom.charAt(0).toUpperCase() + d.nom.slice(1); got.push("nom");
+  const dir = orgDirections().find(x=>{ const n = norm2(x); return n.length>2 && q.includes(n); }); if (dir){ d.service = dir; got.push("direction"); }
+  const pick = (L, test) => [...new Set(L.filter(([re])=>re.test(q)).map(x=>x[1]))];
+  d.personnes = pick(KW105.personnes); if (d.personnes.length) got.push("personnes");
+  const ap = pick(KW105.autresPers); if (ap.length){ d.personnesAutres = ap.join(", "); got.push("autres personnes"); }
+  d.donnees = pick(KW105.donnees); if (d.donnees.length) got.push("données");
+  d.sensibles = pick(KW105.sensibles); if (d.sensibles.length) got.push("données sensibles");
+  const fins = sentences.filter(s=>/\b(pour|afin d|servir|objectif|permet)/i.test(s)).map(s=>s.replace(/^.*?\b(pour|afin de|afin d'|servir à|permet de)\s*/i,"").replace(/[.!?]$/,"").trim()).filter(s=>s.length>5).slice(0,3);
+  const base = /consentement|accord|opt.?in/.test(q) ? "consentement" : /obligation|legal|code du travail|loi\b|urssaf|fiscal/.test(q) ? "obligation_legale" : /contrat|commande|abonnement/.test(q) ? "contrat" : /securite|surete|video|inspection|maintenance|statist|fraude|amelior/.test(q) ? "interet_legitime" : "";
+  if (fins.length || d.nom){ d.finalitesL = (fins.length?fins:[d.nom]).map(f=>({f:f.charAt(0).toUpperCase()+f.slice(1), b:base, j:""})); d.finalites = d.finalitesL.map(x=>x.f).join("\n"); d.baseLegale = base; got.push("finalités"); }
+  const st = []; PROV105.forEach(([re,nom,heb,lieu])=>{ if (re.test(q)) st.push({nom, role:"", heb, lieu, contrat:"", gar:""}); });
+  items("soustraitants").forEach(s=>{ const n = norm2(s.nom); if (n.length>2 && q.includes(n) && !st.some(x=>norm2(x.nom)===n)) st.push({nom:s.nom, role:s.prestation||"", heb:s.horsUE?"hors_ue":"", lieu:s.pays||"", contrat:s.contrat==="signe"?"oui":"", gar:s.garanties||""}); });
+  if (st.length){ d.stL = st; d.sousTraitants = st.map(x=>x.nom).join(", "); got.push("prestataires"); }
+  const hors = st.filter(x=>x.heb==="hors_ue"); if (hors.length || /etats.unis|\busa?\b|hors (de l.)?(ue|union)|inde|chine/.test(q)){ d.transfertHorsUE = true; d.transfertPays = [...new Set(hors.map(x=>x.lieu).filter(Boolean))].join(", ") || (q.match(/etats.unis/) ? "États-Unis" : ""); got.push("transfert hors UE"); }
+  const mC = raw.match(/(\d+)\s*(ans?|mois|jours?|semaines?)\b/i); if (mC){ const ctx = raw.slice(Math.max(0,mC.index-60), mC.index+40); if (/conserv|gard|stock|archiv|supprim|efface|pendant|dur/i.test(ctx)){ d.conservation = `${mC[1]} ${mC[2]}`; got.push("conservation"); } }
+  const sec = []; if (/chiffr/.test(q)) sec.push(SECURITE.find(x=>x==="Chiffrement des données") || SECURITE.find(x=>/chiffr/i.test(x))); if (/mot de passe|authentif|mfa|double facteur/.test(q)) sec.push(...SECURITE.filter(x=>/authentif|mot de passe/i.test(x)).slice(0,1)); if (/sauvegard|backup/.test(q)) sec.push(...SECURITE.filter(x=>/sauvegard/i.test(x)).slice(0,1)); if (/habilitation|acces restreint|droits d.acces/.test(q)) sec.push(...SECURITE.filter(x=>/habilitation|droits d'accès|accès/i.test(x)).slice(0,1));
+  if (sec.length){ d.securite = [...new Set(sec)]; got.push("sécurité"); }
+  d.notes = `Description donnée à ${argos()} le ${fmtD(today())} : ${raw}`;
+  return {d, got};
+}
+function dlg105(pre){
+  let d = document.getElementById("dc105"); if (!d){ d = document.createElement("dialog"); d.id = "dc105"; d.className = "ask65 dc105"; document.body.appendChild(d); }
+  d.innerHTML = `<form method="dialog"><span class="b90-n">${esc(argos())}</span><h2>Décrivez le traitement, je remplis la fiche</h2>
+    <p>Quelques phrases suffisent : à quoi servent les données, qui est concerné, quelles données, quels prestataires, combien de temps on les garde.</p>
+    <textarea name="t" rows="6" required placeholder="Ex. : La direction des Opérations utilise des drones pour inspecter les voies. Les images peuvent montrer des riverains ; elles sont stockées chez AWS et gardées 2 ans, chiffrées.">${esc(pre||"")}</textarea>
+    <div class="ask65-a"><button type="button" class="btn" data-x>Annuler</button><button type="submit" class="btn primary">Préremplir la fiche</button></div></form>`;
+  d.querySelector("[data-x]").onclick = () => d.close();
+  d.querySelector("form").onsubmit = e => { e.preventDefault(); const v = new FormData(e.target).get("t"); d.close(); fill105(v); };
+  d.showModal(); setTimeout(()=>d.querySelector("textarea")?.focus(), 30);
+}
+function fill105(text){
+  if (!W()) return toast("Lecture seule.");
+  const {d, got} = parse105(text);
+  startEdit("traitements", d);
+  setTimeout(()=>say78({title:`J'ai prérempli ${got.length} rubrique${got.length>1?"s":""}`, text:"Relisez la fiche, complétez ce qui manque puis enregistrez-la. Votre description est conservée dans les notes.", lines:got.map(g=>`Rubrique remplie : ${g}`)}), 500);
+}
+const RE105 = /^(cree|creer|ajoute|ajouter|declare|declarer|nouvelle fiche|nouveau traitement|decris|remplis)\b.*\b(fiche|traitement)|^(fiche|traitement)\s*:/;
+const _ask95_105 = ask95;
+ask95 = async function(text){ const q = norm2(text); if (RE105.test(q)){ document.getElementById("cn90")?.remove(); const body = String(text).includes(":") ? String(text).replace(/^[^:]*:\s*/,"") : ""; return body.length>40 ? fill105(body) : dlg105(""); } return _ask95_105.apply(this, arguments); };
+CMDS.push(["Décrire un traitement à Argos", "Quelques phrases, Argos préremplit la fiche", "dc105", {}, "nouvelle fiche traitement decrire argos remplir automatiquement saisie conversation"]);
+Object.assign(lot30Actions, {"dc105"(){ dlg105(""); }});
+const _render105 = render;
+render = function(){ const r = _render105.apply(this, arguments);
+  try { if (S.view==="list" && S.mod==="traitements" && W()){ const A = document.querySelector("#main .head .actions"); if (A && !A.querySelector("[data-action=dc105]")) A.insertAdjacentHTML("afterbegin", `<button class="btn" data-action="dc105" title="Décrivez le traitement en quelques phrases, Argos remplit la fiche">${I.spark||I.plus}Décrire à ${esc(argos())}</button>`); } } catch(e){}
+  return r; };
+
+/* ---------- 2. Avenant au contrat pour les clauses manquantes ---------- */
+const CL105 = {
+  objet:"Le Sous-traitant est autorisé à traiter pour le compte du Responsable du traitement les données à caractère personnel nécessaires à la fourniture du service décrit au contrat. L'annexe 1 précise la nature et la finalité du traitement, sa durée, les catégories de données et de personnes concernées.",
+  instructions:"Le Sous-traitant traite les données uniquement sur instruction documentée du Responsable du traitement, y compris en ce qui concerne les transferts vers un pays tiers. S'il considère qu'une instruction constitue une violation du RGPD, il en informe immédiatement le Responsable du traitement.",
+  confid:"Le Sous-traitant veille à ce que les personnes autorisées à traiter les données s'engagent à respecter la confidentialité ou soient soumises à une obligation légale appropriée de confidentialité, et reçoivent la formation nécessaire.",
+  securite:"Le Sous-traitant met en œuvre les mesures techniques et organisationnelles appropriées prévues à l'article 32 du RGPD, décrites en annexe 2 : chiffrement, contrôle des accès, journalisation, sauvegardes, tests réguliers de leur efficacité.",
+  sst:"Le Sous-traitant ne recrute pas d'autre sous-traitant sans l'autorisation écrite préalable du Responsable du traitement. Il l'informe de tout changement envisagé, lui laissant la possibilité d'émettre des objections, et impose au sous-traitant ultérieur les mêmes obligations.",
+  droits:"Le Sous-traitant aide le Responsable du traitement, par des mesures appropriées, à répondre aux demandes d'exercice des droits des personnes concernées, et lui transmet sans délai toute demande reçue directement.",
+  assist:"Le Sous-traitant aide le Responsable du traitement à garantir le respect des obligations des articles 32 à 36 du RGPD : sécurité, notification des violations, analyses d'impact et consultation préalable de l'autorité de contrôle.",
+  violation:"Le Sous-traitant notifie au Responsable du traitement toute violation de données à caractère personnel dans un délai maximal de 24 heures après en avoir pris connaissance, avec toutes les informations utiles à la notification à l'autorité de contrôle.",
+  fin:"Au terme de la prestation, le Sous-traitant, au choix du Responsable du traitement, supprime toutes les données ou les lui renvoie, et détruit les copies existantes, sauf obligation légale de conservation. Il en fournit une attestation écrite.",
+  audit:"Le Sous-traitant met à la disposition du Responsable du traitement toutes les informations nécessaires pour démontrer le respect de ses obligations, et permet la réalisation d'audits, y compris des inspections, par le Responsable du traitement ou un auditeur mandaté.",
+  transferts:"Aucun transfert de données hors de l'Union européenne n'est réalisé sans l'accord écrit préalable du Responsable du traitement et sans les garanties appropriées de l'article 46 du RGPD (clauses contractuelles types de la Commission, décision 2021/914).",
+  localisation:"Les données sont hébergées dans des centres de données situés dans l'Union européenne. Toute modification de la localisation est soumise à l'accord écrit préalable du Responsable du traitement."
+};
+async function avenant105(id){
+  const st = S.data.soustraitants.get(id); const A = st?.analyseContrat; if (!A) return;
+  const miss = ART28.filter(([k])=>!A.ok.includes(k)); if (!miss.length) return toast("Toutes les clauses sont présentes : pas d'avenant nécessaire.");
+  const o = docOrg();
+  const B = [["h1", `Avenant relatif à la protection des données`], ["p", `Contrat avec ${st.nom} · rédigé par ${argos()} le ${fmtD(today())} à partir de l'analyse du contrat (${A.fichier||"texte collé"})`, "sub"],
+    ["p", `Entre ${o.rs}, ${o.adr}, représentée par ${o.rep}, ci-après « le Responsable du traitement », et ${st.nom}${st.adresse?`, ${st.adresse}`:""}, ci-après « le Sous-traitant ».`],
+    ["p", `Le présent avenant complète le contrat conclu entre les parties afin de le mettre en conformité avec l'article 28 du règlement (UE) 2016/679 (RGPD). L'analyse du contrat a fait apparaître ${miss.length} clause${miss.length>1?"s":""} absente${miss.length>1?"s":""} ou insuffisamment précise${miss.length>1?"s":""}, ajoutée${miss.length>1?"s":""} ci-dessous.`],
+    ...miss.flatMap(([k,l],i)=>[["h2", `Article ${i+1}. ${l.replace(/\s*\([^)]*\)\s*$/,"")}`], ["p", CL105[k] || l]]),
+    ...(A.delaiViolation && A.delaiViolation>48 && A.ok.includes("violation") ? [["h2", `Article ${miss.length+1}. Délai de notification des violations`], ["p", `Le délai de notification prévu au contrat (${A.delaiViolation} heures) est ramené à 24 heures, afin de permettre au Responsable du traitement de respecter le délai de 72 heures prévu à l'article 33 du RGPD.`]] : []),
+    ["h2", "Dispositions finales"], ["p", "Les autres stipulations du contrat demeurent inchangées. En cas de contradiction, le présent avenant prévaut pour ce qui concerne la protection des données personnelles."],
+    ["p", "Fait en deux exemplaires, le ……………………   Pour le Responsable du traitement :   Pour le Sous-traitant :", "note"]];
+  try { const b = await docxFrom(B, {title:`Avenant RGPD ${st.nom}`}); await save(`avenant-rgpd-${slug(st.nom)}-${today()}.docx`, b); toast(`Avenant rédigé : ${miss.length} clause${miss.length>1?"s":""} ajoutée${miss.length>1?"s":""}`); } catch(e){ writeError(e); }
+}
+const _scp105 = stContratPanel;
+stContratPanel = function(t){ const h = _scp105.apply(this, arguments); const A = t.analyseContrat; if (!A) return h;
+  const miss = ART28.filter(([k])=>!A.ok.includes(k)).length; if (!miss) return h;
+  const btn = `<div class="actions" style="margin-top:10px"><button class="btn sm primary" data-action="av105" data-id="${esc(t._id)}">${I.dl}${esc(argos())} rédige l'avenant (${miss} clause${miss>1?"s":""} manquante${miss>1?"s":""})</button></div>`;
+  const i = h.lastIndexOf("</section>"); return i>=0 ? h.slice(0,i) + btn + h.slice(i) : h + btn; };
+Object.assign(lot30Actions, {"av105"(el){ avenant105(el.dataset.id || S.selId); }});
+
+/* ---------- 3. La réponse à une demande d'accès est préremplie depuis les fiches ---------- */
+function demTrts105(d){
+  let L = arr(d.traitementIds).map(id=>S.data.traitements.get(id)).filter(Boolean);
+  if (!L.length){ const q = norm2(`${d.qualite||""} ${d.objet||""}`); const P = KW105.personnes.filter(([re])=>re.test(q)).map(x=>x[1]); if (P.length) L = liveTrt().filter(t=>arr(t.personnes).some(p=>P.includes(p))); }
+  return L;
+}
+const _dra105 = docRepAcces;
+docRepAcces = function(id){
+  const B = _dra105.apply(this, arguments); const d = docDem(id); const L = demTrts105(d); if (!L.length) return B;
+  const uniq = a => [...new Set(a.filter(Boolean))];
+  const fin = uniq(L.flatMap(t=>finL(t).map(r=>r.f))).join(" ; ");
+  const cat = uniq(L.flatMap(t=>[...arr(t.donnees), t.donneesAutres])).join(", ");
+  const dest = uniq(L.flatMap(t=>[t.destinatairesInternes, t.destinatairesExternes, ...arr(t.stL).map(r=>r.nom)])).join(", ") || `les services internes en charge de ces traitements (${uniq(L.map(t=>dirLabel(t))).join(", ")||"direction concernée"})`;
+  const hors = L.filter(t=>t.transfertHorsUE); const gar = hors.length ? uniq(hors.map(t=>`${t.transfertPays||"pays tiers"} (${t.transfertGaranties||"clauses contractuelles types"})`)).join(", ") : "aucun transfert hors de l'Union européenne";
+  const dur = uniq(L.map(t=>t.conservation ? `${t.nom} : ${t.conservation}` : "")).join(" ; ");
+  const src = uniq(L.map(t=>t.source)).join(" ; ");
+  const auto = L.some(t=>t.decisionAuto) ? "une décision automatisée est mise en œuvre pour certains traitements ; vous pouvez demander une intervention humaine" : "aucune décision automatisée";
+  const rep = s => s.replace("[finalités]", fin||"[finalités]").replace("[catégories]", cat||"[catégories]").replace("[destinataires]", dest||"[destinataires]").replace("[garanties]", gar).replace("[durées]", dur||"[durées]").replace("[source]", src||"les données ont été collectées directement auprès de vous").replace("[aucune / préciser]", auto);
+  return B.map(b=>Array.isArray(b) && b[0]==="ul" && Array.isArray(b[1]) ? [b[0], b[1].map(rep), ...b.slice(2)] : (Array.isArray(b) && typeof b[1]==="string" ? [b[0], rep(b[1]), ...b.slice(2)] : b));
+};
+
+/* ================= 2026.12.30 : simulation de contrôle CNIL, dossier de contrôle en un clic, tableau de bord de la direction ================= */
+
+/* ---------- 1. Simulation de contrôle CNIL ---------- */
+const SIM106_KEY = "egide-sim106";
+const pickN106 = (L, n) => [...L].sort(()=>Math.random()-.5).slice(0, n);
+function sim106Questions(){
+  const Q = []; const T = liveTrt().filter(t=>!t.exemple); const sc = scoreInfo();
+  Q.push({q:"Pouvez-vous me présenter votre registre des activités de traitement ?", ok:T.length>0 && (sc.avg??0)>=80, proof:T.length?`${T.length} traitements, complétés à ${sc.avg??0} % en moyenne`:"Aucun traitement au registre", fix:"Compléter les fiches du registre (objectif 90 %)", go:()=>{ S.mod="traitements"; go("list"); }});
+  Q.push({q:"Qui est votre délégué à la protection des données, et a-t-il été déclaré à la CNIL ?", ok:!!(S.org.dpoNom && S.org.dpoNumero), proof:S.org.dpoNom?`${S.org.dpoNom}${S.org.dpoNumero?`, désignation n° ${S.org.dpoNumero}`:", numéro de désignation CNIL non renseigné"}`:"DPO non renseigné", fix:"Renseigner le DPO et son numéro de désignation dans Organisation", go:()=>go("org")});
+  pickN106(T.filter(t=>t.role!=="soustraitant"), 2).forEach(t=>{ const r = pjReqs(t).find(x=>x.k==="information");
+    Q.push({q:`Montrez-moi comment les personnes sont informées pour le traitement « ${t.nom} ».`, ok:!!r?.ok, proof:r?.ok?"Mention d'information jointe à la fiche":"Aucune mention d'information jointe", fix:`Joindre la mention d'information à ${t.ref}`, go:()=>{ S.mod="traitements"; S.selId=t._id; go("detail"); }}); });
+  const ST = items("soustraitants").filter(s=>!s.exemple && s.statut!=="termine");
+  pickN106(ST, 1).forEach(s=>{ const A = s.analyseContrat; const ess = ART28.filter(x=>x[3]); const essOk = A ? ess.filter(x=>A.ok.includes(x[0])).length : 0;
+    Q.push({q:`Montrez-moi le contrat qui vous lie à ${s.nom} et ses clauses de l'article 28.`, ok:s.contrat==="signe" && stProven(s) && (!A || essOk===ess.length), proof:[s.contrat==="signe"?"contrat déclaré signé":"contrat non signé", stProven(s)?"pièce jointe":"aucune pièce jointe", A?`${essOk}/${ess.length} clauses obligatoires repérées`:"contrat non analysé"].join(" · "), fix:`Joindre et analyser le contrat de ${s.nom}`, go:()=>{ S.mod="soustraitants"; S.selId=s._id; go("detail"); }}); });
+  const risk = T.filter(t=>t.aipd==="requise" || arr(t.sensibles).length);
+  const miss = T.filter(t=>t.aipd==="requise" && !linkedTo("aipd",t._id).length);
+  Q.push({q:"Quels traitements présentent un risque élevé, et avez-vous réalisé les analyses d'impact correspondantes ?", ok:!miss.length, proof:risk.length?`${risk.length} traitement${risk.length>1?"s":""} à risque, ${miss.length} AIPD manquante${miss.length>1?"s":""}`:"Aucun traitement identifié à risque élevé", fix:"Lancer les AIPD manquantes", go:()=>{ S.mod="aipd"; go("list"); }});
+  const V = items("violations"); const vp = (typeof pjItems==="function"?pjItems():[]).some(p=>/violation|incident/i.test(p.nom||""));
+  Q.push({q:"Tenez-vous un registre des violations de données, et avez-vous une procédure ?", ok:V.length>0 || vp, proof:V.length?`${V.length} incident${V.length>1?"s":""} documenté${V.length>1?"s":""} dans le registre`:vp?"Procédure de gestion des violations jointe":"Ni incident consigné ni procédure jointe", fix:"Joindre la procédure de gestion des violations (modèle disponible dans Documents)", go:()=>go("docs")});
+  const C = items("conservation"); const late = C.filter(c=>isLive("conservation",c) && c.echeance && c.echeance<today());
+  Q.push({q:"Comment vous assurez-vous que les données sont supprimées à l'issue de leur durée de conservation ?", ok:C.length>0 && !late.length, proof:C.length?`${C.length} règle${C.length>1?"s":""} de suppression pilotée${C.length>1?"s":""}, ${late.length} en retard`:"Aucune échéance de suppression pilotée", fix:"Programmer et tenir les suppressions", go:()=>{ S.mod="conservation"; go("list"); }});
+  const D = items("demandes").filter(d=>!MODS.demandes.closed.includes(d.statut) && echeanceDDR(d) && echeanceDDR(d)<today());
+  Q.push({q:"Comment traitez-vous les demandes d'exercice des droits, et dans quels délais ?", ok:!D.length, proof:D.length?`${D.length} demande${D.length>1?"s":""} hors délai`:`${items("demandes").length} demande${items("demandes").length>1?"s":""} suivie${items("demandes").length>1?"s":""}, aucune hors délai`, fix:"Répondre aux demandes en retard", go:()=>{ S.mod="demandes"; go("list"); }});
+  const fo = items("formations").filter(f=>f.statut==="realisee" && f.date && f.date>=addDays(-365)); const rs = [...(S.results||new Map()).values()].length;
+  Q.push({q:"Comment vos collaborateurs sont-ils sensibilisés à la protection des données ?", ok:fo.length>0 || rs>0, proof:fo.length||rs?`${fo.length} session${fo.length>1?"s":""} sur 12 mois, ${rs} résultat${rs>1?"s":""} de formation à distance`:"Aucune sensibilisation tracée sur 12 mois", fix:"Planifier une session de sensibilisation", go:()=>{ S.mod="formations"; go("list"); }});
+  const H = T.filter(t=>t.transfertHorsUE);
+  if (H.length){ const t = pickN106(H,1)[0]; const r = pjReqs(t).find(x=>x.k==="transfert");
+    Q.push({q:`Le traitement « ${t.nom} » implique un transfert hors de l'Union. Sur quelle garantie repose-t-il ?`, ok:!!t.transfertGaranties && !!r?.ok, proof:`${t.transfertGaranties?`Garantie déclarée : ${t.transfertGaranties}`:"Aucune garantie déclarée"} · ${r?.ok?"documentation jointe":"aucune documentation jointe"}`, fix:`Documenter le transfert de ${t.ref} (Argos peut le rédiger)`, go:()=>{ S.mod="traitements"; S.selId=t._id; go("detail"); }}); }
+  return Q;
+}
+function sim106(){
+  const Q = sim106Questions(); let i = 0; const res = [];
+  let d = document.getElementById("sim106"); if (!d){ d = document.createElement("dialog"); d.id = "sim106"; d.className = "ask65 sim106"; document.body.appendChild(d); }
+  const step = () => {
+    if (i >= Q.length) return end();
+    const x = Q[i];
+    d.innerHTML = `<form method="dialog"><button type="button" class="ar2d-x" data-x aria-label="Fermer">${I.close}</button><span class="sim-k">Simulation de contrôle CNIL · question ${i+1} sur ${Q.length}</span>
+      <div class="sim-bar"><i style="width:${Math.round(100*i/Q.length)}%"></i></div>
+      <div class="sim-q"><span class="sim-who">Le contrôleur</span><p>« ${esc(x.q)} »</p></div>
+      <div class="sim-a" hidden><span class="sim-who">${esc(argos())} vérifie dans Égide</span><p class="sim-r ${x.ok?"ok":"ko"}"><b>${x.ok?"Preuve trouvée":"Preuve insuffisante"}</b>${esc(x.proof)}</p>${x.ok?"":`<p class="muted">À faire : ${esc(x.fix)}</p>`}</div>
+      <div class="ask65-a"><button type="button" class="btn" data-x>Arrêter</button><button type="button" class="btn primary" data-v>Vérifier</button></div></form>`;
+    d.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ d.close(); });
+    d.querySelector("[data-v]").onclick = function(){ const a = d.querySelector(".sim-a"); if (a.hidden){ a.hidden = false; res.push(x); this.textContent = i+1<Q.length ? "Question suivante" : "Voir le résultat"; } else { i++; step(); } };
+  };
+  const end = () => {
+    const ok = res.filter(x=>x.ok).length, n = res.length, pc = Math.round(100*ok/Math.max(1,n));
+    const H = LS33.get(SIM106_KEY, []); const prev = H[H.length-1]; H.push({date:today(), ok, n, pc}); LS33.set(SIM106_KEY, H.slice(-24));
+    const ko = res.filter(x=>!x.ok);
+    d.innerHTML = `<form method="dialog"><button type="button" class="ar2d-x" data-x aria-label="Fermer">${I.close}</button><span class="sim-k">Simulation de contrôle CNIL · résultat</span>
+      <div class="sim-res ${pc>=80?"ok":pc>=50?"warn":"ko"}"><b>${ok}/${n}</b><span>${pc>=80?"Vous êtes prêt pour un contrôle":pc>=50?"Prêt en partie : quelques preuves manquent":"Des preuves essentielles manquent"}${prev?` · ${pc-prev.pc>=0?"+":""}${pc-prev.pc} points depuis la simulation du ${fmtD(prev.date)}`:""}</span></div>
+      ${ko.length?`<h3>À corriger avant un vrai contrôle</h3><ul class="sim-ko">${ko.map((x,j)=>`<li><span>${esc(x.fix)}</span><button type="button" class="lnk" data-go="${j}">Corriger ›</button></li>`).join("")}</ul>`:`<p>Toutes les preuves demandées sont dans Égide.</p>`}
+      <p class="muted">Les questions changent à chaque simulation : relancez-la après vos corrections.</p>
+      <div class="ask65-a">${ko.length&&W()?`<button type="button" class="btn" data-plan>Inscrire au plan d'actions</button>`:""}<button type="button" class="btn primary" data-x>Fermer</button></div></form>`;
+    d.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>d.close());
+    d.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ d.close(); ko[+b.dataset.go].go(); });
+    d.querySelector("[data-plan]")?.addEventListener("click", async ()=>{ d.close(); let m = 0; for (const x of ko){ if (items("actions").some(a=>a.statut!=="fait" && a.titre===x.fix)) continue; const a = blankOf("actions"); Object.assign(a, {titre:x.fix, description:`Écart relevé lors de la simulation de contrôle CNIL du ${fmtD(today())} : « ${x.q} » ${x.proof}.`, statut:"a_faire", priorite:"haute", echeance:addDays(30), origine:"simulation", responsable:S.org.dpoNom||""}); const id = S.db.collection("actions").doc().id; a.ref = nextRef("actions"); a.dateCreation = new Date().toISOString(); await persist("actions", id, a, "Écart relevé par la simulation de contrôle CNIL"); m++; } toast(`${m} action${m>1?"s":""} inscrite${m>1?"s":""} au plan d'actions`); render(); });
+  };
+  step(); d.showModal();
+}
+
+/* ---------- 2. Dossier de contrôle en un clic ---------- */
+async function csv106(mod){
+  const prevMod = S.mod, prevSave = save; let out = "";
+  try { S.mod = mod; save = async (n, data) => { out = typeof data==="string" ? data : await data.text(); }; await exportCSVMod(); } finally { save = prevSave; S.mod = prevMod; }
+  return out;
+}
+async function dossier106(){
+  const end = think89("Je constitue le dossier de contrôle…");
+  try {
+    const F = []; const T = today(); const org = S.org.raisonSociale||"Organisme";
+    const r = ar2Build({mode:"date", from:ar2Periods()[0].from, to:T});
+    F.push(["01-rapport-du-dpo.html", arDoc(r)]);
+    const M = [["02-registre-des-traitements.csv","traitements"],["03-sous-traitants.csv","soustraitants"],["04-analyses-d-impact.csv","aipd"],["05-violations-de-donnees.csv","violations"],["06-demandes-d-exercice-des-droits.csv","demandes"],["07-durees-de-conservation.csv","conservation"],["08-plan-d-actions.csv","actions"],["09-formations.csv","formations"]];
+    for (const [n,m] of M.filter(([,m])=>MODS[m])) F.push([n, await csv106(m)]);
+    if (typeof allDec87==="function") F.push(["10-decisions-du-dpo.csv", "\ufeff"+[["Date","Nature","Objet","Décision","Justification"].join(";"), ...allDec87().map(d=>[d.date, DT87?.[d.type]||d.type, d.objet, d.decision, d.motif].map(csvCell).join(";"))].join("\r\n")]);
+    const P = (typeof pjItems==="function" ? pjItems() : []).filter(p=>!p.exemple); const idx = [["Fichier","Catégorie","Dossier","Ajoutée le","Description"].join(";")]; let size = 0, skip = 0; const used = new Set();
+    for (const p of P){ try { const b = await pjBlob(p); if (!b || size + b.size > 150*1048576){ skip++; continue; } size += b.size;
+        let name = `11-pieces/${slug(PJ_CATS[p.categorie]||p.categorie||"autre")}/${String(p.nom||"piece").replace(/[\\/:*?"<>|]/g,"_")}`; while (used.has(name)) name = name.replace(/(\.[^.]*)?$/, m=>"-2"+m); used.add(name);
+        F.push([name, new Uint8Array(await b.arrayBuffer())]);
+        const rec = p.mod && S.data[p.mod]?.get(p.recId); idx.push([name, PJ_CATS[p.categorie]||p.categorie, rec?`${rec.ref||""} ${titleOf(p.mod,rec)||""}`:"", String(p.ajouteLe||"").slice(0,10), p.desc||""].map(csvCell).join(";")); } catch(e){ skip++; } }
+    F.push(["11-pieces/index-des-pieces.csv", "\ufeff"+idx.join("\r\n")]);
+    F.unshift(["00-LISEZ-MOI.txt", `Dossier de contrôle RGPD · ${org}\nConstitué par ${argos()} dans Égide le ${fmtD(T)}.\n\n01  Rapport du DPO à la date du dossier (ouvrir dans un navigateur, imprimer en PDF si besoin)\n02-09  Registre et dossiers de conformité au format tableur (CSV, séparateur point-virgule)\n10  Décisions du DPO\n11  Pièces justificatives classées par catégorie, avec leur index${skip?`\n\n${skip} pièce(s) n'ont pas pu être ajoutées (fichier introuvable ou dossier trop volumineux).`:""}\n\nDélégué à la protection des données : ${S.org.dpoNom||"—"} ${S.org.dpoEmail||""}\n`]);
+    const z = zipStore(F); const blob = new Blob([z], {type:"application/zip"});
+    end(); await save(`${slugOrg()}-dossier-controle-rgpd-${T}.zip`, blob);
+    toast(`Dossier de contrôle prêt : ${F.length} fichiers dont ${P.length-skip} pièces`);
+  } catch(e){ end(); console.error(e); toast("Le dossier n'a pas pu être constitué."); }
+}
+
+/* ---------- 3. Tableau de bord de la direction : tendance sur 12 mois et une page PDF ---------- */
+function trend106(){
+  const H = [...(S.hist||new Map()).values()].sort((a,b)=>a.mois.localeCompare(b.mois)); const cur = histNow(); if (!H.some(r=>r.mois===cur.mois)) H.push(cur);
+  return H.slice(-12);
+}
+function spark106(H){
+  if (H.length<2) return `<p class="muted">La tendance s'affichera dès le deuxième mois d'utilisation : Égide enregistre le score chaque mois.</p>`;
+  const W = 560, Hh = 120, P = 24; const xs = i => P + i*(W-2*P)/(H.length-1), ys = v => Hh-P - (v/100)*(Hh-2*P);
+  const pts = H.map((r,i)=>`${xs(i).toFixed(1)},${ys(r.score).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="dg106-sv" role="img" aria-label="Évolution du score sur ${H.length} mois">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="4" y="${ys(v)+4}" font-size="10" fill="var(--muted)">${v}</text>`).join("")}
+    <polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${H.map((r,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(r.score).toFixed(1)}" r="3.5" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"><title>${MOIS104(r.mois)} : ${r.score}/100</title></circle>`).join("")}
+    ${H.map((r,i)=>i%Math.ceil(H.length/6)===0||i===H.length-1?`<text x="${xs(i).toFixed(1)}" y="${Hh-4}" font-size="10" text-anchor="middle" fill="var(--muted)">${ar2Months[+r.mois.slice(5,7)-1].slice(0,4)}.</text>`:"").join("")}</svg>`;
+}
+const _vDir106 = vDirection;
+vDirection = function(){ const h = _vDir106.apply(this, arguments); const H = trend106(); const d = H.length>1 ? H[H.length-1].score - H[0].score : null;
+  const sec = `<section class="dir-tr106"><h2>Tendance sur ${H.length} mois${d!=null?` <span class="pill ${d>=0?"t-ok":"t-crit"}">${d>=0?"+":""}${d} points</span>`:""}</h2>${spark106(H)}</section>`;
+  return h.replace('<section class="dir-mat">', sec + '<section class="dir-mat">').replace('<button class="btn" data-action="dir-word">', `<button class="btn primary" data-action="dir-pdf106">${I.pdf}Une page PDF</button><button class="btn" data-action="dir-word">`); };
+function dirPdf106(){
+  pdfRun(`${slugOrg()}-tableau-de-bord-direction-${today()}.pdf`, J=>{
+    const D = matDomains(), Rk = risksTop(), Dc = decisionsDir(Rk), si = scoreInfo(), H = trend106();
+    const doc = new Pdf(J, {title:"Protection des données : tableau de bord de la direction", subtitle:[S.org.raisonSociale, `situation au ${fmtD(today())}`].filter(Boolean).join(" · "), kicker:"Une page · DPO", color:RGB.navy});
+    doc.stats([{v:(si.score??0)+"/100", l:"Score de conformité"},{v:si.crit||0, l:"Points urgents", c:RGB.crit},{v:liveTrt().length, l:"Traitements", c:RGB.navy},{v:H.length>1?`${H[H.length-1].score-H[0].score>=0?"+":""}${H[H.length-1].score-H[0].score}`:"—", l:`Évolution sur ${H.length} mois`, c:RGB.ok}]);
+    doc.callout(verdict(D, Rk), "info", "L'avis du DPO");
+    doc.h2("Les 3 risques principaux"); doc.bullets(Rk.slice(0,3).map(r=>`${r.t} : ${r.m}`));
+    doc.h2("Les 3 décisions attendues"); doc.bullets((Dc.length?Dc:[{t:"Aucune décision requise", q:""}]).slice(0,3).map(d=>`${d.t}${d.q?` (échéance : ${d.q})`:""}`));
+    if (H.length>1){ doc.h2("Évolution du score"); doc.table(H.map(r=>({h:ar2Months[+r.mois.slice(5,7)-1].slice(0,4)+".", w:1, a:"c"})), [H.map(r=>String(r.score))]); }
+    return doc; });
+}
+
+/* ---------- Points d'entrée ---------- */
+Object.assign(lot30Actions, {"sim106"(){ sim106(); }, "dos106"(){ dossier106(); }, "dir-pdf106"(){ dirPdf106(); }});
+CMDS.push(["Simuler un contrôle de la CNIL", "Argos pose les questions d'un contrôleur et vérifie les preuves", "sim106", {}, "simulation controle cnil controleur audit preuves preparation"]);
+CMDS.push(["Constituer le dossier de contrôle", "Un seul fichier zip : rapport, registre, décisions, pièces", "dos106", {}, "dossier controle cnil zip export complet pieces audit"]);
+CMDS.push(["Tableau de bord de la direction", "Score, risques, décisions et tendance sur 12 mois", "nav", {view:"direction"}, "tableau de bord direction generale une page synthese tendance"]);
+INTENTS95.unshift(
+  {id:"sim106", re:/\b(simul|controleur|controle (de la )?cnil|entrainement)/, plan(){ return {run:()=>sim106(), say:"Je joue le rôle du contrôleur de la CNIL."}; }},
+  {id:"dos106", re:/\bdossier\b.*\b(controle|cnil|audit)|\b(zip|archive complete)\b/, plan(){ return {run:()=>dossier106(), say:"Je constitue le dossier de contrôle."}; }}
+);
+EX95.splice(1, 0, "Simule un contrôle de la CNIL", "Crée une fiche : on utilise des drones pour inspecter les voies…");
+const _vPil106 = vPilotage;
+vPilotage = function(){ const h = _vPil106.apply(this, arguments); if ((S.pilTab||"dirs")!=="controle") return h;
+  const H = LS33.get(SIM106_KEY, []); const l = H[H.length-1];
+  const card = `<section class="panel sim106-c"><div class="panel-b"><div><b>Êtes-vous prêt pour un contrôle de la CNIL ?</b><span class="muted">${l?`Dernière simulation le ${fmtD(l.date)} : ${l.ok}/${l.n} preuves trouvées.`:"Argos joue le rôle du contrôleur et vérifie que chaque preuve est dans Égide."}</span></div><div class="actions"><button class="btn primary" data-action="sim106">${I.spark||I.check}Simuler un contrôle</button><button class="btn" data-action="dos106">${I.dl}Dossier de contrôle (zip)</button></div></div></section>`;
+  const i = h.indexOf('<section class="panel'); return i>=0 ? h.slice(0,i) + card + h.slice(i) : h + card; };
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
