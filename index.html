@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Égide · version 2026.12.28-e
+  Égide · version 2026.12.30-b
   Copyright © 2026 Assaré MONY. Tous droits réservés.
   Logiciel propriétaire : toute reproduction, modification ou diffusion sans autorisation écrite du titulaire est interdite.
   Contact : monyassarejoseph@gmail.com · Conditions complètes : fichier LICENSE et menu « Licence » de l'application.
@@ -5294,6 +5294,23 @@ details.pctl li .c100:hover{color:var(--primary)}
 .c100-add{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.86rem}
 .c100-add span{flex:1;min-width:240px}
 
+.ar2d{max-width:560px;width:calc(100vw - 32px)}
+.ar2d form{position:relative}
+.ar2d-x{position:absolute;top:12px;right:12px;all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.ar2d-x:hover{background:var(--surface-2)}.ar2d-x svg{width:18px;height:18px}
+.ar2d fieldset{border:0;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
+.ar2d legend{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ar2d fieldset>label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.ar2d fieldset>label.on{border-color:var(--primary);background:var(--primary-soft)}
+.ar2d fieldset>label input{margin-top:3px;accent-color:var(--primary)}
+.ar2d fieldset>label b{display:block;font-weight:600;color:var(--heading)}.ar2d fieldset>label small{color:var(--muted);font-size:.8rem}
+.ar2d-f{flex-direction:row!important}.ar2d-f>label{flex:1}
+.ar2d-cu{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 2px 0}.ar2d-cu label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.ar2d .ask65-b{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+
+.ar103-pv{font-size:.85rem;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:10px 12px}
+
 </style>
 
 <div class="app">
@@ -5729,7 +5746,7 @@ const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M4 17v3h16v-3"/></svg>'
 };
 
-const EGIDE_VERSION = "2026.12.28-e";
+const EGIDE_VERSION = "2026.12.30-b";
 /* ================= Référentiels ================= */
 const INFO_MODES = ["Mention sur le formulaire de collecte (papier ou en ligne)","Notice d'information remise individuellement","Politique de confidentialité sur le site internet","Affichage dans les locaux (panneaux)","Note d'information aux salariés ou intranet","Charte informatique ou règlement intérieur","Contrat, conditions générales ou bon de commande","Courriel ou courrier d'information","Information orale, avec trace écrite","Consultation ou information du CSE","Information au premier contact (collecte indirecte, art. 14)","Exception à l'information documentée (art. 14.5)"];
 const infoText = t => [...arr(t.infoModes), t.informationPersonnes?.trim()].filter(Boolean).join(" ; ");
@@ -9554,7 +9571,7 @@ function arBuild(Y, o={}){
   const n = (v, one, many) => `${v} ${v>1?many:one}`;
   const pct = (a,b) => b ? Math.round(100*a/b) : 0;
   const bars = (rows, max, color) => rows.length ? `<div class="bars">${rows.map(([l,v])=>`<div class="bar" title="${esc(l)} : ${v}"><span class="l">${esc(l)}</span><span class="t"><i style="width:${Math.max(2,100*v/(max||1)).toFixed(1)}%;${color?`--bc:${color}`:""}"></i></span><b>${v}</b></div>`).join("")}</div>` : `<div class="empty">Aucune donnée sur la période.</div>`;
-  const ring = (v, size=118, col=scol) => { const R=48, C=2*Math.PI*R; return `<div class="ring" style="--sc:${col};width:${size}px;height:${size}px"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" fill="none" stroke="#E8ECF0" stroke-width="11"/><circle cx="55" cy="55" r="${R}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-v/100)).toFixed(1)}"/></svg><div class="v"><span><b style="font-size:${Math.round(size*.26)}pt">${v}</b><small>/100</small></span></div></div>`; };
+  const ring = (v, size=118, col=scol) => { const R=48, C=2*Math.PI*R; return `<div class="ring" style="--sc:${col};width:${size}px;height:${size}px"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" fill="none" stroke="#E8ECF0" stroke-width="11"/><circle cx="55" cy="55" r="${R}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-v/100)).toFixed(1)}"/></svg><div class="v"><span><b style="font-size:${Math.round(size*(String(v).length>2?.18:.24))}pt">${v}</b><small>/100</small></span></div></div>`; };
   const meter = (l, v, hint) => `<div class="meter"><span>${esc(l)}${hint?` <span class="note">· ${esc(hint)}</span>`:""}</span><b>${v} %</b><span class="t"><i style="width:${v}%;background:${v>=80?"#1F8A52":v>=50?"#0088CE":"#B86A06"}"></i></span></div>`;
   const run = (title) => `<div class="run"><span><b>${esc(org)}</b> · Rapport annuel de conformité RGPD ${Y}</span><span>${esc(title)}</span></div>`;
   const foot = (p) => `<div class="foot"><span>Document interne · ${preview?"aperçu":"édition"} du ${fmtD(T)}</span><span>Égide · page ${p}</span></div>`;
@@ -9872,7 +9889,7 @@ function arFit(){ const b=$("#arv-body"), h=$("#arv-host"); if(!h||!b) return; c
 function arClose(){ if (ARV.editing && !confirmTwice("ar-close","Modifications non enregistrées : cliquez à nouveau sur Fermer pour les abandonner")) return; ARV.editing=false; ARV.open=false; const el=$("#arv"); el.hidden=true; el.innerHTML=""; if (!P.open && !WEL.open && !PJV.id) document.body.style.overflow=""; }
 async function arLoadArchived(Y){
   const d = S.rapports.get(String(Y)); if (!d) return null;
-  if (d.asset){ try{ const raw = LOCAL ? await LS.getAsset(d.asset) : await (await fetch("/_blob/"+d.asset)).blob(); if (raw){ const body = await raw.text(); if (body.includes('class="ar"')) return {body, preview:false, title:`Rapport annuel de conformité RGPD ${Y}`, k:d.kpis}; } }catch{} }
+  if (d.asset){ try{ const raw = LOCAL ? await LS.getAsset(d.asset) : await (await fetch("/_blob/"+d.asset)).blob(); if (raw){ const body = await raw.text(); if (body.includes('class="ar')) return {body, preview:false, title:`Rapport annuel de conformité RGPD ${Y}`, k:d.kpis}; } }catch{} }
   return null;
 }
 async function arGenerate(Y, auto){
@@ -10018,6 +10035,13 @@ function docxFrom(blocks, meta={}){
     if (k==="h1") out.push(p(t,"Title"));
     else if (k==="h2") out.push(p(t,"Heading1"));
     else if (k==="h3") out.push(p(t,"Heading2"));
+    else if (k==="raw") out.push(t);
+    else if (k==="pb") out.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+    else if (k==="tbl"){ const cols=t.cols, sum=cols.reduce((a,c)=>a+(c.w||1),0), ws=cols.map(c=>Math.round(W*(c.w||1)/sum)); const jc=c=>c.a==="r"?'<w:jc w:val="right"/>':c.a==="c"?'<w:jc w:val="center"/>':"";
+      const row=(r,head,i)=>`<w:tr>${head?'<w:trPr><w:tblHeader/></w:trPr>':'<w:trPr><w:cantSplit/></w:trPr>'}${r.map((v,j)=>cell(ws[j], `<w:p><w:pPr><w:spacing w:after="0"/>${jc(cols[j]||{})}</w:pPr>${head?run(v,'<w:b/><w:color w:val="FFFFFF"/><w:sz w:val="18"/>'):rich(v).replace(/<w:r>/g,'<w:r><w:rPr><w:sz w:val="19"/></w:rPr>').replace(/<w:rPr><w:sz w:val="19"\/><\/w:rPr><w:rPr><w:b\/><\/w:rPr>/g,'<w:rPr><w:b/><w:sz w:val="19"/></w:rPr>')}</w:p>`, head?"003865":(i%2?"F4F7FA":""))).join("")}</w:tr>`;
+      out.push(`<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:sz="4" w:color="D6DEE6"/><w:right w:val="nil"/><w:insideH w:val="single" w:sz="4" w:color="D6DEE6"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${row(cols.map(c=>c.h),true,0)}${t.rows.map((r,i)=>row(r.length===cols.length?r:[...r,...Array(cols.length-r.length).fill("")],false,i)).join("")}</w:tbl>`); out.push(p("","Corps")); }
+    else if (k==="box"){ const fill={ok:"E1F3E9",warn:"FCEFD9",crit:"FBE4E8"}[b[3]]||"EAF4FB", bc={ok:"1F8A52",warn:"B86A06",crit:"C8243D"}[b[3]]||"0088CE";
+      out.push(`<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="single" w:sz="24" w:color="${bc}"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${W}"/></w:tblGrid><w:tr>${cell(W, `<w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${run(String(t).toUpperCase(),'<w:b/><w:color w:val="003865"/><w:sz w:val="16"/>')}</w:p><w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${rich(v)}</w:p>`, fill)}</w:tr></w:tbl>`); out.push(p("","Corps")); }
     else if (k==="ul") arr(t).forEach(it=>out.push(p(it,"Puce","<w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr>")));
     else if (k==="p" && v==="sub") out.push(p(t,"Subtitle"));
     else if (k==="p" && v==="note") out.push(p(t,"Note"));
@@ -24548,7 +24572,7 @@ function build96(J, k, t){
   }
   return doc;
 }
-const md96 = (k, t) => `# ${GEN96[k].l}\n\n${t.ref||""} · ${t.nom||""}\n\nDocument rédigé par ${argos()} le ${fmtD(today())} à partir de la fiche. À relire, compléter et valider.\n\n- Finalités : ${finOf96(t).map(r=>r.f).join(" ; ")||todo96}\n- Données : ${list96(arr(t.donnees), t.donneesAutres)||todo96}\n- Personnes : ${list96(arr(t.personnes), t.personnesAutres)||todo96}\n- Conservation : ${t.conservation||todo96}\n- Transfert hors UE : ${t.transfertHorsUE?`${t.transfertPays||todo96} · ${t.transfertGaranties||todo96}`:"Non"}\n`;
+let md96 = (k, t) => `# ${GEN96[k].l}\n\n${t.ref||""} · ${t.nom||""}\n\nDocument rédigé par ${argos()} le ${fmtD(today())} à partir de la fiche. À relire, compléter et valider.\n\n- Finalités : ${finOf96(t).map(r=>r.f).join(" ; ")||todo96}\n- Données : ${list96(arr(t.donnees), t.donneesAutres)||todo96}\n- Personnes : ${list96(arr(t.personnes), t.personnesAutres)||todo96}\n- Conservation : ${t.conservation||todo96}\n- Transfert hors UE : ${t.transfertHorsUE?`${t.transfertPays||todo96} · ${t.transfertGaranties||todo96}`:"Non"}\n`;
 async function gen96(k, id, auto){
   const t = S.data.traitements.get(id); if (!t || !GEN96[k]) return 0;
   let file;
@@ -24735,6 +24759,852 @@ Object.assign(lot30Actions, {
     try { await S.db.doc("config/org").set(doc); S.org = doc; toastUndo(`${U.length} direction${U.length>1?"s":""} ajoutée${U.length>1?"s":""} à l'Organisation`, async ()=>{ const d2 = {...S.org, services:prev, majLe:new Date().toISOString()}; await S.db.doc("config/org").set(d2); S.org = d2; render(); }); } catch(e){ writeError(e); }
     render(); },
 });
+
+/* ================= 2026.12.30 : rapport du DPO rédigé, paginé, avec sommaire ; rapport à date ================= */
+const AR2 = {};
+const ar2n = (v, one, many) => `${v} ${v>1?many:one}`;
+const ar2pct = (a,b) => b ? Math.round(100*a/b) : 0;
+const ar2plain = h => String(h??"").replace(/<b>(.*?)<\/b>/g,"**$1**").replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+const ar2Months = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const ar2Trim = d => { const m=+String(d).slice(5,7); return `T${Math.ceil(m/3)} ${String(d).slice(0,4)}`; };
+
+/* ---------- Périodes ---------- */
+function ar2Periods(){
+  const T = today(), Y = arLastYear();
+  const last = [...(S.rapports?.values()||[])].sort((a,b)=>String(b.genereLe||"").localeCompare(String(a.genereLe||"")))[0];
+  const y12 = isoLocal(new Date(new Date(T+"T12:00:00").getTime() - 364*864e5));
+  const jan = T.slice(0,4)+"-01-01";
+  const L = [
+    {k:"date", l:`Situation au ${fmtD(T)}`, s:"12 derniers mois", from:y12, to:T},
+    {k:"civil", l:`Depuis le 1er janvier ${T.slice(0,4)}`, s:`du ${fmtD(jan)} au ${fmtD(T)}`, from:jan, to:T},
+    {k:"annee", l:`Exercice ${Y} complet`, s:`du ${fmtD(arPeriod(Y).from)} au ${fmtD(arPeriod(Y).to)}`, from:arPeriod(Y).from, to:arPeriod(Y).to, Y}
+  ];
+  if (last){ const f = String(last.genereLe||"").slice(0,10) || last.periode?.to; if (f && f<T) L.push({k:"depuis", l:"Depuis le dernier rapport", s:`du ${fmtD(f)} au ${fmtD(T)}`, from:f, to:T}); }
+  L.push({k:"perso", l:"Période personnalisée", s:"Choisissez les dates", from:y12, to:T});
+  return L;
+}
+
+/* ---------- Constructeur de contenu (HTML + Word) ---------- */
+function ar2Writer(){
+  const H = [], B = []; let ch = 0, sec = 0, cur = "";
+  const W = {
+    H, B, toc:[],
+    ch(t, s, o={}){ sec = 0; let n; if (o.n===""){ n = ""; cur = ""; } else { ch = ch+1; n = ch; cur = ch; } const lab = o.kick || (n!==""?`Chapitre ${n}`:"");
+      H.push(`<div class="b ch kn" data-toc="1" data-tn="${esc(String(n))}" data-tt="${esc(t)}" style="--c:${o.c||"#0088CE"}"><span class="chk">${esc(lab)}</span><h2 data-ed="h2-${esc(o.key||n)}">${esc(t)}</h2>${s?`<p class="chs">${esc(s)}</p>`:""}</div>`);
+      B.push(["pb"]); B.push(["h2", (n!==""?n+". ":"")+t]); if (s) B.push(["p", s, "note"]); return W; },
+    sec(t){ sec++; const num = cur!=="" ? `${cur}.${sec}` : ""; H.push(`<h3 class="b sec kn" data-toc="2" data-tn="${num}" data-tt="${esc(t)}">${num?`<span>${num}</span>`:""}${esc(t)}</h3>`); B.push(["h3", (num?num+" ":"")+t]); return W; },
+    p(html, ed){ if (!html) return W; H.push(`<p class="b tx"${ed?` data-ed="${esc(ed)}"`:""}>${html}</p>`); B.push(["p", ar2plain(html)]); return W; },
+    lead(html, ed){ H.push(`<p class="b tx lead"${ed?` data-ed="${esc(ed)}"`:""}>${html}</p>`); B.push(["p", ar2plain(html)]); return W; },
+    ul(list, ed){ list = list.filter(Boolean); if (!list.length) return W; H.push(`<ul class="b ul2"${ed?` data-ed="${esc(ed)}"`:""}>${list.map(x=>`<li>${x}</li>`).join("")}</ul>`); B.push(["ul", list.map(ar2plain)]); return W; },
+    kpi(list){ H.push(`<div class="b kp2" style="--n:${Math.min(4,list.length)}">${list.map(([v,l,s,c])=>`<div style="--c:${c||"#0088CE"}"><b>${esc(String(v))}</b><span>${esc(l)}</span>${s?`<em>${esc(s)}</em>`:""}</div>`).join("")}</div>`);
+      B.push(["tbl", {cols:list.map(x=>({h:x[1], w:1, a:"c"})), rows:[list.map(x=>String(x[0])+(x[2]?` (${x[2]})`:""))]}]); return W; },
+    tbl(cols, rows, o={}){
+      const al = c => c.a==="r"?"r":c.a==="c"?"c":"";
+      const sum = cols.reduce((s,c)=>s+(c.w||1),0);
+      H.push(`<table class="b tb2"><colgroup>${cols.map(c=>`<col style="width:${(100*(c.w||1)/sum).toFixed(2)}%">`).join("")}</colgroup><thead><tr>${cols.map(c=>`<th class="${al(c)}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map((v,j)=>{ const o2 = (v&&typeof v==="object")?v:{t:v}; return `<td class="${al(cols[j])}${o2.tone?" t-"+o2.tone:""}">${o2.html??esc(o2.t??"—")}</td>`; }).join("")}</tr>`).join(""):`<tr><td colspan="${cols.length}" class="empty2">${esc(o.empty||"Aucun élément sur la période.")}</td></tr>`}</tbody></table>`);
+      B.push(["tbl", {cols:cols.map(c=>({h:c.h, w:c.w||1, a:c.a})), rows:rows.length?rows.map(r=>r.map(v=>ar2plain((v&&typeof v==="object")?(v.html??v.t):v))):[[o.empty||"Aucun élément sur la période."]]}]); return W; },
+    box(title, html, tone, ed){ H.push(`<div class="b box2 ${tone||"info"}"><b>${esc(title)}</b><p${ed?` data-ed="${esc(ed)}"`:""}>${html}</p></div>`); B.push(["box", title, ar2plain(html), tone||"info"]); return W; },
+    note(html){ H.push(`<p class="b note2">${html}</p>`); B.push(["p", ar2plain(html), "note"]); return W; },
+    raw(html, docx){ H.push(html); if (docx) docx.forEach(x=>B.push(x)); return W; }
+  };
+  return W;
+}
+const ar2Pill = (t, tone) => ({html:`<span class="pl2 ${tone}">${esc(t)}</span>`, t});
+
+/* ---------- Le rapport ---------- */
+function ar2Build(o={}){
+  const T = today();
+  const P = {from:o.from, to:o.to};
+  const Y = o.Y || +P.to.slice(0,4);
+  const k = arCompute(Y, P);
+  const isYear = o.mode==="annee";
+  const org = S.org.raisonSociale || "Notre entreprise";
+  const author = S.org.dpoNom || S.meName || "Le délégué à la protection des données";
+  const per = `du ${fmtD(P.from)} au ${fmtD(P.to)}`;
+  const title = isYear ? `Rapport annuel du DPO · Exercice ${Y}` : `Rapport du DPO · Situation au ${fmtD(P.to)}`;
+  const lv = SCORE_LV.find(l=>k.score>=l[0]);
+  const prev = isYear ? S.rapports?.get(String(Y-1)) : [...(S.rapports?.values()||[])].sort((a,b)=>b.annee-a.annee)[0];
+  const delta = prev && typeof prev.score==="number" ? k.score - prev.score : null;
+  const n = ar2n, pct = ar2pct;
+  const W = ar2Writer();
+  const dirsN = orgDirections().length;
+  const dec = typeof allDec87==="function" ? allDec87().filter(d=>d.date && d.date>=P.from && d.date<=P.to) : [];
+  const trtAll = items("traitements").filter(t=>t.statut!=="archive");
+
+  /* recommandations (même logique que le rapport annuel) */
+  const reco = [];
+  if (k.crit) reco.push(["Haute","Traiter les points urgents ouverts", `${n(k.crit,"point est signalé","points sont signalés")} comme urgent dans Égide : délais légaux, contrats, retards de suppression.`, "DPO et directions concernées"]);
+  if (k.aipdMissing) reco.push(["Haute","Réaliser les analyses d'impact obligatoires", `${n(k.aipdMissing,"traitement à risque nécessite","traitements à risque nécessitent")} une AIPD avant toute évolution.`, "DPO avec les métiers"]);
+  if (k.stAbsent||k.stNego) reco.push(["Haute","Finaliser les contrats des sous-traitants", `${n(k.stAbsent+k.stNego,"prestataire n'a","prestataires n'ont")} pas encore signé les clauses de l'article 28.`, "Achats et juridique"]);
+  if (k.prjSansFiche) reco.push(["Haute","Documenter les projets en cours", `${n(k.prjSansFiche,"projet traite","projets traitent")} des données sans fiche du registre.`, "DPO et chefs de projet"]);
+  if (k.trtBrouillon || k.compl<90) reco.push(["Moyenne","Finaliser et faire valider le registre", `${n(k.trtBrouillon,"fiche reste","fiches restent")} en brouillon ; objectif de 90 % de complétude et une revue annuelle de chaque traitement.`, "Pilotes des traitements"]);
+  if (!k.forSess || k.forPart<10) reco.push(["Moyenne","Déployer le plan de sensibilisation", "Présenter « L'essentiel du RGPD » à tous les salariés, puis les modules spécialisés aux équipes concernées.", "DPO et RH"]);
+  if (k.consLate || k.cons) reco.push(["Moyenne","Tenir les durées de conservation", `${k.consLate?`Rattraper ${n(k.consLate,"suppression en retard","suppressions en retard")}, puis c`:"C"}onfirmer chaque purge avec sa preuve dans Égide.`, "Directions concernées"]);
+  if (!k.prj) reco.push(["Moyenne","Associer le DPO aux nouveaux projets", "Qualifier chaque nouveau projet dès son lancement et envoyer le questionnaire aux opérationnels.", "Direction générale et chefs de projet"]);
+  reco.push(["Continue","Faire vivre la conformité", "Point trimestriel avec la direction, revue annuelle du registre et test de la procédure de violation de données.", "DPO"]);
+  const nextY = isYear ? Y+1 : +T.slice(0,4) + (T.slice(5,7)>="10" ? 1 : 0);
+  const due = p => p==="Haute" ? `T1 ${nextY}` : p==="Moyenne" ? `T2 ${nextY}` : "En continu";
+  const ptone = {Haute:"crit", Moyenne:"warn", Continue:"info"};
+  const good = [], vig = [];
+  if (k.compl>=80) good.push(`Registre documenté à ${k.compl} % en moyenne`); else vig.push(`Complétude du registre à ${k.compl} %, sous l'objectif de 90 %`);
+  if (k.st && !k.stAbsent && !k.stNego) good.push("Tous les sous-traitants actifs sont encadrés par un contrat conforme"); else if (k.stAbsent||k.stNego) vig.push(`${n(k.stAbsent+k.stNego,"sous-traitant sans contrat signé","sous-traitants sans contrat signé")}`);
+  if (!k.vio) good.push("Aucune violation de données sur la période");
+  if (k.forSess) good.push(`${n(k.forSess,"session de sensibilisation tenue","sessions de sensibilisation tenues")}`); else vig.push("Aucune action de sensibilisation tracée sur la période");
+  if (k.aipdMissing) vig.push(`${n(k.aipdMissing,"analyse d'impact obligatoire non lancée","analyses d'impact obligatoires non lancées")}`);
+  if (k.consLate) vig.push(`${n(k.consLate,"suppression en retard","suppressions en retard")} sur les durées de conservation`);
+  if (k.actDone) good.push(`${n(k.actDone,"action de mise en conformité réalisée","actions de mise en conformité réalisées")}`);
+  if (k.crit) vig.push(`${n(k.crit,"point urgent ouvert","points urgents ouverts")} à la date du rapport`);
+
+  /* ===== Synthèse ===== */
+  W.ch("Synthèse pour la direction", `Ce qu'il faut retenir · ${per}`, {n:"", kick:"Synthèse", key:"syn", c:"#003865"});
+  W.lead(`Ce rapport présente l'état de la protection des données personnelles chez <b>${esc(org)}</b> ${isYear?`pour l'exercice ${Y}`:`à la date du ${fmtD(P.to)}`}. Il est établi par le délégué à la protection des données (DPO) en application de l'article 39 du RGPD, qui le charge d'informer et de conseiller l'organisme, et de contrôler le respect du règlement.`, "syn-intro");
+  W.sec("Le niveau de conformité");
+  W.kpi([[k.score+"/100", "Score de conformité", lv[1], k.score>=70?"#1F8A52":k.score>=50?"#B86A06":"#C8243D"],[k.trt, "Traitements au registre", `${k.compl} % complétés`, "#0088CE"],[k.crit, "Points urgents", `${k.warn} importants`, "#C8243D"],[k.actDone, "Actions réalisées", `${k.actOpen} en cours`, "#800064"]]);
+  W.p(`${esc(lv[2])} Le score de <b>${k.score} sur 100</b> ${delta!=null?`évolue de <b>${delta>=0?"+":""}${delta} points</b> par rapport au précédent rapport`:"constitue la base de comparaison des prochains rapports"}. Il combine la qualité du registre, la part des dossiers sans point d'attention et le nombre de points urgents ouverts.`, "syn-score");
+  W.sec("Les faits marquants");
+  W.ul([
+    `Le registre recense <b>${n(k.trt,"traitement","traitements")}</b>, complétés à <b>${k.compl} %</b> en moyenne${k.trtNew?` ; ${n(k.trtNew,"fiche a été créée","fiches ont été créées")} sur la période`:""}.`,
+    k.vio ? `<b>${n(k.vio,"violation de données","violations de données")}</b> sur la période, dont ${n(k.vioNotif,"notifiée","notifiées")} à la CNIL.` : `<b>Aucune violation de données</b> n'a été déclarée sur la période.`,
+    k.dem ? `<b>${n(k.dem,"demande d'exercice des droits reçue","demandes d'exercice des droits reçues")}</b>${k.demRep?`, traitées en ${k.demDelai} jours en moyenne`:""}.` : "Aucune demande d'exercice des droits n'a été reçue.",
+    `${k.st ? `<b>${k.stSigne} sous-traitant${k.stSigne>1?"s":""} sur ${k.st}</b> encadré${k.stSigne>1?"s":""} par un contrat conforme à l'article 28.` : "Aucun sous-traitant n'est encore suivi dans Égide."}`,
+    k.forSess||k.rsPeople ? `<b>${n(k.forPart+k.rsPeople,"personne sensibilisée","personnes sensibilisées")}</b> en session ou à distance.` : "Aucune action de sensibilisation n'a été tracée.",
+    dec.length ? `<b>${n(dec.length,"décision du DPO consignée","décisions du DPO consignées")}</b> sur la période.` : ""
+  ], "syn-faits");
+  W.sec("Les points de vigilance");
+  W.ul((vig.length?vig:["Aucun point de vigilance majeur à la date du rapport"]).slice(0,6).map(esc), "syn-vig");
+  const dHaute = reco.filter(r=>r[0]==="Haute");
+  W.sec("Les décisions attendues de la direction");
+  W.p(dHaute.length ? `Le DPO soumet à la direction générale ${n(dHaute.length,"décision prioritaire","décisions prioritaires")}, détaillées au chapitre 13 et reprises dans la feuille de route.` : `Aucune décision prioritaire n'est requise ; le DPO propose de poursuivre la feuille de route présentée au chapitre 14.`, "syn-dec-intro");
+  if (dHaute.length) W.tbl([{h:"Décision proposée",w:3},{h:"Porteur",w:1.6},{h:"Échéance",w:1,a:"c"}], dHaute.map(r=>[{t:r[1]}, r[3], due(r[0])]));
+  W.box("L'avis du DPO", k.score>=70 ? `La conformité est maîtrisée. L'enjeu est désormais de maintenir le rythme des revues et de documenter chaque nouveau projet dès sa conception.` : k.score>=50 ? `Les fondations sont en place. Les efforts doivent porter sur les points urgents et sur la complétude du registre pour atteindre un niveau de conformité solide.` : `Des points importants restent ouverts et exposent l'organisme en cas de contrôle. Un plan de rattrapage priorisé est proposé dans la feuille de route.`, k.score>=70?"ok":k.score>=50?"warn":"crit", "syn-avis");
+
+  /* ===== 1. Introduction ===== */
+  W.ch("Introduction", "Objet, périmètre et méthode", {c:"#4A6B8A"});
+  W.sec("Objet du rapport");
+  W.p(`Le RGPD impose à l'organisme de pouvoir démontrer à tout moment sa conformité (principe de responsabilité, article 5.2). Le DPO, qui rend compte directement au plus haut niveau de la direction (article 38.3), présente ce rapport pour faire le point sur les actions menées, les risques identifiés et les décisions à prendre.`, "i-objet");
+  W.sec("Périmètre");
+  W.p(`Le rapport couvre l'ensemble des activités de traitement de <b>${esc(org)}</b>${dirsN?`, réparties entre ${n(dirsN,"direction","directions")}`:""}. Les chiffres portent sur la période ${per}. Les états (registre, contrats, plan d'actions) sont arrêtés au ${fmtD(P.to<T?P.to:T)}.`, "i-perim");
+  W.sec("Méthode");
+  W.p(`Les données sont issues du registre et des dossiers tenus dans Égide : fiches de traitement, analyses d'impact, contrats des sous-traitants, demandes d'exercice des droits, violations, durées de conservation, formations, projets et décisions du DPO. Chaque chiffre peut être retrouvé dans l'application, avec son historique et ses pièces justificatives.`, "i-methode");
+  W.sec("Plan du rapport");
+  W.p(`Après cette introduction, le rapport examine successivement le registre (chapitre 2), les analyses d'impact (3), les sous-traitants (4), les droits des personnes (5), les violations de données (6), les durées de conservation et la sécurité (7), la sensibilisation (8), les projets (9), puis évalue le niveau réel de maturité (10), les risques (11) et l'évolution du contexte réglementaire (12). Il se conclut par les décisions attendues de la direction (13), la feuille de route (14) et le pilotage par direction (15). Les annexes détaillent les listes et la méthode de calcul.`, "i-plan");
+
+  /* ===== 2. Registre ===== */
+  W.ch("Le registre des activités de traitement", "Article 30 du RGPD", {c:"#0088CE"});
+  W.sec("Cadre");
+  W.p(`Le registre est la colonne vertébrale de la conformité : il décrit chaque usage des données personnelles, sa finalité, sa base légale, les données et personnes concernées, les destinataires, les durées de conservation et les mesures de sécurité. Il doit être tenu à jour et présenté à la CNIL sur simple demande.`, "r-cadre");
+  W.sec("État du registre");
+  W.kpi([[k.trt,"Traitements recensés",`${k.trtNew} nouveau${k.trtNew>1?"x":""}`,"#0088CE"],[k.trtActif,"Fiches validées",`${pct(k.trtActif,k.trt)} %`,"#1F8A52"],[k.trtBrouillon,"Fiches en brouillon","à valider","#B86A06"],[k.compl+" %","Complétude moyenne","11 rubriques","#003865"]]);
+  W.p(`Le registre compte <b>${n(k.trt,"traitement en vigueur","traitements en vigueur")}</b>, dont ${n(k.trtActif,"fiche validée","fiches validées")} et ${n(k.trtBrouillon,"fiche en brouillon","fiches en brouillon")}. La complétude moyenne atteint <b>${k.compl} %</b>${k.compl>=90?", au-delà de l'objectif de 90 %":`, pour un objectif de 90 %`}. ${k.trtRevus?`${n(k.trtRevus,"fiche a été revue","fiches ont été revues")} sur la période.`:"Aucune revue de fiche n'a été enregistrée sur la période."}`, "r-etat");
+  W.sec("Répartition par direction");
+  const byDir = {}; trtAll.forEach(t=>{ const d=dirLabel(t)||"Non renseignée"; (byDir[d]=byDir[d]||[]).push(t); });
+  W.tbl([{h:"Direction",w:2.4},{h:"Traitements",w:1,a:"r"},{h:"Validés",w:1,a:"r"},{h:"Complétude",w:1,a:"r"}], Object.entries(byDir).sort((a,b)=>b[1].length-a[1].length).map(([d,L])=>{ const c=Math.round(L.reduce((s,t)=>s+completeness(t),0)/L.length); return [d, L.length, L.filter(t=>t.statut==="actif").length, {t:c+" %", tone:c>=80?"ok":c>=50?"warn":"crit"}]; }), {empty:"Aucun traitement au registre."});
+  W.sec("Bases légales");
+  W.p(`La base légale conditionne les droits des personnes et les obligations d'information. Le tableau ci-dessous indique, pour chaque base, le nombre de traitements qui s'y rattachent (un traitement peut en mobiliser plusieurs).`, "r-bases");
+  W.tbl([{h:"Base légale",w:3},{h:"Traitements",w:1,a:"r"},{h:"Part",w:1,a:"r"}], k.bases.map(([b,v])=>[b, v, pct(v,k.trt)+" %"]));
+  W.sec("Points de vigilance");
+  const z = (v, one, many, none) => v ? n(v, one, many) : none;
+  W.p(k.sens||k.horsUE||k.aipdReq ? `Sur l'ensemble du registre : ${z(k.sens,"traitement porte","traitements portent","aucun traitement ne porte")} sur des données sensibles (article 9), ${z(k.horsUE,"traitement implique","traitements impliquent","aucun n'implique")} un transfert hors de l'Union européenne et ${z(k.aipdReq,"traitement relève","traitements relèvent","aucun ne relève")} d'une analyse d'impact obligatoire. Ces traitements font l'objet d'un suivi renforcé.` : `Aucun traitement ne porte sur des données sensibles, n'implique de transfert hors de l'Union européenne ni ne relève d'une analyse d'impact obligatoire. Ce constat est à confirmer lors de la revue annuelle de chaque fiche.`, "r-vig");
+  W.box("À retenir", `${n(k.trt,"traitement est recensé","traitements sont recensés")}, complétés à ${k.compl} %. ${k.trtBrouillon?`${n(k.trtBrouillon,"fiche reste","fiches restent")} à faire valider par les directions.`:"Toutes les fiches sont validées."}`, k.compl>=80?"ok":"warn", "r-ta");
+
+  /* ===== 3. AIPD ===== */
+  W.ch("Les analyses d'impact", "Article 35 du RGPD", {c:"#800064"});
+  W.sec("Cadre");
+  W.p(`Une analyse d'impact relative à la protection des données (AIPD) est obligatoire lorsqu'un traitement est susceptible d'engendrer un risque élevé pour les personnes : surveillance systématique, données sensibles à grande échelle, profilage, croisement de fichiers, technologies innovantes. Elle doit être menée avant la mise en œuvre du traitement.`, "a-cadre");
+  W.sec("Situation");
+  W.kpi([[k.aipd,"Analyses d'impact",`${k.aipdNew} sur la période`,"#800064"],[k.aipdVal,"Validées","","#1F8A52"],[k.aipdReq,"Traitements concernés","AIPD requise","#003865"],[k.aipdMissing,"AIPD manquantes","à lancer","#C8243D"]]);
+  W.p(k.aipdMissing ? `<b>${n(k.aipdMissing,"traitement nécessite","traitements nécessitent")}</b> une analyse d'impact qui n'a pas encore été lancée. Tant que l'AIPD n'est pas réalisée, le traitement ne devrait pas évoluer ; c'est l'une des priorités de la feuille de route.` : `Toutes les analyses d'impact requises ont été lancées. ${k.aipdVal?`${n(k.aipdVal,"analyse est validée","analyses sont validées")}.`:""}`, "a-situ");
+  W.tbl([{h:"Analyse",w:3},{h:"Statut",w:1.3},{h:"Décision",w:1.6}], items("aipd").map(a=>[{t:a.titre||"Sans titre"}, ar2Pill(optL(MODS.aipd.opts.statut,a.statut)||"—", a.statut==="validee"?"ok":"warn"), (MODS.aipd.opts.decision?.[a.decision]?.l)||a.decision||"En attente"]), {empty:"Aucune analyse d'impact enregistrée."});
+
+  /* ===== 4. Sous-traitants ===== */
+  W.ch("Les sous-traitants et les contrats", "Article 28 du RGPD", {c:"#003865"});
+  W.sec("Cadre");
+  W.p(`Tout prestataire qui traite des données pour le compte de l'organisme (hébergeur, éditeur de logiciel, cabinet externe) doit être lié par un contrat comportant les clauses de l'article 28 : instructions documentées, confidentialité, sécurité, sous-traitance ultérieure, assistance, sort des données en fin de contrat et audits.`, "s-cadre");
+  W.sec("Situation des contrats");
+  W.kpi([[k.st,"Sous-traitants actifs","","#003865"],[k.stSigne,"Contrats signés",`${pct(k.stSigne,k.st)} %`,"#1F8A52"],[k.stNego,"En négociation","","#B86A06"],[k.stAbsent,"Sans contrat","","#C8243D"]]);
+  W.p(k.st ? `<b>${k.stSigne} prestataire${k.stSigne>1?"s":""} sur ${k.st}</b> ${k.stSigne>1?"ont":"a"} signé les clauses de protection des données. ${k.stNego||k.stAbsent?`${n(k.stNego+k.stAbsent,"contrat reste","contrats restent")} à finaliser, ce qui expose l'organisme en cas d'incident chez le prestataire.`:"La couverture contractuelle est complète."} ${k.stHorsUE?`${n(k.stHorsUE,"prestataire traite","prestataires traitent")} des données hors de l'Union européenne.`:""}` : "Aucun sous-traitant n'est encore suivi dans Égide.", "s-situ");
+  W.tbl([{h:"Prestataire",w:2},{h:"Prestation",w:2.4},{h:"Contrat",w:1.3},{h:"Hors UE",w:0.9,a:"c"}], items("soustraitants").filter(t=>t.statut!=="termine").map(t=>[{t:t.nom||"—"}, t.prestation||"—", ar2Pill(optL(MODS.soustraitants.opts.contrat,t.contrat)||"Absent", t.contrat==="signe"?"ok":t.contrat==="en_cours"?"warn":"crit"), t.horsUE?"Oui":"Non"]), {empty:"Aucun sous-traitant suivi."});
+
+  /* ===== 5. Droits ===== */
+  W.ch("Les droits des personnes", "Articles 12 à 22 du RGPD", {c:"#BA6AA7"});
+  W.sec("Cadre");
+  W.p(`Toute personne peut accéder à ses données, les faire rectifier ou effacer, s'opposer à leur traitement, en demander la limitation ou la portabilité. L'organisme doit répondre dans un délai d'un mois, prolongeable de deux mois pour les demandes complexes, en informant la personne de cette prolongation.`, "d-cadre");
+  W.sec("Demandes reçues");
+  W.kpi([[k.dem,"Demandes reçues","sur la période","#BA6AA7"],[k.demDelai??"—","Délai moyen","en jours","#003865"],[k.demRep?pct(k.demInTime,k.demRep)+" %":"—","Dans le délai légal","","#1F8A52"],[k.demOpen,"En cours","à la date du rapport","#B86A06"]]);
+  W.p(k.dem ? `<b>${n(k.dem,"demande a été reçue","demandes ont été reçues")}</b> sur la période${k.demRep?`, dont ${k.demRep} traitée${k.demRep>1?"s":""} en ${k.demDelai} jours en moyenne ; ${pct(k.demInTime,k.demRep)} % des réponses ont été apportées dans le délai légal`:""}. ${k.demOpen?`${n(k.demOpen,"demande est","demandes sont")} en cours.`:""}` : `Aucune demande d'exercice des droits n'a été reçue sur la période. La procédure de traitement reste prête : modèles de réponse, vérification d'identité et suivi des délais dans Égide.`, "d-situ");
+  if (k.demTypes.length) W.tbl([{h:"Type de demande",w:3},{h:"Nombre",w:1,a:"r"}], k.demTypes.map(([t,v])=>[optL(TYPES_DROIT,t).replace(/\s*\(art\.[^)]*\)/,""), v]));
+
+  /* ===== 6. Violations ===== */
+  W.ch("Les violations de données", "Articles 33 et 34 du RGPD", {c:"#C8243D"});
+  W.sec("Cadre");
+  W.p(`Une violation de données est un incident de sécurité qui entraîne la destruction, la perte, l'altération, la divulgation ou l'accès non autorisé à des données. Toute violation est documentée en interne ; si elle présente un risque pour les personnes, elle est notifiée à la CNIL dans les 72 heures, et les personnes sont informées en cas de risque élevé.`, "v-cadre");
+  W.sec("Incidents de la période");
+  W.kpi([[k.vio,"Violations déclarées","en interne","#C8243D"],[k.vioNotif,"Notifiées à la CNIL",k.vioNotif?`${k.vioNotifTime} dans les 72 h`:"","#003865"],[k.vioInfo,"Personnes informées","","#800064"],[k.vioOpen,"Dossiers ouverts","","#B86A06"]]);
+  W.p(k.vio ? `<b>${n(k.vio,"violation a été déclarée","violations ont été déclarées")}</b> sur la période. ${k.vioNotif?`${n(k.vioNotif,"a été notifiée","ont été notifiées")} à la CNIL${k.vioNotifTime===k.vioNotif?", toutes dans le délai de 72 heures":""}.`:"Aucune n'a nécessité de notification à la CNIL."} Chaque incident a fait l'objet d'une analyse de risque et de mesures correctrices consignées dans Égide.` : `Aucune violation de données n'a été déclarée sur la période. La procédure de gestion des incidents reste à tester au moins une fois par an.`, "v-situ");
+  if (k.vioList.length) W.tbl([{h:"Incident",w:3},{h:"Découverte",w:1.2,a:"c"},{h:"CNIL",w:1.2}], k.vioList.map(v=>[{t:v.titre||"Incident"}, v.dateDecouverte?fmtD(String(v.dateDecouverte).slice(0,10)):"—", ar2Pill(v.notifCnil==="faite"?"Notifiée":"Non notifiée", v.notifCnil==="faite"?"warn":"info")]));
+
+  /* ===== 7. Conservation et sécurité ===== */
+  W.ch("Les durées de conservation et la sécurité", "Articles 5.1.e et 32 du RGPD", {c:"#1A8A80"});
+  W.sec("Durées de conservation");
+  W.p(`Les données ne doivent être conservées que le temps nécessaire à la finalité, puis archivées ou supprimées. Égide pilote des échéances de suppression et consigne chaque purge avec sa preuve.`, "c-cadre");
+  W.kpi([[k.cons,"Règles programmées","","#1A8A80"],[k.purges.length,"Suppressions réalisées","sur la période","#1F8A52"],[k.consLate,"En retard","","#C8243D"],[k.consNext,"À venir","sous 90 jours","#B86A06"]]);
+  W.p(k.cons ? `${n(k.cons,"règle de suppression est pilotée","règles de suppression sont pilotées")} ; ${n(k.purges.length,"suppression a été réalisée","suppressions ont été réalisées")} sur la période${k.consLate?` et <b>${n(k.consLate,"échéance est dépassée","échéances sont dépassées")}</b>`:""}.` : "Les durées de conservation ne sont pas encore pilotées par des échéances de suppression.", "c-situ");
+  if (k.purges.length) W.tbl([{h:"Date",w:1.1,a:"c"},{h:"Règle",w:3},{h:"Direction",w:1.6}], k.purges.slice(0,15).map(x=>[fmtD(x.date), {t:x.titre||"—"}, x.service||"—"]));
+  W.sec("Sécurité et préparation à un contrôle");
+  W.p(`La sécurité des données repose sur des mesures techniques et organisationnelles adaptées au risque. Égide vérifie la cohérence du registre et la préparation à un contrôle de la CNIL : <b>${k.cnilOk} point${k.cnilOk>1?"s":""} sur ${k.cnil.length}</b> ${k.cnilOk>1?"sont prêts":"est prêt"}${k.coh.crit?`, et ${n(k.coh.crit,"incohérence critique reste","incohérences critiques restent")} à corriger`:""}.`, "c-secu");
+  W.tbl([{h:"Point de contrôle",w:4},{h:"État",w:1.2}], k.cnil.map(x=>[x.t||x.l||x.label||"—", ar2Pill(x.ok?"Prêt":"À compléter", x.ok?"ok":"warn")]));
+
+  /* ===== 8. Sensibilisation ===== */
+  W.ch("La sensibilisation des équipes", "Former pour prévenir", {c:"#2E7DB8"});
+  W.p(`La majorité des incidents de données trouvent leur origine dans une erreur humaine : envoi au mauvais destinataire, hameçonnage, partage excessif. La sensibilisation régulière des collaborateurs est donc l'une des mesures les plus efficaces.`, "f-cadre");
+  W.kpi([[k.forSess,"Sessions en salle","","#2E7DB8"],[k.forPart,"Participants","","#003865"],[k.rsPeople,"Formés à distance",`${k.rsOk} validé${k.rsOk>1?"s":""}`,"#1F8A52"],[k.quizAvg!=null?k.quizAvg+" %":"—","Réussite au quiz","moyenne","#800064"]]);
+  W.p(k.forSess||k.rsPeople ? `${k.forSess?`${n(k.forSess,"session a réuni","sessions ont réuni")} ${n(k.forPart,"participant","participants")}`:"Aucune session en salle n'a eu lieu"}${k.rsPeople?` ; ${n(k.rsPeople,"collaborateur a suivi","collaborateurs ont suivi")} une formation à distance, dont ${k.rsOk} l'${k.rsOk>1?"ont":"a"} validée`:""}.` : "Aucune action de sensibilisation n'a été tracée sur la période. Un plan de déploiement est proposé dans la feuille de route.", "f-situ");
+  if (k.forList.length) W.tbl([{h:"Date",w:1.1,a:"c"},{h:"Session",w:3},{h:"Participants",w:1,a:"r"}], k.forList.map(f=>[fmtD(f.date), {t:f.intitule||"Sensibilisation"}, typeof nbPart==="function"?nbPart(f):"—"]));
+
+  /* ===== 9. Projets ===== */
+  W.ch("Les projets et la protection dès la conception", "Article 25 du RGPD", {c:"#6B4FBB"});
+  W.p(`La protection des données dès la conception impose d'intégrer les exigences du RGPD au moment où un projet est imaginé, et non après sa mise en production. Le DPO qualifie chaque projet, vérifie le besoin d'une fiche au registre et d'une analyse d'impact, et rend un avis.`, "p-cadre");
+  W.kpi([[k.prj,"Projets accompagnés",`${k.prjNew} nouveau${k.prjNew>1?"x":""}`,"#6B4FBB"],[k.prjEleve,"À enjeu élevé","","#C8243D"],[k.prjPbd+" %","Privacy by design","avancement moyen","#1F8A52"],[k.prjAvisN,"Avis rendus","","#003865"]]);
+  W.p(k.prj ? `<b>${n(k.prj,"projet est suivi","projets sont suivis")}</b>${k.prjEleve?`, dont ${k.prjEleve} à enjeu élevé`:""}. ${k.prjSansFiche?`${n(k.prjSansFiche,"projet traite","projets traitent")} des données sans fiche du registre.`:"Tous les projets qui traitent des données sont reliés au registre."}` : "Aucun projet n'a encore été suivi au titre de la protection des données.", "p-situ");
+  if (k.prjList.length) W.tbl([{h:"Projet",w:3},{h:"Phase",w:1.4},{h:"Enjeu",w:1.4}], k.prjList.slice(0,15).map(t=>[{t:t.nom||"—"}, optL(MODS.projets.opts.statut,t.statut)||"—", prjEnjeu(t).l||"—"]));
+
+
+  /* ===== 10 à 13. Maturité, risques, contexte, décisions ===== */
+  const MD = typeof matDomains==="function" ? matDomains() : [], RK = typeof risksTop==="function" ? risksTop() : [], DC = typeof decisionsDir==="function" ? decisionsDir(RK) : [], FL = typeof failures==="function" ? failures(P) : [];
+  W.ch("Notre niveau réel de maturité", "Évaluation sur 5, fondée sur les preuves déposées dans Égide", {c:"#C8243D"});
+  W.p(`Au-delà des chiffres, le DPO évalue la maturité de chaque domaine sur une échelle de 1 (initial) à 5 (optimisé). L'évaluation distingue ce qui est déclaré dans le registre de ce qui est prouvé par une pièce : en cas de contrôle, seule la preuve compte.`, "m-intro");
+  if (typeof verdict==="function" && MD.length) W.box("L'avis du DPO", esc(verdict(MD, RK)), "crit", "m-verdict");
+  W.tbl([{h:"Domaine",w:1.6},{h:"Niveau",w:1,a:"c"},{h:"Déclaré",w:1.6},{h:"Prouvé",w:1.6},{h:"Écart principal",w:2.2}], MD.map(x=>[{t:x.k}, {t:`${x.l}/5 · ${LVL_L[x.l]}`, tone:x.l>=4?"ok":x.l>=3?"warn":"crit"}, x.dec||"—", x.prv||"—", x.gap||"—"]), {empty:"Évaluation indisponible."});
+  W.ch("Ce qui n'a pas fonctionné et les risques", "Les écarts de la période et les risques principaux", {c:"#B86A06"});
+  W.sec("Ce qui n'a pas fonctionné");
+  W.ul(FL.length ? FL.map(esc) : ["Aucun écart mesurable dans Égide sur la période."], "k-echecs");
+  W.sec("Les risques principaux");
+  W.p(`Probabilité et impact sont estimés sur 4 à partir des données du registre, des priorités de contrôle de la CNIL et de l'état de la menace. Ils servent à hiérarchiser les efforts, pas à mesurer précisément le risque.`, "k-intro");
+  W.tbl([{h:"Risque",w:2.2},{h:"Prob.",w:0.8,a:"c"},{h:"Impact",w:0.8,a:"c"},{h:"Pourquoi",w:2.4},{h:"Mesure attendue",w:2.4}], RK.map((r,i)=>[{t:`${i+1}. ${r.t}`}, ar2Pill(r.p+"/4", r.p>=3?"crit":r.p===2?"warn":"info"), ar2Pill(r.i+"/4", r.i>=4?"crit":r.i===3?"warn":"info"), r.why, r.m]), {empty:"Aucun risque identifié."});
+  if (typeof TRENDS!=="undefined" && TRENDS.length){
+    W.ch("Réglementation et cybermenace", `Ce qui change pour nous · veille arrêtée au ${fmtD(TRENDS_MAJ)}`, {c:"#003865"});
+    W.p(`Le contexte réglementaire et la menace évoluent rapidement. Pour chaque évolution suivie par le DPO, le tableau indique ce qu'elle implique pour notre registre et notre niveau d'exposition.`, "t-intro");
+    W.tbl([{h:"Évolution",w:2.4},{h:"Date",w:1,a:"c"},{h:"Ce que cela implique pour nous",w:3.4},{h:"Exposition",w:1.1,a:"c"}], TRENDS.map(x=>{ const a = x.ap(); return [{html:`<b>${esc(x.t)}</b><br><small>${esc(x.src?.[0]||"")}</small>`, t:x.t}, fmtD(x.d), a.txt, ar2Pill(a.lv==="ok"?"Maîtrisé":a.lv==="crit"?"Exposé":a.lv==="warn"?"À traiter":"À suivre", a.lv==="ok"?"ok":a.lv==="crit"?"crit":a.lv==="warn"?"warn":"info")]; }));
+  }
+  W.ch("Décisions attendues de la direction", "Ce que le DPO ne peut pas décider seul", {c:"#800064"});
+  W.p(`Ces arbitrages découlent directement des risques présentés au chapitre précédent. Ils sont proposés à la direction générale avec une échéance ; la colonne de droite permet de consigner la décision prise en séance.`, "dd-intro");
+  W.tbl([{h:"#",w:0.4,a:"c"},{h:"Décision proposée",w:3.6},{h:"Échéance",w:1.2,a:"c"},{h:"Décision prise",w:1.8,a:"c"}], (DC.length?DC:dHaute.map(r=>({t:r[1], q:due(r[0])}))).map((d,i)=>[i+1, d.t, d.q, "Oui · Non · Reportée"]), {empty:"Aucune décision attendue."});
+
+  /* ===== 14. Feuille de route ===== */
+  W.ch(`Feuille de route ${nextY}`, "Recommandations du DPO, par ordre de priorité", {c:"#800064"});
+  W.p(`Ces recommandations découlent directement de l'état du registre et des points ouverts dans Égide. Elles sont soumises à la validation de la direction générale ; une fois validées, elles deviennent des actions suivies dans le plan d'actions.`, "fr-intro");
+  W.tbl([{h:"Priorité",w:1,a:"c"},{h:"Action",w:2.4},{h:"Pourquoi",w:3},{h:"Porteur",w:1.6},{h:"Échéance",w:1,a:"c"}], reco.map(r=>[ar2Pill(r[0], ptone[r[0]]), {t:r[1]}, r[2], r[3], due(r[0])]));
+  W.raw(`<div class="b sign2"><div><b>${esc(author)}</b><span>Délégué à la protection des données</span><span>Date et signature</span></div><div><b>La direction générale</b><span>Feuille de route validée le</span><span>Signature</span></div></div>`, [["p", `${author}, délégué à la protection des données : date et signature`],["p","La direction générale : feuille de route validée le ………… Signature"]]);
+
+  /* ===== 11. Pilotage ===== */
+  W.ch("Le pilotage et les décisions du DPO", "Directions, correspondants et arbitrages", {c:"#4A6B8A"});
+  W.sec("Pilotage par direction");
+  W.p(`Chaque direction est responsable de ses traitements, avec l'appui d'un correspondant. Le tableau présente la situation de chacune à la date du rapport.`, "pi-intro");
+  W.tbl([{h:"Direction",w:2.2},{h:"Correspondant",w:2},{h:"Traitements",w:1,a:"r"},{h:"Complétude",w:1,a:"r"},{h:"Points",w:0.9,a:"r"}], k.dirStats.map(s=>[{t:s.d}, s.ref?.nom||"—", s.trt.length, {t:s.compl+" %", tone:s.compl>=80?"ok":s.compl>=50?"warn":"crit"}, s.al.length]), {empty:"Aucune direction déclarée dans l'organisation."});
+  W.sec("Décisions du DPO");
+  W.p(dec.length ? `${n(dec.length,"décision a été consignée","décisions ont été consignées")} sur la période. Elles forment la mémoire des arbitrages rendus et sont opposables en cas de contrôle.` : "Aucune décision n'a été consignée sur la période.", "pi-dec");
+  if (dec.length) W.tbl([{h:"Date",w:1.1,a:"c"},{h:"Objet",w:2.4},{h:"Décision",w:2.6}], dec.slice(0,20).map(d=>[d.date?fmtD(d.date):"—", {t:d.objet||"—"}, d.decision||"—"]));
+
+  /* ===== Annexes ===== */
+  W.ch("Annexes", "Listes détaillées, glossaire et méthode", {n:"", kick:"Annexes", key:"ann", c:"#3C3732"});
+  W.raw(`<h3 class="b sec kn" data-toc="2" data-tn="A" data-tt="Liste des traitements"><span>A</span>Liste des traitements</h3>`, [["h3","A. Liste des traitements"]]);
+  W.tbl([{h:"Réf.",w:1.1},{h:"Traitement",w:2.6},{h:"Direction",w:1.6},{h:"Statut",w:1,a:"c"},{h:"Complétude",w:1,a:"r"}], trtAll.map(t=>[t.ref||"—", {t:t.nom||"—"}, dirLabel(t)||"—", optL(MODS.traitements.opts?.statut||{},t.statut)||t.statut||"—", completeness(t)+" %"]), {empty:"Aucun traitement."});
+  W.raw(`<h3 class="b sec kn" data-toc="2" data-tn="B" data-tt="Plan d'actions en cours"><span>B</span>Plan d'actions en cours</h3>`, [["h3","B. Plan d'actions en cours"]]);
+  W.tbl([{h:"Action",w:3},{h:"Responsable",w:1.6},{h:"Échéance",w:1.1,a:"c"},{h:"Priorité",w:1,a:"c"}], k.actOpenList.slice(0,40).map(a=>[{t:a.titre||"—"}, a.responsable||"—", a.echeance?fmtD(a.echeance):"—", ar2Pill(optL(MODS.actions.opts.priorite,a.priorite)||"Moyenne", a.priorite==="haute"?"crit":a.priorite==="basse"?"info":"warn")]), {empty:"Aucune action en cours."});
+  W.raw(`<h3 class="b sec kn" data-toc="2" data-tn="C" data-tt="Glossaire"><span>C</span>Glossaire</h3>`, [["h3","C. Glossaire"]]);
+  W.tbl([{h:"Terme",w:1.4},{h:"Définition",w:4}], [
+    ["AIPD","Analyse d'impact relative à la protection des données, obligatoire pour les traitements à risque élevé (article 35)."],
+    ["Base légale","Fondement juridique qui autorise un traitement : contrat, obligation légale, intérêt légitime, consentement, mission d'intérêt public, intérêts vitaux."],
+    ["CNIL","Commission nationale de l'informatique et des libertés, autorité de contrôle française."],
+    ["DPO","Délégué à la protection des données, chargé d'informer, de conseiller et de contrôler (articles 37 à 39)."],
+    ["Registre","Inventaire des activités de traitement tenu par l'organisme (article 30)."],
+    ["Sous-traitant","Prestataire qui traite des données pour le compte de l'organisme (article 28)."],
+    ["Violation de données","Incident de sécurité affectant la confidentialité, l'intégrité ou la disponibilité de données personnelles."]
+  ]);
+  W.raw(`<h3 class="b sec kn" data-toc="2" data-tn="D" data-tt="Méthode du score"><span>D</span>Méthode du score</h3>`, [["h3","D. Méthode du score"]]);
+  W.p(`Le score de conformité, sur 100, combine la qualité du registre (45 %, une fiche en brouillon comptant pour 60 % de sa complétude), la part des dossiers en cours sans point d'attention et une pénalité par point urgent ouvert. Il est recalculé en continu dans Égide et historisé chaque mois.`, "an-methode");
+
+  const meta = {title, org, author, per, P, T, isYear, Y, lv, score:k.score, delta, mode:o.mode};
+  const body = ar2Paginate(W.H, meta);
+  return {body, k, preview:!isYear, P, title, ar2:true, docx:W.B, meta};
+}
+
+/* ---------- Mise en page : couverture, sommaire, pagination ---------- */
+function ar2Cover(m){
+  const logo = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>`;
+  const v = Math.max(0, Math.min(100, +m.score||0)), R = 50, C = 2*Math.PI*R, fs = String(v).length>2 ? 32 : 38;
+  const LV = [[0,"Fragile"],[50,"À consolider"],[70,"Bon niveau"],[85,"Excellent"]]; const cur = LV.filter(l=>v>=l[0]).length-1;
+  const gauge = `<svg class="cv3-g" viewBox="0 0 120 120" role="img" aria-label="Score de conformité ${v} sur 100"><defs><linearGradient id="cv3gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#97C7EC"/><stop offset="1" stop-color="#E3A6D2"/></linearGradient></defs>
+    <circle cx="60" cy="60" r="${R}" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)" stroke-width="9"/>
+    <circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#cv3gr)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-v/100)).toFixed(1)}" transform="rotate(-90 60 60)"/>
+    <text x="60" y="${60+fs*0.34}" text-anchor="middle" font-family="Sora,Public Sans,sans-serif" font-weight="700" font-size="${fs}" fill="#fff">${v}</text>
+    <text x="60" y="${60+fs*0.34+15}" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="9.5" letter-spacing=".08em" fill="rgba(255,255,255,.72)">SUR 100</text></svg>`;
+  const ttl = m.isYear ? `Rapport annuel ${m.Y}` : `Rapport du DPO · situation au ${fmtD(m.P.to)}`;
+  return `<section class="pg cv3"><span class="cv3-o1"></span><span class="cv3-o2"></span>
+    <svg class="cv3-rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width=".6"/></svg>
+    <div class="cv3-top"><span class="cv3-logo">${logo}Égide</span><span class="cv3-tag">${m.isYear?"Document interne":"Situation à date"}</span></div>
+    <div class="cv3-mid">${orgLogoOk(S.org?.logo)?`<span class="cv3-ol"><img src="${S.org.logo}" alt=""></span>`:""}<span class="cv3-kick">${esc(ttl)}</span>
+      <h1 data-ed="cv2-titre">Protection des données personnelles<span>${m.isYear?"Bilan et perspectives":"Point d'étape"}</span></h1>
+      <p class="cv3-sub" data-ed="cv2-sub">${esc(m.org)} · Période ${esc(m.per)}</p>
+      <div class="cv3-score">${gauge}<div class="cv3-st"><b>Score de conformité : ${esc(m.lv[1])}</b><span>${esc(m.lv[2])}</span>${m.delta!=null?`<em class="${m.delta>=0?"up":"down"}">${m.delta>=0?"▲ +":"▼ "}${m.delta} points par rapport au précédent rapport</em>`:`<em>Premier rapport : base de comparaison des suivants</em>`}
+        <div class="cv3-scale">${LV.map((l,i)=>`<i class="${i===cur?"on":i<cur?"past":""}"><span>${l[1]}</span></i>`).join("")}</div></div></div>
+    </div>
+    <div class="cv3-bot"><div>Présenté à<b>La direction générale</b></div><div>Préparé par<b>${esc(m.author)}</b>Délégué à la protection des données</div><div>Édité le<b>${fmtD(m.T)}</b>${m.isYear?"Généré par Égide":"Données arrêtées à cette date"}</div></div>
+  </section>`;
+}
+function ar2Paginate(blocks, m){
+  const host = document.createElement("div"); host.style.cssText = "position:fixed;left:-30000px;top:0;width:220mm;visibility:hidden;pointer-events:none";
+  document.body.appendChild(host);
+  const root = host.attachShadow ? host.attachShadow({mode:"open"}) : host;
+  root.innerHTML = `<style>${AR_CSS}${AR2_CSS}</style><div class="ar ar2"><section class="pg p2"><div class="run"><span>x</span><span>y</span></div><div class="p2-in"></div><div class="foot"><span>x</span></div></section></div>`;
+  const box = root.querySelector(".p2-in"); const MAX = box.clientHeight - 4;
+  box.style.cssText = "flex:none;height:auto;overflow:visible;display:flow-root";
+  const tpl = document.createElement("template");
+  const fits = () => box.offsetHeight <= MAX;
+  const run = (L) => { // L : tableau de chaînes HTML de blocs -> pages [{html:[], ch}]
+    tpl.innerHTML = L.join(""); const nodes = [...tpl.content.children];
+    const pages = []; let cur = []; let curCh = null; let lastCh = null;
+    const flush = () => { if (cur.length){ pages.push({nodes:cur, ch:curCh}); } cur = []; box.innerHTML = ""; curCh = lastCh; };
+    for (let i=0;i<nodes.length;i++){
+      const el = nodes[i];
+      if (el.classList.contains("ch")){ if (cur.length) flush(); lastCh = el.dataset.tt; curCh = lastCh; }
+      box.appendChild(el); cur.push(el);
+      if (fits()) continue;
+      box.removeChild(el); cur.pop();
+      if (el.tagName==="TABLE"){
+        const rows = [...el.tBodies[0].rows];
+        let part = el.cloneNode(false); part.innerHTML = el.querySelector("colgroup").outerHTML + el.tHead.outerHTML + "<tbody></tbody>";
+        box.appendChild(part); cur.push(part);
+        let placed = 0;
+        for (const r of rows){ part.tBodies[0].appendChild(r); if (!fits()){ part.tBodies[0].removeChild(r);
+            if (!placed){ box.removeChild(part); cur.pop(); }
+            // titres orphelins : on les emmène sur la page suivante
+            const carry = []; while (cur.length && cur[cur.length-1].classList.contains("kn") && !(placed)) { carry.unshift(cur.pop()); }
+            flush(); carry.forEach(c=>{ box.appendChild(c); cur.push(c); });
+            part = el.cloneNode(false); part.innerHTML = el.querySelector("colgroup").outerHTML + el.tHead.outerHTML + "<tbody></tbody>"; part.classList.add("cont");
+            box.appendChild(part); cur.push(part); part.tBodies[0].appendChild(r); placed = 0; }
+          placed++; }
+        continue;
+      }
+      const carry = []; while (cur.length && cur[cur.length-1].classList.contains("kn")) carry.unshift(cur.pop());
+      if (cur.length) flush(); else { box.innerHTML = ""; }
+      carry.forEach(c=>{ box.appendChild(c); cur.push(c); });
+      box.appendChild(el); cur.push(el);
+    }
+    flush();
+    return pages.map(p=>({html:p.nodes.map(n=>n.outerHTML).join(""), ch:p.ch, toc:p.nodes.flatMap(n=>[n, ...n.querySelectorAll?.("[data-toc]")||[]]).filter(n=>n.dataset?.toc).map(n=>({lv:+n.dataset.toc, n:n.dataset.tn, t:n.dataset.tt}))}));
+  };
+  const content = run(blocks);
+  const tocBlocks = off => { let pg = off; const L = [];
+    content.forEach((p,i)=>p.toc.forEach(e=>L.push(`<a class="b tc2 l${e.lv}"><span class="tn">${esc(e.n)}</span><span class="tt">${esc(e.t)}</span><span class="td"></span><span class="tp">${i+off}</span></a>`)));
+    return [`<div class="b ch kn" data-tt="Sommaire" style="--c:#003865"><span class="chk">Sommaire</span><h2>Table des matières</h2></div>`, ...L]; };
+  let tocP = run(tocBlocks(3));
+  if (tocP.length>1) tocP = run(tocBlocks(2+tocP.length));
+  const N = 1 + tocP.length + content.length;
+  const runH = (ch) => `<div class="run"><span><b>${esc(m.org)}</b> · ${esc(m.title)}</span><span>${esc(ch||"")}</span></div>`;
+  const foot = (i) => `<div class="foot"><span>Confidentiel · usage interne</span><span>Édité le ${fmtD(m.T)}</span><span>Page ${i} sur ${N}</span></div>`;
+  const pages = [ar2Cover(m)];
+  tocP.forEach((p,i)=>pages.push(`<section class="pg p2">${runH("Sommaire")}<div class="p2-in">${p.html}</div>${foot(2+i)}</section>`));
+  content.forEach((p,i)=>pages.push(`<section class="pg p2">${runH(p.ch)}<div class="p2-in">${p.html}</div>${foot(2+tocP.length+i)}</section>`));
+  host.remove();
+  return `<div class="ar ar2">${pages.join("")}</div>`;
+}
+
+const AR2_CSS = `
+.ar2{font-size:10pt;line-height:1.55}
+.ar2 .pg.p2{height:297mm;min-height:297mm;padding:12mm 18mm 18mm;display:flex;flex-direction:column}
+.ar2 .p2-in{flex:1 1 auto;min-height:0;overflow:hidden}
+.ar2 .run{margin-bottom:9mm}
+.ar2 .foot{left:18mm;right:18mm;bottom:9mm;border-top:1px solid var(--line);padding-top:5px}
+.ar2 .b{margin:0 0 3.2mm}
+.ar2 .ch{margin:0 0 7mm;padding-bottom:5mm;border-bottom:2px solid var(--c,#0088CE)}
+.ar2 .ch .chk{display:block;font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c,#0088CE);margin-bottom:2mm}
+.ar2 .ch h2{font-size:21pt;line-height:1.15;color:var(--navy)}
+.ar2 .ch .chs{margin-top:2mm;color:var(--muted);font-size:10pt}
+.ar2 .sec{font-size:12.5pt;margin:6mm 0 2.5mm;display:flex;gap:3mm;align-items:baseline;color:var(--navy)}
+.ar2 .sec span{color:var(--blue);font-variant-numeric:tabular-nums;min-width:8mm}
+.ar2 .tx{text-align:justify;hyphens:auto}
+.ar2 .lead{font-size:11pt;color:var(--navy)}
+.ar2 .ul2{padding-left:5mm}.ar2 .ul2 li{margin:0 0 1.6mm}.ar2 .ul2 li::marker{color:var(--blue)}
+.ar2 .note2{font-size:8.5pt;color:var(--muted)}
+.ar2 .kp2{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3mm;margin:2mm 0 5mm}
+.ar2 .kp2>div{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:2mm;padding:3mm 3.5mm;display:flex;flex-direction:column;gap:.5mm;background:#fff}
+.ar2 .kp2 b{font-family:"Sora","Public Sans",sans-serif;font-size:17pt;line-height:1.1;color:var(--c);font-variant-numeric:tabular-nums}
+.ar2 .kp2 span{font-size:8.5pt;font-weight:600;color:var(--ink)}
+.ar2 .kp2 em{font-style:normal;font-size:7.8pt;color:var(--muted)}
+.ar2 .tb2{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.8pt;margin:1mm 0 5mm}
+.ar2 .tb2 th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:2mm 2.5mm;font-size:8pt;vertical-align:bottom;white-space:normal;overflow-wrap:anywhere;letter-spacing:.02em}
+.ar2 .tb2 td{padding:1.8mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.ar2 .tb2 tbody tr:nth-child(even) td{background:var(--soft)}
+.ar2 .tb2 .r{text-align:right;font-variant-numeric:tabular-nums}.ar2 .tb2 .c{text-align:center}
+.ar2 .tb2 td.t-ok{color:var(--ok);font-weight:600}.ar2 .tb2 td.t-warn{color:var(--warn);font-weight:600}.ar2 .tb2 td.t-crit{color:var(--crit);font-weight:600}
+.ar2 .tb2 .empty2{color:var(--muted);font-style:italic;text-align:center}
+.ar2 .pl2{display:inline-block;font-size:7.8pt;font-weight:700;padding:.4mm 2.2mm;border-radius:99px;white-space:nowrap}
+.ar2 .pl2.ok{background:var(--okS);color:var(--ok)}.ar2 .pl2.warn{background:var(--warnS);color:var(--warn)}.ar2 .pl2.crit{background:var(--critS);color:var(--crit)}.ar2 .pl2.info{background:#E2F1FA;color:#00527F}
+.ar2 .box2{border-left:3px solid var(--blue);background:#EEF5FB;border-radius:0 2mm 2mm 0;padding:3.5mm 4.5mm;margin:4mm 0 5mm}
+.ar2 .box2.ok{border-color:var(--ok);background:var(--okS)}.ar2 .box2.warn{border-color:var(--warn);background:var(--warnS)}.ar2 .box2.crit{border-color:var(--crit);background:var(--critS)}
+.ar2 .box2 b{display:block;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:1mm}
+.ar2 .sign2{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:8mm}.ar2 .sign2>div{border-top:1px solid var(--ink);padding-top:2mm;min-height:28mm;display:flex;flex-direction:column;gap:1mm;font-size:9pt;color:var(--muted)}.ar2 .sign2 b{color:var(--navy)}
+.ar2 .tc2{display:flex;align-items:baseline;gap:3mm;text-decoration:none;color:var(--ink);margin:0}
+.ar2 .tc2.l1{margin-top:4mm;font-weight:700;color:var(--navy);font-size:11pt}
+.ar2 .tc2.l2{padding-left:9mm;font-size:9.5pt;margin-top:1.4mm}
+.ar2 .tc2 .tn{min-width:7mm;color:var(--blue);font-variant-numeric:tabular-nums}
+.ar2 .tc2 .td{flex:1;border-bottom:1px dotted #B9C0C8;transform:translateY(-1.2mm)}
+.ar2 .tc2 .tp{font-variant-numeric:tabular-nums;min-width:7mm;text-align:right}
+.ar2 .cv2{padding:0;display:flex;flex-direction:column}
+.ar2 .cv2-band{background:linear-gradient(160deg,#003865,#00527F 70%,#0A6A9E);color:#fff;padding:16mm 18mm 18mm;min-height:118mm;display:flex;flex-direction:column;gap:4mm;border-bottom:3mm solid #800064}
+.ar2 .cv2-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22mm}
+.ar2 .cv2-logo{display:flex;align-items:center;gap:3mm;font-family:"Sora",sans-serif;font-weight:700;font-size:14pt}.ar2 .cv2-logo svg{width:9mm;height:9mm}
+.ar2 .cv2-tag{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:1.2mm 3.5mm}
+.ar2 .cv2-kick{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:#97C7EC;font-weight:700}
+.ar2 .cv2 h1{color:#fff;font-size:32pt;line-height:1.08;max-width:150mm}
+.ar2 .cv2-sub{font-size:15pt;color:#CFE6F7}
+.ar2 .cv2-body{flex:1;padding:16mm 18mm;display:flex;flex-direction:column;gap:7mm}
+.ar2 .cv2-ol{align-self:flex-start}.ar2 .cv2-ol img{max-height:18mm;max-width:60mm;object-fit:contain}
+.ar2 .cv2-org{font-family:"Sora",sans-serif;font-size:20pt;color:var(--navy)}
+.ar2 .cv2-score{display:flex;align-items:center;gap:5mm;padding:4mm 5mm;border:1px solid var(--line);border-radius:3mm;align-self:flex-start}
+.ar2 .cv2-score b{font-family:"Sora",sans-serif;font-size:24pt;color:var(--navy)}.ar2 .cv2-score small{font-size:11pt;color:var(--muted)}.ar2 .cv2-score span{color:var(--muted);font-size:9.5pt}
+.ar2 .cv2-meta{display:grid;grid-template-columns:1fr 1fr;gap:5mm 10mm;margin:auto 0 0}
+.ar2 .cv2-meta div{border-top:1px solid var(--line);padding-top:2.5mm}.ar2 .cv2-meta dt{font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.ar2 .cv2-meta dd{margin:1mm 0 0;font-weight:600;color:var(--navy)}.ar2 .cv2-meta small{font-weight:400;color:var(--muted)}
+.ar2 .cv2-foot{padding:4mm 18mm 9mm;font-size:7.5pt;color:var(--muted)}
+.ar2.editing [data-ed]{outline:1px dashed #97C7EC;outline-offset:2px}
+.ar2 .cv3{padding:0;background:linear-gradient(150deg,#003865 0%,#00527F 45%,#800064 100%);color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ar2 .cv3-o1,.ar2 .cv3-o2{position:absolute;border-radius:50%;pointer-events:none}
+.ar2 .cv3-o1{width:120mm;height:120mm;right:-40mm;top:30mm;background:radial-gradient(circle,rgba(151,199,236,.35),transparent 65%)}
+.ar2 .cv3-o2{width:90mm;height:90mm;left:-30mm;bottom:20mm;background:radial-gradient(circle,rgba(186,106,167,.35),transparent 65%)}
+.ar2 .cv3-rings{position:absolute;right:14mm;top:60mm;width:70mm;height:70mm;opacity:.25}
+.ar2 .cv3-top{padding:18mm 18mm 0;display:flex;justify-content:space-between;align-items:center;position:relative}
+.ar2 .cv3-logo{display:flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:700;font-size:15pt}.ar2 .cv3-logo svg{width:34px;height:34px}
+.ar2 .cv3-tag{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:99px}
+.ar2 .cv3-mid{flex:1;padding:0 18mm;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative}
+.ar2 .cv3-ol{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:center;max-width:60mm;max-height:24mm;margin-bottom:4px}.ar2 .cv3-ol img{max-height:17mm;max-width:52mm;object-fit:contain}
+.ar2 .cv3-kick{font-size:10pt;letter-spacing:.2em;text-transform:uppercase;color:#97C7EC;font-weight:700}
+.ar2 .cv3 h1{color:#fff;font-size:38pt;line-height:1.05;letter-spacing:-.01em;max-width:165mm}
+.ar2 .cv3 h1 span{display:block;color:#97C7EC}
+.ar2 .cv3-sub{font-size:13pt;color:rgba(255,255,255,.85);max-width:130mm}
+.ar2 .cv3-score{display:flex;align-items:center;gap:20px;margin-top:16px;padding:16px 22px 16px 16px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);max-width:140mm;backdrop-filter:blur(2px)}
+.ar2 .cv3-g{flex:none;width:34mm;height:34mm;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))}
+.ar2 .cv3-st{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ar2 .cv3-st b{font-family:"Sora",sans-serif;font-size:11pt;color:#fff}
+.ar2 .cv3-st span{font-size:9pt;color:rgba(255,255,255,.82)}
+.ar2 .cv3-st em{font-style:normal;font-size:8.5pt;font-weight:600;color:#BFE3C9}.ar2 .cv3-st em.down{color:#F6B8C2}
+.ar2 .cv3-scale{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:8px}
+.ar2 .cv3-scale i{height:5px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;font-style:normal}
+.ar2 .cv3-scale i.past{background:rgba(151,199,236,.55)}.ar2 .cv3-scale i.on{background:linear-gradient(90deg,#97C7EC,#E3A6D2)}
+.ar2 .cv3-scale span{position:absolute;top:8px;left:0;font-size:6.8pt;color:rgba(255,255,255,.6);white-space:nowrap}.ar2 .cv3-scale i.on span{color:#fff;font-weight:700}
+.ar2 .cv3-bot{padding:0 18mm 16mm;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:8.5pt;position:relative}
+.ar2 .cv3-bot div{border-top:1px solid rgba(255,255,255,.3);padding-top:8px;color:rgba(255,255,255,.75)}
+.ar2 .cv3-bot b{display:block;color:#fff;font-size:10pt;font-weight:600}
+@media print{.ar2 .pg.p2{box-shadow:none;margin:0}}
+`;
+
+/* le rapport annuel et ses aperçus utilisent désormais la version rédigée */
+const _arBuild101 = arBuild;
+arBuild = function(Y, o={}){
+  if (o.legacy) return _arBuild101(Y, o);
+  const P = arPeriod(Y), T = today();
+  if (T < P.to) return ar2Build({mode:"date", from:isoLocal(new Date(new Date(T+"T12:00:00").getTime()-364*864e5)), to:T});
+  return ar2Build({mode:"annee", from:P.from, to:P.to, Y});
+};
+const _arOpen101 = arOpen;
+arOpen = function(r, year){
+  _arOpen101(r, year);
+  if (r?.ar2 || String(r?.body||"").includes('class="ar ar2"')){ const st = document.createElement("style"); st.textContent = AR2_CSS; ARV.root?.appendChild?.(st); arFit(); }
+  const s = $("#arv .arv-t small"); if (s && r?.ar2) s.textContent = r.meta.isYear ? `Exercice ${r.meta.Y} · ${r.meta.per}` : `Situation au ${fmtD(r.meta.P.to)} · ${r.meta.per}`;
+};
+const _arDoc101 = arDoc;
+arDoc = function(r){ const h = _arDoc101(r); return String(r?.body||"").includes('class="ar ar2"') ? h.replace("</style>", AR2_CSS+"</style>") : h; };
+const _arTools101 = arTools;
+arTools = function(){ const h = _arTools101(); if (ARV.editing || !ARV.r?.docx) return h; return h.replace('<button class="pjv-btn wide" data-action="ar-print">', `<button class="pjv-btn wide" data-action="ar2-word">${I.dl}<span>Word</span></button><button class="pjv-btn wide" data-action="ar-print">`); };
+
+/* ---------- Dialogue d'export ---------- */
+function ar2Dialog(pre){
+  const L = ar2Periods();
+  let d = document.getElementById("ar2d"); if (!d){ d = document.createElement("dialog"); d.id = "ar2d"; d.className = "ask65 ar2d"; document.body.appendChild(d); }
+  d.innerHTML = `<form method="dialog"><button type="button" class="ar2d-x" data-x aria-label="Fermer">${I.close}</button><h2>Exporter le rapport du DPO</h2>
+    <p class="muted" style="margin:0 0 6px">Couverture, sommaire, synthèse pour la direction, 15 chapitres rédigés et annexes. Vous pourrez modifier les textes avant de l'imprimer.</p>
+    <fieldset class="ar2d-p"><legend>Période</legend>${L.map((p,i)=>`<label class="${i===0?"on":""}"><input type="radio" name="per" value="${p.k}" ${p.k===(pre||"date")?"checked":""}><span><b>${esc(p.l)}</b><small>${esc(p.s)}</small></span></label>`).join("")}
+      <div class="ar2d-cu" hidden><label>Du<input type="date" name="from" value="${L.find(x=>x.k==="perso").from}"></label><label>Au<input type="date" name="to" value="${today()}" max="${today()}"></label></div></fieldset>
+    <fieldset class="ar2d-f"><legend>Format</legend><label><input type="radio" name="fmt" value="voir" checked><span><b>Afficher</b><small>Lire, modifier, imprimer en PDF</small></span></label><label><input type="radio" name="fmt" value="word"><span><b>Word</b><small>Fichier .docx modifiable</small></span></label></fieldset>
+    <div class="ask65-b"><button type="button" class="btn ghost" data-x>Annuler</button><button type="submit" class="btn primary">Générer le rapport</button></div></form>`;
+  const sync = () => { const v = d.querySelector('[name=per]:checked')?.value; d.querySelector(".ar2d-cu").hidden = v!=="perso"; d.querySelectorAll(".ar2d-p>label,.ar2d-f>label").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked)); };
+  d.onchange = sync; sync();
+  d.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>d.close());
+  d.querySelector("form").onsubmit = async e => { e.preventDefault();
+    const f = new FormData(e.target); const k = f.get("per"); const p = L.find(x=>x.k===k) || L[0];
+    let from = p.from, to = p.to; if (k==="perso"){ from = f.get("from")||from; to = f.get("to")||to; if (from>to) return toast("La date de début doit précéder la date de fin."); }
+    d.close(); await ar2Run({mode:k==="annee"?"annee":"date", from, to, Y:p.Y}, f.get("fmt"));
+  };
+  d.showModal();
+}
+async function ar2Run(o, fmt){
+  let end = ()=>{}; if (typeof think89==="function") try{ end = think89("Rédaction du rapport…") || end; }catch{}
+  await new Promise(r=>setTimeout(r,30));
+  let r; try { r = ar2Build(o); } catch(e){ console.error(e); end(); return toast("Le rapport n'a pas pu être généré."); }
+  end();
+  if (fmt==="word") return ar2Word(r);
+  arOpen(r, o.mode==="annee" ? o.Y : "date-"+o.to);
+}
+async function ar2Word(r){
+  const m = r.meta;
+  const toc = `<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Sommaire</w:t></w:r></w:p><w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Dans Word : clic droit ici, puis « Mettre à jour les champs » pour afficher la table des matières.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;
+  const head = [["h1", "Protection des données personnelles"], ["p", m.isYear?`Rapport annuel du délégué à la protection des données · Exercice ${m.Y}`:`Rapport du délégué à la protection des données · Situation au ${fmtD(m.P.to)}`, "sub"],
+    ["kv","Organisme", m.org], ["kv","Présenté à","La direction générale"], ["kv","Préparé par", `${m.author}, délégué à la protection des données`], ["kv","Période couverte", m.per], ["kv","Édité le", fmtD(m.T)], ["kv","Score de conformité", `${m.score}/100 · ${m.lv[1]}`],
+    ["p","Document interne · diffusion restreinte.","note"], ["pb"], ["raw", toc]];
+  try{ const b = await docxFrom([...head, ...r.docx], {title:r.title});
+    await save(`${slugOrg()}-rapport-dpo-${r.meta.isYear?r.meta.Y:r.meta.P.to}.docx`, b); } catch(e){ writeError(e); }
+}
+Object.assign(lot30Actions, {
+  "ar2-open"(el){ ar2Dialog(el?.dataset?.per); },
+  "ar2-word"(){ if (ARV.r?.docx) ar2Word(ARV.r); },
+  "ar-preview"(){ ar2Dialog("date"); }
+});
+const _vRapport101 = vRapport;
+vRapport = function(){ return _vRapport101().replace(/<button class="btn primary" data-action="ar-preview">[\s\S]*?<\/button>/, `<button class="btn primary" data-action="ar2-open" data-per="date">${I.report}Rapport à date</button><button class="btn" data-action="ar2-open" data-per="annee">${I.dl}Exporter un rapport</button>`); };
+CMDS.push(["Rapport du DPO à date", "Exporter la situation au jour même", "ar2-open", {per:"date"}, "rapport date aujourd'hui situation export bilan dpo etape"]);
+CMDS.push(["Exporter le rapport annuel", "Choisir la période et le format", "ar2-open", {per:"annee"}, "rapport annuel export word pdf exercice"]);
+
+/* ---------- Modèle commun des exports PDF : titres aérés, tableaux alignés, pied de page homogène ---------- */
+setTimeout(function(){ if (typeof Pdf==="undefined") return;
+  const PP = Pdf.prototype;
+  const _h2 = PP.h2;
+  PP.h2 = function(t, color){ if (this.y > 34) this.y += 3.5; return _h2.call(this, t, color); };
+  const _h3 = PP.h3;
+  PP.h3 = function(t, color){ if (this.y > 30) this.y += 1.5; return _h3.call(this, t, color); };
+  const num = v => typeof v==="number" || /^\s*[-+]?\d[\d\s.,]*\s*(%|€|j|jours)?\s*$/.test(String(v??""));
+  PP.table = function(cols, rows, o={}){
+    const d=this.d; const size=o.size||9; const lh=this.lh(size); const pad=2.2; const hs=8.4, hlh=this.lh(hs);
+    const sum = cols.reduce((s,c)=>s+c.w,0); if (Math.abs(sum-this.CW)>0.5) cols = cols.map(c=>({...c, w:c.w*this.CW/sum}));
+    const alignOf = (c, v) => c.a || ((rows.length && rows.every(r=>{ const x=r[cols.indexOf(c)]; const t=(x&&typeof x==="object")?x.t:x; return t==="" || t==null || num(t); }) && rows.some(r=>{ const x=r[cols.indexOf(c)]; const t=(x&&typeof x==="object")?x.t:x; return t!=="" && t!=null; })) ? "r" : "l");
+    const AL = cols.map(c=>alignOf(c));
+    const tx = (j, x, w) => AL[j]==="r" ? x+w-2.5 : AL[j]==="c" ? x+w/2 : x+2.5;
+    const opt = j => AL[j]==="r" ? {align:"right"} : AL[j]==="c" ? {align:"center"} : undefined;
+    const head = () => {
+      d.setFont("helvetica","bold"); d.setFontSize(hs);
+      const HL = cols.map(c=>d.splitTextToSize(pt(c.h), c.w-5)); const hh = Math.max(8.5, Math.max(...HL.map(l=>l.length))*hlh + 2*pad);
+      let x=this.M;
+      cols.forEach((c,j)=>{ d.setFillColor(...(c.hc||o.head||RGB.navy)); d.rect(x, this.y, c.w, hh, "F"); d.setTextColor(255,255,255);
+        const y0 = this.y + (hh - HL[j].length*hlh)/2 + hs*0.3528;
+        HL[j].forEach((l,k)=>d.text(l, tx(j,x,c.w), y0+k*hlh, opt(j))); x+=c.w; });
+      this.y += hh; };
+    this.ensure(10 + lh + 2*pad); head();
+    rows.forEach((r,i)=>{
+      const cells = r.map((v,j)=>{ const cell = (v && typeof v==="object") ? v : {t:v}; d.setFont("helvetica", cell.b?"bold":"normal"); d.setFontSize(size); return {...cell, lines:d.splitTextToSize(pt(cell.t??""), cols[j].w-5)}; });
+      const h = Math.max(o.minH||0, Math.max(...cells.map(c=>c.lines.length))*lh + 2*pad);
+      if (this.y + h > this.H-20){ d.addPage(); this.y=20; head(); }
+      if (i%2===1){ d.setFillColor(...RGB.zebra); d.rect(this.M, this.y, this.CW, h, "F"); }
+      d.setDrawColor(...RGB.line); d.setLineWidth(.2); d.line(this.M, this.y+h, this.M+this.CW, this.y+h);
+      let x=this.M;
+      cells.forEach((c,j)=>{ d.setFont("helvetica", c.b?"bold":"normal"); d.setFontSize(size); d.setTextColor(...(c.c||RGB.ink)); c.lines.forEach((l,k)=>d.text(l, tx(j,x,cols[j].w), this.y+pad+size*0.3528+k*lh, opt(j))); x+=cols[j].w; });
+      this.y += h;
+    });
+    if (!rows.length){ d.setFont("helvetica","italic"); d.setFontSize(9); d.setTextColor(...RGB.muted); d.text("Aucun élément.", this.M+2.5, this.y+6); this.y += 9; }
+    this.y += 6;
+  };
+  PP.blob = function(){
+    const d=this.d; const n=d.internal.getNumberOfPages(); const org = S.org.raisonSociale||"";
+    for (let i=1;i<=n;i++){ d.setPage(i);
+      if (i>1){ d.setFont("helvetica","bold"); d.setFontSize(7.5); d.setTextColor(...RGB.navy); d.text(pt(org||"Égide"), this.M, 10); d.setFont("helvetica","normal"); d.setTextColor(...RGB.muted); d.text(pt(this.title.length>80?this.title.slice(0,78)+"…":this.title), this.W-this.M, 10, {align:"right"}); d.setDrawColor(...RGB.line); d.setLineWidth(.2); d.line(this.M, 12, this.W-this.M, 12); }
+      d.setDrawColor(...RGB.line); d.setLineWidth(.3); d.line(this.M, this.H-13, this.W-this.M, this.H-13);
+      d.setFont("helvetica","normal"); d.setFontSize(7.8); d.setTextColor(...RGB.muted);
+      d.text(pt((org?org+" · ":"")+"Document interne"), this.M, this.H-8.5);
+      d.text(pt("Édité le "+fmtD(today())+" avec Égide"), this.W/2, this.H-8.5, {align:"center"});
+      d.text(`Page ${i} sur ${n}`, this.W-this.M, this.H-8.5, {align:"right"}); }
+    return d.output("blob");
+  };
+}, 0);
+
+/* ================= 2026.12.30 : Argos remplit lui-même les mentions « à compléter » ================= */
+const V102 = " (proposé par Argos, à valider)";
+const has102 = (s, re) => re.test(norm(String(s||"")));
+const ADEQ102 = /royaume-uni|royaume uni|uk|suisse|japon|canada|coree|israel|nouvelle-zelande|argentine|uruguay|andorre|guernesey|jersey|ile de man|iles feroe|bresil/;
+function pays102(t){
+  const P = new Set(); if (t.transfertPays) String(t.transfertPays).split(/[,;\/]| et /).map(s=>s.trim()).filter(Boolean).forEach(x=>P.add(x));
+  arr(t.stL).filter(r=>r.heb==="hors_ue").forEach(r=>{ const s = stOfName(r.nom); const p = s?.pays || r.lieu; if (p) P.add(p); });
+  return [...P];
+}
+function fill102(t, f){
+  const o = S.org||{}, org = o.raisonSociale || "l'entreprise";
+  const fins = arr(t.finalitesL).map(r=>r.f).filter(Boolean).join(" ") + " " + (t.finalites||"") + " " + (t.nom||"");
+  const pers = arr(t.personnes).join(" ") + " " + (t.personnesAutres||"");
+  const sec = [...arr(t.securite), t.securiteAutres].filter(Boolean);
+  const paysL = pays102(t);
+  const us = paysL.some(p=>has102(p,/etats-unis|etats unis|usa|amerique/));
+  switch (f){
+    case "interet":
+      if (has102(fins,/video|camera|badge|acces|surete|securite|intrusion/)) return "Assurer la sécurité des personnes, des biens et des locaux"+V102;
+      if (has102(fins,/drone|inspection|maintenance|infrastructure|voie|ouvrage|reseau/)) return "Surveiller et entretenir les infrastructures pour garantir leur sécurité et leur disponibilité"+V102;
+      if (has102(fins,/prospection|marketing|newsletter|commercial|fidelis/)) return "Développer l'activité commerciale auprès des clients et prospects"+V102;
+      if (has102(fins,/fraude|impaye|recouvrement/)) return "Prévenir la fraude et protéger les intérêts financiers de l'entreprise"+V102;
+      if (has102(fins,/statist|audience|mesure|amelior|qualite|satisfaction/)) return "Mesurer et améliorer la qualité des services rendus"+V102;
+      if (has102(fins,/messagerie|informatique|support|outil|annuaire/)) return "Assurer le bon fonctionnement et la sécurité du système d'information"+V102;
+      return `Intérêt opérationnel de ${org} lié à : ${(arr(t.finalitesL)[0]?.f || t.finalites || t.nom || "la finalité du traitement").trim()}`+V102;
+    case "moinsIntrusif":
+      if (has102(fins,/video|camera/)) return "Limiter le champ des caméras aux zones à risque, sans filmer les postes de travail ni la voie publique ; conservation courte"+V102;
+      if (has102(fins,/drone|image|photo|inspection/)) return "Floutage automatique des personnes captées et résolution limitée au besoin de l'inspection ; vols programmés hors des zones habitées lorsque c'est possible"+V102;
+      if (has102(fins,/statist|audience|mesure/)) return "Statistiques agrégées ou anonymisées, sans identifiant individuel"+V102;
+      if (has102(fins,/prospection|marketing|newsletter/)) return "Segmentation simple sans profilage fin, désinscription en un clic"+V102;
+      if (has102(fins,/geoloc/)) return "Géolocalisation désactivable hors temps de travail et précision réduite"+V102;
+      return "Aucune solution moins intrusive ne permet d'atteindre la finalité avec la même efficacité ; les données sont limitées au strict nécessaire"+V102;
+    case "attentes":
+      if (has102(pers,/salarie|collaborat|personnel|agent|interimaire|stagiaire/)) return `Oui : le traitement s'inscrit dans la relation de travail avec ${org}${arr(t.infoModes).length||t.informationPersonnes?" et les salariés en sont informés":" ; l'information des salariés et du CSE reste à formaliser"}`+V102;
+      if (has102(pers,/client|abonne|usager|adherent/)) return `Oui : les personnes ont une relation contractuelle avec ${org}${arr(t.infoModes).length||t.informationPersonnes?" et en sont informées":" ; une mention d'information doit le leur rappeler"}`+V102;
+      if (has102(pers,/prospect|visiteur|internaute|candidat/)) return `En partie : la relation avec ${org} est récente ou ponctuelle ; une information claire au moment de la collecte est indispensable`+V102;
+      return `Limitées : les personnes n'ont pas de relation directe avec ${org} ; une information renforcée (signalétique, mention en ligne) est nécessaire`+V102;
+    case "information":
+      if (arr(t.infoModes).length) return `Assurée : ${arr(t.infoModes).join(", ")}`;
+      if (t.informationPersonnes) return `Assurée : ${t.informationPersonnes}`;
+      return `Non documentée dans la fiche ${t.ref||""} : prévoir une mention d'information (article ${has102(t.source,/tiers|partenaire|achat|autre service/)?"14":"13"})`;
+    case "donnees": return [...arr(t.donnees), t.donneesAutres].filter(Boolean).join(", ") || `Catégories de données non renseignées dans la fiche ${t.ref||""} (rubrique « Personnes et données »)`;
+    case "personnes": return [...arr(t.personnes), t.personnesAutres].filter(Boolean).join(", ") || `Personnes concernées non renseignées dans la fiche ${t.ref||""}`;
+    case "destinataires": return [t.destinatairesInternes, t.destinatairesExternes, ...arr(t.stL).map(r=>r.nom)].filter(Boolean).join(", ") || `Services internes en charge du traitement${t.service?` (${t.service})`:""}`+V102;
+    case "conservation": { const L = arr(t.consL).filter(r=>r.active).map(r=>`${r.objet?r.objet+" : ":""}${r.active}${r.archive?`, puis archivage ${r.archive}`:""}`); return t.conservation || L.join(" ; ") || `Le temps nécessaire à la finalité, puis suppression ; la durée précise reste à fixer dans la fiche ${t.ref||""}`+V102; }
+    case "securite": return sec.join(", ") || "Contrôle des accès par habilitation, authentification individuelle, sauvegardes et journalisation des accès"+V102;
+    case "responsable": return [o.raisonSociale, o.adresse].filter(Boolean).join(", ") || "Raison sociale et adresse à renseigner dans Organisation";
+    case "contactDpo": return [o.dpoNom, o.dpoEmail].filter(Boolean).join(", ") || "Coordonnées du DPO à renseigner dans Organisation";
+    case "pays": return paysL.join(", ") || `Pays d'hébergement non renseigné dans la fiche ${t.ref||""} ni dans celle des prestataires`;
+    case "garanties":
+      if (t.transfertGaranties) return t.transfertGaranties;
+      if (us) return "Data Privacy Framework si le destinataire est certifié (à vérifier sur dataprivacyframework.gov), à défaut clauses contractuelles types (décision 2021/914)"+V102;
+      if (paysL.length && paysL.every(p=>has102(p,ADEQ102))) return "Décision d'adéquation de la Commission européenne"+V102;
+      return "Clauses contractuelles types de la Commission (décision 2021/914), module responsable vers sous-traitant"+V102;
+    case "autorites":
+      if (us) return "Possible au titre de la section 702 du FISA et du CLOUD Act ; risque atténué par le Data Privacy Framework et le décret 14086 (recours devant la Data Protection Review Court)"+V102;
+      if (paysL.length && paysL.every(p=>has102(p,ADEQ102))) return "Pays bénéficiant d'une décision d'adéquation : niveau de protection reconnu équivalent à celui de l'Union"+V102;
+      if (paysL.some(p=>has102(p,/chine|russie|inde|turquie|emirats/))) return "Législation permettant un accès étendu des autorités : mesures complémentaires indispensables (chiffrement avec clés détenues dans l'UE)"+V102;
+      return `À évaluer à partir de la législation de ${paysL.join(", ")||"chaque pays de destination"} (recommandations 01/2020 du CEPD)`+V102;
+    case "mesuresCompl": { const m = sec.filter(x=>/chiffr|pseudonym|cle|clé|vpn/i.test(x)); return m.length ? m.join(", ") : "Chiffrement des données en transit et au repos avec des clés détenues dans l'UE, pseudonymisation lorsque c'est possible, journalisation des accès"+V102; }
+    case "conclTransfert": return (t.transfertGaranties || paysL.length) ? "Transfert admissible sous réserve de la mise en place effective des garanties et mesures ci-dessus"+V102 : "Transfert à suspendre tant que le pays et l'outil juridique ne sont pas documentés"+V102;
+  }
+  return "";
+}
+function concl102(t){
+  if (arr(t.sensibles).length) return {k:"def", txt:"Défavorable en l'état : l'intérêt légitime ne peut fonder seul le traitement de données sensibles (article 9)."};
+  const att = fill102(t,"attentes"), info = arr(t.infoModes).length || t.informationPersonnes;
+  if (!info || /^Limitées|^En partie/.test(att)) return {k:"res", txt:"Favorable sous réserve : information des personnes et droit d'opposition effectifs avant la mise en œuvre."};
+  return {k:"fav", txt:"Favorable : l'intérêt poursuivi ne porte pas une atteinte disproportionnée aux droits et libertés des personnes."};
+}
+
+/* ---------- Nouvelle rédaction des trois pièces, sans « [À compléter] » ---------- */
+build96 = function(J, k, t){
+  const o = S.org||{}; const g = GEN96[k]; const F102 = f => fill102(t, f);
+  const doc = new Pdf(J, {title:g.l, subtitle:[t.ref, t.nom].filter(Boolean).join(" · "), kicker:`Rédigé par ${argos()} le ${fmtD(today())}`, color:RGB.blue});
+  doc.callout(`Document rédigé par ${argos()} à partir de la fiche ${t.ref||""} du registre et des fiches liées. Les passages suivis de « proposé par ${argos()}, à valider » ont été déduits par ${argos()} : relisez-les avant de faire valider le document.`, "info", "À relire");
+  if (k==="consentement"){
+    const F = finOf96(t, "consentement");
+    doc.h2("1. Ce que nous vous demandons");
+    doc.para(`${o.raisonSociale||"Notre entreprise"} souhaite recueillir votre consentement pour les utilisations suivantes de vos données. Chaque case est facultative et décochée par défaut : vous pouvez accepter tout, une partie ou rien, sans conséquence sur le service rendu.`);
+    doc.table([{h:"Je donne mon accord pour…",w:150},{h:"Oui",w:28}], (F.length?F:finOf96(t)).map(r=>[r.f, "[   ]"]).concat((F.length||finOf96(t).length)?[]:[[t.nom||"L'utilisation de mes données pour la finalité décrite", "[   ]"]]));
+    doc.h2("2. Les informations à connaître");
+    doc.kv([["Responsable du traitement", F102("responsable")],["Données utilisées", F102("donnees")],["Destinataires", F102("destinataires")],["Durée de conservation", F102("conservation")],["Transfert hors de l'Union européenne", t.transfertHorsUE ? `Oui : ${F102("pays")}, encadré par ${F102("garanties")}` : "Non"]]);
+    doc.h2("3. Vos droits");
+    doc.para("Vous pouvez retirer votre consentement à tout moment, aussi simplement que vous l'avez donné, sans que cela remette en cause ce qui a été fait avant. Vous disposez aussi d'un droit d'accès, de rectification, d'effacement, de limitation et de portabilité de vos données.");
+    doc.kv([["Pour exercer vos droits ou retirer votre accord", F102("contactDpo")],["Réclamation", "Commission nationale de l'informatique et des libertés (CNIL), www.cnil.fr"]]);
+    doc.h2("4. Signature");
+    doc.kv([["Nom et prénom", ""],["Date", ""],["Signature", ""]]);
+    doc.h2("Preuve du consentement à conserver");
+    doc.bullets(["Date et heure du recueil, canal utilisé (formulaire papier, en ligne, oral confirmé par écrit)", "Version du présent modèle remise à la personne", "Choix exprimés finalité par finalité", "Date et modalité d'un éventuel retrait"], RGB.blue);
+  }
+  if (k==="balance"){
+    const F = finOf96(t, "interet_legitime"); const C = concl102(t);
+    doc.h2("1. L'intérêt poursuivi est-il légitime ?");
+    (F.length?F:finOf96(t)).forEach(r=>{ doc.h3(r.f || t.nom || "Finalité"); doc.para(r.j || r.j81 || t.baseLegaleDetail || F102("interet")); });
+    doc.para("Cet intérêt est réel et présent, licite, et formulé de façon suffisamment précise pour être mis en balance avec les droits des personnes.", {color:RGB.muted, size:9});
+    doc.h2("2. Le traitement est-il nécessaire à cet intérêt ?");
+    doc.kv([["Données utilisées", F102("donnees")],["Minimisation", "Seules les données ci-dessus sont collectées ; aucune donnée n'est utilisée au-delà de la finalité."],["Solution moins intrusive envisagée", F102("moinsIntrusif")]]);
+    doc.h2("3. La mise en balance avec les droits des personnes");
+    doc.kv([["Personnes concernées", F102("personnes")],["Attentes raisonnables", F102("attentes")],["Données sensibles", arr(t.sensibles).length ? `Oui : ${arr(t.sensibles).join(", ")} (l'intérêt légitime ne suffit pas seul)` : "Aucune"],["Information des personnes", F102("information")],["Droit d'opposition", "Les personnes peuvent s'opposer au traitement pour des raisons tenant à leur situation particulière (art. 21)."],["Durée de conservation", F102("conservation")],["Mesures de sécurité", F102("securite")]]);
+    doc.h2("4. Conclusion");
+    doc.callout(C.txt+V102, C.k==="fav"?"ok":C.k==="res"?"warn":"crit", "Avis proposé");
+    doc.table([{h:"Avis du DPO",w:110},{h:"Date",w:34},{h:"Visa",w:34}], [[`[${C.k==="fav"?"X":"  "}] Favorable    [${C.k==="res"?"X":"  "}] Favorable sous réserve    [${C.k==="def"?"X":"  "}] Défavorable`, "", ""]]);
+  }
+  if (k==="transfert"){
+    const H = stHors96(t);
+    doc.h2("1. Le transfert");
+    doc.kv([["Traitement", list96(t.ref, t.nom)],["Pays de destination", F102("pays")],["Données transférées", F102("donnees")],["Personnes concernées", F102("personnes")]]);
+    doc.h2("2. Les destinataires");
+    doc.table([{h:"Prestataire",w:55},{h:"Pays",w:35},{h:"Garanties",w:88}], H.length ? H.map(x=>[{t:x.r.nom, b:true}, x.s?.pays||x.r.lieu||`Non renseigné dans la fiche de ${x.r.nom}`, x.s?.garanties||x.r.gar||F102("garanties")]) : [["Destinataire non identifié dans la fiche", F102("pays"), F102("garanties")]]);
+    doc.h2("3. L'outil juridique retenu");
+    doc.bullets(["Décision d'adéquation de la Commission européenne (dont le Data Privacy Framework pour les entreprises américaines certifiées) : vérifier la certification sur dataprivacyframework.gov", "Clauses contractuelles types de la Commission (décision 2021/914), module adapté (responsable vers sous-traitant le plus souvent), annexées au contrat", "À défaut : règles d'entreprise contraignantes ou dérogation de l'article 49, à justifier"], RGB.blue);
+    doc.para(`Retenu pour ce traitement : ${F102("garanties")}.`, {style:"bold"});
+    doc.h2("4. Évaluation de l'impact du transfert");
+    doc.kv([["Accès possible des autorités du pays tiers", F102("autorites")],["Mesures complémentaires", F102("mesuresCompl")],["Conclusion", F102("conclTransfert")]]);
+  }
+  return doc;
+};
+const _md96_102 = md96;
+md96 = function(k, t){ return _md96_102(k, t).replace(/\[À compléter\]/g, ()=>"à préciser dans la fiche"); };
+
+/* ---------- Les autres modèles de documents ---------- */
+const _docSite102 = docSite;
+docSite = function(){
+  const B = _docSite102.apply(this, arguments);
+  const H = items("soustraitants").filter(s=>s.statut!=="termine" && (s.horsUE || (s.pays && !/france|union|ue\b/i.test(s.pays))));
+  const txt = H.length ? `Sont concernés : ${H.map(s=>`${s.nom}${s.pays?` (${s.pays}${s.garanties?`, ${s.garanties}`:""})`:""}`).join(" ; ")}.` : "À ce jour, aucun de nos prestataires ne traite de données hors de l'Union européenne.";
+  return B.map(b=>Array.isArray(b) && typeof b[1]==="string" && b[1].includes("[À compléter selon vos prestataires.]") ? [b[0], b[1].replace("[À compléter selon vos prestataires.]", txt), ...b.slice(2)] : b);
+};
+
+/* ---------- Le message d'Argos après rédaction ---------- */
+const _say78_102 = say78;
+say78 = function(o){ if (o && typeof o.text==="string" && o.text.includes("Complétez les mentions [À compléter]")) o = {...o, text:"Elles sont jointes aux fiches, marquées « à relire et valider ». J'ai rempli moi-même les rubriques à partir des fiches : les passages que j'ai déduits sont signalés « à valider »."}; return _say78_102(o); };
+
+/* ================= 2026.12.30 : Argos fait davantage seul — relances, préparations, listes, actions en lot, automatismes ================= */
+const in7_103 = d => d && d >= today() && d <= addDays(7);
+const mailto103 = m => `mailto:${encodeURIComponent(m.to||"")}?subject=${encodeURIComponent(m.subject||"")}&body=${encodeURIComponent(m.body||"")}`;
+function dirsLate103(){ return orgDirections().map(dirStats).filter(st=>st.trt.length && (st.al.length || st.revues.length || st.trt.some(t=>completeness(t)<100))); }
+
+/* ---------- Dialogue de confirmation qui sait créer des éléments et les retirer en cas d'annulation ---------- */
+function confirm103(text, p){
+  document.getElementById("cn90")?.remove();
+  let d = document.getElementById("ar95"); if (!d){ d = document.createElement("dialog"); d.id = "ar95"; d.className = "ask65 ar95"; document.body.appendChild(d); }
+  const R = p.rows; const show = R.slice(0, 12);
+  d.innerHTML = `<form method="dialog"><span class="b90-n">${esc(argos())} · votre demande</span><p class="ar95-q">« ${esc(text)} »</p><h2>${esc(p.title)}</h2>${p.note?`<p>${esc(p.note)}</p>`:""}
+    <div class="ar95-t"><table><thead><tr>${(p.cols||["Élément","Situation","Ce que je fais"]).map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${show.map(r=>`<tr><td><b>${esc(r.l)}</b>${r.s?`<small>${esc(r.s)}</small>`:""}</td><td>${esc(r.a||"")}</td><td>${esc(r.b||"")}</td></tr>`).join("")}${R.length>show.length?`<tr><td colspan="3" class="muted">et ${R.length-show.length} autre${R.length-show.length>1?"s":""}</td></tr>`:""}</tbody></table></div>
+    ${p.preview?`<div class="ar103-pv">${p.preview}</div>`:""}
+    <p class="muted">Tout pourra être annulé en un clic, ou par Ctrl+Z.</p>
+    <div class="ask65-a"><button type="button" class="btn" data-x>Annuler</button><button type="button" class="btn primary" data-go>Exécuter (${R.length})</button></div></form>`;
+  d.querySelector("[data-x]").onclick = () => d.close();
+  d.querySelector("[data-go]").onclick = async () => { d.close();
+    const made = [], snaps = []; const end = think89(`J'exécute : ${p.title.toLowerCase()}…`); let ok = 0;
+    for (const r of R){ try { const res = await p.apply(r, {made, snaps}); if (res!==false) ok++; } catch(e){ console.error(e); } }
+    end(); render();
+    toastUndo(`C'est fait : ${ok} élément${ok>1?"s":""} traité${ok>1?"s":""}`, async ()=>{
+      for (const x of made){ try { await S.db.collection(x.m).doc(x.id).delete(); S.data[x.m]?.delete(x.id); } catch(e){ console.error(e); } }
+      for (const x of snaps) if (x.snap) await persist(x.m, x.id, x.snap, `Annulation d'une demande faite à ${argos()}`);
+      render(); });
+    setTimeout(()=>{ if (p.after) p.after(ok); else say78({title:"C'est fait", text:`${p.title} : ${ok} élément${ok>1?"s":""} traité${ok>1?"s":""}. Vous pouvez annuler avec Ctrl+Z.`}); }, 400); };
+  d.showModal();
+}
+async function newAction103(d, made, why){
+  const id = S.db.collection("actions").doc().id; const a = {...blankOf("actions"), statut:"a_faire", priorite:"moyenne", ...d, ref:nextRef("actions"), dateCreation:new Date().toISOString(), origine:"argos"};
+  await persist("actions", id, a, `Demandé à ${argos()} : ${why}`); made.push({m:"actions", id}); return id;
+}
+async function snapPersist103(m, t, ch, why, snaps){ snaps.push({m, id:t._id, snap:structuredClone(S.data[m].get(t._id))}); await persist(m, t._id, {...S.data[m].get(t._id), ...ch}, `Demandé à ${argos()} : ${why}`); }
+
+/* ---------- Comité du trimestre (Word) ---------- */
+async function comite103(){
+  const RK = typeof risksTop==="function" ? risksTop() : [], DC = typeof decisionsDir==="function" ? decisionsDir(RK) : [];
+  const sc = scoreInfo(); const al = allAlerts().filter(a=>a.sev==="crit");
+  const late = items("actions").filter(a=>a.statut!=="fait" && a.echeance && a.echeance<today());
+  const q = `T${Math.ceil((+today().slice(5,7))/3)} ${today().slice(0,4)}`;
+  const B = [["h1", `Comité RGPD · ${q}`], ["p", `${S.org.raisonSociale||""} · préparé par ${argos()} le ${fmtD(today())}`, "sub"],
+    ["kv","Participants proposés", "Direction générale, DPO, correspondants des directions"], ["kv","Durée", "1 heure"],
+    ["h2","1. Où en sommes-nous ?"], ["p", `Score de conformité : **${sc.score??"—"}/100**. ${al.length} point${al.length>1?"s":""} urgent${al.length>1?"s":""}, ${late.length} action${late.length>1?"s":""} en retard.`],
+    ["h2","2. Points urgents"], ["ul", al.slice(0,8).map(a=>`${a.t}${a.s?` : ${a.s}`:""}`).concat(al.length?[]:["Aucun point urgent."])],
+    ["h2","3. Actions en retard"], ["tbl", {cols:[{h:"Action",w:3},{h:"Responsable",w:1.5},{h:"Échéance",w:1,a:"c"}], rows:late.slice(0,15).map(a=>[a.titre||"—", a.responsable||"—", fmtD(a.echeance)])}],
+    ["h2","4. Risques principaux"], ["ul", RK.map(r=>`${r.t} (probabilité ${r.p}/4, impact ${r.i}/4) : ${r.m}`)],
+    ["h2","5. Points à arbitrer"], ["tbl", {cols:[{h:"Décision proposée",w:3.4},{h:"Échéance",w:1,a:"c"},{h:"Décision prise",w:1.6,a:"c"}], rows:(DC.length?DC:[{t:"Aucun arbitrage requis", q:"—"}]).map(d=>[d.t, d.q, "Oui · Non · Reportée"])}],
+    ["h2","6. Prochain comité"], ["p", `Proposé le ${fmtD(addMonths(today(), 3))}.`]];
+  try { const b = await docxFrom(B, {title:`Comité RGPD ${q}`}); await save(`${slugOrg()}-comite-rgpd-${q.replace(" ","-")}.docx`, b); } catch(e){ writeError(e); }
+}
+
+/* ---------- Nouvelles demandes comprises par Argos ---------- */
+INTENTS95.unshift(
+  {id:"relance-dirs", re:/\brelanc\w*\b.*\b(direction|correspondant|revue)/, plan(){
+    const L = dirsLate103(); if (!L.length) return {none:"Aucune direction n'a de point en attente : personne à relancer."};
+    return {custom:true, title:`Relancer ${L.length} direction${L.length>1?"s":""}`, note:"Pour chaque direction, je prépare l'e-mail de relance au correspondant et j'inscris une action de suivi à 15 jours au plan d'actions.",
+      cols:["Direction","Points en attente","Ce que je fais"],
+      rows:L.map(st=>{ const inc = st.trt.filter(t=>completeness(t)<100).length; return {l:st.d, s:st.ref.nom?`Correspondant : ${st.ref.nom}`:"Pas de correspondant désigné", a:`${st.al.length} point${st.al.length>1?"s":""} · ${inc} fiche${inc>1?"s":""} à compléter${st.revues.length?` · ${st.revues.length} revue${st.revues.length>1?"s":""} en retard`:""}`, b:"E-mail préparé + action à J+15", st}; }),
+      apply:async (r, ctx)=>{ await newAction103({titre:`Relancer la ${r.st.d} sur ses points RGPD`, description:`Relance envoyée le ${fmtD(today())} au correspondant${r.st.ref.nom?` (${r.st.ref.nom})`:""}. Vérifier les réponses et clore les points.`, responsable:S.org.dpoNom||"", echeance:addDays(15), priorite:"moyenne", direction:r.st.d}, ctx.made, `relance de la ${r.st.d}`); },
+      after(n){ const M = L.map(st=>({d:st.d, m:relanceMail(st)}));
+        bubble92(`${n} relance${n>1?"s":""} préparée${n>1?"s":""}`, "Les actions de suivi sont au plan d'actions. Ouvrez chaque e-mail dans votre messagerie pour l'envoyer.", M.map(x=>`${x.d}${x.m.to?` → ${x.m.to}`:" (adresse du correspondant à renseigner)"}`), M.slice(0,3).map(x=>[`E-mail ${x.d}`, ()=>{ location.href = mailto103(x.m); }])); }};
+  }},
+  {id:"relance-actions", re:/\brelanc\w*\b.*\baction/, plan(){
+    const late = items("actions").filter(a=>!a.exemple && a.statut!=="fait" && a.echeance && a.echeance<today());
+    if (!late.length) return {none:"Aucune action en retard : personne à relancer."};
+    const by = {}; late.forEach(a=>{ const k = a.responsable||"Sans responsable"; (by[k]=by[k]||[]).push(a); });
+    const rows = Object.entries(by).map(([w,A])=>({l:w, s:`${A.length} action${A.length>1?"s":""} en retard`, a:A.slice(0,2).map(a=>a.titre).join(" ; ")+(A.length>2?"…":""), b:"E-mail préparé, relance notée sur chaque action", A}));
+    return {custom:true, title:`Relancer ${rows.length} responsable${rows.length>1?"s":""} d'actions en retard`, cols:["Responsable","Retard","Ce que je fais"], rows,
+      apply:async (r, ctx)=>{ for (const a of r.A) await snapPersist103("actions", a, {relanceLe:today(), nbRelances:(a.nbRelances||0)+1}, `relance de l'action envoyée le ${fmtD(today())}`, ctx.snaps); },
+      after(n){ bubble92("Relances notées", "Ouvrez chaque e-mail pour l'envoyer.", rows.map(r=>`${r.l} : ${r.s}`), rows.slice(0,3).map(r=>[`E-mail ${r.l}`, ()=>{ location.href = mailto103({to:"", subject:"RGPD : actions en retard", body:`Bonjour,\n\nLes actions suivantes du plan RGPD sont en retard :\n\n${r.A.map(a=>`- ${a.titre} (échéance ${fmtD(a.echeance)})`).join("\n")}\n\nPouvez-vous me donner un point d'avancement ?\n\nMerci,\n${S.org.dpoNom||""}`}); }])); }};
+  }},
+  {id:"rapport", re:/\b(rapport|bilan)\b/, plan(q){ if (/annuel|exercice/.test(q)) return {run:()=>ar2Dialog("annee"), say:"Je prépare l'export du rapport annuel."}; return {run:()=>ar2Run({mode:"date", from:ar2Periods()[0].from, to:today()}, /word/.test(q)?"word":"voir"), say:`Je rédige le rapport à la date du ${fmtD(today())}.`}; }},
+  {id:"comite", re:/\b(comite|reunion|ordre du jour)\b/, plan(){ return {run:()=>comite103(), say:"Je prépare l'ordre du jour du comité RGPD (Word)."}; }},
+  {id:"contrats", re:/\bcontrat\w*\b.*\b(expir|echeance|fin|renouvel|termin)|\b(expir|renouvel)\w*\b.*\bcontrat/, plan(){
+    const L = items("soustraitants").filter(s=>s.statut!=="termine" && s.echeance && s.echeance<=addDays(365)).sort((a,b)=>a.echeance.localeCompare(b.echeance));
+    if (!L.length) return {none:"Aucun contrat de sous-traitance n'arrive à échéance dans les douze prochains mois (ou les dates d'échéance ne sont pas renseignées)."};
+    return {list:true, title:`${L.length} contrat${L.length>1?"s":""} arrive${L.length>1?"nt":""} à échéance d'ici un an`, lines:L.map(s=>`${s.nom} : ${fmtD(s.echeance)}${s.echeance<today()?" (dépassée)":""}`), acts:[["Ouvrir les sous-traitants", ()=>{ S.mod="soustraitants"; go("list"); }]]};
+  }},
+  {id:"aipd", re:/\b(aipd|analyse\w* d.?impact)\b/, plan(){
+    const L = items("traitements").filter(t=>!t.exemple && t.statut!=="archive" && t.aipd==="requise" && !linkedTo("aipd",t._id).length);
+    if (!L.length) return {none:"Toutes les analyses d'impact requises sont lancées."};
+    const ex = new Set(items("actions").filter(a=>a.statut!=="fait" && /analyse d'impact/i.test(a.titre||"")).map(a=>a.lienId));
+    const R = L.filter(t=>!ex.has(t._id));
+    if (!R.length) return {list:true, title:`${L.length} AIPD à lancer`, lines:L.map(t=>`${t.ref} · ${t.nom}`), acts:[], body:"Une action existe déjà au plan pour chacune."};
+    return {custom:true, title:`Programmer ${R.length} analyse${R.length>1?"s":""} d'impact`, cols:["Traitement","Situation","Ce que je fais"],
+      rows:R.map(t=>({l:t.nom||t.ref, s:t.ref, a:"AIPD requise, non lancée", b:"Action prioritaire à 30 jours", t})),
+      apply:async (r, ctx)=>{ await newAction103({titre:`Réaliser l'analyse d'impact de ${r.t.nom||r.t.ref}`, description:"Analyse d'impact obligatoire (article 35) à mener avant toute évolution du traitement.", priorite:"haute", echeance:addDays(30), lienMod:"traitements", lienId:r.t._id, responsable:S.org.dpoNom||""}, ctx.made, `AIPD programmée pour ${r.t.ref}`); }};
+  }},
+  {id:"revues", re:/\b(programm|planifi|repart|etal)\w*\b.*\brevue|\brevue\w*\b.*\b(programm|planifi|annuel)/, plan(){
+    const L = liveTrt().filter(t=>!t.exemple && t.statut==="actif" && (!t.prochaineRevue || t.prochaineRevue<today()));
+    if (!L.length) return {none:"Toutes les fiches validées ont une date de revue à venir."};
+    const risk = t => (arr(t.sensibles).length?3:0) + (t.transfertHorsUE?2:0) + (t.aipd==="requise"||t.aipd==="realisee"?2:0) + (completeness(t)<80?1:0);
+    const S2 = [...L].sort((a,b)=>risk(b)-risk(a)); const step = Math.max(1, Math.floor(330/S2.length));
+    const rows = S2.map((t,i)=>({l:t.nom||t.ref, s:t.ref, a:t.prochaineRevue?`Prévue le ${fmtD(t.prochaineRevue)} (dépassée)`:"Aucune date", b:`Revue le ${fmtD(addDays(14+i*step))}`, to:addDays(14+i*step), t}));
+    return {custom:true, title:`Programmer la revue de ${rows.length} fiche${rows.length>1?"s":""}`, note:"Les revues sont réparties sur l'année, les traitements les plus sensibles en premier, pour éviter un pic en fin d'année.", cols:["Traitement","Aujourd'hui","Après"], rows,
+      apply:async (r, ctx)=>{ await snapPersist103("traitements", r.t, {prochaineRevue:r.to}, `revue programmée le ${fmtD(r.to)}`, ctx.snaps); }};
+  }},
+  {id:"pieces", re:/\b(piece|preuve|justificati)\w*\b.*\b(manqu|attend|direction)/, plan(){
+    const by = {}; items("traitements").filter(t=>!t.exemple && t.statut!=="archive").forEach(t=>{ let n=0; try { n = pjReqs(t).filter(r=>!r.ok && !r.na).length; } catch{} if (n){ const d = dirLabel(t)||"Non renseignée"; by[d]=(by[d]||0)+n; } });
+    const L = Object.entries(by).sort((a,b)=>b[1]-a[1]); if (!L.length) return {none:"Aucune pièce attendue : tout est fourni ou marqué sans objet."};
+    return {list:true, title:`Pièces manquantes par direction`, lines:L.map(([d,n])=>`${d} : ${n} pièce${n>1?"s":""}`), acts:[["Voir les pièces", ()=>go("pieces")], ["Confier les pièces standard à Argos", ()=>lot30Actions["gen96-all"]?.()]]};
+  }}
+);
+const _ask95_103 = ask95;
+ask95 = async function(text){
+  const q = norm2(text); if (!q) return;
+  for (const it of INTENTS95){ if (!it.re.test(q)) continue; const p = it.plan(q); if (!p) continue;
+    if (p.list){ bubble92(p.title, p.body||"", p.lines||[], p.acts||[]); return; }
+    if (p.custom){ if (!W()) return toast("Lecture seule : je ne peux rien modifier."); return confirm103(text, p); }
+    break;
+  }
+  return _ask95_103.apply(this, arguments);
+};
+EX95.splice(0, EX95.length, "Relance les directions en retard", "Prépare le rapport à date", "Programme les revues de l'année", "Quels contrats expirent ?", "Lance les AIPD manquantes", "Prépare le comité du trimestre", "Reporter toutes les suppressions de 6 mois", "Relance les actions en retard");
+
+/* ---------- Automatismes menés par Argos ---------- */
+const def103 = {lundi:true, coh103:true, revues103:false};
+try { const c = LS33.get(AUTO39_KEY, {}); const m = {...c}; let ch = false; Object.keys(def103).forEach(k=>{ if (m[k]===undefined){ m[k] = def103[k]; ch = true; } }); if (ch) LS33.set(AUTO39_KEY, m); } catch(e){}
+const on103 = k => auto39(k);
+AUTO39.push(
+  {k:"lundi", l:"Argos fait le point chaque lundi", h:"À la première ouverture de la semaine, Argos présente les échéances des sept prochains jours et les trois priorités du moment."},
+  {k:"coh103", l:"Argos contrôle le registre chaque mois", h:"Le premier jour d'utilisation du mois, Argos vérifie la cohérence du registre et la préparation à un contrôle de la CNIL, puis vous signale ce qui a changé."},
+  {k:"revues103", l:"Argos répartit les revues sur l'année", h:"Une fiche validée sans date de revue reçoit une date, répartie sur l'année selon son niveau de risque (données sensibles, transferts, AIPD)."}
+);
+function weekKey103(){ const d = new Date(); const j = (d.getDay()+6)%7; d.setDate(d.getDate()-j); return isoLocal(d); }
+function lundi103(){
+  const prev = LS33.get("egide-lundi103", null);
+  if (!on103("lundi") || prev===weekKey103()) return;
+  LS33.set("egide-lundi103", weekKey103()); if (!prev) return;
+  const due = [...items("actions").filter(a=>a.statut!=="fait" && in7_103(a.echeance)).map(a=>`Action : ${a.titre} (${fmtD(a.echeance)})`),
+    ...items("conservation").filter(c=>!MODS.conservation.closed.includes(c.statut) && in7_103(c.echeance)).map(c=>`Suppression : ${c.titre} (${fmtD(c.echeance)})`),
+    ...items("demandes").filter(t=>!MODS.demandes.closed.includes(t.statut)).filter(t=>in7_103(echeanceDDR(t))).map(t=>`Demande ${t.ref} : réponse avant le ${fmtD(echeanceDDR(t))}`)];
+  const pr = allAlerts().filter(a=>a.sev==="crit").slice(0,3).map(a=>`Priorité : ${a.t}`);
+  const L = [...pr, ...due]; if (!L.length) return;
+  setTimeout(()=>say78({title:`Bonne semaine ! Le point de ${argos()}`, text:`${due.length} échéance${due.length>1?"s":""} dans les 7 jours${pr.length?` et ${pr.length} priorité${pr.length>1?"s":""}`:""}.`, lines:L, open:()=>go("alertes")}), 2500);
+}
+function coh103(){
+  if (!on103("coh103")) return; const m = today().slice(0,7); const last = LS33.get("egide-coh103", null);
+  if (last?.m===m) return;
+  const C = coherence(); const crit = C.filter(r=>r.sev==="crit").reduce((n,r)=>n+r.list.length,0), warn = C.filter(r=>r.sev==="warn").reduce((n,r)=>n+r.list.length,0);
+  const ck = cnilChecks(); const ok = ck.filter(x=>x.ok).length;
+  LS33.set("egide-coh103", {m, crit, warn, ok, n:ck.length});
+  if (!last) return;
+  const d = (crit+warn) - (last.crit+last.warn);
+  setTimeout(()=>say78({title:`Contrôle mensuel du registre`, text:`${crit} incohérence${crit>1?"s":""} critique${crit>1?"s":""}, ${warn} à vérifier (${d===0?"stable":d<0?`${-d} de moins`:`${d} de plus`} qu'en ${ar2Months[+last.m.slice(5,7)-1]}). Préparation à un contrôle CNIL : ${ok} point${ok>1?"s":""} sur ${ck.length}.`, open:()=>{ S.pilTab="controle"; go("pilotage"); }}), 6000);
+}
+async function sweep103(){
+  if (!on103("revues103")) return 0; let n = 0;
+  const L = liveTrt().filter(t=>!t.exemple && t.statut==="actif" && !t.prochaineRevue); if (!L.length) return 0;
+  const risk = t => (arr(t.sensibles).length?3:0) + (t.transfertHorsUE?2:0) + (t.aipd==="requise"?2:0);
+  const S2 = [...L].sort((a,b)=>risk(b)-risk(a)); const step = Math.max(1, Math.floor(330/S2.length));
+  for (const [i,t] of S2.entries()) n += await put39("traitements", t, {prochaineRevue:addDays(14+i*step)}, `revue de ${t.ref||t.nom} programmée`);
+  return n;
+}
+const _sw103 = sweep39; sweep39 = async function(){ let n = await _sw103.apply(this, arguments); try { n += await sweep103(); } catch(e){ console.error(e); } return n; };
+setTimeout(()=>{ const go103 = () => { if (window.EGIDE_NOAUTO || typeof allLoaded!=="function" || !allLoaded()) return setTimeout(go103, 1500); try { lundi103(); coh103(); } catch(e){ console.error(e); } }; go103(); }, 4000);
+CMDS.push(["Préparer le comité RGPD du trimestre", "Ordre du jour en Word, préparé par Argos", "cmt103", {}, "comite reunion ordre du jour trimestre direction argos"]);
+Object.assign(lot30Actions, {"cmt103"(){ comite103(); }});
 
 /* ================= Exports ================= */
 const slugOrg = () => (norm(S.org.raisonSociale||"registre").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")) || "registre";
